@@ -42,7 +42,7 @@ export default {
   "games.minecraft.lifecycle.settings": "नियंत्रण और सर्वर सूची शामिल करें",
   "games.minecraft.lifecycle.exportNote": "अपने मॉड और सेटिंग्स के साथ पोर्टेबल .mrpack फ़ाइल बनाएँ।",
   "games.minecraft.lifecycle.privateNote":
-    "Harbor खाते का डेटा, रनटाइम फ़ाइलें और लॉग शामिल नहीं होते। साझा करने से पहले मॉड की सेटिंग्स जाँचें।",
+    "Pier खाते का डेटा, रनटाइम फ़ाइलें और लॉग शामिल नहीं होते। साझा करने से पहले मॉड की सेटिंग्स जाँचें।",
   "games.minecraft.lifecycle.included": "शामिल फ़ाइलें",
   "games.minecraft.lifecycle.referenced": "डाउनलोड संदर्भ",
   "games.minecraft.lifecycle.referenceNote":

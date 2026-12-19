@@ -293,8 +293,7 @@ const surfaces4: Record<string, string> = {
   "Report sent": "Отчёт отправлен",
   "Thanks. Tracked as {id}.": "Спасибо. Номер обращения: {id}.",
   "Could not send: {message}": "Не удалось отправить: {message}",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "Отправляет указанные выше сведения напрямую команде Harbor. Ключи и данные медиатеки не передаются.",
+  "Sends the context above straight to the team. No keys or library data.": "Отправляет указанные выше сведения напрямую команде сообщества. Ключи и данные медиатеки не передаются.",
   "Technical detail": "Технические сведения",
   "Copy to clipboard": "Копировать в буфер обмена",
   "Choose where to open this link": "Выберите, где открыть эту ссылку",
@@ -316,7 +315,7 @@ const surfaces4: Record<string, string> = {
   "Resolving manifest": "Обработка манифеста",
   "Added to Pier": "Добавлено в Pier",
   "Saved to your library.": "Сохранено в вашей медиатеке.",
-  "Verified Harbor Staff": "Подтверждённый сотрудник Harbor",
+  "Verified staff": "Подтверждённый сотрудник сообщества",
   "Diagnostics request": "Запрос диагностических данных",
   "Sharing your diagnostics for issue #{ticket}. Your session tokens, API keys, and passwords are removed before anything leaves your device.":
     "Вы отправляете диагностические данные по проблеме #{ticket}. Токены сеанса, API-ключи и пароли удаляются до отправки данных с вашего устройства.",

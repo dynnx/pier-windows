@@ -15,8 +15,7 @@ const catalog03: Record<string, string> = {
   "Change the look": "Zmień wygląd",
   "Change the order addons are tried in": "Zmień kolejność wypróbowywania dodatków",
   "Change your handle?": "Zmienić identyfikator?",
-  "Changes not saved to your Harbor account yet":
-    "Zmiany nie zostały jeszcze zapisane na koncie Harbor",
+  "Changes not saved to your community account yet": "Zmiany nie zostały jeszcze zapisane na koncie społeczności",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Pier, not something you did.":
     "Zmiany wprowadzone poniżej zostaną zapisane na tym komputerze, ale nie trafią do telewizora. To błąd Pier, a nie skutek Twojego działania.",
   "Change…": "Zmień…",
@@ -684,10 +683,8 @@ const catalog03: Record<string, string> = {
   "Couldn't reach AniList. Check the connection and reopen Big Picture.":
     "Nie udało się połączyć z AniList. Sprawdź połączenie i ponownie otwórz Big Picture.",
   "Couldn't reach AniList. Try refreshing.": "Nie udało się połączyć z AniList. Spróbuj odświeżyć.",
-  "Couldn't reach Harbor, check your connection":
-    "Nie udało się połączyć z Harbor. Sprawdź połączenie.",
-  "Couldn't reach Harbor. Showing this device only.":
-    "Nie udało się połączyć z Harbor. Wyświetlane jest tylko to urządzenie.",
+  "Couldn't reach Pier, check your connection": "Nie udało się połączyć z Pier. Sprawdź połączenie.",
+  "Couldn't reach Pier. Showing this device only.": "Nie udało się połączyć z Pier. Wyświetlane jest tylko to urządzenie.",
   "Couldn't reach Letterboxd. Try refreshing.":
     "Nie udało się połączyć z Letterboxd. Spróbuj odświeżyć.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":

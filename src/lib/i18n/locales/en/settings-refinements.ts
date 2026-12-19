@@ -204,16 +204,14 @@ const settingsRefinements: Record<string, string> = {
     "Could not save {name}. Try again and choose a writable folder.",
   "Couldn't copy the address. Select it above and copy it manually.":
     "Couldn't copy the address. Select it above and copy it manually.",
-  "Couldn't reach Harbor. Check your connection and try again.":
-    "Couldn't reach Harbor. Check your connection and try again.",
+  "Couldn't reach Pier. Check your connection and try again.": "Couldn't reach Pier. Check your connection and try again.",
   "Covers everything. The taskbar is hidden.": "Covers everything. The taskbar is hidden.",
   "Create a stream filter": "Create a stream filter",
-  "Create a theme or share one you've made with the Harbor community.":
-    "Create a theme or share one you've made with the Harbor community.",
+  "Create a theme or share one you've made with the community.": "Create a theme or share one you've made with the community.",
   "Create my account": "Create my account",
   "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
     "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.",
-  "Create your Harbor account": "Create your Harbor account",
+  "Create your community account": "Create your community account",
   "Create your first filter with the stream quality you prefer.":
     "Create your first filter with the stream quality you prefer.",
   "Custom color": "Custom color",
@@ -240,8 +238,7 @@ const settingsRefinements: Record<string, string> = {
   "Email address or Discord handle": "Email address or Discord handle",
   "Enable P2P streaming to run the local engine self-test.":
     "Enable P2P streaming to run the local engine self-test.",
-  "Enter a full http:// or https:// address, or leave blank to use Harbor's server.":
-    "Enter a full http:// or https:// address, or leave blank to use Harbor's server.",
+  "Enter a full http:// or https:// address, or leave blank to use the shared server.": "Enter a full http:// or https:// address, or leave blank to use the shared server.",
   "Enter a size of 0 or more.": "Enter a size of 0 or more.",
   "Enter a whole number of 0 or more.": "Enter a whole number of 0 or more.",
   "Enter all 4 digits to save this PIN.": "Enter all 4 digits to save this PIN.",
@@ -295,13 +292,10 @@ const settingsRefinements: Record<string, string> = {
     "Pier looks for subtitles in this order. Put your preferred language first.",
   "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
     "Pier on your other devices: the web app, the phone remote, and the manga reader remote.",
-  "Harbor profile showing watch statistics": "Harbor profile showing watch statistics",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor uses its own community server. You can point it at a server you run yourself.",
+  "Pier uses a shared community server. You can point it at a server you run yourself.": "Pier uses a shared community server. You can point it at a server you run yourself.",
   "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.",
-  "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "Harbor's licence, the projects it is built on, and the people and services that make it possible.",
+  "Pier's licence, the projects it is built on, and the people and services that make it possible.": "Pier's licence, the projects it is built on, and the people and services that make it possible.",
   "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.",
   "Pier, with a few classics.": "Pier, with a few classics.",
@@ -416,7 +410,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "Notification sources",
   "On your local network": "On your local network",
   "On-screen controls": "On-screen controls",
-  "Open Harbor account": "Open Harbor account",
+  "Open community account": "Open community account",
   "Open Stremio settings": "Open Stremio settings",
   "Open on YouTube": "Open on YouTube",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -534,8 +528,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up a destination": "Set up a destination",
   "Set up rating providers": "Set up rating providers",
   "Set up song identification": "Set up song identification",
-  "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.",
+  "Set up your television from here. Everything on this page is written to your community account and picked up by Big Picture on the TV, so you never have to type on a remote.": "Set up your television from here. Everything on this page is written to your community account and picked up by Big Picture on the TV, so you never have to type on a remote.",
   "Sets the age level for the kids space.": "Sets the age level for the kids space.",
   "Setting up SVP…": "Setting up SVP…",
   "Share your style": "Share your style",
@@ -623,8 +616,7 @@ const settingsRefinements: Record<string, string> = {
   "Testing remote streaming server": "Testing remote streaming server",
   "Text is enlarged in this preview so you can judge the style.":
     "Text is enlarged in this preview so you can judge the style.",
-  "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "That Stremio account is already linked to a different Harbor account. Unlink it there first.",
+  "That Stremio account is already linked to a different community account. Unlink it there first.": "That Stremio account is already linked to a different community account. Unlink it there first.",
   "That Stremio sign-in did not go through. Try again.":
     "That Stremio sign-in did not go through. Try again.",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
@@ -858,8 +850,7 @@ const settingsRefinements: Record<string, string> = {
   "Clip length": "Clip length",
   "How many seconds Save video clip keeps, counting back from where you are.":
     "How many seconds Save video clip keeps, counting back from where you are.",
-  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.",
+  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.",
   "Cycle subtitles backward": "Cycle subtitles backward",
   "Cycle through subtitle tracks in reverse order.":
     "Cycle through subtitle tracks in reverse order.",
@@ -964,7 +955,7 @@ const settingsRefinements: Record<string, string> = {
   GIFs: "GIFs",
   "Video clips": "Video clips",
   "Player captures": "Player captures",
-  "Pictures/Harbor": "Pictures/Harbor",
+  "Pictures/Pier": "Pictures/Pier",
   "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.":
     "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.",
   "Start or stop recording a GIF of the video (no subtitles). Saves to the GIFs folder.":
@@ -984,6 +975,15 @@ const settingsRefinements: Record<string, string> = {
   "Open the layout editor over the video, without leaving playback.":
     "Open the layout editor over the video, without leaving playback.",
   Example: "Example",
+  "Ask who's watching when Pier opens": "Ask who's watching when Pier opens",
+  "Use on all my devices": "Use on all my devices",
+  "Use everywhere": "Use everywhere",
+  "Done. Your other devices change the next time they sync.":
+    "Done. Your other devices change the next time they sync.",
+  "Turns the question off on every device in your Pier account.":
+    "Turns the question off on every device in your Pier account.",
+  "Turns the question on for every device in your Pier account.":
+    "Turns the question on for every device in your Pier account.",
 };
 
 export default settingsRefinements;

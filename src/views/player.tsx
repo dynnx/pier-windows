@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { writePlayerPrefs } from "@/lib/player-prefs";
 import { nextAudioTrack, stepSubFontSize, trackDisplayName } from "@/lib/player/track-cycle";
+import { youtubeFrameId } from "@/lib/player/youtube-frame";
 import { SportsDockControls } from "./sports/dock-controls";
 import { useDockDrag, type DockSpot } from "./sports/use-dock-drag";
 import { readEmbedRect } from "@/lib/player/embed-rect";
@@ -55,10 +56,11 @@ import {
   restartCastServer,
 } from "@/lib/stremio-server";
 import { playbackStartupProfile } from "@/lib/player/startup-profile";
-import { isMacDesktop, isWeb } from "@/lib/platform";
+import { isMacDesktop, isWindowsDesktop, isWeb } from "@/lib/platform";
 import { usePauseOnInactive } from "./player/hooks/use-pause-on-inactive";
 import { spoilerMaskFor } from "@/lib/spoilers";
 import { usePlayerWatched } from "./player/hooks/use-player-watched";
+import { useTouchGestures } from "./player/hooks/use-touch-gestures";
 import { useHoldSpeed } from "./player/hooks/use-hold-speed";
 import { EXTERNAL_PLAYER_CLOSED_EVENT } from "@/lib/player/external-mpv";
 import { resetExternalAudio } from "@/lib/player/external-audio";
@@ -97,6 +99,7 @@ import { useQueueAdvance } from "./player/hooks/use-queue-advance";
 import { useQueueNav } from "./player/hooks/use-queue-nav";
 import { useQueuePlayback } from "./player/hooks/use-queue-playback";
 import { queueSessionIndex } from "@/lib/queue-session";
+import { PIP_NO_CAPTIONS_EVENT } from "@/lib/player/html5/pip-captions";
 import { usePipMode } from "./player/hooks/use-pip-mode";
 import { usePlaybackControls } from "./player/hooks/use-playback-controls";
 import { returnToActivePlayback, type PlayerReturnOptions } from "@/lib/player/return-to-playback";
@@ -152,7 +155,7 @@ import { isNextAired } from "@/lib/cw-resurface";
 import { exitAnyFullscreen } from "@/lib/fullscreen-state";
 import { dismissChatHistory } from "@/lib/together/chat-history-dismiss";
 import { hasOneSource } from "@/lib/player/one-source";
-import { harborServer } from "@/lib/server/info";
+import { harborServer, serverCan } from "@/lib/server/info";
 
 const InPlayerLayoutEditor = lazy(() => import("./settings/player-layout-panel/in-player-editor"));
 
@@ -410,7 +413,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     sendDraw,
   });
 
-  const { chromeVisible, wakeChrome, hideForResume, setAnyMenuOpen, cursorStyle } =
+  const { chromeVisible, wakeChrome, toggleChrome, hideForResume, anyMenuOpen, setAnyMenuOpen, cursorStyle } =
     useChromeVisibility({
       playing,
       drawMode,
@@ -1090,6 +1093,12 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       );
     };
   }, [showSyncToast, t]);
+  useEffect(() => {
+    const onNoCaptions = () =>
+      showSyncToast("ok", t("The small window shows no subtitles. They need https or localhost."));
+    window.addEventListener(PIP_NO_CAPTIONS_EVENT, onNoCaptions);
+    return () => window.removeEventListener(PIP_NO_CAPTIONS_EVENT, onNoCaptions);
+  }, [showSyncToast, t]);
   enterLiveSyncRef.current = () => {
     void textSync.enter(activeMediaSrc.url, activeMediaSrc.headers);
   };
@@ -1756,6 +1765,23 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     },
     [showVolumeFeedback],
   );
+  const touch = useTouchGestures({
+    // A finger next to an open menu only closes the menu, as a mouse does.
+    enabled: settings.touchGestures && !drawMode && !pipMode && !screenLocked && !anyMenuOpen,
+    isLive: isLiveLike,
+    snapRef,
+    position: getPlaybackPosition,
+    stepBack: settings.seekBackStepSec,
+    stepForward: settings.seekForwardStepSec,
+    holdSpeed,
+    fill: videoFill,
+    playPause: playPauseToggle,
+    seekStep,
+    seekTo: (sec) => seekTo(sec, "exact"),
+    setVolume: onEndScreenVolume,
+    toggleChrome,
+    flash: showActionFeedback,
+  });
   const onEndScreenMute = useCallback(() => {
     const next = !snapRef.current.muted;
     bridgeRef.current?.setMuted(next);
@@ -1801,8 +1827,8 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       !drawMode &&
       !loaderActive &&
       !cast.castDevice &&
-      // Over live TV it is there for the subtitles it makes from the sound, which only a Mac can.
-      (!isLivePlaybackSrc(src) || (isMacDesktop() && !docked)),
+      // Over live TV it is there for the subtitles it makes from the sound, which a Mac and a Windows PC can.
+      (!isLivePlaybackSrc(src) || ((isMacDesktop() || isWindowsDesktop()) && !docked)),
     tenFoot,
     playerExtras,
     snap,
@@ -1832,6 +1858,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     closeShortcuts: shortcuts.close,
     holdSpeedActive: holdSpeedActive || holdSpeed.active,
     holdSpeed,
+    touch,
     subtitleOffsetSec,
     volumeIndicator,
     volumeHudPosition: settings.playerVolumeHudPosition,
@@ -1919,7 +1946,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     download: isLocalSrc ? undefined : download,
     liveOverlay,
     setDvrOpen,
-    openDvr: liveOverlay.isLive ? () => setDvrOpen(true) : undefined,
+    openDvr: liveOverlay.isLive && (!harborServer() || serverCan("recordings")) ? () => setDvrOpen(true) : undefined,
     sleep,
     adjacentPrev: adjacent.prev,
     adjacentNext: adjacent.next,
@@ -2175,6 +2202,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       {sourceError && !docked && (
         <SourceErrorCard
           error={sourceError}
+          reason={youtubeFrameId(src.url) ? snap.errorMessage : null}
           onlySource={onlySource}
           onChoose={() => {
             clearSourceError();

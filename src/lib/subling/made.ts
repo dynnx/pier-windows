@@ -31,8 +31,17 @@ export type EarsStart = {
   allow: number;
 };
 
-/** What this Mac can do for a language. `why`: "macos" (too old), "language" or "platform". */
-export type EarsCheck = { ok?: boolean; installed?: boolean; why?: string };
+/**
+ * What this computer can do for a language. `why`: "macos" (too old), "language" or "platform".
+ * `megabytes`: the size of the speech files, where that is known. `engine`: not Apple's.
+ */
+export type EarsCheck = {
+  ok?: boolean;
+  installed?: boolean;
+  why?: string;
+  megabytes?: number;
+  engine?: "whisper";
+};
 
 export type Ears = {
   check(language: string): Promise<EarsCheck>;
@@ -62,12 +71,12 @@ export type MadePlayer = {
   startTime(): Promise<number>;
   /** Connections the channel's account allows, when that is known. */
   connections(): Promise<number | null>;
-  /** May Apple's speech files for this language be downloaded? */
-  mayDownload(language: string): Promise<boolean>;
+  /** May the speech files for this language be downloaded? */
+  mayDownload(language: string, megabytes?: number): Promise<boolean>;
 };
 
 export type MadeTexts = Record<
-  "macos" | "language" | "otherSound" | "oneConnection" | "slow" | "noSound" | "stopped",
+  "unable" | "language" | "otherSound" | "oneConnection" | "slow" | "noSound" | "stopped",
   (language: string) => string
 >;
 
@@ -82,7 +91,7 @@ type Range = { from: number; until: number };
 type Heard = { words: Word[]; final: boolean; heard: number };
 
 /**
- * Apple's drafts have no times inside and change as they grow: words that were there before keep
+ * Drafts have no times inside and change as they grow: words that were there before keep
  * their place, new ones share the time since (Subling's offscreen/ears.js).
  */
 export class DraftTimes {
@@ -133,6 +142,7 @@ export class MadeSession {
   private id = 0;
   private closed = false;
   private language = "";
+  private apple = true;
   private timer: ReturnType<typeof setInterval> | null = null;
   private draft: ReturnType<typeof setTimeout> | null = null;
   private drafts = new DraftTimes("");
@@ -169,12 +179,14 @@ export class MadeSession {
     this.drafts = new DraftTimes(language);
     const check = await this.ears.check(language);
     if (this.closed) return;
-    if (!check.ok) return this.fail(check.why === "language" ? "language" : "macos");
+    this.apple = check.engine !== "whisper";
+    if (!check.ok) return this.fail(check.why === "language" ? "language" : "unable");
     const spoken = baseLanguage(this.player.audio().lang);
     if (spoken && spoken !== "und" && spoken !== baseLanguage(language)) {
       return asked ? this.fail("otherSound") : this.giveUp();
     }
-    if (!check.installed && !(await this.player.mayDownload(language))) return this.giveUp();
+    if (!check.installed && !(await this.player.mayDownload(language, check.megabytes)))
+      return this.giveUp();
     const { live } = this.player.picture();
     if (live && (await this.player.connections()) === 1) return this.fail("oneConnection");
     this.base = await this.player.startTime();
@@ -212,7 +224,8 @@ export class MadeSession {
     this.tell({
       type: "state",
       phase,
-      engine: "mac",
+      // Named beside the progress as "this Mac" (public/subling/host/overlay.js).
+      ...(this.apple ? { engine: "mac" } : {}),
       // A live line counts as finished once nothing changed in it for this long.
       settle: live ? 1.2 : 0,
       ...(phase === "listening" || phase === "done" ? { ahead: !live } : {}),

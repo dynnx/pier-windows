@@ -1,3 +1,4 @@
+import { EmojiFlag } from "@/components/flag";
 import { portableMangaInfo } from "@/lib/manga/portable-title";
 import { useEffect, useState, type ReactNode } from "react";
 import mangaUpdatesLogo from "@/assets/mangaupdates.png";
@@ -404,7 +405,7 @@ export function MangaUpdatesSection({
                           className="flex items-start gap-2 text-[14px] leading-relaxed text-ink-muted"
                         >
                           <span className="w-5 shrink-0 text-center" aria-hidden>
-                            {flag ?? "\u00b7"}
+                            {flag ? <EmojiFlag flag={flag} /> : "\u00b7"}
                           </span>
                           <span className="min-w-0 break-words">{alt}</span>
                         </li>

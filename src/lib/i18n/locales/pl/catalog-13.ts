@@ -47,7 +47,7 @@ const catalog13: Record<string, string> = {
   "Superstar!": "Rewelacja!",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
     "Wesprzyj ElfHosted lub Stremio albo dowolną organizację charytatywną poniżej, a odznaka pojawi się na Twoim profilu.",
-  "Support Harbor": "Wesprzyj Harbor",
+  "Support Pier": "Wesprzyj Pier",
   "Support Stremio": "Wesprzyj Stremio",
   Supporting: "Postać drugoplanowa",
   Sure: "Jasne",
@@ -597,8 +597,7 @@ const catalog13: Record<string, string> = {
     "W tych napisach jest za mało czytelnych dialogów, aby zmierzyć ich synchronizację.",
   "There wasn't enough matching dialogue to make a safe correction.":
     "Nie znaleziono wystarczającej liczby pasujących dialogów, aby bezpiecznie wprowadzić korektę.",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "Te awatary to oryginalne projekty Harbor. Zaimportowane pakiety są przechowywane tylko na tym urządzeniu. To ty wybierasz ich zawartość i ponosisz za nią odpowiedzialność.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "Te awatary to oryginalne projekty Pier. Zaimportowane pakiety są przechowywane tylko na tym urządzeniu. To ty wybierasz ich zawartość i ponosisz za nią odpowiedzialność.",
   "These badges are drawn on posters as you browse. RPDB, in the keys above, is a separate option that bakes scores into the poster image itself.":
     "Te odznaki są nanoszone na plakaty podczas przeglądania. RPDB, dostępne wśród kluczy powyżej, to osobna opcja, która osadza oceny bezpośrednio w obrazie plakatu.",
   "These cards run down your public profile. Set the order they appear in, and hide any you would rather keep to yourself.":
@@ -706,8 +705,7 @@ const catalog13: Record<string, string> = {
     "Ten układ wyświetla tylko ikony, więc etykiety nie są widoczne.",
   "This layout shows icons only, so renaming is off here. Reorder and hide still apply.":
     "Ten układ wyświetla tylko ikony, więc nie można tu zmieniać nazw. Nadal można zmieniać kolejność i ukrywać elementy.",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "Ten link prowadzi do zewnętrznej witryny, której Pier nie kontroluje ani za którą nie ręczy. Przed przejściem dalej dokładnie sprawdź adres i nigdy nie podawaj hasła do Harbor nigdzie poza Pier.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "Ten link prowadzi do zewnętrznej witryny, której Pier nie kontroluje ani za którą nie ręczy. Przed przejściem dalej dokładnie sprawdź adres i nigdy nie podawaj hasła do Pier nigdzie poza Pier.",
   "This list is empty, or its items couldn't be matched.":
     "Ta lista jest pusta albo nie udało się dopasować jej elementów.",
   "This list is full ({max} items)": "Ta lista jest pełna (maks. {max} pozycji)",

@@ -179,7 +179,7 @@ const coverage: Record<string, string> = {
   Information: "情報",
   Interrupted: "中断",
   Invert: "反転",
-  "Join Harbor": "Harborに参加",
+  "Join the community": "コミュニティに参加",
   Keep: "保持",
   Language: "言語",
   Latest: "最新",
@@ -332,11 +332,11 @@ const coverage: Record<string, string> = {
   Shown: "表示中",
   "Shown on the card and at the top of the page.": "カードとページ上部に表示されます。",
   Shows: "番組",
-  "Sign in to Harbor to check availability.": "Harborにログインして視聴可能か確認してください。",
+  "Sign in to the community to check availability.": "コミュニティにログインして視聴可能か確認してください。",
   "Sign in to pick up where you left off.": "ログインして続きから再生してください。",
   "Sign in to upload a custom image.": "カスタム画像をアップロードするにはログインしてください。",
   "Signed in as {username}": "{username}としてログイン中",
-  "Signed in to your Harbor account": "Harborアカウントにログイン済み",
+  "Signed in to your community account": "コミュニティアカウントにログイン済み",
   Silent: "サイレント",
   Size: "サイズ",
   Socials: "ソーシャル",
@@ -678,8 +678,7 @@ const coverage: Record<string, string> = {
     "その他のソースを自分のサーバー経由で追加（Suwayomi）",
   "Expand {title} image": "{title}の画像を拡大",
   "Getting manga sources into Pier": "Pierにマンガソースを追加する",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Pierには実験的なプラグイン実行環境もあります。ソースプラグインを作成する場合は、Harborリポジトリの{path}を参照してください。信頼できるリポジトリのプラグインだけをインストールしてください。",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "Pierには実験的なプラグイン実行環境もあります。ソースプラグインを作成する場合は、Pierリポジトリの{path}を参照してください。信頼できるリポジトリのプラグインだけをインストールしてください。",
   "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
     "Pierにマンガやスクレイパーは同梱されていません。Pierはリーダーです。ソースはご自身で追加してください。各ソースのコンテンツはPierではなく、そのソースの運営者に帰属します。ソースを追加する方法は2つあります。",
   "Import failed": "インポートに失敗しました",
@@ -721,8 +720,7 @@ const coverage: Record<string, string> = {
   heard: "聞こえた位置",
   of: "/",
   orig: "元の位置",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "サインイン中のユーザーのハンドルが読み込まれたら、そのユーザー自身のHarborプロフィールをすぐに開きます。ナビゲーションが開始された場合はtrue、それ以外の場合はfalseを返します。",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "サインイン中のユーザーのハンドルが読み込まれたら、そのユーザー自身のコミュニティプロフィールをすぐに開きます。ナビゲーションが開始された場合はtrue、それ以外の場合はfalseを返します。",
   "AI search failed.": "AI検索に失敗しました。",
   "Add a debrid provider in Settings first.":
     "先に「設定」でデブリッドプロバイダーを追加してください。",

@@ -1,3 +1,5 @@
+import type { CommunityKind } from "@/lib/addons-store/community-lists";
+import { CommunityBrowser } from "@/views/addons/community/community-browser";
 import {
   AlertCircle,
   Blocks,
@@ -935,6 +937,8 @@ function RepoCard({ url }: { url: string }) {
   );
 }
 
+const BOOKS: CommunityKind[] = ["books"];
+
 function Extensions() {
   const t = useT();
   const [url, setUrl] = useState("");
@@ -978,6 +982,7 @@ function Extensions() {
           </p>
         </div>
       </aside>
+      <CommunityBrowser place="books" kinds={BOOKS} className="my-3 px-1" />
       <div className={`flex flex-col gap-2.5 px-5 py-4 ${CARD}`}>
         <div className="flex items-center gap-2 text-[13.5px] font-semibold text-ink">
           <Blocks size={16} /> {t("Add a repository")}

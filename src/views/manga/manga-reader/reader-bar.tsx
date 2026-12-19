@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { Tooltip } from "@/views/detail/tooltip";
 import { t, useT } from "@/lib/i18n";
-import { listMangaSources } from "@/lib/manga/sources";
+import { knownMangaSources } from "@/lib/manga/sources";
 import {
   chapterSourceOf,
   loadChapterSource,
@@ -353,7 +353,7 @@ function ChapterMenu({
       if (!s) continue;
       counts.set(s, (counts.get(s) ?? 0) + 1);
     }
-    const known = listMangaSources();
+    const known = knownMangaSources();
     const entries = [...counts.entries()].map(([id, count]) => {
       const src = known.find((s) => s.provider === id || s.id === id);
       return { id, count, name: src?.name ?? id, iconUrl: src?.iconUrl };

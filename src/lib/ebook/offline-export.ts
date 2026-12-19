@@ -4,6 +4,8 @@ import { exists, mkdir } from "@tauri-apps/plugin-fs";
 import type { EBook } from "./api";
 import { t } from "@/lib/i18n";
 import { enqueueManagedDownload } from "@/lib/download/downloads-store";
+import { avoidReservedName } from "@/lib/download/filename";
+import { addSaved, changeSaved, savesOnServer, sendSaved } from "@/lib/server/saved";
 import { bookFetch } from "./book-fetch";
 import {
   sourceEBookChapters,
@@ -29,6 +31,8 @@ export type EBookExportProgress = {
 type EBookExportOptions = {
   signal?: AbortSignal;
   destinationPath?: string;
+  /** Takes the finished EPUB instead of a file on this device. */
+  keep?: (bytes: Uint8Array) => Promise<void>;
 };
 
 type CoverAsset = { bytes: Uint8Array; mediaType: string; extension: string; dataUrl: string };
@@ -49,14 +53,17 @@ export function sourceRouteForEBook(ebook: EBook): string | null {
   );
 }
 
-function fileName(value: string): string {
+export function fileName(value: string): string {
   return (
-    value
-      .normalize("NFKC")
-      .replace(/[<>:"/\\|?*\u0000-\u001f]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 120) || t("Pier eBook")
+    avoidReservedName(
+      value
+        .normalize("NFKC")
+        .replace(/[<>:"/\\|?*\u0000-\u001f]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 120)
+        .replace(/[. ]+$/, ""),
+    ) || t("Pier eBook")
   );
 }
 
@@ -477,7 +484,9 @@ export async function exportEBookForOffline(
     etaSeconds: 0,
     phase: "saving",
   });
-  const saved = await saveBytes(bytes, `${fileName(ebook.title)}.epub`, destinationPath);
+  const saved = options.keep
+    ? await options.keep(bytes).then(() => true)
+    : await saveBytes(bytes, `${fileName(ebook.title)}.epub`, destinationPath);
   if (saved) {
     onProgress?.({
       completed: chapters.length,
@@ -538,8 +547,36 @@ async function eBookExportPath(ebook: EBook, format: EBookExportFormat): Promise
   );
 }
 
+/** Puts the book together in this page and gives it to Pier Server, which keeps it. */
+async function saveBookOnServer(
+  ebook: EBook,
+  bytes: Uint8Array,
+  signal: AbortSignal,
+): Promise<void> {
+  const saved = await addSaved({
+    kind: "ebook",
+    metaId: ebook.id,
+    title: ebook.title,
+    subtitle: ebook.authors[0] ?? null,
+    poster: ebook.cover || null,
+    format: "epub",
+    author: ebook.authors.join(", ") || null,
+    extra: { publishedYear: ebook.year ?? null, summary: ebook.description?.slice(0, 4_000) ?? null },
+  });
+  try {
+    if (saved.status !== "done") await sendSaved(saved.id, "file", bytes, signal);
+  } catch (error) {
+    await changeSaved("remove", [saved.id]).catch(() => {});
+    throw error;
+  }
+  const cover = await coverAsset(ebook, signal).catch(() => null);
+  if (cover && !saved.hasPoster)
+    await sendSaved(saved.id, "poster", cover.bytes, signal).catch(() => {});
+}
+
 export async function enqueueEBookExport(ebook: EBook, format: EBookExportFormat): Promise<string> {
-  const path = await eBookExportPath(ebook, format);
+  const toServer = savesOnServer() && format === "epub";
+  const path = savesOnServer() ? "" : await eBookExportPath(ebook, format);
   return enqueueManagedDownload({
     metaId: ebook.id,
     title: ebook.title,
@@ -550,6 +587,7 @@ export async function enqueueEBookExport(ebook: EBook, format: EBookExportFormat
     author: ebook.authors.join(", ") || null,
     publishedYear: ebook.year ?? null,
     summary: ebook.description || null,
+    endsOnServer: toServer,
     run: async (signal, update) => {
       const saved = await exportEBookForOffline(
         ebook,
@@ -563,7 +601,11 @@ export async function enqueueEBookExport(ebook: EBook, format: EBookExportFormat
             etaSeconds: progress.etaSeconds,
             label: progress.label,
           }),
-        { signal, destinationPath: format === "epub" ? path : undefined },
+        {
+          signal,
+          destinationPath: format === "epub" ? path : undefined,
+          keep: toServer ? (bytes) => saveBookOnServer(ebook, bytes, signal) : undefined,
+        },
       );
       if (!saved) throw new Error(t("The eBook export was canceled."));
     },

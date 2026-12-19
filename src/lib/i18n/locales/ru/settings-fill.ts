@@ -1,5 +1,5 @@
 const settingsFill: Record<string, string> = {
-  "Your avatar, name, and handle across Harbor.": "Ваш аватар, имя и ник во всём Harbor.",
+  "Your avatar, name, and handle across Pier.": "Ваш аватар, имя и ник во всём Pier.",
   'Adds an "Ask AI" button to search, so you can type things like a plain-language request.':
     "Добавляет в поиск кнопку «Спросить ИИ», чтобы можно было писать запрос обычным языком.",
   "Get a key at": "Получить ключ на",
@@ -46,8 +46,7 @@ const settingsFill: Record<string, string> = {
     "Сначала проверять общую базу. Если эти же субтитры уже кто-то синхронизировал, ваши встанут на место без анализа.",
   "Community sync server": "Сервер синхронизации сообщества",
   "https://sync.harborcommunity.site": "https://sync.harborcommunity.site",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Оставьте пустым, чтобы использовать сервер сообщества самого Harbor. Укажите URL, чтобы обращаться к своему серверу. Приватный режим ниже в любом случае отключает все обращения.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "Оставьте пустым, чтобы использовать сервер сообщества. Укажите URL, чтобы обращаться к своему серверу. Приватный режим ниже в любом случае отключает все обращения.",
   "Private mode": "Приватный режим",
   "Never contact the community server in either direction. Nothing is looked up and nothing is contributed from this device.":
     "Никогда не обращаться к серверу сообщества ни в ту, ни в другую сторону. С этого устройства ничего не запрашивается и ничего не отправляется.",
@@ -312,7 +311,7 @@ const settingsFill: Record<string, string> = {
   "Hide this": "Скрыть",
   "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
     "Включает Comet, MediaFusion, AIOStreams, StremThru, Jackettio и другие, плюс аккаунты TorBox и Usenet. Без Docker, без сервера, без настройки.",
-  "Support Harbor": "Поддержать Harbor",
+  "Support Pier": "Поддержать Pier",
   "Who keeps this running": "Кто всё это обеспечивает",
   "Pier's backend runs on ElfHosted. They took it on without being asked, and Pier has never charged for anything.":
     "Бэкенд Pier работает на ElfHosted. Они взялись за это, хотя их не просили, а Pier никогда ни за что не брал денег.",
@@ -320,9 +319,8 @@ const settingsFill: Record<string, string> = {
     "Если вы пользуетесь Pier и хотите куда-то вложить деньги, подписка ElfHosted – самое полезное место. Вы получаете управляемый экземпляр, а серверы, от которых зависит Pier, остаются оплаченными.",
   "Browse ElfHosted": "Открыть ElfHosted",
   "One-off donation": "Разовое пожертвование",
-  "Donating to Harbor": "Пожертвования Harbor",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "Коротко: не надо. Harbor не принимает пожертвований и не получает ничего с того, что на этой странице.",
+  "Donating to Pier": "Пожертвования Pier",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "Коротко: не надо. Pier не принимает пожертвований и не получает ничего с того, что на этой странице.",
   "People have offered plenty of times and the answer has stayed no. If you were going to send something, send it to ElfHosted above so the infrastructure stays up, or to one of the charities below. Both do more good than paying me would.":
     "Предлагали много раз, и ответ остаётся прежним – нет. Если хотите что-то отправить, отправьте это ElfHosted выше, чтобы инфраструктура продолжала работать, или одному из фондов ниже. И то и другое принесёт больше пользы, чем деньги мне.",
   "If you would rather give it away": "Если хотите отдать их на благотворительность",
@@ -352,8 +350,7 @@ const settingsFill: Record<string, string> = {
   "Month to month, cancel anytime, and you can try the whole thing for $1 for a week.":
     "Помесячно, отмена в любой момент, а всё это можно попробовать за $1 на неделю.",
   "See what you get": "Посмотреть, что вы получите",
-  "Short version: don't. Harbor takes no donations.":
-    "Коротко: не нужно. Harbor не принимает пожертвования.",
+  "Short version: don't. Pier takes no donations.": "Коротко: не нужно. Pier не принимает пожертвования.",
   "If you were going to send something, send it to ElfHosted above so the servers stay paid for, or to one of the charities below. Both do more good with it.":
     "Если вы собирались что-то отправить, отправьте это ElfHosted выше, чтобы серверы оставались оплаченными, или одной из благотворительных организаций ниже. И то, и другое принесёт больше пользы.",
   "Badges for giving": "Значки за поддержку",
@@ -383,8 +380,7 @@ const settingsFill: Record<string, string> = {
   "Pier speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
     "Pier использует протокол аддонов Stremio, и вся экосистема аддонов выросла из их работы. Stremio финансируется своим сообществом, и те, кто вносит вклад, получают ранний доступ к экспериментальным функциям. Если можете, отправьте что-нибудь и им.",
   "Support Stremio": "Поддержать Stremio",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Спонсоры Stremio получают особый значок в своём профиле Harbor.",
+  "Stremio Supporters get a special badge on their profile.": "Спонсоры Stremio получают особый значок в своём профиле сообщества.",
   "Your own private {name}, bundled with Debridge": "Ваш личный {name}, в комплекте с Debridge",
   "Who keeps the lights on, what Pier is built on, and where to put money if you want to.":
     "Кто поддерживает серверы, на чём построен Pier, и куда вложить деньги, если хотите.",

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SongIdCard, type SongCardStyle } from "./song-id-card";
 import { useT } from "@/lib/i18n";
-import { openUrl } from "@tauri-apps/plugin-opener";
+import { openUrl } from "@/lib/open-link";
 import { useSettings } from "@/lib/settings";
 import { onSongIdToast, type SongIdToastMsg } from "@/lib/song-id";
 

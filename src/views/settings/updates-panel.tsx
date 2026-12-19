@@ -6,6 +6,7 @@ import { ModifyInstallationRow, UpdatesRow } from "./advanced-panel";
 import { RollbackRow } from "./rollback-row";
 import { BuildFeedback } from "./build-feedback";
 import { BackupRow } from "./backup-row";
+import { MangaImportRow } from "./manga-import-row";
 import { SettingsRecoverRow } from "./settings-recover-row";
 import { readBetaReturnContext } from "@/lib/updater/beta-return";
 import { IS_HARBOR_PLUS } from "@/lib/updater/plus-build";
@@ -43,6 +44,7 @@ export function UpdatesPanel() {
       >
         <SettingsRecoverRow />
         <BackupRow />
+        <MangaImportRow />
       </Section>
     </>
   );

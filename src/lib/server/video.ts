@@ -68,6 +68,28 @@ export async function renewServerMedia(
   await Promise.all([...renewals].map((renew) => renew(url, headers)));
 }
 
+/** A live channel for a plain video on the page, such as one tile of Multiview. Tell `end` when it goes. */
+export async function openChannel(
+  url: string,
+  headers: Record<string, string> | undefined,
+  convert: boolean,
+): Promise<{ src: string; kind: Media["kind"]; end: () => void }> {
+  const needs = streamNeeds(url);
+  const media = await callServer<Media>("/api/media", {
+    url,
+    headers: headers ?? needs?.headers,
+    addon: needs?.addon,
+    live: true,
+    caps: caps(),
+    force: convert ? "convert" : undefined,
+  });
+  return {
+    src: media.src,
+    kind: media.kind,
+    end: () => void callServer("/api/media/end", { id: media.id }, { keepalive: true }).catch(() => {}),
+  };
+}
+
 export function createServerVideo(): ServerVideo {
   const video = document.createElement("video") as ServerVideo;
   const nativeError = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "error")!;
@@ -172,7 +194,8 @@ export function createServerVideo(): ServerVideo {
       } catch {
         return src;
       }
-      if (!/^https?:$/.test(url.protocol) || url.origin === location.origin) {
+      // A torrent, a recording and a saved video live on the server; it knows these three names.
+      if (!/^(https?|torrent|recording|saved):$/.test(url.protocol) || url.origin === location.origin) {
         turn += 1;
         end();
         return src;

@@ -8,6 +8,7 @@ import {
   subscribeLinkDevices,
   updateLinkDevice,
 } from "@/lib/tv-link/devices";
+import { isWindowsDesktop } from "@/lib/platform";
 import { linkName, linkOnServer, linkStatus, subscribeLinkStatus } from "@/lib/tv-link/port";
 import { forgetOnServer } from "@/lib/server/phone-remote";
 import { setThemeFollows, subscribeThemeFollows, themeFollows } from "@/lib/tv-link/theme-host";
@@ -28,9 +29,15 @@ export function IphoneSection() {
   return (
     <Section
       title={t("Pier on iPhone")}
-      subtitle={browser ? t("Control this page from the Pier iPhone app: play, pause, send titles, and keep manga in step.") : t(
-        "Control this computer from the Pier iPhone app: play, pause, send titles, and keep manga in step. Other Pier apps at home can play things here too.",
-      )}
+      subtitle={
+        browser
+          ? t(
+              "Control this page from the Pier iPhone app: play, pause, send titles, and keep manga in step.",
+            )
+          : t(
+              "Control this computer from the Pier iPhone app: play, pause, send titles, and keep manga in step. Other Pier apps at home can play things here too.",
+            )
+      }
     >
       <ToggleRow
         label={
@@ -52,23 +59,32 @@ export function IphoneSection() {
             : t("On the iPhone, open TV remote and choose “{name}”. Both need the same Wi-Fi.", {
                 name: linkName(),
               })}
+          {status === "on" && isWindowsDesktop() && (
+            <> {t("If it does not show up, allow Pier on private networks in Windows Firewall.")}</>
+          )}
         </p>
       )}
       {devices.length > 0 && (
         <ul className="flex flex-col gap-2">
           {devices.map((device) => (
-            <li key={device.id} className="flex flex-col gap-2 rounded-[10px] bg-elevated px-4 py-3">
+            <li
+              key={device.id}
+              className="flex flex-col gap-2 rounded-[10px] bg-elevated px-4 py-3"
+            >
               <div className="flex items-center gap-3">
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[15.5px] font-medium text-ink">{device.name}</p>
-                <p className="truncate text-[13px] text-ink-subtle">
-                  {t("Paired {date}", { date: new Date(device.pairedAt).toLocaleDateString() })}
-                </p>
-              </div>
-                <SButton variant="danger" onClick={() => {
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[15.5px] font-medium text-ink">{device.name}</p>
+                  <p className="truncate text-[13px] text-ink-subtle">
+                    {t("Paired {date}", { date: new Date(device.pairedAt).toLocaleDateString() })}
+                  </p>
+                </div>
+                <SButton
+                  variant="danger"
+                  onClick={() => {
                     if (browser) forgetOnServer(device.id);
                     forgetLinkDevice(device.id);
-                  }}>
+                  }}
+                >
                   {t("Forget")}
                 </SButton>
               </div>
@@ -104,9 +120,7 @@ export function IphoneSection() {
       {devices.length > 0 && (
         <ToggleRow
           label={t("Use the same theme on all devices")}
-          sub={t(
-            "Follows the theme you pick on your linked devices. Turn it on there too.",
-          )}
+          sub={t("Follows the theme you pick on your linked devices. Turn it on there too.")}
           value={follows}
           onChange={setThemeFollows}
         />

@@ -11,11 +11,13 @@ test("late preferred source blocks fast candidates and settlement permits fallba
     {
       "@/lib/torrent/stremio-stream": { engineP2pEligible: () => false },
       "./picker-utils": {
+        debridMayHold: () => false,
         hasInstantMarker: () => true,
         streamMatchesLangs: () => true,
         torrentFilename: () => "",
       },
       "@/lib/streams/episode-file": { episodeVariantMatch: () => true },
+      "@/lib/streams/trust": { isYoutubeRow: () => false },
       "@/lib/episode-span": { episodeSpanContains: () => true },
       "@/lib/playback-history": { preferredSourceAddonPending },
     },
@@ -31,6 +33,7 @@ test("late preferred source blocks fast candidates and settlement permits fallba
     pipelineDone: false,
     firstResultAt: 0,
     isCached: () => true,
+    debrids: [],
     p2pAutoConsent: false,
     preferredLangs: [],
     hasStrongAddon: false,
@@ -57,4 +60,56 @@ test("late preferred source blocks fast candidates and settlement permits fallba
   });
   assert.deepEqual(played, [fast]);
   hook.unmount();
+});
+
+test("automatic play asks Real-Debrid for a torrent without a direct connection", () => {
+  for (const [mayHold, expected] of [
+    [true, [[true, false, true]]],
+    [false, []],
+  ] as const) {
+    const played: unknown[][] = [];
+    let cancelled = false;
+    const hook = hookHarness(
+      "src/views/play-picker/use-auto-fire.ts",
+      "useAutoFire",
+      {
+        "@/lib/torrent/stremio-stream": { engineP2pEligible: () => true },
+        "./picker-utils": {
+          debridMayHold: () => mayHold,
+          hasInstantMarker: () => false,
+          streamMatchesLangs: () => true,
+          torrentFilename: () => "",
+        },
+        "@/lib/streams/episode-file": { episodeVariantMatch: () => true },
+        "@/lib/streams/trust": { isYoutubeRow: () => false },
+        "@/lib/episode-span": { episodeSpanContains: () => true },
+        "@/lib/playback-history": { preferredSourceAddonPending: () => false },
+      },
+      { window: { setTimeout: () => 1, clearTimeout() {} } },
+    );
+    hook.render({
+      autoActive: true,
+      autoCandidates: [{ infoHash: "a".repeat(40) }],
+      resolving: null,
+      autoAttemptIdx: 0,
+      autoSettleReady: true,
+      pipelineDone: true,
+      firstResultAt: 0,
+      isCached: () => false,
+      debrids: [{ slug: "rd" }],
+      p2pAutoConsent: false,
+      preferredLangs: [],
+      hasStrongAddon: false,
+      isTorrentioStream: () => false,
+      addonQuorum: { settled: 1, total: 1, queriedAddonIds: [], settledAddonIds: [] },
+      pipelineStartedAt: 0,
+      autoFiredRef: { current: false },
+      setAutoSettleReady() {},
+      setAutoCancelled: () => (cancelled = true),
+      onPlay: (_stream: unknown, ...how: unknown[]) => played.push(how),
+    });
+    assert.deepEqual(played, expected);
+    assert.equal(cancelled, !mayHold);
+    hook.unmount();
+  }
 });

@@ -2,11 +2,11 @@ const settings: Record<string, string> = {
   "Smooth scrolling": "スムーズスクロール",
   "Eases mouse-wheel scrolling instead of jumping line by line. Turn off if you prefer an instant response or notice any lag.":
     "マウスホイールで1行ずつ飛ぶのではなく、滑らかにスクロールします。即時に反応させたい場合や遅延が気になる場合はオフにしてください。",
-  "Sign in to Harbor": "Harborにサインイン",
-  "Create Harbor account": "Harborアカウントを作成",
+  "Sign in to the community": "コミュニティにサインイン",
+  "Create community account": "コミュニティアカウントを作成",
   "Claim your handle": "ハンドルネームを取得",
   "Reset password (recovery key)": "パスワードをリセット（リカバリーキー）",
-  "Sign out of Harbor account": "Harborアカウントからサインアウト",
+  "Sign out of the community account": "コミュニティアカウントからサインアウト",
   "Verified status": "認証ステータス",
   "Settings for this profile (shared or independent)": "このプロフィールの設定（共有または個別）",
   "PIN-locked profiles": "PINロック付きプロフィール",
@@ -543,8 +543,7 @@ const settings: Record<string, string> = {
   "Push upcoming releases to Discord or Telegram. Pick which calendars feed the notifications.":
     "今後のリリース情報をDiscordまたはTelegramに送信します。通知に使用するカレンダーを選択してください。",
   "Report a bug": "不具合を報告",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Harborチームに不具合を直接報告します。スクリーンショットや画面録画も歓迎します。",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "コミュニティチームに不具合を直接報告します。スクリーンショットや画面録画も歓迎します。",
   "Show Rotten Tomatoes score on cards": "カードにRotten Tomatoesの評価を表示",
   "Fresh tomatoes for 60% and up, splat for anything under.":
     "60%以上はフレッシュ、60%未満はロッテンのアイコンを表示します。",
@@ -612,7 +611,7 @@ const settings: Record<string, string> = {
   "Reveal the show or movie artwork.": "番組または映画のアートワークを表示します。",
   Legal: "法的情報",
   "Made with": "制作:",
-  "by Harbor contributors": "Harborコントリビューター",
+  "by Harbor contributors": "Pierコントリビューター",
   "Know more": "詳しく見る",
   "A special thank you to the team at Stremio-Addons. Please consider supporting them.":
     "Stremio-Addonsチームに心より感謝します。ぜひご支援をご検討ください。",
@@ -1161,8 +1160,7 @@ const settings: Record<string, string> = {
   "For users who want to deploy themselves or already have a wrangler workflow.":
     "自分でデプロイしたい方、または既に wrangler のワークフローを使用している方向けです。",
   "Install wrangler and authenticate:": "wrangler をインストールして認証します:",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Workerのソースを保存します。Harborリポジトリの{code1}を新しいディレクトリに{code2}という名前でコピーしてください。",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Workerのソースを保存します。Pierリポジトリの{code1}を新しいディレクトリに{code2}という名前でコピーしてください。",
   "Save this {code} next to it:": "この{code}を同じ場所に保存します:",
   "Deploy:": "デプロイします:",
   "Note the URL Cloudflare returns. It looks like {code}.":
@@ -1274,11 +1272,9 @@ const settings: Record<string, string> = {
   "Step zoom in to crop baked-in black bars (Zoom mode).":
     "段階的にズームインして、映像に焼き込まれた黒帯をクロップします（ズームモード）。",
   Screenshot: "スクリーンショット",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "現在のフレームを動画のみ（字幕なし）のPNGとしてPictures/Harborに保存します。",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "現在のフレームを動画のみ（字幕なし）のPNGとしてPictures/Pierに保存します。",
   "Record GIF": "GIFを録画",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "動画のGIF録画（字幕なし）を開始または停止します。Pictures/Harborに保存されます。",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "動画のGIF録画（字幕なし）を開始または停止します。Pictures/Pierに保存されます。",
   "Seek back": "早戻し",
   "Jump back by the Back seek step set under Behavior.":
     "「動作」で設定した巻き戻し幅だけ戻ります。",
@@ -1876,8 +1872,7 @@ const settings: Record<string, string> = {
   "Repair now": "今すぐ修復",
   "Web build": "Web版",
   "Where your data lives": "データの保存場所",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "ここで保存したデータはすべて、このブラウザ内にのみ保持されます。Stremioのログイン情報、APIキー、視聴状況、ストリーム選択キャッシュ、非表示にしたヒントなどです。Harborのサーバーに送信されることはありません。ブラウザのデータを消去すると、すべて削除されます。",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "ここで保存したデータはすべて、このブラウザ内にのみ保持されます。Stremioのログイン情報、APIキー、視聴状況、ストリーム選択キャッシュ、非表示にしたヒントなどです。Pierのサーバーに送信されることはありません。ブラウザのデータを消去すると、すべて削除されます。",
   "The web build can't run mpv, the trickplay generator, the local bandwidth probe, or your own Cloudflare relay. If you want HDR passthrough, TrueHD or DTS-HD audio, and smoother seeking, grab the desktop app.":
     "Web版では、mpv、トリックプレイ生成、ローカル帯域幅テスト、独自のCloudflareリレーは利用できません。HDRパススルー、TrueHDまたはDTS-HD音声、よりスムーズなシークが必要な場合は、デスクトップ版をご利用ください。",
   "Get Pier for desktop": "Pierデスクトップ版を入手",
@@ -1893,8 +1888,7 @@ const settings: Record<string, string> = {
   "Testing…": "テスト中…",
   "Relay version {version}. Update available.": "リレーのバージョンは{version}です。更新できます。",
   "Relay is current (v{version}).": "リレーは最新です（v{version}）。",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "Harborの公開リレーは自動で更新されます。操作は不要です。",
+  "The public relay updates automatically; nothing to do.": "コミュニティの公開リレーは自動で更新されます。操作は不要です。",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "再デプロイして、同時視聴の最新修正を適用してください。新しいバージョンが稼働すると、アプリ内のバナーは消えます。",
   "Running the latest Watch Together protocol.": "最新の同時視聴プロトコルで動作しています。",
@@ -1917,9 +1911,8 @@ const settings: Record<string, string> = {
   "Enter an existing relay URL:": "既存のリレーURLを入力:",
   "Only enter URLs for relays you operate or trust. A relay only carries Watch Together sync messages (play, pause, seek). Nothing else passes through it.":
     "自分で運用しているか、信頼できるリレーのURLのみ入力してください。リレーを通るのは、一緒に観る機能の同期メッセージ（再生、一時停止、シーク）だけです。それ以外のデータは一切送信されません。",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "1日の上限に達しましたか？Harborの公開リレーを使うか、自分でリレーをホストできます。",
-  "Use Harbor's public relay": "Harborの公開リレーを使用",
+  "Hit your daily quota? Use the public relay, or host your own.": "1日の上限に達しましたか？コミュニティの公開リレーを使うか、自分でリレーをホストできます。",
+  "Use the public relay": "コミュニティの公開リレーを使用",
   "Documentation: run your own relay": "ドキュメント: 自分のリレーを運用",
   "Install failed": "インストールに失敗しました",
   "Installed via {label}": "{label}経由でインストール済み",
@@ -2104,7 +2097,7 @@ const settings: Record<string, string> = {
     "アップロードが完了するまで待ちます。リレーURLはPier設定の",
   "in Pier settings.": "に保存されます。",
   "Save the worker source. Copy": "ワーカーのソースを保存します。Pierリポジトリから",
-  "from the Harbor repo into a new directory as": "を新しいディレクトリに次の名前でコピーします:",
+  "from the Pier repo into a new directory as": "を新しいディレクトリに次の名前でコピーします:",
   "Save this": "次の",
   "next to it:": "をその隣に保存します:",
   "Note the URL Cloudflare returns. It looks like":

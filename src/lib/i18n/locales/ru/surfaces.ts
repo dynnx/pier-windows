@@ -223,20 +223,19 @@ const surfaces: Record<string, string> = {
   "Theme author. Your published themes are tied to this account.":
     "Автор тем. Опубликованные вами темы привязаны к этой учётной записи.",
   "Change password": "Изменить пароль",
-  "Set a Harbor profile picture first": "Сначала установите фото профиля Harbor",
-  "Re-sync from your Harbor profile picture": "Повторно синхронизировать с фото профиля Harbor",
+  "Set a profile picture first": "Сначала установите фото профиля сообщества",
+  "Re-sync from your profile picture": "Повторно синхронизировать с фото профиля сообщества",
   "Update photo": "Обновить фото",
   "Remove community photo": "Удалить фото сообщества",
   "Remove your community photo": "Удалить ваше фото сообщества",
-  "Show your Harbor profile picture on the community":
-    "Показывать фото профиля Harbor в сообществе",
+  "Show your profile picture on the community": "Показывать фото профиля сообщества в сообществе",
   "Use my photo": "Использовать моё фото",
   "Current password": "Текущий пароль",
   "Password updated": "Пароль обновлён",
   "Update password": "Обновить пароль",
   "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Pier handles the shaders.":
     "GPU-шейдеры, которые при воспроизведении аниме делают линии чётче и сглаживают градиенты. Выберите режим, а Pier настроит шейдеры.",
-  "Harbor, from a public domain frame": "Harbor, на основе кадра из общественного достояния",
+  "From a public domain frame": "На основе кадра из общественного достояния",
   "One-time setup downloads the shader pack (about 1 MB) into Pier. No files to hunt down.":
     "При однократной настройке Pier загрузит пакет шейдеров (около 1 МБ). Искать файлы не придётся.",
   "Downloading shaders…": "Загрузка шейдеров…",
@@ -559,7 +558,7 @@ const surfaces: Record<string, string> = {
   "New badge unlocked": "Получен новый значок",
   "Congrats! Tap to view your badges.": "Поздравляем! Нажмите, чтобы посмотреть свои значки.",
   "{staff} requested your diagnostics": "{staff} запросил ваши диагностические данные",
-  "Harbor Staff": "Команда Harbor",
+  "Staff": "Команда сообщества",
   "New profile comment": "Новый комментарий к профилю",
   "Mute / Unmute": "Выключить / включить звук",
   "Unlock player controls ({binding})": "Разблокировать элементы управления плеером ({binding})",

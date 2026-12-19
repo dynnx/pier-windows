@@ -44,9 +44,8 @@ const profileFill: Record<string, string> = {
   "Add a review": "Добавить отзыв",
   "Edit your review": "Изменить ваш отзыв",
   "Save changes": "Сохранить изменения",
-  "Ratings need a Harbor account": "Для оценок нужен аккаунт Harbor",
-  "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "Аккаунт Harbor не связан с входом в Stremio. Создайте его бесплатно или войдите в настройках.",
+  "Ratings need a community account": "Для оценок нужен аккаунт сообщества",
+  "Your community account is separate from your Stremio sign in. Create one free or sign in from Settings.": "Аккаунт сообщества не связан с входом в Stremio. Создайте его бесплатно или войдите в настройках.",
   "Open account settings": "Открыть настройки аккаунта",
   "Save rating": "Сохранить оценку",
   "Rate this": "Оценить",
@@ -65,8 +64,7 @@ const profileFill: Record<string, string> = {
   "You are rating too fast, try again in a moment": "Слишком частые оценки, повторите чуть позже",
   "Could not save your rating": "Не удалось сохранить оценку",
   "Could not remove your rating": "Не удалось удалить оценку",
-  "Couldn't reach Harbor, check your connection":
-    "Не удалось связаться с Harbor, проверьте подключение",
+  "Couldn't reach Pier, check your connection": "Не удалось связаться с Pier, проверьте подключение",
   "Pier is having trouble, try again in a moment": "У Pier неполадки, повторите чуть позже",
   Ratings: "Оценки",
   "Move or hide your cards": "Переместить или скрыть карточки",
@@ -232,7 +230,7 @@ const profileFill: Record<string, string> = {
   Share: "Поделиться",
   "Share profile": "Поделиться профилем",
   "Profile link": "Ссылка на профиль",
-  "{name} on Harbor": "{name} в Harbor",
+  "{name} on Pier": "{name} в Pier",
   "Removing...": "Удаление...",
   "Remove friend": "Удалить из друзей",
   "Accepting...": "Принятие...",
@@ -251,8 +249,7 @@ const profileFill: Record<string, string> = {
   "Change banner": "Изменить баннер",
   "Add banner": "Добавить баннер",
   "Could not load this profile": "Не удалось загрузить профиль",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
-    "Не удалось связаться с Harbor. Проверьте подключение и повторите попытку.",
+  "Something went wrong reaching Pier. Check your connection and try again.": "Не удалось связаться с Pier. Проверьте подключение и повторите попытку.",
   "No such captain": "Капитан не найден",
   "We could not find anyone at @{handle}. The handle may have changed or the profile was removed.":
     "Не удалось никого найти по @{handle}. Возможно, никнейм изменился или профиль удалён.",

@@ -18,7 +18,7 @@ import { invalidatePreparedDebridLink } from "@/lib/debrid/playback-preparation"
 import type { PanelCorner } from "@/lib/player-chrome";
 import { useSettings } from "@/lib/settings";
 import { spoilerMaskFor } from "@/lib/spoilers";
-import { registerStreamProxy } from "@/lib/stream-proxy";
+import { proxyLink } from "@/lib/stream-proxy";
 import { unregisterStreamProxy } from "@/lib/stream-proxy";
 import { preflightCheck } from "@/lib/streams/preflight";
 import { resolveStream, shouldPreferP2pDownload } from "@/lib/streams/resolve";
@@ -344,7 +344,7 @@ export function EpisodePanel({
         true,
         false,
         hint,
-        true,
+        undefined,
         true,
         selection,
       );
@@ -356,9 +356,9 @@ export function EpisodePanel({
       markPlaybackTrace(playbackTraceId, "resolve-ready");
       let playUrl = r.data.url;
       const hasProxyHeaders = !!r.data.headers && Object.keys(r.data.headers).length > 0;
-      if (hasProxyHeaders) {
+      if (hasProxyHeaders || r.data.audioUrl) {
         try {
-          const proxied = await registerStreamProxy(r.data.url, r.data.headers);
+          const proxied = await proxyLink(r.data);
           playUrl = proxied.url;
           proxySessionId = proxied.sessionId;
         } catch {
@@ -369,6 +369,7 @@ export function EpisodePanel({
       const skipPreflight =
         r.via === "p2p" ||
         r.via === "direct" ||
+        r.via === "youtube" ||
         r.via === "local-download" ||
         r.readiness?.exactUrlValidated === true;
       if (!skipPreflight) markPlaybackTrace(playbackTraceId, "preflight-start");
@@ -464,7 +465,7 @@ export function EpisodePanel({
     }
     const activeTorrent = localEngineStreamRef(currentStreamUrl ?? "");
     const usesTorrentEngine =
-      shouldPreferP2pDownload(stream) || !stream.url || isHostedTorrentServerUrl(stream.url);
+      shouldPreferP2pDownload(stream, debrids) || !stream.url || isHostedTorrentServerUrl(stream.url);
     if (
       sharedPlaybackTorrentRisk(activeTorrent?.infoHash ?? null, stream.infoHash, usesTorrentEngine)
     ) {
@@ -490,9 +491,9 @@ export function EpisodePanel({
         debrids,
         ac.signal,
         true,
-        shouldPreferP2pDownload(stream),
+        shouldPreferP2pDownload(stream, debrids),
         { season: ep.season, episode: ep.episode },
-        true,
+        undefined,
         false,
         selectionContextForMetaType(meta.type, stream, {
           season: ep.season,

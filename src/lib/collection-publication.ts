@@ -24,7 +24,7 @@ export async function setCollectionPublication(request: {
   const { collectionId, shared, profile, token } = request;
   return queueCollectionPublication(profile, token, async () => {
     if (!isMembershipProfileCurrent(profile) || !token || authToken() !== token) {
-      throw new Error("The active profile or Harbor account changed. Reopen the share dialog.");
+      throw new Error("The active profile or community account changed. Reopen the share dialog.");
     }
     const snapshot = readPersistedCollectionSnapshot(profile);
     if ("status" in snapshot)
@@ -65,7 +65,7 @@ export async function setCollectionPublication(request: {
 export class CollectionMirrorUnavailableError extends Error {
   constructor() {
     super(
-      "Your Harbor account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.",
+      "Your community account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.",
     );
   }
 }
@@ -97,7 +97,7 @@ export async function deleteCollectionAcknowledged(request: {
       }
       if (!isMembershipProfileCurrent(profile) || authToken() !== token)
         throw new Error(
-          "The active profile or Harbor account changed. Reopen the collection action.",
+          "The active profile or community account changed. Reopen the collection action.",
         );
       const exists = mirror.some((entry) => entry.id === collectionId);
       const kept = mirror.filter((entry) => entry.id !== collectionId);

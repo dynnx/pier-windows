@@ -293,8 +293,7 @@ const catalog02: Record<string, string> = {
   "Change the look": "Cambia aspetto",
   "Change the order addons are tried in": "Cambia l'ordine in cui vengono provati gli Add-on",
   "Change your handle?": "Vuoi cambiare il tuo nome utente?",
-  "Changes not saved to your Harbor account yet":
-    "Modifiche non ancora salvate nel tuo account Harbor",
+  "Changes not saved to your community account yet": "Modifiche non ancora salvate nel tuo account della community",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Pier, not something you did.":
     "Le modifiche apportate qui sotto verranno salvate su questo computer, ma non arriveranno alla TV. È un problema di Pier, non dipende da te.",
   "Change…": "Cambia…",
@@ -989,10 +988,8 @@ const catalog02: Record<string, string> = {
     "Impossibile raggiungere AniList. Controlla la connessione e riapri Big Picture.",
   "Couldn't reach AniList. Try refreshing.":
     "Impossibile raggiungere AniList. Prova ad aggiornare.",
-  "Couldn't reach Harbor, check your connection":
-    "Impossibile raggiungere Harbor. Controlla la connessione",
-  "Couldn't reach Harbor. Showing this device only.":
-    "Impossibile raggiungere Harbor. Vengono mostrati solo i contenuti di questo dispositivo.",
+  "Couldn't reach Pier, check your connection": "Impossibile raggiungere Pier. Controlla la connessione",
+  "Couldn't reach Pier. Showing this device only.": "Impossibile raggiungere Pier. Vengono mostrati solo i contenuti di questo dispositivo.",
   "Couldn't reach Letterboxd. Try refreshing.":
     "Impossibile raggiungere Letterboxd. Prova ad aggiornare.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
@@ -1055,9 +1052,9 @@ const catalog02: Record<string, string> = {
   "Cozy Autumn Nights": "Accoglienti serate autunnali",
   Create: "Crea",
   "Create Custom Token": "Crea token personalizzato",
-  "Create Harbor account": "Crea un account Harbor",
+  "Create community account": "Crea un account della community",
   "Create Token": "Crea token",
-  "Create a Harbor account": "Crea un account Harbor",
+  "Create a community account": "Crea un account della community",
   "Create a folder by movie or series name": "Crea una cartella con il nome del Film o della Serie",
   "Create a free account to publish. No email required.":
     "Crea un account gratuito per pubblicare. Non serve un indirizzo email.",

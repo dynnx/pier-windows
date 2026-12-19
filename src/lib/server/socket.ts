@@ -15,6 +15,14 @@ type Job = {
 };
 type Head = { status: number; headers: [string, string][] | Record<string, string>; url: string };
 
+export type ServerNotice = {
+  t: "saved" | "recordings";
+  /** "changed" means: read the list again. The others bring the one thing that moved. */
+  event: "progress" | "done" | "error" | "changed";
+  item?: unknown;
+  session?: unknown;
+};
+
 const SIGNED_OUT = 4401;
 
 export class ServerSocket {
@@ -37,6 +45,9 @@ export class ServerSocket {
 
   /** Subling's words changed in another page (subling-storage.ts asks what). */
   onSubling: () => void = () => {};
+
+  /** Something the server saves or records moved on. */
+  onNotice: (notice: ServerNotice) => void = () => {};
 
   constructor(page: string, ticket: string) {
     this.page = page;
@@ -113,6 +124,7 @@ export class ServerSocket {
     if (message.t.startsWith("remote")) return this.remote.hear(message);
     if (message.t === "change") return this.onChange(message);
     if (message.t === "subling") return this.onSubling();
+    if (message.t === "saved" || message.t === "recordings") return this.onNotice(message);
     const job = this.jobs.get(message.id);
     if (!job) return;
     if (message.t === "head") job.head?.(message);

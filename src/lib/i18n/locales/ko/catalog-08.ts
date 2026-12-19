@@ -7,7 +7,7 @@ const catalog08: Record<string, string> = {
   Ratings: "평점",
   "Ratings count from {movie}+ votes, {tv}+ for TV":
     "영화는 {movie}표 이상, TV는 {tv}표 이상인 평점",
-  "Ratings need a Harbor account": "평점을 남기려면 Harbor 계정이 필요합니다",
+  "Ratings need a community account": "평점을 남기려면 커뮤니티 계정이 필요합니다",
   "Raw Nerve": "날것의 긴장감",
   "Re-apply to the window and taskbar now": "지금 창과 작업 표시줄에 다시 적용",
   "Re-authenticate": "다시 인증",
@@ -19,7 +19,7 @@ const catalog08: Record<string, string> = {
   "Re-run deploy or paste the correct URL": "다시 배포하거나 올바른 URL 붙여 넣기",
   "Re-runs the welcome flow and clears every dismissed tip.":
     "환영 절차를 다시 실행하고 닫은 모든 팁을 초기화합니다.",
-  "Re-sync from your Harbor profile picture": "Harbor 프로필 사진에서 다시 동기화",
+  "Re-sync from your profile picture": "커뮤니티 프로필 사진에서 다시 동기화",
   "Re-test": "다시 테스트",
   Reach: "리치",
   "Reach the network with harbor.http(url, opts) and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
@@ -131,8 +131,7 @@ const catalog08: Record<string, string> = {
   "Rede aberta": "개방형 네트워크",
   Redeploy: "재배포",
   "Redeploy instructions": "재배포 안내",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "함께 보기의 최신 수정 사항을 적용하려면 다시 배포하세요. Harbor의 공개 릴레이는 자동으로 업데이트됩니다.",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.": "함께 보기의 최신 수정 사항을 적용하려면 다시 배포하세요. 커뮤니티의 공개 릴레이는 자동으로 업데이트됩니다.",
   "Redeploy relay": "릴레이 재배포",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "최신 같이 보기 수정 사항을 적용하려면 다시 배포하세요. 새 버전이 활성화되면 앱 내 배너가 사라집니다.",
@@ -654,14 +653,11 @@ const catalog08: Record<string, string> = {
     "가벼운 썸네일 대신 더 선명한 프레임을 저장합니다. 카드에서 더 또렷하게 보이지만 공간을 더 차지하므로 저장되는 수가 적고 가장 오래된 것부터 삭제됩니다.",
   "Save status": "상태 저장",
   "Save sync": "동기화 저장",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "현재 프레임을 자막 없이 동영상만 PNG로 Pictures/Harbor에 저장합니다.",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "현재 프레임을 자막 없이 동영상만 PNG로 Pictures/Pier에 저장합니다.",
   "Save the last 30 seconds": "최근 30초 저장",
-  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "마지막 30초를 오디오가 포함된 동영상 클립으로 저장하며 자막 포함 여부를 선택할 수 있습니다. Pictures/Harbor에 저장됩니다.",
+  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "마지막 30초를 오디오가 포함된 동영상 클립으로 저장하며 자막 포함 여부를 선택할 수 있습니다. Pictures/Pier에 저장됩니다.",
   "Save the worker source. Copy": "워커 소스를 저장하세요. Pier 저장소의",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Worker 소스를 저장합니다. Harbor 저장소의 {code1}을(를) 새 디렉터리에 {code2}(으)로 복사합니다.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Worker 소스를 저장합니다. Pier 저장소의 {code1}을(를) 새 디렉터리에 {code2}(으)로 복사합니다.",
   "Save this": "다음을 저장하여",
   "Save this look": "이 스타일 저장",
   "Save this look as a template": "이 스타일을 템플릿으로 저장",

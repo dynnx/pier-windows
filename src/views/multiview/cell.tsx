@@ -164,6 +164,7 @@ export function Cell({
           <MultiPlayer
             key={playerKey}
             url={channel.url}
+            userAgent={channel.userAgent}
             muted={!focused}
             maxHeight={maxHeight}
             onPlaying={onPlayerPlaying}

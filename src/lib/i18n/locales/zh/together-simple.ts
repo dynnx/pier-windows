@@ -16,7 +16,7 @@ const togetherSimple: Record<string, string> = {
     "房间无需任何设置即可使用。只有当你的网络屏蔽房间，或朋友的 Pier 版本较旧时，自己的中继才有用。",
   "Use my own relay": "使用我自己的中继",
   "Set up a relay": "设置中继",
-  "Invite Harbor friends": "邀请 Harbor 好友",
+  "Invite friends": "邀请社区好友",
   "Room options": "房间选项",
   "Send a friend the code or the link.": "把房间码或链接发给朋友。",
   "Room open": "房间已开启",

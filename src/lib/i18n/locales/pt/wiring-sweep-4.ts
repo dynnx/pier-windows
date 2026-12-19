@@ -203,8 +203,7 @@ const wiringSweep4: Record<string, string> = {
   "That's a normal security setting. Use the button below to open it in your browser instead.":
     "Isso é uma configuração de segurança normal. Use o botão abaixo para abrir no seu navegador.",
   "You're leaving Pier": "Você está saindo do Pier",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "Este link leva a um site externo que o Pier não controla nem endossa. Confira o endereço três vezes antes de continuar e nunca digite sua senha do Harbor fora do Pier.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "Este link leva a um site externo que o Pier não controla nem endossa. Confira o endereço três vezes antes de continuar e nunca digite sua senha do Pier fora do Pier.",
   Destination: "Destino",
   "Only continue if you fully trust this link": "Só continue se confiar plenamente neste link",
   "Pier can open only HTTP or HTTPS destinations.":
@@ -275,8 +274,7 @@ const wiringSweep4: Record<string, string> = {
     "Todo o resto, por meio do seu próprio servidor (Suwayomi)",
   "Expand {title} image": "Ampliar imagem de {title}",
   "Getting manga sources into Pier": "Como adicionar fontes de mangá ao Pier",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "O Pier também tem um ambiente experimental para plugins. Se quiser criar um plugin de fonte, consulte {path} no repositório do Harbor. Instale apenas plugins de repositórios confiáveis.",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "O Pier também tem um ambiente experimental para plugins. Se quiser criar um plugin de fonte, consulte {path} no repositório do Pier. Instale apenas plugins de repositórios confiáveis.",
   "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
     "O Pier não inclui mangás nem scrapers. Ele é um leitor. Você fornece as fontes, e o conteúdo delas pertence a quem as administra, não ao Pier. Há duas formas de adicionar fontes.",
   "Import failed": "Falha na importação",
@@ -313,8 +311,7 @@ const wiringSweep4: Record<string, string> = {
   "Unhandled promise rejection.": "Rejeição de promessa não tratada.",
   "User-Agent: {agent}": "User-Agent: {agent}",
   "Version: {version}": "Versão: {version}",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "Abra imediatamente o perfil do próprio usuário conectado no Harbor quando o identificador dele estiver carregado. Retorna verdadeiro quando a navegação começa e falso caso contrário.",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "Abra imediatamente o perfil do próprio usuário conectado na comunidade quando o identificador dele estiver carregado. Retorna verdadeiro quando a navegação começa e falso caso contrário.",
   "AI search failed.": "Falha na busca por IA.",
   "Add a debrid provider in Settings first.":
     "Primeiro, adicione um provedor de debrid nas Configurações.",

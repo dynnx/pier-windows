@@ -52,6 +52,7 @@ function harness(successfulScheme: "tmdb" | "imdb") {
       isStremioLocalAddon: () => false,
     },
     "./cached": { hasUncachedMarker: () => false },
+    "./youtube": { tidyYoutubeRows: (rows: unknown) => rows },
     "./addon-priority": {
       declaresStream: (a: any) =>
         (a.manifest.resources ?? []).some((r: any) =>

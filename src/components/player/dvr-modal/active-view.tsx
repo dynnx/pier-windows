@@ -1,4 +1,5 @@
 import { CircleStop, FolderOpen } from "lucide-react";
+import { recordsOnServer } from "@/lib/dvr/server";
 import type { DvrSession } from "@/lib/dvr/types";
 import { useT } from "@/lib/i18n";
 import { Footer } from "./shared";
@@ -14,6 +15,7 @@ export function ActiveView({
   onReveal: () => void;
 }) {
   const t = useT();
+  const onServer = recordsOnServer();
   const ratio =
     session.plannedDurationSec > 0
       ? Math.min(1, session.elapsedSec / session.plannedDurationSec)
@@ -51,10 +53,11 @@ export function ActiveView({
         )}
         <div className="flex flex-col gap-1 text-[12.5px] text-ink-muted">
           <Row label={t("Size")} value={formatBytes(session.bytesWritten)} />
-          <Row label={t("File")} value={session.outputPath} mono />
+          {!onServer && <Row label={t("File")} value={session.outputPath} mono />}
         </div>
       </div>
       <Footer>
+        {!onServer && (
         <button
           onClick={onReveal}
           className="flex h-10 items-center gap-2 rounded-lg bg-raised px-3.5 text-[13px] font-semibold text-ink transition-colors hover:bg-raised/70"
@@ -62,6 +65,7 @@ export function ActiveView({
           <FolderOpen size={15} strokeWidth={2} />
           {t("Show in folder")}
         </button>
+        )}
         {!isDone && (
           <button
             onClick={onStop}

@@ -29,8 +29,8 @@ const sync: Record<string, string> = {
   "Chat history": "Historique du chat",
   "Keep chat history open": "Garder l'historique du chat ouvert",
   "Shows earlier messages over the video": "Affiche les messages précédents sur la vidéo",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Le relais public de Harbor ne prend pas encore en charge le dernier protocole.",
+  "The public relay has not rolled out the latest protocol yet.":
+    "Le relais public de la communauté ne prend pas encore en charge le dernier protocole.",
   "Invite link": "Lien d’invitation",
   "Invite via link": "Inviter par lien",
   "It updates automatically; nothing to do.":
@@ -64,8 +64,8 @@ const sync: Record<string, string> = {
   "Prompts guests to choose instead of auto-matching":
     "Demande aux invités de choisir au lieu d’établir automatiquement une correspondance",
   "Ready to save": "Prêt à enregistrer",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Redéployez-le pour bénéficier des derniers correctifs de Regarder ensemble. Le relais public de Harbor se met à jour automatiquement.",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.":
+    "Redéployez-le pour bénéficier des derniers correctifs de Regarder ensemble. Le relais public de la communauté se met à jour automatiquement.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "Relais obsolète. Votre relais auto-hébergé utilise une ancienne version.",
   "Remove from AniList": "Retirer d’AniList",

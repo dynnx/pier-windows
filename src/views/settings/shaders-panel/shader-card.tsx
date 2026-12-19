@@ -1,3 +1,4 @@
+import { isWindowsDesktop } from "@/lib/platform";
 import { Check, Download, ExternalLink, Loader2, RefreshCw } from "../icons";
 import { useEffect, useRef, useState } from "react";
 import { downloadShader } from "@/lib/shaders";
@@ -130,9 +131,12 @@ export function ShaderCard({ entry }: { entry: ShaderCatalogEntry }) {
     </span>
   );
 
-  const verifyNote = entry.verify
-    ? t("Not verified on macOS yet. It needs the gpu-next renderer, which is reliable on Windows.")
-    : undefined;
+  const verifyNote =
+    entry.verify && !isWindowsDesktop()
+      ? t(
+          "Not verified on macOS yet. It needs the gpu-next renderer, which is reliable on Windows.",
+        )
+      : undefined;
 
   return (
     <>

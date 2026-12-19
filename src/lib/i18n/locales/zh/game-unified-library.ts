@@ -82,7 +82,7 @@ export default {
   "games.unified.playtime.most": "已记录时间最多",
   "games.unified.playtime.steam": "Steam上{time}",
   "games.unified.playtime.zeroSteam": "Steam上无已记录的游玩时间",
-  "games.unified.playtime.zeroHarbor": "Harbor中无已记录的游玩时间",
+  "games.unified.playtime.zeroHarbor": "Pier中无已记录的游玩时间",
   "games.unified.playtime.unknownHint": "Steam账户的游玩时间不可用，或此来源不提供游玩时间。",
   "games.unified.playtime.note":
     "使用Steam总时长和Pier中记录的时长，包括你的修正。不可用的游玩时间会单独区分。",

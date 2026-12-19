@@ -224,12 +224,12 @@ export function SharedTitleCard({ title: rawTitle }: { title: SharedTitle }) {
             title={
               average === null
                 ? t("No available ratings yet.")
-                : t("Harbor users average score") + " · " + average.toFixed(1) + "/10"
+                : t("Community average score") + " · " + average.toFixed(1) + "/10"
             }
             aria-label={
               average === null
                 ? t("No available ratings yet.")
-                : t("Harbor users average score") + " " + average.toFixed(1) + "/10"
+                : t("Community average score") + " " + average.toFixed(1) + "/10"
             }
             className={
               "inline-flex flex-col items-center gap-0.5 text-xs font-semibold leading-none tabular-nums" +

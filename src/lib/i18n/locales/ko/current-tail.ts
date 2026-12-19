@@ -60,8 +60,7 @@ const currentTail: Record<string, string> = {
   H: "H",
   "Pier Relay Documentation": "Pier Relay 문서",
   "Pier Relay docs": "Pier Relay 문서",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Pier에는 실험적인 플러그인 런타임도 있습니다. 소스 플러그인을 만들려면 Harbor 저장소의 {path}을(를) 참고하세요. 신뢰할 수 있는 저장소의 플러그인만 설치하세요.",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "Pier에는 실험적인 플러그인 런타임도 있습니다. 소스 플러그인을 만들려면 Pier 저장소의 {path}을(를) 참고하세요. 신뢰할 수 있는 저장소의 플러그인만 설치하세요.",
   "Pier blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
     "Pier는 기본적으로 의심스러운 파일과 작품이 일치하지 않는 릴리스를 차단합니다. 오래된 프로그램이나 특이한 제목에서는 이 기준이 너무 엄격할 수 있습니다.",
   "Pier queried 1 addon and got nothing back": "Pier가 애드온 1개에 요청했지만 결과가 없습니다",
@@ -209,8 +208,7 @@ const currentTail: Record<string, string> = {
   heard: "들음",
   of: "중",
   orig: "원본",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "로그인한 사용자의 핸들이 불러와지는 즉시 해당 사용자의 Harbor 프로필을 엽니다. 화면 이동이 시작되면 true를 반환하고, 그렇지 않으면 false를 반환합니다.",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "로그인한 사용자의 핸들이 불러와지는 즉시 해당 사용자의 커뮤니티 프로필을 엽니다. 화면 이동이 시작되면 true를 반환하고, 그렇지 않으면 false를 반환합니다.",
   "AI search failed.": "AI 검색에 실패했습니다.",
   "Add a debrid provider in Settings first.": "먼저 설정에서 디브리드 제공업체를 추가하세요.",
   "Cancelled.": "취소되었습니다.",

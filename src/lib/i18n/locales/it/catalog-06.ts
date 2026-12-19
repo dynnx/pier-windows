@@ -925,7 +925,7 @@ const catalog06: Record<string, string> = {
   Ratings: "Valutazioni",
   "Ratings count from {movie}+ votes, {tv}+ for TV":
     "Conteggio delle valutazioni da {movie}+ voti, {tv}+ per la TV",
-  "Ratings need a Harbor account": "Per le valutazioni serve un account Harbor",
+  "Ratings need a community account": "Per le valutazioni serve un account della community",
   "Raw Nerve": "Nervo scoperto",
   "Re-apply to the window and taskbar now":
     "Riapplica ora alla finestra e alla barra delle applicazioni",
@@ -936,7 +936,7 @@ const catalog06: Record<string, string> = {
   "Re-run deploy or paste the correct URL": "Esegui di nuovo il deploy o incolla l'URL corretto",
   "Re-runs the welcome flow and clears every dismissed tip.":
     "Ripete la procedura di benvenuto e ripristina tutti i suggerimenti ignorati.",
-  "Re-sync from your Harbor profile picture": "Risincronizza dalla tua immagine del profilo Harbor",
+  "Re-sync from your profile picture": "Risincronizza dalla tua immagine del profilo della community",
   Reach: "Portata",
   "Reach the network with harbor.http(url, opts) and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
     "Accedi alla rete con harbor.http(url, opts) e analizza l'HTML con harbor.parseHtml(html). Nella sandbox non sono disponibili fetch, DOM o archiviazione.",
@@ -1046,8 +1046,7 @@ const catalog06: Record<string, string> = {
   "Rede aberta": "Canali in chiaro",
   Redeploy: "Esegui di nuovo il deploy",
   "Redeploy instructions": "Istruzioni per il nuovo deploy",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Esegui di nuovo il deploy per ottenere le ultime correzioni di Watch Together. Il relay pubblico di Harbor si aggiorna automaticamente.",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.": "Esegui di nuovo il deploy per ottenere le ultime correzioni di Watch Together. Il relay pubblico della community si aggiorna automaticamente.",
   "Redeploy relay": "Esegui di nuovo il deploy del relay",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Esegui di nuovo il deploy per ottenere le ultime correzioni di Watch Together. Il banner nell'app scomparirà quando la nuova versione sarà online.",

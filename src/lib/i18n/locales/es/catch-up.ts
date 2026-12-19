@@ -1,5 +1,13 @@
 // Words from many screens that had no translation yet, caught up on 2026-12-18.
 const catchUp: Record<string, string> = {
+  "Close Harbor and reopen Pier to bring over your profiles and sign-ins.":
+    "Cierra Harbor y vuelve a abrir Pier para traer tus perfiles e inicios de sesión.",
+  "Close Harbor and reopen Pier to bring over the rest of your sign-ins and settings.":
+    "Cierra Harbor y vuelve a abrir Pier para traer el resto de tus inicios de sesión y ajustes.",
+  "If it does not show up, allow Pier on private networks in Windows Firewall.":
+    "Si no aparece, permite Pier en redes privadas en el Firewall de Windows.",
+  "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.":
+    "Otra aplicación de este PC usa el puerto {WEB_PORT}, así que Pier no se puede abrir desde otros dispositivos. Ciérrala y vuelve a comprobarlo.",
   "open Pier": "abrir Pier",
   "Pier is locked": "Pier está bloqueado",
   Unlock: "Desbloquear",
@@ -53,6 +61,10 @@ const catchUp: Record<string, string> = {
   "Lock Pier": "Bloquear Pier",
   "Asks for Touch ID, your password or your profile's PIN when Pier opens.":
     "Pide Touch ID, tu contraseña o el PIN de tu perfil al abrir Pier.",
+  "Asks for Windows Hello or your profile's PIN when Pier opens.":
+    "Pide Windows Hello o el PIN de tu perfil al abrir Pier.",
+  "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.":
+    "El ícono de la ventana y de la barra de tareas cambia de inmediato. Los accesos directos y los íconos anclados conservan el habitual.",
   "Asks for your profile's PIN when Pier opens.": "Pide el PIN de tu perfil al abrir Pier.",
   "Give your profile a PIN first.": "Primero ponle un PIN a tu perfil.",
   "Live TV watch history": "Historial de TV en vivo",
@@ -157,7 +169,7 @@ const catchUp: Record<string, string> = {
     "{n} fuentes ocultas por ser falsas, no coincidir o estar fuera de tus límites",
   "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.":
     "Pier en un navegador no puede abrir torrents por sí solo. Añade TorBox u otro servicio debrid en Configuración, o elige otra fuente.",
-  "Harbor community": "Comunidad de Harbor",
+  "Community": "Comunidad",
   "Enter this code at github.com/login/device": "Introduce este código en github.com/login/device",
   "Copy code and open GitHub": "Copiar el código y abrir GitHub",
   "Copied. Paste it on GitHub; Pier goes on by itself.":
@@ -166,14 +178,30 @@ const catchUp: Record<string, string> = {
     "Inicia sesión una vez en cada dispositivo y tus perfiles, ajustes, temas, equipos y listas serán iguales en todos.",
   "Everything is kept in a secret gist of your own GitHub account.":
     "Todo se guarda en un gist secreto de tu propia cuenta de GitHub.",
-  "The original Harbor's own sign-in, only for public profiles and shared themes.":
-    "El inicio de sesión del Harbor original, solo para perfiles públicos y temas compartidos.",
+  "Only for public profiles and shared themes. This sign-in is run by harborcommunity.site and is separate from your Pier account.": "Solo para perfiles públicos y temas compartidos. Este inicio de sesión lo gestiona harborcommunity.site y es independiente de tu cuenta de Pier.",
   "Some recordings could not be moved to the Trash.":
     "Algunas grabaciones no se pudieron mover a la papelera.",
   "Move {n} to the Trash": "Mover {n} a la papelera",
   "Move to the Trash": "Mover a la papelera",
-  "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.":
-    "Un relay es opcional: Ver juntos funciona sin él. Escuchar juntos necesita uno y usa el de Harbor si no tienes ninguno.",
+  "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.": "Un relay es opcional: Ver juntos funciona sin él. Escuchar juntos necesita uno y usa el de la comunidad si no tienes ninguno.",
+  "Some recordings could not be moved to the Recycle Bin.":
+    "No se pudieron mover algunas grabaciones a la Papelera de reciclaje.",
+  "Move {n} to the Recycle Bin": "Mover {n} a la Papelera de reciclaje",
+  "Move to the Recycle Bin": "Mover a la Papelera de reciclaje",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here: Windows has no AirPlay. Use a Chromecast, Roku or DLNA TV, or Pier on the Apple TV.":
+    "Los Apple TV y los televisores AirPlay 2 que piden un código no aparecen aquí: Windows no tiene AirPlay. Usa un televisor Chromecast, Roku o DLNA, o Pier en el Apple TV.",
+  "This PC can't make subtitles from the sound.":
+    "Este PC no puede crear subtítulos a partir del sonido.",
+  "This PC can't turn {language} speech into text.":
+    "Este PC no puede convertir en texto el habla en {language}.",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "Para escribir subtítulos a partir del sonido, Pier necesita los archivos de voz de Whisper. Es una sola descarga de unos {size} MB para todos los idiomas. El sonido se convierte en texto en este PC y no va a ningún otro sitio. ¿Descargarlos ahora?",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "Cuando un vídeo no tiene subtítulos, Subling pregunta si quieres escribirlos a partir de lo que se dice. Siempre puedes iniciarlo tú en el menú de subtítulos de Subling. El sonido nunca sale de este PC.",
+  "Delete the speech files ({size} MB)": "Eliminar los archivos de voz ({size} MB)",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "Ahora mismo se están creando subtítulos. Detenlos primero y luego elimina los archivos.",
+  "The speech files couldn't be deleted.": "No se pudieron eliminar los archivos de voz.",
 };
 
 export default catchUp;

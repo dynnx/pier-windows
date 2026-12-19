@@ -43,8 +43,7 @@ export default {
   "games.minecraft.lifecycle.settings": "操作設定とサーバー一覧を含める",
   "games.minecraft.lifecycle.exportNote":
     "MODと設定をまとめた持ち運び可能な .mrpack を作成します。",
-  "games.minecraft.lifecycle.privateNote":
-    "Harborのアカウント情報、実行ファイル、ログは含まれません。共有前にMODの設定を確認してください。",
+  "games.minecraft.lifecycle.privateNote": "Pierのアカウント情報、実行ファイル、ログは含まれません。共有前にMODの設定を確認してください。",
   "games.minecraft.lifecycle.included": "含まれるファイル",
   "games.minecraft.lifecycle.referenced": "ダウンロード参照",
   "games.minecraft.lifecycle.referenceNote":

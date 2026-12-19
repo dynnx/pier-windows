@@ -208,7 +208,7 @@ const catalog: Record<string, string> = {
   "No EPG channels match. This playlist's EPG source may be empty.":
     "Tidak ada saluran EPG yang cocok. Sumber EPG playlist ini mungkin kosong.",
   "No Frills": "Sederhana",
-  "No Harbor account yet": "Belum punya akun Harbor",
+  "No community account yet": "Belum punya akun komunitas",
   "No Integrations option? You need the Manage Webhooks permission. Ask whoever owns the server.":
     "Opsi Integrasi tidak ada? Anda memerlukan izin Kelola Webhook. Tanyakan kepada pemilik server.",
   "No JavaScript. Scripts, inline handlers, and javascript: URLs are removed.":

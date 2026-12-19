@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import Hls from "hls.js";
 import mpegts from "mpegts.js";
+import { harborServer } from "@/lib/server/info";
+import { openChannel } from "@/lib/server/video";
 
 // Long enough that an IPTV stream rebuffering on a busy line is never mistaken
 // for a dead one, short enough that a genuinely dead channel still reports.
@@ -30,7 +32,8 @@ let exclusiveOwner: symbol | null = null;
 const exclusiveTeardown = new Map<symbol, () => void>();
 
 export function MultiPlayer({
-  url,
+  url: address,
+  userAgent,
   muted,
   volume,
   cover = false,
@@ -40,6 +43,7 @@ export function MultiPlayer({
   onError,
 }: {
   url: string;
+  userAgent?: string;
   muted: boolean;
   volume?: number;
   cover?: boolean;
@@ -76,7 +80,7 @@ export function MultiPlayer({
     }
     let disposed = false;
 
-    const kind = sniffKind(url);
+    let end: (() => void) | null = null;
     let hls: Hls | null = null;
     let ts: ReturnType<typeof mpegts.createPlayer> | null = null;
 
@@ -114,79 +118,96 @@ export function MultiPlayer({
     video.addEventListener("stalled", handleStalled);
     video.addEventListener("waiting", handleStalled);
 
-    const tryNative = () => {
-      video.src = url;
-      video.play().catch(handleError);
+    const start = (url: string, kind: Kind) => {
+      const tryNative = () => {
+        video.src = url;
+        video.play().catch(handleError);
+      };
+
+      if (kind === "hls" && Hls.isSupported()) {
+        // lowLatencyMode makes hls.js chase the live edge by ALTERING PLAYBACK
+        // RATE: it speeds up, overshoots, slows down, and on a reseller IPTV line
+        // it never settles. That is the preview visibly surging and stalling. A
+        // preview does not need to be near the edge, it needs to be smooth, so
+        // the chase is off and the buffer is deep enough to ride out a hiccup.
+        hls = new Hls({
+          maxBufferLength: 30,
+          maxMaxBufferLength: 60,
+          lowLatencyMode: false,
+          backBufferLength: 10,
+          manifestLoadingMaxRetry: 3,
+          manifestLoadingRetryDelay: 1000,
+          levelLoadingMaxRetry: 3,
+          levelLoadingRetryDelay: 1000,
+          fragLoadingMaxRetry: 4,
+          fragLoadingRetryDelay: 1000,
+        });
+        hls.loadSource(url);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          if (hls && Number.isFinite(maxHeight)) {
+            // Levels come smallest first. With none small enough, the smallest there is.
+            const fits = hls.levels.map((level, i) => (level.height <= maxHeight ? i : -1));
+            hls.autoLevelCapping = Math.max(0, ...fits);
+          }
+          video.play().catch(() => {});
+        });
+        // hls.js documents fatal network and media errors as RECOVERABLE, and a
+        // live IPTV line throws both routinely. Reporting the first one is why a
+        // channel that had been playing fine went blank and stayed blank. Retry
+        // in place, and only surrender once recovery itself keeps failing.
+        let recoveries = 0;
+        hls.on(Hls.Events.ERROR, (_e, data) => {
+          if (!data.fatal) return;
+          if (recoveries >= MAX_RECOVERIES) {
+            handleError();
+            return;
+          }
+          recoveries += 1;
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+            hls?.startLoad();
+            return;
+          }
+          if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+            hls?.recoverMediaError();
+            return;
+          }
+          handleError();
+        });
+      } else if (kind === "mpegts" && mpegts.isSupported()) {
+        ts = mpegts.createPlayer(
+          { type: "mpegts", url, isLive: true, cors: true },
+          {
+            enableWorker: true,
+            liveBufferLatencyChasing: false,
+            lazyLoad: false,
+          },
+        );
+        ts.attachMediaElement(video);
+        ts.on(mpegts.Events.ERROR, handleError);
+        ts.load();
+        ts.play()?.catch(() => {});
+      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        tryNative();
+      } else {
+        tryNative();
+      }
     };
 
-    if (kind === "hls" && Hls.isSupported()) {
-      // lowLatencyMode makes hls.js chase the live edge by ALTERING PLAYBACK
-      // RATE: it speeds up, overshoots, slows down, and on a reseller IPTV line
-      // it never settles. That is the preview visibly surging and stalling. A
-      // preview does not need to be near the edge, it needs to be smooth, so
-      // the chase is off and the buffer is deep enough to ride out a hiccup.
-      hls = new Hls({
-        maxBufferLength: 30,
-        maxMaxBufferLength: 60,
-        lowLatencyMode: false,
-        backBufferLength: 10,
-        manifestLoadingMaxRetry: 3,
-        manifestLoadingRetryDelay: 1000,
-        levelLoadingMaxRetry: 3,
-        levelLoadingRetryDelay: 1000,
-        fragLoadingMaxRetry: 4,
-        fragLoadingRetryDelay: 1000,
-      });
-      hls.loadSource(url);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        if (hls && Number.isFinite(maxHeight)) {
-          // Levels come smallest first. With none small enough, the smallest there is.
-          const fits = hls.levels.map((level, i) => (level.height <= maxHeight ? i : -1));
-          hls.autoLevelCapping = Math.max(0, ...fits);
-        }
-        video.play().catch(() => {});
-      });
-      // hls.js documents fatal network and media errors as RECOVERABLE, and a
-      // live IPTV line throws both routinely. Reporting the first one is why a
-      // channel that had been playing fine went blank and stayed blank. Retry
-      // in place, and only surrender once recovery itself keeps failing.
-      let recoveries = 0;
-      hls.on(Hls.Events.ERROR, (_e, data) => {
-        if (!data.fatal) return;
-        if (recoveries >= MAX_RECOVERIES) {
-          handleError();
-          return;
-        }
-        recoveries += 1;
-        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-          hls?.startLoad();
-          return;
-        }
-        if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-          hls?.recoverMediaError();
-          return;
-        }
-        handleError();
-      });
-    } else if (kind === "mpegts" && mpegts.isSupported()) {
-      ts = mpegts.createPlayer(
-        { type: "mpegts", url, isLive: true, cors: true },
-        {
-          enableWorker: true,
-          liveBufferLatencyChasing: false,
-          lazyLoad: false,
+    if (harborServer()) {
+      // The page can't reach most channels itself, so the server passes them on. An iPhone can't
+      // play a raw channel either: there the server turns it into one that it can.
+      const raw = sniffKind(address) === "mpegts" && !mpegts.isSupported();
+      const headers = userAgent ? { "User-Agent": userAgent } : undefined;
+      openChannel(address, headers, raw).then(
+        (channel) => {
+          if (disposed) return channel.end();
+          end = channel.end;
+          start(channel.src, channel.kind === "ts" ? "mpegts" : channel.kind === "file" ? "native" : "hls");
         },
+        () => handleError(),
       );
-      ts.attachMediaElement(video);
-      ts.on(mpegts.Events.ERROR, handleError);
-      ts.load();
-      ts.play()?.catch(() => {});
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      tryNative();
-    } else {
-      tryNative();
-    }
+    } else start(address, sniffKind(address));
 
     if (exclusive) exclusiveTeardown.set(token, () => cleanupRef.current?.());
 
@@ -219,6 +240,7 @@ export function MultiPlayer({
           /* ignore */
         }
       }
+      end?.();
       try {
         video.pause();
         video.removeAttribute("src");
@@ -232,7 +254,7 @@ export function MultiPlayer({
       cleanupRef.current?.();
       cleanupRef.current = null;
     };
-  }, [url, maxHeight]);
+  }, [address, userAgent, maxHeight]);
 
   useEffect(() => {
     if (ref.current) ref.current.muted = muted;

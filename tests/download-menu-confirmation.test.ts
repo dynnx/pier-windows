@@ -56,6 +56,7 @@ test("real download action builder requires scoped confirmation, retains failure
       },
     },
     "@/lib/download/player-src": {},
+    "@/lib/ebook/downloaded-book": {},
     "@/lib/resume": {},
     "@/lib/i18n": {
       useT: () => (s: string, v?: Record<string, unknown>) =>

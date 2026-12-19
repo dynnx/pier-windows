@@ -2,7 +2,7 @@ import { Info } from "./icons";
 import { useState } from "react";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
-import { isMacDesktop } from "@/lib/platform";
+import { isMacDesktop, isWindowsDesktop } from "@/lib/platform";
 import { ROW_DESC, Section, Segmented, ToggleRow } from "./shared";
 import { SettingRow } from "./kit";
 import { isTauri } from "./player-panel/internals";
@@ -111,7 +111,7 @@ export function MpvPanel() {
                 onChange={(mpvDeinterlace) => update({ mpvDeinterlace })}
               />
             </SettingRow>
-            {isMacDesktop() && (
+            {(isMacDesktop() || isWindowsDesktop()) && (
               <ToggleRow
                 label={t("Match the display to the video")}
                 sub={t(

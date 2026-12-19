@@ -8,7 +8,6 @@ const addonsPage: Record<string, string> = {
   "From the lists you added": "追加したリストから",
   "Pier doesn't know what this is. It needs the link of an add-on, or of a list of add-ons.":
     "Pier にはこれが何かわかりません。アドオンか、アドオンのリストのリンクが必要です。",
-  "Pier has no list of book add-ons": "Pier には本のアドオンのリストがありません",
   "Pier knows this kind of add-on, but can't run anything in it.":
     "この種類のアドオンは Pier で認識できますが、中身を実行できません。",
   "If you have a link to one, add it here.": "リンクをお持ちなら、ここに追加してください。",

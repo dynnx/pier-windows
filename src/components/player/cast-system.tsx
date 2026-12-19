@@ -96,3 +96,38 @@ export function CastSystemPickers({
     </section>
   );
 }
+
+/**
+ * Pier's normal player can't AirPlay, the Mac's own can. This opens the video in that one, at the
+ * same place, and the AirPlay row takes over from here.
+ */
+export function AirPlaySwitch({
+  problem,
+  onSwitch,
+}: {
+  problem: string | null;
+  onSwitch?: () => void;
+}) {
+  const t = useT();
+  return (
+    <section aria-label={t("AirPlay")} className="mb-2 border-b border-edge-soft pb-2">
+      <button
+        type="button"
+        data-cast-device
+        disabled={problem !== null}
+        onClick={onSwitch}
+        className="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-start outline-none transition-colors hover:bg-canvas/65 focus-visible:ring-2 focus-visible:ring-accent disabled:bg-transparent"
+      >
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-canvas/55 text-ink-muted">
+          <Airplay size={17} strokeWidth={2.1} />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="truncate text-[13px] font-medium text-ink">{t("AirPlay")}</span>
+          <span className="text-[11px] leading-snug text-ink-subtle">
+            {t(problem ?? "Turn on for this video, then pick the TV. Subtitles stay on this Mac.")}
+          </span>
+        </span>
+      </button>
+    </section>
+  );
+}

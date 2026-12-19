@@ -134,7 +134,7 @@ const zh: Record<string, string> = {
   ...gameHub,
   ...floatingPlayer,
   ...gameAntiCheat,
-  "Translations": "翻译",
+  Translations: "翻译",
   "Translating…": "正在翻译…",
   "Showing {lang}": "正在显示{lang}",
   "Show all": "显示全部",
@@ -445,6 +445,7 @@ const zh: Record<string, string> = {
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
+  ...mangaImport,
   ...bpSettingsLook,
   ...menuPosition,
   ...studioShell,
@@ -457,6 +458,7 @@ const zh: Record<string, string> = {
   ...appleMusic,
   ...studioLivetv,
   ...studioPlayer,
+  ...serverPlayer,
   ...studioReader,
   ...studioNotify,
   ...studioDownloads,
@@ -464,9 +466,13 @@ const zh: Record<string, string> = {
   ...studioPlugins,
   ...addonsPage,
   ...catchUp,
+  ...homeTiles,
   ...studioSettings,
   ...studioHarborExtras,
   ...studioGames,
+  ...worksWith,
+  ...community,
+  ...youtubePlayer,
 };
 
 export default zh;
@@ -488,6 +494,7 @@ import studioMusic from "./zh/studio-music";
 import appleMusic from "./zh/apple-music";
 import studioLivetv from "./zh/studio-livetv";
 import studioPlayer from "./zh/studio-player";
+import serverPlayer from "./zh/server-player";
 import studioReader from "./zh/studio-reader";
 import studioNotify from "./zh/studio-notify";
 import studioDownloads from "./zh/studio-downloads";
@@ -495,10 +502,15 @@ import studioAssistant from "./zh/studio-assistant";
 import studioPlugins from "./zh/studio-plugins";
 import addonsPage from "./zh/addons-page";
 import catchUp from "./zh/catch-up";
+import homeTiles from "./zh/home-tiles";
 import studioSettings from "./zh/studio-settings";
 import studioHarborExtras from "./zh/studio-harbor-extras";
 import studioGames from "./zh/studio-games";
 import googleTvStudio from "./zh/google-tv-studio";
 import googleTvAddons from "./zh/google-tv-addons";
 import togetherSimple from "./zh/together-simple";
+import mangaImport from "./zh/manga-import";
 import bpSettingsLook from "./zh/bp-settings-look";
+import worksWith from "./zh/works-with";
+import community from "./zh/community";
+import youtubePlayer from "./zh/youtube-player";

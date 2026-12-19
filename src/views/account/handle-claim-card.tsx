@@ -192,7 +192,7 @@ function StatusLine({ status, onPick }: { status: HandleStatus; onPick: (s: stri
   if (status.state === "error")
     return (
       <span className="text-[14px] leading-[21px] text-ink-muted">
-        {t("Sign in to Harbor to check availability.")}
+        {t("Sign in to the community to check availability.")}
       </span>
     );
 

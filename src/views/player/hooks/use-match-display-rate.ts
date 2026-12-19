@@ -1,7 +1,18 @@
 import { invoke } from "@tauri-apps/api/core";
-import { useEffect, type RefObject } from "react";
+import { useEffect, useState, type RefObject } from "react";
 import type { PlayerBridge } from "@/lib/player/bridge";
-import { isMacDesktop } from "@/lib/platform";
+import { isMacDesktop, isWindowsDesktop } from "@/lib/platform";
+import { onWindowActivity } from "@/lib/window-activity";
+
+/** One change at a time: a late "back to normal" must not undo the next video's rate. */
+let turn: Promise<void> = Promise.resolve();
+
+function inTurn(step: () => Promise<unknown>): void {
+  turn = turn.then(step).then(
+    () => {},
+    () => {},
+  );
+}
 
 /**
  * In full screen, runs the display at a rate the video's own divides evenly (src-tauri's
@@ -14,24 +25,36 @@ export function useMatchDisplayRate(params: {
   ready: boolean;
 }): void {
   const { bridgeRef, enabled, source, ready } = params;
-  const on = enabled && ready && isMacDesktop();
+  const wanted = enabled && ready && (isMacDesktop() || isWindowsDesktop());
+  const away = useWindowAway(wanted && isWindowsDesktop());
+  const on = wanted && !away;
   useEffect(() => {
     if (!on) return;
     let left = false;
-    void (async () => {
+    inTurn(async () => {
       const read = (name: string) => bridgeRef.current?.readProp?.(name).catch(() => null);
+      if (left) return;
       const fps = Number((await read("container-fps")) || (await read("estimated-vf-fps")));
       if (left || !(fps > 10 && fps < 130)) return;
-      await invoke("display_match_rate", { fps }).catch(() => {});
-      if (left) restore();
-    })();
+      await invoke("display_match_rate", { fps });
+    });
     return () => {
       left = true;
-      restore();
+      inTurn(() => invoke("display_restore_rate"));
     };
   }, [bridgeRef, on, source]);
 }
 
-function restore(): void {
-  void invoke("display_restore_rate").catch(() => {});
+/** A full screen window on Windows can be minimized or put in the tray; the desktop then gets its own rate. */
+function useWindowAway(watch: boolean): boolean {
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    if (!watch) return;
+    const stop = onWindowActivity(setAway);
+    return () => {
+      stop();
+      setAway(false);
+    };
+  }, [watch]);
+  return away;
 }

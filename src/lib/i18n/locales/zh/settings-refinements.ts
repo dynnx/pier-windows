@@ -196,16 +196,14 @@ const settingsRefinements: Record<string, string> = {
     "无法保存{name}。请重试并选择可写入的文件夹。",
   "Couldn't copy the address. Select it above and copy it manually.":
     "无法复制地址。请在上方选中地址并手动复制。",
-  "Couldn't reach Harbor. Check your connection and try again.":
-    "无法连接 Harbor。请检查网络连接后重试。",
+  "Couldn't reach Pier. Check your connection and try again.": "无法连接 Pier。请检查网络连接后重试。",
   "Covers everything. The taskbar is hidden.": "覆盖整个屏幕，并隐藏任务栏。",
   "Create a stream filter": "创建播放源筛选器",
-  "Create a theme or share one you've made with the Harbor community.":
-    "创建主题，或与 Harbor 社区分享你制作的主题。",
+  "Create a theme or share one you've made with the community.": "创建主题，或与社区分享你制作的主题。",
   "Create my account": "创建我的账号",
   "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
     "为使用 Pier 的人创建个人资料。每份资料都可拥有独立的外观、设置和 PIN。",
-  "Create your Harbor account": "创建 Harbor 账户",
+  "Create your community account": "创建社区账户",
   "Create your first filter with the stream quality you prefer.":
     "按偏好的播放源画质创建首个筛选器。",
   "Custom color": "自定义颜色",
@@ -232,8 +230,7 @@ const settingsRefinements: Record<string, string> = {
   "Email address or Discord handle": "邮箱地址或 Discord 用户名",
   "Enable P2P streaming to run the local engine self-test.":
     "启用 P2P 播放后才能运行本地引擎自检。",
-  "Enter a full http:// or https:// address, or leave blank to use Harbor's server.":
-    "输入完整的 http:// 或 https:// 地址，留空则使用 Harbor 的服务器。",
+  "Enter a full http:// or https:// address, or leave blank to use the shared server.": "输入完整的 http:// 或 https:// 地址，留空则使用社区的服务器。",
   "Enter a size of 0 or more.": "请输入不小于 0 的大小。",
   "Enter a whole number of 0 or more.": "请输入不小于 0 的整数。",
   "Enter all 4 digits to save this PIN.": "输入全部 4 位数字以保存此 PIN。",
@@ -285,13 +282,10 @@ const settingsRefinements: Record<string, string> = {
     "Pier 按此顺序查找字幕。请将首选语言放在最前面。",
   "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
     "在其他设备上使用 Pier：网页版、手机遥控器和漫画阅读器遥控器。",
-  "Harbor profile showing watch statistics": "显示观看统计的 Harbor 个人资料",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor 使用自己的社区服务器。你也可以将其设置为使用自行运行的服务器。",
+  "Pier uses a shared community server. You can point it at a server you run yourself.": "Pier 使用共享的社区服务器。你可以将其指向自己运行的服务器。",
   "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "Pier 内置的点对点引擎、自检以及你配置的播放服务器。",
-  "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "Harbor 的许可证、所基于的项目，以及支持它的人员和服务。",
+  "Pier's licence, the projects it is built on, and the people and services that make it possible.": "Pier 的许可证、所基于的项目，以及支持它的人员和服务。",
   "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "Pier 的远程服务器在端口 {WEB_PORT} 上没有响应。请确认桌面服务器正在运行，或关闭后重新开启此设置以重启服务器。",
   "Pier, with a few classics.": "Pier，配上几部经典佳作。",
@@ -401,7 +395,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "通知来源",
   "On your local network": "在你的本地网络上",
   "On-screen controls": "屏幕控件",
-  "Open Harbor account": "打开 Harbor 账户",
+  "Open community account": "打开社区账户",
   "Open Stremio settings": "打开 Stremio 设置",
   "Open on YouTube": "在 YouTube 上打开",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -506,8 +500,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up a destination": "设置接收目标",
   "Set up rating providers": "设置评分提供商",
   "Set up song identification": "设置歌曲识别",
-  "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "在这里设置电视。此页的所有设置都会写入 Harbor 账户，并由电视上的 Big Picture 读取，无需使用遥控器输入。",
+  "Set up your television from here. Everything on this page is written to your community account and picked up by Big Picture on the TV, so you never have to type on a remote.": "在这里设置电视。此页的所有设置都会写入社区账户，并由电视上的 Big Picture 读取，无需使用遥控器输入。",
   "Sets the age level for the kids space.": "设置儿童空间的适用年龄级别。",
   "Setting up SVP…": "正在设置 SVP…",
   "Share your style": "分享你的风格",
@@ -590,8 +583,7 @@ const settingsRefinements: Record<string, string> = {
   "Testing remote streaming server": "正在测试远程播放服务器",
   "Text is enlarged in this preview so you can judge the style.":
     "此预览放大了文字，便于判断样式。",
-  "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "该 Stremio 账号已关联其他 Harbor 账号。请先在那个账号中解除关联。",
+  "That Stremio account is already linked to a different community account. Unlink it there first.": "该 Stremio 账号已关联其他社区账号。请先在那个账号中解除关联。",
   "That Stremio sign-in did not go through. Try again.": "Stremio 登录未成功，请重试。",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
     "无法将该文件读取为图片。请使用 PNG、JPG 或 WEBP。",
@@ -803,8 +795,7 @@ const settingsRefinements: Record<string, string> = {
   "Clip length": "片段时长",
   "How many seconds Save video clip keeps, counting back from where you are.":
     "“保存视频片段”从当前位置往前保留的秒数。",
-  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "按片段时长保存视频最近的几秒，生成带声音的片段，可选择是否带字幕。保存到 Pictures/Harbor。",
+  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "按片段时长保存视频最近的几秒，生成带声音的片段，可选择是否带字幕。保存到 Pictures/Pier。",
   "Cycle subtitles backward": "反向切换字幕",
   "Cycle through subtitle tracks in reverse order.": "按相反顺序切换字幕轨道。",
   "Set loop start (A)": "设置循环起点 (A)",
@@ -894,7 +885,7 @@ const settingsRefinements: Record<string, string> = {
   GIFs: "GIF",
   "Video clips": "视频片段",
   "Player captures": "播放器截取",
-  "Pictures/Harbor": "图片/Harbor",
+  "Pictures/Pier": "图片/Pier",
   "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.":
     "将当前画面（仅视频，不含字幕）保存为 PNG，存到截图文件夹。",
   "Start or stop recording a GIF of the video (no subtitles). Saves to the GIFs folder.":
@@ -914,6 +905,12 @@ const settingsRefinements: Record<string, string> = {
   "Open the layout editor over the video, without leaving playback.":
     "在视频上方打开布局编辑器，无需离开播放。",
   Example: "示例",
+  "Ask who's watching when Pier opens": "打开 Pier 时询问谁在观看",
+  "Use on all my devices": "在我的所有设备上使用",
+  "Use everywhere": "全部应用",
+  "Done. Your other devices change the next time they sync.": "已完成。其他设备会在下次同步时更改。",
+  "Turns the question off on every device in your Pier account.": "在你的 Pier 账户的所有设备上关闭此询问。",
+  "Turns the question on for every device in your Pier account.": "在你的 Pier 账户的所有设备上开启此询问。",
 };
 
 export default settingsRefinements;

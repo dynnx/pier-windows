@@ -7,7 +7,6 @@ use std::sync::atomic::Ordering;
 use std::sync::Arc;
 use std::time::Duration;
 use tauri::{AppHandle, Emitter};
-use tokio::io::{AsyncBufReadExt, BufReader};
 
 const WATCH_RETRIES: u8 = 5;
 
@@ -89,20 +88,13 @@ impl AppleMusic {
 
     async fn watch(&self, app: AppHandle, generation: u64) {
         for _ in 0..WATCH_RETRIES {
-            let Ok(mut child) = bridge::watch() else {
+            let Ok(mut watch) = bridge::watch() else {
                 break;
             };
-            let Some(pipe) = crate::child_pipe::take_stderr(&mut child) else {
-                break;
-            };
-            let mut lines = BufReader::new(pipe).lines();
-            while let Ok(Some(line)) = lines.next_line().await {
+            while let Some(reading) = watch.next().await {
                 if self.generation.load(Ordering::SeqCst) != generation {
                     return;
                 }
-                let Ok(reading) = serde_json::from_str::<Reading>(&line) else {
-                    continue;
-                };
                 if self.follow(&app, &reading).await {
                     return;
                 }

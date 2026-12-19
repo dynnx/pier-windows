@@ -14,6 +14,8 @@ import { focusWindow } from "@/lib/window";
 import { kindForDeepLink, recordNotice } from "@/lib/notice-center/notice-store";
 import { tmdbImdbId } from "./providers/tmdb";
 import { automaticNotificationPermission } from "./notification-permission";
+import { showPageNotice } from "./page-notices";
+import { harborServer } from "./server/info";
 import type { CalendarItem } from "./calendar-core";
 export { applyCalendarFilter, groupByDate, monthRangeISO, todayLocalISO } from "./calendar-core";
 export type { CalendarFilter, CalendarItem, CalendarPosterSize } from "./calendar-core";
@@ -478,6 +480,11 @@ function isDesktopTauri(): boolean {
 }
 
 export async function ensureDesktopNotifyPermission(): Promise<boolean> {
+  if (harborServer()) {
+    // The alert inside the page needs nobody's permission, so it doesn't wait for the answer.
+    void ensureNotifyPermission();
+    return true;
+  }
   if (isWeb()) return ensureNotifyPermission();
   try {
     if (await tauriNotifyGranted()) return true;
@@ -489,6 +496,7 @@ export async function ensureDesktopNotifyPermission(): Promise<boolean> {
 
 /** Read permission for automatic events without prompting the user. */
 export async function hasDesktopNotifyPermission(): Promise<boolean> {
+  if (harborServer()) return true;
   return automaticNotificationPermission(
     isDesktopTauri(),
     "Notification" in window ? Notification.permission : undefined,
@@ -512,9 +520,14 @@ export async function sendDesktopNotification(
 ): Promise<boolean> {
   if (record)
     recordNotice({ kind: kindForDeepLink(deepLink), title, body, image: posterUrl, deepLink });
+  if (harborServer()) {
+    showPageNotice({ title, body, image: posterUrl, deepLink });
+    if (document.hasFocus()) return true;
+  }
   if (isWeb()) {
     try {
-      if (!("Notification" in window) || Notification.permission !== "granted") return false;
+      if (!("Notification" in window) || Notification.permission !== "granted")
+        return harborServer() !== null;
       const n = new Notification(title, { body, icon: posterUrl || undefined });
       n.onclick = () => {
         if (deepLink) {
@@ -526,7 +539,7 @@ export async function sendDesktopNotification(
       };
       return true;
     } catch {
-      return false;
+      return harborServer() !== null;
     }
   }
   if (isDesktopTauri()) {

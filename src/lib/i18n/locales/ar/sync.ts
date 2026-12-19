@@ -30,13 +30,11 @@ const sync: Record<string, string> = {
   "Shows earlier messages over the video": "يعرض الرسائل السابقة فوق الفيديو",
   "Prompts guests to choose instead of auto-matching":
     "يطلب من الضيوف الاختيار بدلًا من المطابقة التلقائية",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "لم يطرح مُرحِّل Harbor العام أحدث بروتوكول بعد.",
+  "The public relay has not rolled out the latest protocol yet.": "لم يطرح مُرحِّل المجتمع العام أحدث بروتوكول بعد.",
   "It updates automatically; nothing to do.": "يتحدّث تلقائيًا؛ لا حاجة لفعل شيء.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "المُرحِّل قديم. يعمل مُرحِّلك المستضاف ذاتيًا بإصدار أقدم.",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "أعد نشره للحصول على أحدث إصلاحات المشاهدة معًا. يتحدّث مُرحِّل Harbor العام من تلقاء نفسه.",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.": "أعد نشره للحصول على أحدث إصلاحات المشاهدة معًا. يتحدّث مُرحِّل المجتمع العام من تلقاء نفسه.",
   "Open relay settings": "فتح إعدادات المُرحِّل",
   Dismiss: "تجاهل",
   "Start a room first.": "ابدأ غرفة أولًا.",

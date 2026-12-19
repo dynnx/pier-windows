@@ -1,6 +1,7 @@
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
 import { ensureDesktopNotifyPermission } from "@/lib/calendar";
+import { alertsLimit } from "@/lib/page-notices";
 import { useT } from "@/lib/i18n";
 import { ROW_ACTION_PRIMARY } from "../kit";
 import { ToggleRow } from "../shared";
@@ -41,7 +42,10 @@ export function DesktopNotifyField({
     <div className="flex flex-col gap-2.5">
       <ToggleRow
         label={t("Desktop notifications")}
-        sub={t("Get a system notification on this device when something you follow drops.")}
+        sub={
+          alertsLimit() ??
+          t("Get a system notification on this device when something you follow drops.")
+        }
         value={enabled}
         onChange={(v) => void toggle(v)}
         warn={

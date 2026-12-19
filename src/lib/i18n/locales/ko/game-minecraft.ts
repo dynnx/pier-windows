@@ -41,8 +41,7 @@ export default {
   "games.minecraft.lifecycle.worlds": "월드 포함",
   "games.minecraft.lifecycle.settings": "조작 설정과 서버 목록 포함",
   "games.minecraft.lifecycle.exportNote": "모드와 설정이 담긴 휴대용 .mrpack 파일을 만듭니다.",
-  "games.minecraft.lifecycle.privateNote":
-    "Harbor 계정 데이터, 실행 파일, 로그는 제외됩니다. 공유하기 전에 모드 설정을 확인하세요.",
+  "games.minecraft.lifecycle.privateNote": "Pier 계정 데이터, 실행 파일, 로그는 제외됩니다. 공유하기 전에 모드 설정을 확인하세요.",
   "games.minecraft.lifecycle.included": "포함된 파일",
   "games.minecraft.lifecycle.referenced": "다운로드 참조",
   "games.minecraft.lifecycle.referenceNote":

@@ -1,15 +1,20 @@
 import { useEffect, useState } from "react";
 import { Link2, Loader2, Package } from "../icons";
+import type { CommunityKind } from "@/lib/addons-store/community-lists";
 import { useT } from "@/lib/i18n";
 import { addRepoAnyKind, pluginKinds, usePluginKindsVersion, type RepoView } from "@/lib/plugins";
 import { addressesToTrust, confirmStranger } from "@/lib/plugins/trust";
 import { harborServer } from "@/lib/server/info";
 import { useSettings } from "@/lib/settings";
 import { loadStreamPlugins, splitRepoLinks } from "@/lib/streams/plugins";
+import { CommunityBrowser } from "@/views/addons/community/community-browser";
 import { ROW_ACTION_PRIMARY, SettingRow } from "../kit";
 import { Section, ToggleRow } from "../shared";
 import { errorText, skippedText } from "./copy";
 import { RepoGroup } from "./repo-group";
+
+/** Video sites have their own tab. */
+const PLUGIN_KINDS: CommunityKind[] = ["video", "anime", "manga", "comics", "books"];
 
 export function RepositoriesTab() {
   const t = useT();
@@ -143,6 +148,8 @@ export function RepositoriesTab() {
           ))
         )}
       </Section>
+
+      <CommunityBrowser place="settings" kinds={PLUGIN_KINDS} className="py-4" />
 
       <Section title={t("Checking for updates")}>
         <ToggleRow

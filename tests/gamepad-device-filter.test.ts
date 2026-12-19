@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isLikelyGamepad, type GamepadShape } from "../src/lib/gamepad/web-source.ts";
+import {
+  isLikelyGamepad,
+  startWebGamepadSource,
+  type GamepadShape,
+} from "../src/lib/gamepad/web-source.ts";
 
 function pad(id: string, mapping: string, buttons: number, axes: number): GamepadShape {
   return {
@@ -48,4 +52,64 @@ test("rejects HID blobs without a gamepad button and axis shape", () => {
 
 test("the device denylist outranks the button and axis shape fallback", () => {
   assert.equal(isLikelyGamepad(pad("HyperX Cloud III Wireless", "", 16, 4)), false);
+});
+
+test("on Windows a DualSense comes through the page and an Xbox pad does not", () => {
+  const press = { pressed: true, touched: true, value: 1 };
+  const dualSense = {
+    ...pad(
+      "DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)",
+      "standard",
+      18,
+      4,
+    ),
+    index: 1,
+    connected: true,
+  };
+  dualSense.buttons = [press, ...dualSense.buttons.slice(1)];
+  const xbox = {
+    ...pad("Xbox 360 Controller (XInput STANDARD GAMEPAD)", "standard", 17, 4),
+    index: 0,
+    connected: true,
+    buttons: [press],
+  };
+  let frame: (() => void) | null = null;
+  const fakes: Record<string, unknown> = {
+    navigator: { userAgent: "Mozilla/5.0 (Windows NT 10.0)", getGamepads: () => [xbox, dualSense] },
+    window: { addEventListener() {}, removeEventListener() {} },
+    requestAnimationFrame: (run: () => void) => ((frame = run), 1),
+    cancelAnimationFrame() {},
+  };
+  const before = Object.keys(fakes).map(
+    (key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const,
+  );
+  for (const [key, value] of Object.entries(fakes))
+    Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });
+  try {
+    const pressed: string[] = [];
+    let names: string[] = [];
+    let allowed = false;
+    const stop = startWebGamepadSource({
+      onButton: (button, down) => down && pressed.push(button),
+      onAxis() {},
+      onPads: (pads) => (names = pads.map((p) => p.name)),
+      inputAllowed: () => allowed,
+    });
+    const tick = () => frame?.();
+    tick();
+    assert.deepEqual(names, [dualSense.id]);
+    assert.deepEqual(pressed, [], "held back while another window is in front");
+    allowed = true;
+    dualSense.buttons[0] = { pressed: false, touched: false, value: 0 };
+    tick();
+    dualSense.buttons[0] = press;
+    tick();
+    assert.deepEqual(pressed, ["south"]);
+    stop();
+  } finally {
+    for (const [key, descriptor] of before) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+      else delete (globalThis as Record<string, unknown>)[key];
+    }
+  }
 });

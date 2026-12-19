@@ -209,7 +209,7 @@ const coverage: Record<string, string> = {
   Country: "Paese",
   "Cover Image URL": "URL dell'immagine di copertina",
   "Cover for damage when you leave": "A coprire eventuali danni al termine della locazione",
-  "Create Harbor account": "Crea un account Harbor",
+  "Create community account": "Crea un account della community",
   "Create thread": "Crea discussione",
   Crime: "Crime",
   "Critically Acclaimed": "Acclamati dalla critica",
@@ -388,7 +388,7 @@ const coverage: Record<string, string> = {
   "Japan's top science-fiction comic honor":
     "Il più importante riconoscimento giapponese per i fumetti di fantascienza",
   Japanese: "Giapponese",
-  "Join Harbor": "Unisciti a Harbor",
+  "Join the community": "Unisciti alla community",
   "Just the bonus portion": "La sola parte relativa ai premi",
   "Keep Pier a click away. Close it to the system tray instead of quitting, and control it from the tray menu. These also mirror into the tray menu live.":
     "Tieni Pier a portata di clic. Quando lo chiudi, riducilo nell'area di notifica invece di uscire e controllalo dal relativo menu. Anche queste impostazioni vengono aggiornate in tempo reale nel menu dell'area di notifica.",
@@ -410,7 +410,7 @@ const coverage: Record<string, string> = {
   Link: "Collegamento",
   "Link Discord": "Collega Discord",
   "Linked as {username}": "Collegato come {username}",
-  "Linked to your Harbor account.": "Collegato al tuo account Harbor.",
+  "Linked to your community account.": "Collegato al tuo account della community.",
   "Live action": "Live action",
   "Load more threads": "Carica altre discussioni",
   "Loading episode details...": "Caricamento dei dettagli dell'episodio...",
@@ -998,8 +998,7 @@ const coverage: Record<string, string> = {
     "Tutto il resto, tramite il tuo server (Suwayomi)",
   "Expand {title} image": "Espandi l'immagine di {title}",
   "Getting manga sources into Pier": "Come aggiungere sorgenti manga a Pier",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Pier include anche un ambiente di esecuzione sperimentale per i plugin. Se vuoi scrivere un plugin per le sorgenti, consulta {path} nel repository di Harbor. Installa solo plugin provenienti da repository attendibili.",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "Pier include anche un ambiente di esecuzione sperimentale per i plugin. Se vuoi scrivere un plugin per le sorgenti, consulta {path} nel repository di Pier. Installa solo plugin provenienti da repository attendibili.",
   "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
     "Pier non include manga né scraper. È un lettore. Le sorgenti le fornisci tu e ciò che contengono appartiene a chi le gestisce, non a Pier. Esistono due modi per aggiungere sorgenti.",
   "Import failed": "Importazione non riuscita",
@@ -1038,8 +1037,7 @@ const coverage: Record<string, string> = {
   heard: "sentito",
   of: "di",
   orig: "orig.",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "Apre immediatamente il profilo Harbor dell'utente connesso non appena viene caricato il relativo handle. Restituisce true quando inizia la navigazione e false in caso contrario.",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "Apre immediatamente il profilo della community dell'utente connesso non appena viene caricato il relativo handle. Restituisce true quando inizia la navigazione e false in caso contrario.",
   "AI search failed.": "Ricerca con l'IA non riuscita.",
   "Add a debrid provider in Settings first.":
     "Prima aggiungi un provider debrid nelle Impostazioni.",
@@ -1311,8 +1309,7 @@ const coverage: Record<string, string> = {
   "Paste your TheIntroDB API key": "Incolla la tua chiave API TheIntroDB",
   "Optional. TheIntroDB answers without a key, but a key raises your rate limit so timing keeps arriving when you binge. Get one at":
     "Facoltativo. TheIntroDB risponde anche senza chiave, ma una chiave aumenta il limite di richieste, così i tempi continuano ad arrivare durante le maratone. Ottienine una su",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.": "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.",
   "Largest first": "Prima i più grandi",
   "Smallest first": "Prima i più piccoli",
   "Default order": "Ordine predefinito",

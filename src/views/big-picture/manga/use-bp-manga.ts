@@ -15,6 +15,13 @@ let focused: MangaListing | null = null;
 let timer = 0;
 const watchers = new Set<() => void>();
 
+/** Nothing is up there until the ring is on a title again. */
+export function forgetBpManga(): void {
+  window.clearTimeout(timer);
+  focused = null;
+  for (const fn of watchers) fn();
+}
+
 export function focusBpManga(listing: MangaListing): void {
   window.clearTimeout(timer);
   timer = window.setTimeout(

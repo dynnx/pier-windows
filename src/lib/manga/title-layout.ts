@@ -26,6 +26,11 @@ export function chosenLayout(title: {
   return country === "JP" && scrolls ? "paged" : usual;
 }
 
+/** A comic turns pages unless a page layout was picked: never a strip by itself. */
+export function comicLayout(usual: TitleMode): TitleMode {
+  return usual === "strip" || usual === "long-h" ? "paged" : usual;
+}
+
 /** Korean and Chinese comics read left to right whatever the usual direction is. */
 export function usualDirection(country: string | undefined, rtl: boolean): boolean {
   return rtl && defaultMode(country) !== "strip";

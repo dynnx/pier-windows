@@ -344,8 +344,7 @@ const catalog15: Record<string, string> = {
   "You are done.": "Gotowe.",
   "You are not a member yet. Accept to join and take part.":
     "Nie należysz jeszcze do tej grupy. Zaakceptuj zaproszenie, aby dołączyć i uczestniczyć.",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "Nie zalogowano się na konto Harbor, więc nic stąd nie może połączyć się z telewizorem.",
+  "You are not signed in to a community account, so nothing here can reach the TV.": "Nie zalogowano się na konto społeczności, więc nic stąd nie może połączyć się z telewizorem.",
   "You are rating too fast, try again in a moment":
     "Oceniasz zbyt szybko. Spróbuj ponownie za chwilę.",
   "You are set up": "Wszystko jest skonfigurowane",
@@ -427,10 +426,9 @@ const catalog15: Record<string, string> = {
   "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Pier. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
     "Twój kod HTML i CSS jest renderowany w izolowanej ramce, całkowicie oddzielonej od reszty Pier. Twórz go jak małą, samodzielną stronę. Czcionka i tło strony mają osobne ustawienia powyżej, stosowane do całego profilu.",
   "Your Pier account": "Twoje konto Pier",
-  "Your Harbor account": "Twoje konto Harbor",
-  "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "Konto Harbor jest niezależne od danych logowania do Stremio. Utwórz je bezpłatnie lub zaloguj się w Ustawieniach.",
-  "Your Harbor account is signed in on the TV.": "Konto Harbor jest zalogowane na telewizorze.",
+  "Your community account": "Twoje konto społeczności",
+  "Your community account is separate from your Stremio sign in. Create one free or sign in from Settings.": "Konto społeczności jest niezależne od danych logowania do Stremio. Utwórz je bezpłatnie lub zaloguj się w Ustawieniach.",
+  "Your community account is signed in on the TV.": "Konto społeczności jest zalogowane na telewizorze.",
   "Your IP or device is blocked. Some providers geo restrict or limit how many devices can connect at once.":
     "Twój adres IP lub urządzenie jest zablokowane. Niektórzy dostawcy stosują ograniczenia geograficzne lub ograniczają liczbę urządzeń, które mogą łączyć się jednocześnie.",
   "Your Letterboxd password": "Twoje hasło do Letterboxd",
@@ -474,8 +472,7 @@ const catalog15: Record<string, string> = {
     "Dodatki odpowiedziały na zapytanie „{q}”, ale żadnego wyniku nie można tutaj otworzyć.",
   "Your avatar, banner, and how the whole profile is styled.":
     "Twój awatar, baner i wygląd całego profilu.",
-  "Your avatar, name, and handle across Harbor.":
-    "Twój awatar, nazwa i identyfikator w całym Harbor.",
+  "Your avatar, name, and handle across Pier.": "Twój awatar, nazwa i identyfikator w całym Pier.",
   "Your award pack": "Twój zestaw nagród",
   "Your badge pack": "Twój zestaw odznak",
   "Your browser's storage is full. Remove custom icons or delete profiles to free up space, then try again.":
@@ -505,9 +502,8 @@ const catalog15: Record<string, string> = {
     "Twoi znajomi niczego jeszcze nie udostępnili. Udostępnianie aktywności jest domyślnie wyłączone.",
   "Your groups": "Twoje grupy",
   "Your handle": "Twój identyfikator",
-  "Your handle across Harbor, and your verified status.":
-    "Twój identyfikator w Harbor i status weryfikacji.",
-  "Your handle across Harbor.": "Twój identyfikator w Harbor.",
+  "Your handle across Pier, and your verified status.": "Twój identyfikator w Pier i status weryfikacji.",
+  "Your handle across Pier.": "Twój identyfikator w Pier.",
   "Your handle, your themes, your settings. Signed in once, waiting on the next machine you open.":
     "Twój identyfikator, motywy i ustawienia. Wystarczy zalogować się raz, a będą czekać na następnym uruchomionym urządzeniu.",
   "Your icons, in everyone's library": "Twoje ikony w bibliotece wszystkich użytkowników",
@@ -633,7 +629,7 @@ const catalog15: Record<string, string> = {
   "bot token": "token bota",
   "box above.": "powyżej.",
   "by @{handle}": "przez użytkownika @{handle}",
-  "by Harbor contributors": "przez współtwórców Harbor",
+  "by Harbor contributors": "przez współtwórców Pier",
   "by {authors}": "Autorzy: {authors}",
   "by {author}": "autorstwa {author}",
   "by {name}": "autor: {name}",
@@ -694,7 +690,7 @@ const catalog15: Record<string, string> = {
     "aby uzyskać wyższe limity żądań. Pozostaw puste, aby korzystać z bezpłatnego poziomu anonimowego.",
   "for {count} more episodes": "jeszcze przez {count} odcinków",
   "found by": "znalezione przez",
-  "from the Harbor repo into a new directory as": "z repozytorium Harbor do nowego katalogu jako",
+  "from the Pier repo into a new directory as": "z repozytorium Pier do nowego katalogu jako",
   "from {source}": "z {source}",
   "grabs lazy-loaded images.": "pobiera obrazy wczytywane leniwie.",
   "grid view": "widok siatki",

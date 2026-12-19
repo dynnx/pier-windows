@@ -14,6 +14,7 @@ import type { CharacterHit, CharacterMediaRef } from "@/lib/anilist/character";
 import type { AnimeHit, LiveTvHit, SearchPerson, SearchResults } from "@/lib/search";
 import type { AddonQuery, AddonQueryState } from "@/lib/search-addons";
 import type { AddonHit } from "@/lib/search-addon-index";
+import type { ComicHit } from "@/lib/manga/comics/search-comics";
 import type { MangaSummary } from "@/lib/manga/model";
 import { useBpT } from "./bp-i18n";
 
@@ -27,6 +28,7 @@ export type BpSearchFilter =
   | "people"
   | "anime"
   | "manga"
+  | "comics"
   | "livetv"
   | "collections"
   | "characters"
@@ -61,6 +63,7 @@ export type BpSearchSection = BpSectionBase &
     | { kind: "people"; people: SearchPerson[] }
     | { kind: "anime"; anime: AnimeHit[] }
     | { kind: "manga"; manga: MangaSummary[] }
+    | { kind: "comics"; comics: ComicHit[] }
     | { kind: "livetv"; channels: LiveTvHit[] }
     | { kind: "collections"; collections: TvdbCollectionHit[] }
     | { kind: "addonIndex"; addons: AddonHit[] }
@@ -92,6 +95,7 @@ const GROUP_ORDER: Array<Exclude<BpSearchFilter, "all" | "top">> = [
   "people",
   "anime",
   "manga",
+  "comics",
   "livetv",
   "collections",
   "characters",
@@ -104,6 +108,7 @@ const GROUP_LABEL: Record<Exclude<BpSearchFilter, "all" | "top">, string> = {
   people: "People",
   anime: "Anime",
   manga: "Manga",
+  comics: "Comics",
   livetv: "Live TV",
   collections: "Collections",
   characters: "Franchise",
@@ -122,6 +127,8 @@ export function bpSectionCount(s: BpSearchSection): number {
       return s.anime.length;
     case "manga":
       return s.manga.length;
+    case "comics":
+      return s.comics.length;
     case "livetv":
       return s.channels.length;
     case "collections":
@@ -256,6 +263,16 @@ function buildBpSearchSlots(input: SlotInput): BpSearchSection[] {
     pending: filling(manga.length, gates.manga),
     kind: "manga",
     manga,
+  });
+
+  const comics = r?.comics ?? [];
+  out.push({
+    key: "comics",
+    label: t("Comics"),
+    group: "comics",
+    pending: filling(comics.length, gates.manga),
+    kind: "comics",
+    comics,
   });
 
   const channels = r?.liveTv ?? [];

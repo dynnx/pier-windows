@@ -209,16 +209,14 @@ const settingsRefinements: Record<string, string> = {
     "{name} kaydedilemedi. Yeniden deneyin ve yazılabilir bir klasör seçin.",
   "Couldn't copy the address. Select it above and copy it manually.":
     "Adres kopyalanamadı. Yukarıdan seçip elle kopyalayın.",
-  "Couldn't reach Harbor. Check your connection and try again.":
-    "Harbor'a ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+  "Couldn't reach Pier. Check your connection and try again.": "Pier'e ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
   "Covers everything. The taskbar is hidden.": "Ekranın tamamını kaplar. Görev çubuğu gizlenir.",
   "Create a stream filter": "Yayın filtresi oluştur",
-  "Create a theme or share one you've made with the Harbor community.":
-    "Bir tema oluştur veya yaptığın bir temayı Harbor topluluğuyla paylaş.",
+  "Create a theme or share one you've made with the community.": "Bir tema oluştur veya yaptığın bir temayı topluluğuyla paylaş.",
   "Create my account": "Hesabımı oluştur",
   "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
     "Pier'i kullanan kişiler için profiller oluşturun. Her birinin kendi görünümü, ayarları ve PIN'i olabilir.",
-  "Create your Harbor account": "Harbor hesabınızı oluşturun",
+  "Create your community account": "Topluluk hesabınızı oluşturun",
   "Create your first filter with the stream quality you prefer.":
     "Tercih ettiğiniz yayın kalitesiyle ilk filtrenizi oluşturun.",
   "Custom color": "Özel renk",
@@ -245,8 +243,7 @@ const settingsRefinements: Record<string, string> = {
   "Email address or Discord handle": "E-posta adresi veya Discord kullanıcı adı",
   "Enable P2P streaming to run the local engine self-test.":
     "Yerel motorun öz sınamasını çalıştırmak için P2P yayınını etkinleştirin.",
-  "Enter a full http:// or https:// address, or leave blank to use Harbor's server.":
-    "Tam bir http:// veya https:// adresi girin ya da Harbor sunucusunu kullanmak için boş bırakın.",
+  "Enter a full http:// or https:// address, or leave blank to use the shared server.": "Tam bir http:// veya https:// adresi girin ya da topluluk sunucusunu kullanmak için boş bırakın.",
   "Enter a size of 0 or more.": "0 veya daha büyük bir boyut girin.",
   "Enter a whole number of 0 or more.": "0 veya daha büyük bir tam sayı girin.",
   "Enter all 4 digits to save this PIN.": "Bu PIN'i kaydetmek için 4 hanenin tümünü girin.",
@@ -302,13 +299,10 @@ const settingsRefinements: Record<string, string> = {
     "Pier altyazıları bu sırayla arar. Tercih ettiğiniz dili ilk sıraya koyun.",
   "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
     "Diğer cihazlarınızdaki Pier: web uygulaması, telefon kumandası ve manga okuyucu kumandası.",
-  "Harbor profile showing watch statistics": "İzleme istatistiklerini gösteren Harbor profili",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor kendi topluluk sunucusunu kullanır. Bunun yerine kendin yönettiğin bir sunucuyu kullanacak şekilde ayarlayabilirsin.",
+  "Pier uses a shared community server. You can point it at a server you run yourself.": "Pier, paylaşılan bir topluluk sunucusu kullanır. Bunu kendi çalıştırdığınız bir sunucuya yönlendirebilirsiniz.",
   "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "Pier'in yerleşik eşler arası motoru, öz sınaması ve yönlendirdiğiniz yayın sunucuları.",
-  "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "Harbor'ın lisansı, temel aldığı projeler ve onu mümkün kılan kişiler ile hizmetler.",
+  "Pier's licence, the projects it is built on, and the people and services that make it possible.": "Pier'in lisansı, temel aldığı projeler ve onu mümkün kılan kişiler ile hizmetler.",
   "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "Pier'in uzak sunucusu {WEB_PORT} bağlantı noktasında yanıt vermiyor. Masaüstü sunucusunun çalıştığını kontrol edin veya yeniden başlatmak için bu ayarı kapatıp açın.",
   "Pier, with a few classics.": "Birkaç klasikle Pier.",
@@ -426,7 +420,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "Bildirim kaynakları",
   "On your local network": "Yerel ağınızda",
   "On-screen controls": "Ekran kontrolleri",
-  "Open Harbor account": "Harbor hesabını aç",
+  "Open community account": "Topluluk hesabını aç",
   "Open Stremio settings": "Stremio ayarlarını aç",
   "Open on YouTube": "YouTube'da aç",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -539,8 +533,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up a destination": "Hedef ayarla",
   "Set up rating providers": "Puan sağlayıcılarını ayarla",
   "Set up song identification": "Şarkı tanımayı ayarla",
-  "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "Televizyonunuzu buradan ayarlayın. Bu sayfadaki her şey Harbor hesabınıza kaydedilir ve TV'deki Big Picture tarafından alınır; böylece uzaktan kumandayla yazmanız gerekmez.",
+  "Set up your television from here. Everything on this page is written to your community account and picked up by Big Picture on the TV, so you never have to type on a remote.": "Televizyonunuzu buradan ayarlayın. Bu sayfadaki her şey topluluk hesabınıza kaydedilir ve TV'deki Big Picture tarafından alınır; böylece uzaktan kumandayla yazmanız gerekmez.",
   "Sets the age level for the kids space.": "Çocuk alanının yaş düzeyini belirler.",
   "Setting up SVP…": "SVP ayarlanıyor…",
   "Share your style": "Tarzını paylaş",
@@ -628,8 +621,7 @@ const settingsRefinements: Record<string, string> = {
   "Testing remote streaming server": "Uzak yayın sunucusu sınanıyor",
   "Text is enlarged in this preview so you can judge the style.":
     "Stili değerlendirebilmeniz için bu önizlemede metin büyütülmüştür.",
-  "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "Bu Stremio hesabı zaten başka bir Harbor hesabına bağlı. Önce o hesaptaki bağlantıyı kaldırın.",
+  "That Stremio account is already linked to a different community account. Unlink it there first.": "Bu Stremio hesabı zaten başka bir topluluk hesabına bağlı. Önce o hesaptaki bağlantıyı kaldırın.",
   "That Stremio sign-in did not go through. Try again.":
     "Stremio oturumu açılamadı. Tekrar deneyin.",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
@@ -862,8 +854,7 @@ const settingsRefinements: Record<string, string> = {
   "Clip length": "Klip uzunluğu",
   "How many seconds Save video clip keeps, counting back from where you are.":
     "Video klibi kaydet'in bulunduğunuz yerden geriye doğru sayarak kaç saniye tuttuğu.",
-  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Videonun son saniyelerini, Klip uzunluğuna göre, sesli bir klip olarak altyazılı ya da altyazısız kaydeder. Pictures/Harbor klasörüne kaydeder.",
+  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "Videonun son saniyelerini, Klip uzunluğuna göre, sesli bir klip olarak altyazılı ya da altyazısız kaydeder. Pictures/Pier klasörüne kaydeder.",
   "Cycle subtitles backward": "Altyazıları geriye doğru değiştir",
   "Cycle through subtitle tracks in reverse order.":
     "Altyazı parçaları arasında ters sırayla geçiş yapar.",
@@ -957,7 +948,7 @@ const settingsRefinements: Record<string, string> = {
   GIFs: "GIF'ler",
   "Video clips": "Video klipler",
   "Player captures": "Oynatıcı kayıtları",
-  "Pictures/Harbor": "Resimler/Harbor",
+  "Pictures/Pier": "Resimler/Pier",
   "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.":
     "Geçerli kareyi (yalnızca video, altyazısız) PNG olarak ekran görüntüleri klasörüne kaydeder.",
   "Start or stop recording a GIF of the video (no subtitles). Saves to the GIFs folder.":
@@ -977,6 +968,15 @@ const settingsRefinements: Record<string, string> = {
   "Open the layout editor over the video, without leaving playback.":
     "Düzen düzenleyicisini oynatmayı bırakmadan videonun üzerinde açar.",
   Example: "Örnek",
+  "Ask who's watching when Pier opens": "Pier açıldığında kimin izlediğini sor",
+  "Use on all my devices": "Tüm cihazlarımda kullan",
+  "Use everywhere": "Her yerde kullan",
+  "Done. Your other devices change the next time they sync.":
+    "Tamam. Diğer cihazların bir sonraki eşitlemede değişir.",
+  "Turns the question off on every device in your Pier account.":
+    "Soruyu Pier hesabındaki tüm cihazlarda kapatır.",
+  "Turns the question on for every device in your Pier account.":
+    "Soruyu Pier hesabındaki tüm cihazlarda açar.",
 };
 
 export default settingsRefinements;

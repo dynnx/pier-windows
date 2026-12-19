@@ -104,8 +104,7 @@ const appFill: Record<string, string> = {
     "Con tàu sắp ra khơi. Cảm ơn bạn đã xem cùng Pier, giờ là lúc nghe lời người lớn nhé.",
   "Use your Pier color": "Dùng màu Pier của bạn",
   "{n} in your library": "{n} mục trong thư viện",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "Các ảnh đại diện này là nội dung gốc của Harbor. Các gói đã nhập chỉ được lưu trên thiết bị này: bạn quyết định nội dung trong đó và chịu trách nhiệm về nội dung ấy.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "Các ảnh đại diện này là nội dung gốc của Pier. Các gói đã nhập chỉ được lưu trên thiết bị này: bạn quyết định nội dung trong đó và chịu trách nhiệm về nội dung ấy.",
   "Import images": "Nhập hình ảnh",
   "Pick one or many images. They collect in an Uploads set in your library. PNG, JPG, WebP, and GIF all work.":
     "Chọn một hoặc nhiều hình ảnh. Chúng sẽ được tập hợp trong bộ Uploads ở thư viện. Hỗ trợ PNG, JPG, WebP và GIF.",
@@ -520,9 +519,9 @@ const appFill: Record<string, string> = {
   "Season {n} has started": "Mùa {n} đã bắt đầu",
   "S{s} E{e} is out now": "M{s} T{e} hiện đã phát hành",
   "{n} new episodes are out": "{n} tập mới đã phát hành",
-  "Harbor account": "Tài khoản Harbor",
-  "Your handle across Harbor, and your verified status.":
-    "Tên định danh của bạn trên Harbor và trạng thái xác minh.",
+  "Community account": "Tài khoản cộng đồng",
+  "Pier account": "Tài khoản Pier",
+  "Your handle across Pier, and your verified status.": "Tên định danh của bạn trên Pier và trạng thái xác minh.",
   "No titles found in this collection.": "Không tìm thấy tựa phim nào trong bộ sưu tập này.",
   "Trending on {site}": "Thịnh hành trên {site}",
   "Top rated on {site}": "Được đánh giá cao nhất trên {site}",

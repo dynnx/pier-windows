@@ -83,7 +83,7 @@ export function DmInbox({
               <p className="mt-1 text-[12.5px] leading-relaxed text-ink-subtle">
                 {query.trim()
                   ? t("Try another name or handle.")
-                  : t("Start a private conversation with someone on Harbor.")}
+                  : t("Start a private conversation with someone in the community.")}
               </p>
             </div>
             {!query.trim() && (

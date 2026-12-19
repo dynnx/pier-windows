@@ -133,7 +133,7 @@ const ko: Record<string, string> = {
   ...gameHub,
   ...floatingPlayer,
   ...gameAntiCheat,
-  "Translations": "번역",
+  Translations: "번역",
   "Translating…": "번역 중…",
   "Showing {lang}": "{lang} 표시 중",
   "Show all": "모두 표시",
@@ -398,8 +398,7 @@ const ko: Record<string, string> = {
   "Refract personal API key": "Refract 개인 API 키",
   "Verifying...": "확인 중…",
   "Connect Refract": "Refract 연결",
-  "Refract key saved in Pier's secret store":
-    "Refract 키가 Pier의 보안 저장소에 저장되어 있습니다",
+  "Refract key saved in Pier's secret store": "Refract 키가 Pier의 보안 저장소에 저장되어 있습니다",
   "Sync watched history and watchlist": "시청 기록 및 시청 목록 동기화",
   "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
     "Pier의 시청 기록과 시청 목록 변경 사항을 Refract로 전송합니다. Pier의 기본 프로필만 동기화됩니다.",
@@ -456,6 +455,7 @@ const ko: Record<string, string> = {
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
+  ...mangaImport,
   ...bpSettingsLook,
   ...menuPosition,
   ...studioShell,
@@ -468,6 +468,7 @@ const ko: Record<string, string> = {
   ...appleMusic,
   ...studioLivetv,
   ...studioPlayer,
+  ...serverPlayer,
   ...studioReader,
   ...studioNotify,
   ...studioDownloads,
@@ -475,9 +476,13 @@ const ko: Record<string, string> = {
   ...studioPlugins,
   ...addonsPage,
   ...catchUp,
+  ...homeTiles,
   ...studioSettings,
   ...studioHarborExtras,
   ...studioGames,
+  ...worksWith,
+  ...community,
+  ...youtubePlayer,
 };
 
 export default ko;
@@ -499,6 +504,7 @@ import studioMusic from "./ko/studio-music";
 import appleMusic from "./ko/apple-music";
 import studioLivetv from "./ko/studio-livetv";
 import studioPlayer from "./ko/studio-player";
+import serverPlayer from "./ko/server-player";
 import studioReader from "./ko/studio-reader";
 import studioNotify from "./ko/studio-notify";
 import studioDownloads from "./ko/studio-downloads";
@@ -506,10 +512,15 @@ import studioAssistant from "./ko/studio-assistant";
 import studioPlugins from "./ko/studio-plugins";
 import addonsPage from "./ko/addons-page";
 import catchUp from "./ko/catch-up";
+import homeTiles from "./ko/home-tiles";
 import studioSettings from "./ko/studio-settings";
 import studioHarborExtras from "./ko/studio-harbor-extras";
 import studioGames from "./ko/studio-games";
 import googleTvStudio from "./ko/google-tv-studio";
 import googleTvAddons from "./ko/google-tv-addons";
 import togetherSimple from "./ko/together-simple";
+import mangaImport from "./ko/manga-import";
 import bpSettingsLook from "./ko/bp-settings-look";
+import worksWith from "./ko/works-with";
+import community from "./ko/community";
+import youtubePlayer from "./ko/youtube-player";

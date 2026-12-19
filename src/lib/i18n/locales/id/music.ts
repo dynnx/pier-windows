@@ -362,8 +362,7 @@ const music: Record<string, string> = {
     "Pier tidak menyimpan musik apa pun. Ini adalah kode sumber terbuka yang ditulis kontributor dari seluruh dunia, yang membuka halaman publik pada layanan yang Anda aktifkan. Pier maupun para kontributornya tidak menyimpan, mengunggah, atau menyajikan konten.",
   "music.consent.terms":
     "YouTube, SoundCloud, dan Spotify adalah layanan independen dengan ketentuan layanannya sendiri. Mengaktifkan salah satunya di sini berarti Anda setuju mematuhi ketentuan layanan tersebut dan berhenti menggunakannya jika Anda tidak lagi menerimanya. Pier tidak berafiliasi, tidak didukung, dan tidak terhubung dengan layanan mana pun.",
-  "music.consent.responsibility":
-    "Anda bertanggung jawab atas cara Anda menggunakan sumber ini dan atas kepatuhan pada hukum di tempat Anda. Kontributor Harbor tidak menerima tanggung jawab apa pun atas apa yang Anda putar, unduh, atau bagikan.",
+  "music.consent.responsibility": "Anda bertanggung jawab atas cara Anda menggunakan sumber ini dan atas kepatuhan pada hukum di tempat Anda. Kontributor Pier tidak menerima tanggung jawab apa pun atas apa yang Anda putar, unduh, atau bagikan.",
   "music.consent.rights":
     "Hormati orang-orang yang membuat musik ini. Jangan gunakan Pier untuk mendistribusikan ulang, menjual, atau menerbitkan karya yang haknya bukan milik Anda. Jika Anda pemegang hak, sampaikan keberatan kepada layanan yang menyimpan konten tersebut.",
   "music.consent.readTerms": "Baca ketentuan {service}",

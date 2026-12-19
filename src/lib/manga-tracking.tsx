@@ -12,6 +12,7 @@ import {
   type MangaPushOutcome,
 } from "@/lib/manga/tracking-anilist";
 import { malMangaAuthed, malMangaAccount, pushMalManga } from "@/lib/manga/tracking-mal";
+import { isComicTitle } from "@/lib/manga/sources";
 import { emitMangaSync, type MangaTracker } from "@/lib/manga/sync";
 import { getMangaMatchEntry, getMangaMatchTitle, normalizeTitle } from "@/lib/manga-match";
 import { getMangaReading, subscribeMangaReading } from "@/lib/manga-reading-state";
@@ -23,7 +24,8 @@ const RETRY_MS = 30_000;
 // Trackers accept whole chapters. Never round a fractional chapter up or
 // interpret a label such as "10 extra" as a numeric chapter.
 export function candidateChapter(entry: MangaProgressEntry): number | null {
-  if (entry.upNext) return null;
+  // The trackers are for manga: a comic of the same name would move the wrong title.
+  if (entry.upNext || isComicTitle(entry.id, entry.sourceId)) return null;
   const raw = entry.chapterNumber?.trim();
   if (!raw || !/^\d+(?:\.\d+)?$/.test(raw)) return null;
   const chapter = Math.floor(Number(raw));

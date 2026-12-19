@@ -171,10 +171,7 @@ export function IdentityTab() {
 
   return (
     <>
-      <Section
-        title={t("Your profile")}
-        subtitle={t("Your avatar, name, and handle across Harbor.")}
-      >
+      <Section title={t("Your profile")} subtitle={t("Your avatar, name, and handle across Pier.")}>
         <div className="hset-profile-identity flex items-center gap-6 py-3">
           <AvatarRing
             src={effectiveAvatar}
@@ -254,7 +251,7 @@ export function IdentityTab() {
                   : syncPhase === "saving"
                     ? t("Syncing display name…")
                     : syncPhase === "saved" && !nameDirty
-                      ? t("Display name saved to your Harbor account.")
+                      ? t("Display name saved to your community account.")
                       : ""}
             </p>
           </div>

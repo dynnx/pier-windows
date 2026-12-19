@@ -120,7 +120,7 @@ export function SupportPanel() {
             />
           }
         >
-          {t("Stremio Supporters get a special badge on their Harbor profile.")}
+          {t("Stremio Supporters get a special badge on their profile.")}
         </Callout>
         <SettingRow
           icon={<img src={stremioLogo} alt="" draggable={false} className={LEAD_IMG} />}
@@ -132,8 +132,8 @@ export function SupportPanel() {
       </Section>
 
       <Section
-        title={t("Donating to Harbor")}
-        subtitle={t("Short version: don't. Harbor takes no donations.")}
+        title={t("Donating to Pier")}
+        subtitle={t("Short version: don't. Pier takes no donations.")}
       >
         <Prose>
           {t(

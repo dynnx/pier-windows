@@ -401,7 +401,7 @@ const personalization: Record<string, string> = {
   "Rather not set any of this up?": "Bunların hiçbirini kurmak istemiyor musunuz?",
   "Rating removed": "Puan kaldırıldı",
   "Rating saved": "Puan kaydedildi",
-  "Ratings need a Harbor account": "Puan vermek için Harbor hesabı gerekir",
+  "Ratings need a community account": "Puan vermek için topluluk hesabı gerekir",
   "Re-apply to the window and taskbar now": "Şimdi pencereye ve görev çubuğuna yeniden uygula",
   "Re-authenticate": "Yeniden kimlik doğrula",
   "Re-open the stream you are watching and pick it back up where you left off.":
@@ -620,11 +620,9 @@ const personalization: Record<string, string> = {
   "Save review": "İncelemeyi kaydet",
   "Save rule": "Kuralı kaydet",
   "Save status": "Durumu kaydet",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "Geçerli video karesini altyazılar olmadan PNG biçiminde Pictures/Harbor klasörüne kaydedin.",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "Geçerli video karesini altyazılar olmadan PNG biçiminde Pictures/Pier klasörüne kaydedin.",
   "Save the worker source. Copy": "Worker kaynak kodunu kaydedin. Pier reposundaki",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Worker kaynak dosyasını kaydedin. Harbor deposundaki {code1} dosyasını yeni bir dizine {code2} adıyla kopyalayın.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Worker kaynak dosyasını kaydedin. Pier deposundaki {code1} dosyasını yeni bir dizine {code2} adıyla kopyalayın.",
   "Save this": "Şunu da",
   "Save this {code} next to it:": "Bu {code} dosyasını yanına kaydedin:",
   "Save to my lists": "Listelerime kaydet",
@@ -714,8 +712,7 @@ const personalization: Record<string, string> = {
   "Self-test": "Öz sınama",
   "Self-test is disabled while strict remote streaming is on. It downloads a small test file over peer-to-peer on this machine.":
     "Yalnızca uzak sunucu kullanımı açıkken öz sınama devre dışıdır. Bu makinede eşler arası bağlantı üzerinden küçük bir test dosyası indirir.",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Doğrudan Harbor ekibine hata raporu gönderin. Ekran görüntüleri ve ekran kayıtları faydalı olur.",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "Doğrudan topluluk ekibine hata raporu gönderin. Ekran görüntüleri ve ekran kayıtları faydalı olur.",
   "Send test": "Test gönder",
   "Send this to anyone you want to watch with. They paste it in their Settings → Pier Relay. After that, share a 6-character room code from the people icon up top.":
     "Bunu birlikte izlemek istediğiniz herkese gönderin. Ayarlar → Pier Relay bölümüne yapıştırmaları yeterli. Ardından üstteki kişiler simgesinden 6 karakterlik oda kodunu paylaşın.",
@@ -789,10 +786,8 @@ const personalization: Record<string, string> = {
   "Short seek (Shift + arrows)": "Kısa sarma (Shift + ok tuşları)",
   "Short seek back": "Kısa geri sarma",
   "Short seek forward": "Kısa ileri sarma",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "Kısacası: Yapmayın. Harbor bağış kabul etmez ve bu sayfadaki hiçbir şeyden pay almaz.",
-  "Short version: don't. Harbor takes no donations.":
-    "Kısacası: Yapmayın. Harbor bağış kabul etmez.",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "Kısacası: Yapmayın. Pier bağış kabul etmez ve bu sayfadaki hiçbir şeyden pay almaz.",
+  "Short version: don't. Pier takes no donations.": "Kısacası: Yapmayın. Pier bağış kabul etmez.",
   "Show 'Watching something' with no show name or poster.":
     'İçerik adı veya afiş olmadan "Bir şey izliyor" ifadesini gösterin.',
   "Show AniList comments": "AniList yorumlarını göster",
@@ -870,7 +865,7 @@ const personalization: Record<string, string> = {
     "Letterboxd kataloglarınızı ana sayfada, Letterboxd panelini de film sayfalarında gösterir.",
   "Side rail": "Yan şerit",
   "Sidebar layout": "Kenar çubuğu düzeni",
-  "Sign in to Harbor": "Harbor'da oturum aç",
+  "Sign in to the community": "Toplulukta oturum aç",
   "Sign in to Stremio first.": "Önce Stremio'da oturum açın.",
   "Sign in to Stremio first. The repair scans only the active profile's library.":
     "Önce Stremio'da oturum açın. Onarım yalnızca etkin profilin kitaplığını tarar.",
@@ -880,7 +875,7 @@ const personalization: Record<string, string> = {
   "Sign in to rate": "Puan vermek için oturum açın",
   "Sign in to sync your library, watch progress, and addons.":
     "Kitaplığınızı, izleme ilerlemenizi ve eklentilerinizi eşitlemek için oturum açın.",
-  "Sign out of Harbor account": "Harbor hesabından çıkış yap",
+  "Sign out of the community account": "Topluluk hesabından çıkış yap",
   "Signed in as {name}": "{name} olarak oturum açıldı",
   Simkl: "Simkl",
   "Single -1:12 label, both ends collapse.":
@@ -927,8 +922,7 @@ const personalization: Record<string, string> = {
     "Yeni çıkan bazı yapımların kopyalarında videonun içine yerleştirilmiş reklamlar bulunur. Bu deneysel bir özelliktir: Topluluk, başkalarının atlayabilmesi için bu reklamların yerlerini işaretler.",
   "Someone I track has a new release": "Takip ettiğim biriyle ilgili yeni bir yapım yayımlanır",
   "Something went wrong on the way there.": "Erişmeye çalışırken bir sorun oluştu.",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
-    "Harbor'a ulaşılırken bir sorun oluştu. Bağlantınızı kontrol edip tekrar deneyin.",
+  "Something went wrong reaching Pier. Check your connection and try again.": "Pier'e ulaşılırken bir sorun oluştu. Bağlantınızı kontrol edip tekrar deneyin.",
   "Something went wrong.": "Bir sorun oluştu.",
   "Song ID provider (AudD / Gemini)": "Şarkı tanıma sağlayıcısı (AudD / Gemini)",
   "Sort episodes": "Bölümleri sırala",
@@ -962,8 +956,7 @@ const personalization: Record<string, string> = {
   "Start a voyage": "Yolculuğa başla",
   "Start after": "Şu süreden sonra başlat",
   "Start another": "Yeni bir yolculuğa başla",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "Videonun GIF kaydını başlatın veya durdurun (altyazılar dâhil değildir). Pictures/Harbor klasörüne kaydedilir.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "Videonun GIF kaydını başlatın veya durdurun (altyazılar dâhil değildir). Pictures/Pier klasörüne kaydedilir.",
   "Start over": "Baştan başla",
   "Start playback": "Oynatmayı başlat",
   "Start server": "Sunucuyu başlat",
@@ -1017,8 +1010,7 @@ const personalization: Record<string, string> = {
     "Önbelleğe alınmış olsa bile {cap} Mbps üzerindeki yayınlar daha alt sıralarda yer alır.",
   Stremio: "Stremio",
   "Stremio ID": "Stremio ID",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Stremio Destekçileri, Harbor profillerinde özel bir rozet kazanır.",
+  "Stremio Supporters get a special badge on their profile.": "Stremio Destekçileri, topluluk profillerinde özel bir rozet kazanır.",
   "Stremio account": "Stremio hesabı",
   "Stremio cards": "Stremio kartları",
   "Stremio didn't confirm the move. Your collection may be unchanged. Reload to see the current state.":
@@ -1062,7 +1054,7 @@ const personalization: Record<string, string> = {
   "Summary needs at least 6 characters": "Özet en az 6 karakter olmalıdır",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
     "ElfHosted veya Stremio'yu destekleyin ya da aşağıdaki yardım kuruluşlarından birine bağış yapın; rozet profilinize eklenir.",
-  "Support Harbor": "Harbor'ı destekleyin",
+  "Support Pier": "Pier'i destekleyin",
   "Support Stremio": "Stremio'yu destekleyin",
   "Sure?": "Emin misiniz?",
   "Suspicious file": "Şüpheli dosya",
@@ -1225,8 +1217,7 @@ const personalization: Record<string, string> = {
     "Bu altyazıda zamanlamayı ölçmeye yetecek kadar okunabilir diyalog yok.",
   "There wasn't enough matching dialogue to make a safe correction.":
     "Güvenli bir düzeltme yapmak için yeterli eşleşen diyalog yoktu.",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "Bu avatarlar Harbor'a özgüdür. İçe aktarılan paketler yalnızca bu cihazda saklanır: içeriğini siz seçersiniz ve bu içerikten siz sorumlusunuz.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "Bu avatarlar Pier'e özgüdür. İçe aktarılan paketler yalnızca bu cihazda saklanır: içeriğini siz seçersiniz ve bu içerikten siz sorumlusunuz.",
   "These badges are drawn on posters as you browse. RPDB, in the keys above, is a separate option that bakes scores into the poster image itself.":
     "Bu rozetler siz gezinirken posterlerin üzerine çizilir. Yukarıdaki anahtarlarda bulunan RPDB, puanları doğrudan poster görseline işleyen ayrı bir seçenektir.",
   "These cards run down your public profile. Set the order they appear in, and hide any you would rather keep to yourself.":
@@ -1430,7 +1421,7 @@ const personalization: Record<string, string> = {
   "Uploading worker, wiring durable object…": "Worker yükleniyor, Durable Object bağlanıyor…",
   "Use Cinemeta for title metadata": "İçerik meta verileri için Cinemeta'yı kullan",
   "Use Pier's built-in engine (beta)": "Pier'in yerleşik motorunu kullan (beta)",
-  "Use Harbor's public relay": "Harbor'ın herkese açık aktarıcısını kullan",
+  "Use the public relay": "Topluluğun herkese açık aktarıcısını kullan",
   "Use a better match": "Daha iyi bir eşleşme kullan",
   "Use a different URL": "Farklı bir URL kullan",
   "Use addon order": "Eklenti sırasını kullan",
@@ -1641,8 +1632,7 @@ const personalization: Record<string, string> = {
   "You've hidden every catalog that matched.": "Eşleşen tüm katalogları gizlediniz.",
   "You've hidden the one catalog that matched.": "Eşleşen tek kataloğu gizlediniz.",
   "You've sailed these waters dry.": "Bu sularda keşfedecek bir şey kalmadı.",
-  "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "Harbor hesabınız Stremio hesabınızdan ayrıdır. Ücretsiz bir hesap oluşturun veya Ayarlar'dan oturum açın.",
+  "Your community account is separate from your Stremio sign in. Create one free or sign in from Settings.": "Topluluk hesabınız Stremio hesabınızdan ayrıdır. Ücretsiz bir hesap oluşturun veya Ayarlar'dan oturum açın.",
   "Your Letterboxd password": "Letterboxd parolanız",
   "Your MyAnimeList is empty": "MyAnimeList'iniz boş",
   "Your Stremio library": "Stremio kütüphaneniz",
@@ -1651,8 +1641,7 @@ const personalization: Record<string, string> = {
   "Your Trakt watchlist": "Trakt izleme listeniz",
   "Your account hasn't picked its free {code} address yet. Cloudflare only asks the first time. Quick to set up.":
     "Hesabınız henüz ücretsiz {code} adresini seçmemiş. Cloudflare bunu yalnızca ilk seferde sorar. Kurulumu çok kısa sürer.",
-  "Your avatar, name, and handle across Harbor.":
-    "Harbor genelinde avatarınız, adınız ve kullanıcı adınız.",
+  "Your avatar, name, and handle across Pier.": "Pier genelinde avatarınız, adınız ve kullanıcı adınız.",
   "Your canvas runs in a sandbox with no scripts, so use HTML and CSS for layout and art.":
     "Tuvaliniz, komut dosyalarının çalışmadığı korumalı bir alandadır. Düzen ve görseller için HTML ile CSS kullanın.",
   "Your color": "Renginiz",
@@ -1664,8 +1653,7 @@ const personalization: Record<string, string> = {
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "Arkadaşlarınız henüz hiçbir şey paylaşmadı. Etkinlik paylaşımı varsayılan olarak kapalıdır.",
   "Your groups": "Gruplarınız",
-  "Your handle across Harbor, and your verified status.":
-    "Harbor genelindeki kullanıcı adınız ve doğrulanma durumunuz.",
+  "Your handle across Pier, and your verified status.": "Pier genelindeki kullanıcı adınız ve doğrulanma durumunuz.",
   "Your links": "Bağlantılarınız",
   "Your own badges, matched against the stream's name with a pattern. Great for release groups, providers, or anything the built-in badges don't cover. Imported packs land here too.":
     "Yayın adıyla bir desene göre eşleştirilen özel rozetleriniz. Sürüm grupları, sağlayıcılar veya yerleşik rozetlerin kapsamadığı her şey için idealdir. İçe aktarılan paketler de buraya eklenir.",
@@ -1713,7 +1701,7 @@ const personalization: Record<string, string> = {
   "bot token": "bot token'ı",
   "box above.": "kutusuna yapıştır.",
   "by @{handle}": "@{handle} tarafından",
-  "by Harbor contributors": "Harbor'a katkıda bulunanlar tarafından",
+  "by Harbor contributors": "Pier'e katkıda bulunanlar tarafından",
   "by {name}": "{name} tarafından",
   "cancel anytime": "istediğiniz zaman iptal edin",
   "chat ID": "sohbet kimliği",
@@ -1728,7 +1716,7 @@ const personalization: Record<string, string> = {
     "filmi baştan sona izlediniz. İstediğiniz zaman yeni bir yolculuğa başlayın.",
   "for higher rate limits; leave blank for the free anonymous tier.":
     "daha yüksek istek sınırları için; ücretsiz anonim katmanı kullanmak için boş bırakın.",
-  "from the Harbor repo into a new directory as": "dosyasını yeni bir dizine şu adla kopyalayın:",
+  "from the Pier repo into a new directory as": "dosyasını yeni bir dizine şu adla kopyalayın:",
   hidden: "gizli",
   "hours watched": "saat izlendi",
   "https:// API or site URL": "https:// API veya site URL'si",
@@ -1806,7 +1794,7 @@ const personalization: Record<string, string> = {
   "{done} of {total} watched so far.": "Şimdiye kadar {total} öğeden {done} tanesi izlendi.",
   "{label} handle": "{label} kullanıcı adı",
   "{name} imported to your library": "{name} kitaplığınıza içe aktarıldı",
-  "{name} on Harbor": "Harbor'da {name}",
+  "{name} on Pier": "Pier'de {name}",
   "{name} will be removed from Pier. Anything you've set to use it will fall back to Inter.":
     "{name}, Pier'den kaldırılacak. Bunu kullanacak şekilde ayarladığınız her şey Inter'e geri dönecek.",
   "{name}'s ratings": "{name} adlı kullanıcının puanları",

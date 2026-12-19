@@ -17,6 +17,7 @@ import {
   SkipBack,
   SkipForward,
   Sparkles,
+  Sun,
   ZoomIn,
   type LucideIcon,
 } from "lucide-react";
@@ -41,6 +42,7 @@ export type ActionIcon =
   | "sleep"
   | "upscale"
   | "video"
+  | "brightness"
   | "loop"
   | "download";
 
@@ -67,6 +69,7 @@ const ICONS: Record<ActionIcon, LucideIcon> = {
   sleep: Moon,
   upscale: Sparkles,
   video: ScanSearch,
+  brightness: Sun,
   loop: Repeat,
   download: Download,
 };

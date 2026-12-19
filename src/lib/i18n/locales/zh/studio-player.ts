@@ -42,8 +42,8 @@ const studioPlayer: Record<string, string> = {
     "观看时的翻译、查词和卡片",
   "{n}% downloaded": "已下载 {n}%",
   "Step for {name}": "{name}的步长",
-  "Shaders don't work on the server. Use Pier on your Mac for them.":
-    "着色器在服务器版上无法使用。请在 Mac 上使用 Pier。",
+  "Shaders don't work on the server. Use them in the Pier app.":
+    "着色器在服务器版上无法使用。请在 Pier 应用中使用。",
   "Shaders need the libmpv engine. Change it under Engine.":
     "着色器需要 libmpv 引擎。请在“引擎”中更改。",
 };

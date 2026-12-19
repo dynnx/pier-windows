@@ -43,7 +43,7 @@ const sweep: Record<string, string> = {
   "10 seconds": "10 giây",
   "8-0-4-1. Half the passes, kinder to weaker cards.":
     "8-0-4-1. Số lượt xử lý giảm một nửa, nhẹ hơn với card yếu.",
-  "A Harbor account": "Tài khoản Harbor",
+  "A community account": "Tài khoản cộng đồng",
   "A classic neural edge-directed luma doubler. Very high quality, heavy on the GPU. More neurons means sharper and slower.":
     "Bộ nhân đôi độ phân giải độ chói cổ điển dùng mạng nơ-ron, định hướng theo cạnh. Chất lượng rất cao nhưng dùng nhiều GPU. Càng nhiều nơ-ron thì càng sắc nét và chậm.",
   "A dead source is dropped and the next one starts.":
@@ -127,8 +127,7 @@ const sweep: Record<string, string> = {
   "All times": "Mọi thời điểm",
   "All video": "Tất cả video",
   "All-time bests": "Hay nhất mọi thời đại",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.": "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.",
   "Always re-encode when casting": "Luôn mã hóa lại khi truyền phát",
   "Always stream P2P": "Luôn phát trực tuyến P2P",
   Amber: "Hổ phách",
@@ -278,7 +277,7 @@ const sweep: Record<string, string> = {
   "Change server": "Đổi máy chủ",
   "Change source, current source {name}": "Đổi nguồn, nguồn hiện tại là {name}",
   "Change the look": "Thay đổi giao diện",
-  "Changes not saved to your Harbor account yet": "Các thay đổi chưa được lưu vào tài khoản Harbor",
+  "Changes not saved to your community account yet": "Các thay đổi chưa được lưu vào tài khoản cộng đồng",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Pier, not something you did.":
     "Các thay đổi bên dưới sẽ được lưu trên máy tính này, nhưng không được chuyển đến TV. Đây là lỗi của Pier, không phải do bạn.",
   "Character of the Year": "Nhân vật của năm",
@@ -366,8 +365,7 @@ const sweep: Record<string, string> = {
   "Couldn't post right now, try again": "Hiện không thể đăng, hãy thử lại",
   "Couldn't reach AniList. Check the connection and reopen Big Picture.":
     "Không thể kết nối với AniList. Hãy kiểm tra kết nối rồi mở lại Big Picture.",
-  "Couldn't reach Harbor. Showing this device only.":
-    "Không thể kết nối với Harbor. Chỉ hiển thị thiết bị này.",
+  "Couldn't reach Pier. Showing this device only.": "Không thể kết nối với Pier. Chỉ hiển thị thiết bị này.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
     "Không thể kết nối với MyAnimeList. Hãy kiểm tra kết nối rồi mở lại Big Picture.",
   "Couldn't reach TMDB for {genre} titles.":
@@ -375,7 +373,7 @@ const sweep: Record<string, string> = {
   "Couldn't reach {name}. Try refreshing.": "Không thể kết nối với {name}. Hãy thử làm mới.",
   "Couldn't save the playlist. Free up storage space in Settings and try again.":
     "Không thể lưu danh sách phát. Hãy giải phóng dung lượng lưu trữ trong Cài đặt rồi thử lại.",
-  "Create a Harbor account": "Tạo tài khoản Harbor",
+  "Create a community account": "Tạo tài khoản cộng đồng",
   "Create your account": "Tạo tài khoản",
   "Critics + audiences": "Giới phê bình + khán giả",
   "Crossfade when the backdrop changes. Turn it off if the TV stutters while browsing.":
@@ -508,8 +506,7 @@ const sweep: Record<string, string> = {
   "Everyone on this Pier": "Mọi người trên Pier này",
   "Everything here took effect straight away, and it is saved on this device.":
     "Mọi thay đổi tại đây có hiệu lực ngay và được lưu trên thiết bị này.",
-  "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
-    "Mọi nội dung trên trang này được lưu vào tài khoản Harbor của bạn. TV sẽ đọc chúng vào lần kiểm tra tiếp theo, nên bạn có thể thiết lập mọi thứ tại đây mà không cần dùng đến điều khiển từ xa.",
+  "Everything on this page is written to your community account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.": "Mọi nội dung trên trang này được lưu vào tài khoản cộng đồng của bạn. TV sẽ đọc chúng vào lần kiểm tra tiếp theo, nên bạn có thể thiết lập mọi thứ tại đây mà không cần dùng đến điều khiển từ xa.",
   "Everything on this page of {genre} is hidden by your anime filter.":
     "Mọi nội dung trên trang {genre} này đều bị bộ lọc anime của bạn ẩn.",
   "Everything you pick is saved into one file. Restoring it later only touches what is in the file. Your Stremio sign-in is always left out.":
@@ -578,7 +575,7 @@ const sweep: Record<string, string> = {
     "Miễn phí, mất hai phút. Mở khóa Thịnh hành, Đang chiếu tại rạp, Được đánh giá cao nhất và hàng của mọi dịch vụ.",
   "French cinema": "Điện ảnh Pháp",
   "Fresh from the studio": "Mới từ hãng phim",
-  "Fresh looks shared by the Harbor community": "Giao diện mới do cộng đồng Harbor chia sẻ",
+  "Fresh looks shared by the community": "Giao diện mới do cộng đồng chia sẻ",
   "Frightening & Intense Scenes": "Cảnh đáng sợ & căng thẳng",
   "From Japan": "Từ Nhật Bản",
   "From Korea": "Từ Hàn Quốc",
@@ -620,8 +617,8 @@ const sweep: Record<string, string> = {
     "Xử lý việc phát P2P và chuyển mã trên thiết bị này.",
   "Pier accepted that but returned no session. Try again.":
     "Pier đã chấp nhận nhưng không trả về phiên. Hãy thử lại.",
-  "Harbor account linked as {name}": "Đã liên kết tài khoản Harbor với tên {name}",
-  "Harbor account signed in": "Đã đăng nhập tài khoản Harbor",
+  "Community account linked as {name}": "Đã liên kết tài khoản cộng đồng với tên {name}",
+  "Community account signed in": "Đã đăng nhập tài khoản cộng đồng",
   "Pier asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "Pier yêu cầu các tiện ích bổ sung cung cấp tiêu đề và mô tả bằng ngôn ngữ này. Các menu TV vẫn bằng tiếng Anh.",
   "Pier cannot find this TV's network address, so the phone hand-off is unavailable here.":
@@ -649,8 +646,7 @@ const sweep: Record<string, string> = {
   "Pier pick": "Pier đề xuất",
   "Pier reads the speech in the audio, then slides the subtitle track until the two line up.":
     "Pier nhận dạng lời thoại trong âm thanh, sau đó dịch chuyển rãnh phụ đề cho đến khi cả hai khớp nhau.",
-  "Harbor signed you up but returned no session. Try signing in instead.":
-    "Harbor đã đăng ký cho bạn nhưng không trả về phiên. Hãy thử đăng nhập.",
+  "Pier signed you up but returned no session. Try signing in instead.": "Pier đã đăng ký cho bạn nhưng không trả về phiên. Hãy thử đăng nhập.",
   "Pier speaks this everywhere. You can change it later in Settings.":
     "Pier dùng ngôn ngữ này ở mọi nơi. Bạn có thể đổi sau trong Cài đặt.",
   "Pier tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
@@ -660,8 +656,8 @@ const sweep: Record<string, string> = {
   "Pier's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
     "Tính năng chuyển đổi HDR sang SDR tích hợp của Pier đang bật. Hãy tắt tính năng này trong phần Tinh chỉnh video để dùng tùy chọn này. Bật cả hai sẽ khiến hình ảnh bị xử lý hai lần.",
   "Pier's own bar": "Thanh riêng của Pier",
-  "Harbor's own community server": "Máy chủ cộng đồng riêng của Harbor",
-  "Harbor's public relay": "Relay công khai của Harbor",
+  "Shared community server": "Máy chủ cộng đồng dùng chung",
+  "The public relay": "Relay công khai của cộng đồng",
   "Pier apps on your network": "Các Pier trên mạng của bạn",
   "Hard outline": "Viền đậm",
   "Hardware acceleration (hwdec)": "Tăng tốc phần cứng (hwdec)",
@@ -670,7 +666,7 @@ const sweep: Record<string, string> = {
   Health: "Tình trạng",
   Heavy: "Nặng",
   "Help & support": "Trợ giúp & hỗ trợ",
-  "Help translate Harbor": "Hỗ trợ dịch Harbor",
+  "Help translate Pier": "Hỗ trợ dịch Pier",
   "Hero trailer preview": "Xem trước trailer nổi bật",
   "Hero trailers": "Trailer nổi bật",
   "Hidden gems": "Phim hay ít người biết",
@@ -795,8 +791,7 @@ const sweep: Record<string, string> = {
   "Leave Big Picture and open settings": "Thoát chế độ Màn hình lớn và mở Cài đặt",
   "Leave setup": "Thoát thiết lập",
   "Leave setup?": "Thoát thiết lập?",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "Để trống để dùng máy chủ cộng đồng của Harbor hoặc nhập địa chỉ máy chủ do bạn tự vận hành.",
+  "Leave this blank to use the shared community server, or enter the address of a server you run yourself.": "Để trống để dùng máy chủ cộng đồng hoặc nhập địa chỉ máy chủ do bạn tự vận hành.",
   "Let the TV keep its own theme": "Giữ nguyên giao diện riêng của TV",
   "Letterboxd connection": "Kết nối Letterboxd",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
@@ -808,7 +803,7 @@ const sweep: Record<string, string> = {
   "Link Discord": "Liên kết Discord",
   "Link a title": "Liên kết một tựa phim",
   "Linked as {username}": "Đã liên kết với tên {username}",
-  "Linked to your Harbor account.": "Đã liên kết với tài khoản Harbor của bạn.",
+  "Linked to your community account.": "Đã liên kết với tài khoản cộng đồng của bạn.",
   "Listening for Pier apps": "Đang tìm Pier",
   "Live TV source": "Nguồn TV trực tiếp",
   "Live TV sources": "Nguồn TV trực tiếp",
@@ -913,7 +908,7 @@ const sweep: Record<string, string> = {
     "Đã có phiên bản mới cho các giao diện bạn đã lưu.",
   News: "Tin tức",
   "Next episode prompt & auto-play": "Lời nhắc tập tiếp theo và tự động phát",
-  "No Harbor account yet": "Chưa có tài khoản Harbor",
+  "No community account yet": "Chưa có tài khoản cộng đồng",
   "No Label": "Không nhãn",
   "No channels here": "Không có kênh nào ở đây",
   "No entries on your AniList lists yet.": "Danh sách AniList của bạn chưa có mục nào.",
@@ -1225,8 +1220,7 @@ const sweep: Record<string, string> = {
   "Saturn Award": "Giải Saturn",
   "Saturn Awards": "Các giải Saturn",
   "Save it anyway": "Vẫn lưu",
-  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Lưu 30 giây gần nhất thành clip video có âm thanh, tùy chọn bật hoặc tắt phụ đề. Lưu vào Pictures/Harbor.",
+  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "Lưu 30 giây gần nhất thành clip video có âm thanh, tùy chọn bật hoặc tắt phụ đề. Lưu vào Pictures/Pier.",
   "Save video clip": "Lưu clip video",
   "Save your recovery code": "Lưu mã khôi phục",
   "Saved on that device. You can close this page, or use this phone as a remote.":
@@ -1327,8 +1321,7 @@ const sweep: Record<string, string> = {
   "Sign in with a server, username and password":
     "Đăng nhập bằng máy chủ, tên người dùng và mật khẩu",
   "Signed in. Your library is on the TV.": "Đã đăng nhập. Thư viện của bạn đã có trên TV.",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
-    "Đang đăng nhập vào tài khoản Harbor của bạn. Hồ sơ sẽ xuất hiện sau giây lát.",
+  "Signing in to your community account. Your profiles will appear in a moment.": "Đang đăng nhập vào tài khoản cộng đồng của bạn. Hồ sơ sẽ xuất hiện sau giây lát.",
   "Signing the TV in to Stremio, Trakt, AniList and the metadata keys. Scan the code with your phone from the TV itself.":
     "Đang đăng nhập TV vào Stremio, Trakt, AniList và các khóa siêu dữ liệu. Quét mã bằng điện thoại ngay trên TV.",
   "Silence notifications": "Tắt tiếng thông báo",
@@ -1739,8 +1732,7 @@ const sweep: Record<string, string> = {
   Yesterday: "Hôm qua",
   "You are aboard.": "Bạn đã lên tàu.",
   "You are done.": "Bạn đã hoàn tất.",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "Bạn chưa đăng nhập tài khoản Harbor nên không nội dung nào ở đây có thể chuyển đến TV.",
+  "You are not signed in to a community account, so nothing here can reach the TV.": "Bạn chưa đăng nhập tài khoản cộng đồng nên không nội dung nào ở đây có thể chuyển đến TV.",
   "You are set up": "Bạn đã thiết lập xong",
   "You have no lists yet.": "Bạn chưa có danh sách nào.",
   "You have not made a collection yet.": "Bạn chưa tạo bộ sưu tập nào.",
@@ -1750,9 +1742,8 @@ const sweep: Record<string, string> = {
   "Your Continue Watching, your watchlist and your addons.":
     "Xem tiếp, danh sách xem và các tiện ích bổ sung của bạn.",
   "Your Pier account": "Tài khoản Pier của bạn",
-  "Your Harbor account": "Tài khoản Harbor của bạn",
-  "Your Harbor account is signed in on the TV.":
-    "Tài khoản Harbor của bạn đã được đăng nhập trên TV.",
+  "Your community account": "Tài khoản cộng đồng của bạn",
+  "Your community account is signed in on the TV.": "Tài khoản cộng đồng của bạn đã được đăng nhập trên TV.",
   "Your Stremio password": "Mật khẩu Stremio của bạn",
   "Your TV could not use that. It may have been rejected on the TV's side.":
     "TV của bạn không thể sử dụng nội dung đó. Có thể TV đã từ chối.",

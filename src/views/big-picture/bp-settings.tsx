@@ -12,6 +12,7 @@ import {
   subscribeSportsConsent,
 } from "@/lib/sports/consent";
 import { SFX } from "@/lib/sfx";
+import { useBpAskWho } from "./bp-ask-who";
 import { useBpT } from "./bp-i18n";
 import { pushBpBack } from "./bp-back";
 import { setBpFocus } from "./use-bp-focus";
@@ -103,11 +104,14 @@ export function BpSettings() {
   const categories = bpSettingsCategories(settings, t, overscan, connected, studio);
   const sportsShown = consent.status !== "declined";
 
+  const askWho = useBpAskWho(settings, t, kid);
+
   // Kids profiles always look like Harbor classic, so a theme picked here would do nothing.
   const controlsOf = (cat: BpCatId): BpControl[] =>
-    bpSettingsControls(cat, settings, t, overscan, sportsShown, studio).filter(
-      (c) => !kid || !("id" in c) || c.id !== "theme",
-    );
+    [
+      ...(cat === "interface" ? askWho.controls : []),
+      ...bpSettingsControls(cat, settings, t, overscan, sportsShown, studio),
+    ].filter((c) => !kid || !("id" in c) || c.id !== "theme");
 
   const go = useCallback((next: View, focus: string | null = null) => {
     returnTo.current = focus;
@@ -224,7 +228,11 @@ export function BpSettings() {
           if (done) go({ at: "cat", cat }, id);
         }}
         onAudition={auditionSound}
-        onAction={(id) => (id === "leave" ? leave() : reviewSportsNotice())}
+        onAction={(id) => {
+          if (id === "leave") leave();
+          else if (id === "askWhoEverywhere") askWho.everywhere();
+          else reviewSportsNotice();
+        }}
       />
     );
   }
@@ -413,7 +421,13 @@ export function BpSettings() {
                   title={control.label}
                   chevron={!leaving}
                   autofocus={first}
-                  onPress={leaving ? leave : reviewSportsNotice}
+                  onPress={
+                    leaving
+                      ? leave
+                      : control.id === "askWhoEverywhere"
+                        ? askWho.everywhere
+                        : reviewSportsNotice
+                  }
                 />
               );
             })}

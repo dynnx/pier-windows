@@ -437,7 +437,7 @@ export function GameLibrarySidebar({
       const url = gameVideoSearchUrl(game.name, action);
       if (!url) throw Error("game_changed");
       if (isTauri()) {
-        const { openUrl } = await import("@tauri-apps/plugin-opener");
+        const { openUrl } = await import("@/lib/open-link");
         await openUrl(url);
       } else window.open(url, "_blank", "noopener,noreferrer");
       return;

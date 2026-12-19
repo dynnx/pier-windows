@@ -3,7 +3,7 @@ import { harborServer } from "@/lib/server/info";
 import { serverSubling } from "@/lib/server/subling";
 import type { Ears, EarsCheck, EarsEvent } from "./made";
 
-/** What Subling asks of the Mac (src-tauri/src/subling.rs). In a plain browser, for development,
+/** What Subling asks of the computer (src-tauri/src/subling.rs). In a plain browser, for development,
  * its data sits in localStorage and there are no pictures or sound. In the server version,
  * lib/server/subling.ts does these. */
 
@@ -107,7 +107,8 @@ export async function embeddedLines(
   });
 }
 
-/** This Mac's speech recognition over the sound of what plays (src-tauri/src/subling_made.rs). */
+/** This computer's speech recognition (Apple's, or Whisper on Windows) over the sound of what
+ * plays (src-tauri/src/subling_made.rs). */
 export const macEars: Ears = {
   async check(language) {
     if (!isTauri()) return { why: "platform" };
@@ -137,3 +138,18 @@ export const macEars: Ears = {
     void invoke("subling_made_stop", { id }).catch(() => {});
   },
 };
+
+/** The Whisper files on this computer, in bytes. 0 without any, and always on a Mac. */
+export async function speechModelSize(): Promise<number> {
+  return await invoke<number>("subling_made_model_size").catch(() => 0);
+}
+
+/** "busy": subtitles are being made with them. */
+export async function removeSpeechModel(): Promise<"removed" | "busy" | "failed"> {
+  try {
+    await invoke("subling_made_model_remove");
+    return "removed";
+  } catch (error) {
+    return error === "busy" ? "busy" : "failed";
+  }
+}

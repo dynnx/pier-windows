@@ -504,7 +504,7 @@ const catalogMO: Record<string, string> = {
   "No EPG channels match. This playlist's EPG source may be empty.":
     "कोई EPG चैनल मेल नहीं खाते। इस प्लेलिस्ट का EPG स्रोत खाली हो सकता है।",
   "No Frills": "बिना तामझाम",
-  "No Harbor account yet": "अभी तक Harbor अकाउंट नहीं है",
+  "No community account yet": "अभी तक कम्युनिटी अकाउंट नहीं है",
   "No Integrations option? You need the Manage Webhooks permission. Ask whoever owns the server.":
     "इंटीग्रेशन का विकल्प नहीं दिख रहा? आपको वेबहुक मैनेज करने की अनुमति चाहिए। सर्वर के मालिक से पूछें।",
   "No JavaScript. Scripts, inline handlers, and javascript: URLs are removed.":

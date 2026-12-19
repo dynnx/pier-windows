@@ -10,7 +10,9 @@ import {
   setMangaListStatus,
 } from "@/lib/manga/anilist-status";
 import { fetchListing, findListing, type MangaListing } from "@/lib/manga/directory";
-import { linkedListing, linkListing } from "@/lib/manga/reading-links";
+import { comicIdOf } from "@/lib/manga/comics/listing";
+import { ensureMangaSources, ownerOf, providerById } from "@/lib/manga/sources";
+import { linkOf, linkListing } from "@/lib/manga/reading-links";
 import { coverage, readableChapters, type SourceRow } from "@/lib/manga/source-match";
 import { mangaTitleKey } from "@/lib/manga/title";
 import type { MangaChapter } from "@/lib/manga/model";
@@ -51,6 +53,7 @@ function sourceStatus(row: SourceRow, language: string, t: ReturnType<typeof use
   if (row.state.kind === "missing") return t("Doesn't have it");
   if (row.state.kind === "failed") return sourceFailureLine(t, row.name, row.state.why);
   const { count, latest } = coverage(readableChapters(row.state.chapters, language));
+  if (count === 1) return t("{n} chapter", { n: count });
   return latest > 0
     ? t("{n} chapters · up to {latest}", { n: count, latest })
     : t("{n} chapters", { n: count });
@@ -129,6 +132,28 @@ export function BpMangaTitle({
     focusBpManga(given);
     if (given.id > 0 && given.synopsis && given.genres.length > 0) return;
     let stopped = false;
+    const own = comicIdOf(given);
+    if (own) {
+      const owner = ownerOf(own) ?? "";
+      // AniList doesn't know comics: the source that has it says what it is.
+      if (!given.synopsis)
+        void ensureMangaSources()
+          .then(() => providerById(owner)?.detail(own.slice(owner.length + 2)))
+          .then((about) => {
+            if (stopped || !about) return;
+            setListing({
+              ...given,
+              synopsis: about.description,
+              year: given.year ?? about.year,
+              status: given.status ?? about.status,
+              cover: given.cover ?? about.cover,
+            });
+          })
+          .catch(() => {});
+      return () => {
+        stopped = true;
+      };
+    }
     const full =
       given.id > 0 ? fetchListing(given.id) : findListing([given.title, ...given.altTitles]);
     full
@@ -176,8 +201,10 @@ export function BpMangaTitle({
   }, [start]);
 
   const names = new Set([listing.title, ...listing.altTitles].map(mangaTitleKey).filter(Boolean));
+  const comic = comicIdOf(given);
   const followedEntry = [...favorites.items.values()].find((fav) => {
-    const link = linkedListing(fav.id);
+    if (comic) return fav.id === comic;
+    const link = linkOf(fav);
     return link ? link.key === listing.key : names.has(mangaTitleKey(fav.title));
   });
   const follow = () => {

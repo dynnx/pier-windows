@@ -17,7 +17,7 @@ const togetherSimple: Record<string, string> = {
     "ルームは設定なしで使えます。自分のリレーが役立つのは、ネットワークでブロックされる場合か、友だちのPierが古い場合だけです。",
   "Use my own relay": "自分のリレーを使う",
   "Set up a relay": "リレーを設定",
-  "Invite Harbor friends": "Harborの友だちを招待",
+  "Invite friends": "コミュニティの友だちを招待",
   "Room options": "ルームのオプション",
   "Send a friend the code or the link.": "友だちにコードかリンクを送ってください。",
   "Room open": "ルームは開いています",

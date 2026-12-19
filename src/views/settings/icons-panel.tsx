@@ -80,8 +80,6 @@ const LOTTIE_NAV = import.meta.glob("../../assets/lottie/nav/*.json") as LazyGlo
 const LOTTIE_MAIN = import.meta.glob("../../assets/lottie/*.json") as LazyGlob;
 const LOTTIE_APP: LazyGlob = {
   "../../assets/harbor-lottie.json": () => import("../../assets/harbor-lottie.json"),
-  "../../../installer/ui/assets/boot-box.json": () =>
-    import("../../../installer/ui/assets/boot-box.json"),
 };
 
 function stem(path: string): string {
@@ -97,10 +95,11 @@ const NAMES: Record<string, string> = {
   ebook: "eBook",
   "wt-waiting-dark": "Watch together (dark)",
   "wt-waiting-white": "Watch together (light)",
-  "addons-boat-dark": "Addons boat (dark)",
-  "addons-boat-white": "Addons boat (light)",
-  "install-boat-white": "Install boat",
+  "addons-boat-dark": "Addons (dark)",
+  "addons-boat-white": "Addons (light)",
+  "install-boat-white": "Install",
   "harbor-loader": "Pier loader",
+  "harbor-lottie": "Pier animation",
   "flame-streak": "Flame streak",
   "voyage-boat": "Voyage boat",
   "mark-unwatched": "Mark unwatched",
@@ -475,12 +474,7 @@ export function IconsPanel() {
         <AnimationSet glob={LOTTIE_MAIN} download={download} />
       </Section>
 
-      <Section
-        title={t("Pier and the installer")}
-        subtitle={t(
-          "The Big Picture opener and the boat that builds itself while Pier installs.",
-        )}
-      >
+      <Section title={t("Pier opening animation")} subtitle={t("Plays when Big Picture opens.")}>
         <AnimationSet glob={LOTTIE_APP} download={download} />
       </Section>
 

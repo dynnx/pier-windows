@@ -295,7 +295,7 @@ const catalog: Record<string, string> = {
   "Use Cinemeta for title metadata": "Gunakan Cinemeta untuk metadata judul",
   "Use Cinemeta instead": "Gunakan Cinemeta saja",
   "Use Pier's built-in engine (beta)": "Gunakan mesin bawaan Pier (beta)",
-  "Use Harbor's public relay": "Gunakan relay publik Harbor",
+  "Use the public relay": "Gunakan relay publik komunitas",
   "Use MyAnimeList avatar": "Gunakan avatar MyAnimeList",
   "Use Simkl avatar": "Gunakan avatar Simkl",
   "Use Trakt avatar": "Gunakan avatar Trakt",
@@ -401,7 +401,7 @@ const catalog: Record<string, string> = {
   "Venice Film Festival": "Festival Film Venesia",
   Venue: "Lokasi",
   Verified: "Terverifikasi",
-  "Verified Harbor Staff": "Staf Harbor Terverifikasi",
+  "Verified staff": "Staf komunitas Terverifikasi",
   "Verified status": "Status terverifikasi",
   Verify: "Verifikasi",
   "Verify & connect": "Verifikasi & hubungkan",
@@ -905,8 +905,7 @@ const catalog: Record<string, string> = {
   "You are done.": "Anda sudah selesai.",
   "You are not a member yet. Accept to join and take part.":
     "Anda belum menjadi anggota. Terima untuk bergabung dan berpartisipasi.",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "Anda belum masuk ke akun Harbor, jadi tidak ada apa pun di sini yang dapat menjangkau TV.",
+  "You are not signed in to a community account, so nothing here can reach the TV.": "Anda belum masuk ke akun komunitas, jadi tidak ada apa pun di sini yang dapat menjangkau TV.",
   "You are rating too fast, try again in a moment":
     "Anda memberi rating terlalu cepat, coba lagi sebentar lagi",
   "You are set up": "Penyiapan Anda selesai",

@@ -19,13 +19,22 @@ import { CollectionsRow } from "@/components/collections-row";
 import { TmdbNudge } from "@/components/nudge";
 import { Row, ScrollRootContext } from "@/components/row";
 import {
+  bannerSlidesOf,
+  leadBanner,
+  MIX_BANNER,
+  PICKS_BANNER,
+  readTiles,
+  tileCustomization,
+  tilesFromHome,
+} from "@/lib/home-tiles";
+import {
   applyHomeRowCustomization,
   effectiveOrder,
   homeRowAddonLabel,
   isRowHidden,
+  isRowRanked,
   leadWithUnplacedRows,
   resetHomeRows,
-  type HomeRowCustomization,
 } from "@/lib/home-customization";
 import {
   BECAUSE_ROW,
@@ -176,6 +185,13 @@ import { useBecauseRow } from "./home/hooks/use-because-row";
 import { useExtraRows } from "./home/hooks/use-extra-rows";
 import { mergeLoadedHomeRows } from "./home/merge-loaded-rows";
 import { RowSkeleton } from "./home/row-skeleton";
+import { newRowKeys, noteKnownRows, readKnownRows } from "@/lib/home-new-rows";
+import { HomeTiles } from "./home/tiles/home-tiles";
+import { TileBar } from "./home/tiles/tile-bar";
+import { TileBoard } from "./home/tiles/tile-board";
+import { TilePicker } from "./home/tiles/tile-picker";
+import { useTileEdits } from "./home/tiles/use-tile-edits";
+import { withWatching } from "./home/tiles/watching-metas";
 import { AddSourceModal } from "@/components/add-source-modal";
 import type { SourceRow } from "@/lib/custom-sources";
 import { useIsStudio } from "@/chrome/studio/use-studio";
@@ -1253,8 +1269,19 @@ export function Home({
     return out;
   }, [favItems, localItems]);
 
+  const studio = useIsStudio();
+  const kid = useActiveKid() != null;
+  // A Home of the user's own tiles takes the place of the usual one. A kid's Home stays as it is.
+  const tilesAllowed = !kid && settings.homeMode !== "classic";
+  const tilesOn = tilesAllowed && !!settings.homeRows.tilesOn;
+  const tiles = useMemo(() => readTiles(settings.homeRows.tiles), [settings.homeRows.tiles]);
+  const savedHomeRows = useMemo(
+    () => (tilesOn ? tileCustomization(settings.homeRows, tiles) : settings.homeRows),
+    [tilesOn, settings.homeRows, tiles],
+  );
+
   const heroSourceRow = useMemo<HomeRow | null>(() => {
-    const key = settings.homeRows.heroSource;
+    const key = savedHomeRows.heroSource;
     if (!key) return null;
     const all = [
       ...seasonalRows,
@@ -1268,7 +1295,7 @@ export function Home({
     const hit = all.find((r) => r.key === key);
     return hit && hit.metas.some((m) => m.background || m.poster) ? hit : null;
   }, [
-    settings.homeRows.heroSource,
+    savedHomeRows.heroSource,
     seasonalRows,
     personalRows,
     traktRows,
@@ -1388,19 +1415,24 @@ export function Home({
 
   // Studio opens with its own default rows, unless an order from before them is saved. A kid's
   // Home stays as it is.
-  const studio = useIsStudio();
-  const kid = useActiveKid() != null;
   const defaultRows =
-    studio && !kid && settings.homeMode !== "classic" && usesHomeDefaults(settings.homeRows);
-  const { leading: ownRows, trailing: extraRows } = useExtraRows(defaultRows);
+    studio &&
+    !kid &&
+    !tilesOn &&
+    settings.homeMode !== "classic" &&
+    usesHomeDefaults(settings.homeRows);
+  const { leading: ownRows, trailing: extraRows } = useExtraRows(
+    defaultRows || tilesOn,
+    savedHomeRows,
+  );
 
   const displayed = useMemo(() => {
     const FIRST_PAGE = 20;
     const seen = new Set<string>();
     for (const s of shownHeroSlides) seen.add(s.meta.id);
     const isClassic = settings.homeMode === "classic";
-    if (isClassic || defaultRows) {
-      const top10 = defaultRows ? homeTop10([...extraRows, ...shownRows]) : [];
+    if (isClassic || defaultRows || tilesOn) {
+      const top10 = defaultRows || tilesOn ? homeTop10([...extraRows, ...shownRows]) : [];
       return { top10, top10Title: "", rest: shownRows };
     }
     const firstRow = shownRows[0];
@@ -1419,7 +1451,7 @@ export function Home({
       rest.push({ ...row, metas: [...filteredHead, ...tail] });
     }
     return { top10, top10Title: firstRow?.name ?? "", rest };
-  }, [shownRows, shownHeroSlides, settings.homeMode, defaultRows, extraRows]);
+  }, [shownRows, shownHeroSlides, settings.homeMode, defaultRows, tilesOn, extraRows]);
 
   const top10 = displayed.top10;
   useEffect(() => {
@@ -1437,10 +1469,13 @@ export function Home({
     [studio, ownRows, seasonalRows],
   );
   const homeRowsCustom = useMemo(
-    () => leadWithUnplacedRows(settings.homeRows, leadRows),
-    [settings.homeRows, leadRows],
+    () => leadWithUnplacedRows(savedHomeRows, leadRows),
+    [savedHomeRows, leadRows],
   );
-  const newEpisodesHidden = homeRowsCustom.hidden.includes("new-episodes");
+  // Outside Studio the new episodes belong to Continue Watching and are no tile of their own.
+  const newEpisodesHidden = (studio ? homeRowsCustom : settings.homeRows).hidden.includes(
+    "new-episodes",
+  );
   const {
     episodes: newEpisodes,
     dismissOne: dismissNewEpisode,
@@ -1472,7 +1507,7 @@ export function Home({
 
   const customLists = useCustomLists();
   const listHomeRows = useMemo<HomeRow[]>(() => {
-    const ids = homeRowsCustom.listRows ?? [];
+    const ids = tilesOn ? customLists.map((l) => l.id) : (homeRowsCustom.listRows ?? []);
     if (ids.length === 0) return [];
     const byId = new Map(customLists.map((l) => [l.id, l]));
     const out: HomeRow[] = [];
@@ -1495,7 +1530,7 @@ export function Home({
       });
     }
     return out;
-  }, [customLists, homeRowsCustom.listRows]);
+  }, [customLists, homeRowsCustom.listRows, tilesOn]);
   const availableListRows = useMemo(
     () =>
       customLists
@@ -1562,8 +1597,8 @@ export function Home({
   // A profile that keeps the shared library out of Continue Watching keeps it out of here too.
   const watchedPool = hideSharedCw ? localCwItems : cwProgressPool;
   const becauseRow = useBecauseRow(watchedPool, cwItems, {
-    listed: defaultRows,
-    wanted: defaultRows && !cwHidden && !isRowHidden(homeRowsCustom, BECAUSE_ROW),
+    listed: defaultRows || tilesOn,
+    wanted: (defaultRows ? !cwHidden : tilesOn) && !isRowHidden(homeRowsCustom, BECAUSE_ROW),
   });
   const shownFilterableRows = useMemo(
     () => [...(studio ? [] : ownRows), ...ordinaryRows, ...extraRows],
@@ -1615,9 +1650,10 @@ export function Home({
     [editRows, homeRowsCustom],
   );
 
-  const mutateHomeRows = useCallback(
-    (next: HomeRowCustomization) => update({ homeRows: next }),
-    [update],
+  // The tiles are a Home of their own, so a reset of the usual one leaves them be.
+  const resetHome = useCallback(
+    () => update({ homeRows: { ...resetHomeRows(), tiles: settings.homeRows.tiles } }),
+    [update, settings.homeRows.tiles],
   );
   const {
     handleMove,
@@ -1637,13 +1673,18 @@ export function Home({
 
   // Harbor's own rows sit right under Continue Watching for as long as they lead the order.
   const listedRows = editMode ? editRows : visibleRows;
-  const [topRows, middleRows, lowerRows] = useMemo(() => {
-    if (defaultRows) return splitHomeDefaults(listedRows);
-    const ownRun = studio ? listedRows.findIndex((row) => !row.kind) : 0;
-    return ownRun < 0
-      ? [listedRows, [], []]
-      : [listedRows.slice(0, ownRun), [], listedRows.slice(ownRun)];
-  }, [listedRows, studio, defaultRows]);
+  const splitRows = useCallback(
+    (list: HomeRow[]): [HomeRow[], HomeRow[], HomeRow[]] => {
+      if (defaultRows) return splitHomeDefaults(list);
+      const ownRun = studio ? list.findIndex((row) => !row.kind) : 0;
+      return ownRun < 0 ? [list, [], []] : [list.slice(0, ownRun), [], list.slice(ownRun)];
+    },
+    [studio, defaultRows],
+  );
+  const [topRows, middleRows, lowerRows] = useMemo(
+    () => splitRows(listedRows),
+    [splitRows, listedRows],
+  );
 
   const enabledServices = useMemo(
     () =>
@@ -1707,20 +1748,88 @@ export function Home({
 
   // Studio: the hero opens on what is being watched, live channels included, then the picks.
   const liveRecent = useRecentLiveChannels(studio ? 6 : 0);
-  const studioHeroSlides = useMemo(
-    () =>
-      studio ? buildStudioHeroSlides(cwHidden ? [] : cwItems, liveRecent, shownHeroSlides) : [],
-    [studio, cwHidden, cwItems, liveRecent, shownHeroSlides],
+  const homeLoading =
+    rows.length === 0 &&
+    traktRows.length === 0 &&
+    simklRows.length === 0 &&
+    animeRows.length === 0 &&
+    arabicRows.length === 0 &&
+    russianRows.length === 0;
+  const tileRows = useMemo(
+    () => new Map(allCustomizableRows.map((row) => [row.key, row])),
+    [allCustomizableRows],
   );
-  const heroShown = studio ? !heroReady || studioHeroSlides.length > 0 || editMode : showHero;
-  const heroOnTop =
-    !cwTop &&
-    settings.homeMode !== "classic" &&
-    !homeRowsCustom.hidden.includes("hero") &&
-    heroShown;
+  const bannerMetas = useCallback(
+    (source: string) => {
+      if (source !== MIX_BANNER && source !== PICKS_BANNER)
+        return bannerSlidesOf(tileRows.get(source)?.metas ?? []).map((slide) => slide.meta);
+      const picks = shownHeroSlides.map((slide) => slide.meta);
+      return source === PICKS_BANNER ? picks : withWatching(cwItems, picks);
+    },
+    [tileRows, shownHeroSlides, cwItems],
+  );
+  const lead = tilesOn ? leadBanner(tiles) : null;
+  const leadSlides = useMemo<Slide[]>(() => {
+    const source = lead?.source;
+    return !source || source === MIX_BANNER || source === PICKS_BANNER
+      ? shownHeroSlides
+      : bannerSlidesOf(tileRows.get(source)?.metas ?? []);
+  }, [lead?.source, shownHeroSlides, tileRows]);
+  const studioHeroSlides = useMemo(() => {
+    if (!studio) return [];
+    const watching = tilesOn ? lead?.source === MIX_BANNER : !cwHidden;
+    return buildStudioHeroSlides(
+      watching ? cwItems : [],
+      tilesOn && !watching ? [] : liveRecent,
+      leadSlides,
+    );
+  }, [studio, tilesOn, lead?.source, cwHidden, cwItems, liveRecent, leadSlides]);
+  const tileEditing = editMode && tilesOn;
+  const heroOff = homeRowsCustom.hidden.includes("hero") || tileEditing;
+  const heroWaiting = lead ? homeLoading : !heroReady;
+  const heroSlideCount = studio ? studioHeroSlides.length : leadSlides.length;
+  const heroShown = heroWaiting || heroSlideCount > 0 || editMode;
+  const heroOnTop = !cwTop && settings.homeMode !== "classic" && !heroOff && heroShown;
+
+  const tileEdits = useTileEdits(() => {
+    const [top, middle, rest] = splitRows(visibleRows).map((list) =>
+      list.map((row) => ({
+        key: row.key,
+        rank: row.rank,
+        ranked: isRowRanked(homeRowsCustom, row),
+      })),
+    );
+    return tilesFromHome({
+      banner: heroOff
+        ? null
+        : (settings.homeRows.heroSource ?? (studio ? MIX_BANNER : PICKS_BANNER)),
+      continueWatching: !cwHidden,
+      continueFirst: cwTop,
+      top,
+      streaming: enabledServices.length > 0,
+      middle,
+      top10:
+        !defaultRows && top10.length >= 10 && !homeRowsCustom.hidden.includes("top10")
+          ? (shownRows[0]?.key ?? null)
+          : null,
+      collections: !!settings.tmdbKey && !homeRowsCustom.hidden.includes("collections"),
+      rest,
+    });
+  });
+
+  // What came since the last edit, also from another device, is offered first in the picker.
+  const rowsPid = activeProfile?.id ?? "default";
+  const knownRows = useMemo(
+    () => (tileEditing ? readKnownRows(rowsPid) : null),
+    [tileEditing, rowsPid],
+  );
+  const freshRows = useMemo(
+    () => newRowKeys(tileRows.values(), knownRows, tiles),
+    [tileRows, knownRows, tiles],
+  );
 
   const cwBlock =
-    cwHidden && !editMode ? null : (
+    cwHidden && (!editMode || tilesOn) ? null : (
       <div data-scroll-anchor="cw">
         {editMode && (
           <PinnedRowControls
@@ -1771,6 +1880,12 @@ export function Home({
     homeLanguages: settings.homeLanguages,
   };
 
+  const streamingRow = studio ? (
+    <StreamingMixRow services={enabledServices} />
+  ) : (
+    <StreamingRail services={enabledServices} />
+  );
+
   const top10Tag = (
     <RowAddonTag
       label={homeRowAddonLabel(
@@ -1805,86 +1920,106 @@ export function Home({
           }
         >
           <div
+            data-home-nudge
             className={
               studio && heroOnTop
                 ? "pointer-events-none absolute inset-x-0 top-14 z-30"
-                : tmdbNudgePosition
+                : heroOff
+                  ? "relative z-30"
+                  : tmdbNudgePosition
             }
           >
             <div className="pointer-events-auto">
-              <TmdbNudge suppress={tmdbProvidedByAddon || settings.homeMode === "classic"} />
+              <TmdbNudge
+                suppress={tmdbProvidedByAddon || settings.homeMode === "classic" || tileEditing}
+              />
             </div>
           </div>
           {editMode && (
-            <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
+            <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center pe-4 ps-[calc(var(--studio-rail-w,0px)+1rem)]">
               <div className="pointer-events-auto rounded-xl border border-edge-soft bg-canvas/95 px-3 py-2 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.75)] backdrop-blur-md">
-                <CustomizeBar
-                  editMode={editMode}
-                  customization={homeRowsCustom}
-                  onToggleEdit={() => setEditMode((v) => !v)}
-                  onReset={() => mutateHomeRows(resetHomeRows())}
-                  onAddSource={() => setAddSourceModalOpen(true)}
-                  availableListRows={availableListRows}
-                  onAddListRow={handleAddListRow}
-                  onTogglePlaySquare={handleTogglePlaySquare}
-                  onToggleMoreInfo={handleToggleMoreInfo}
-                  onToggleCwTop={handleToggleCwTop}
-                  onToggleAddonNames={handleToggleAddonNames}
-                />
+                {tileEditing ? (
+                  <TileBar
+                    count={tiles.length}
+                    fresh={freshRows.size}
+                    edits={tileEdits}
+                    onAddSource={() => setAddSourceModalOpen(true)}
+                    onDone={() => {
+                      tileEdits.finish();
+                      if (!homeLoading) noteKnownRows(rowsPid, tileRows.keys());
+                      setEditMode(false);
+                    }}
+                  />
+                ) : (
+                  <CustomizeBar
+                    editMode={editMode}
+                    customization={homeRowsCustom}
+                    onToggleEdit={() => setEditMode((v) => !v)}
+                    onReset={resetHome}
+                    onAddTile={tilesAllowed ? tileEdits.start : undefined}
+                    onToggleBanner={
+                      settings.homeMode === "classic" ? undefined : () => handleToggleHidden("hero")
+                    }
+                    onAddSource={() => setAddSourceModalOpen(true)}
+                    availableListRows={availableListRows}
+                    onAddListRow={handleAddListRow}
+                    onTogglePlaySquare={handleTogglePlaySquare}
+                    onToggleMoreInfo={handleToggleMoreInfo}
+                    onToggleCwTop={handleToggleCwTop}
+                    onToggleAddonNames={handleToggleAddonNames}
+                  />
+                )}
               </div>
             </div>
           )}
           {cwTop && <HomeLook studio={studio}>{cwBlock}</HomeLook>}
-          {studio &&
-            settings.homeMode !== "classic" &&
-            !homeRowsCustom.hidden.includes("hero") &&
-            heroShown && (
-              <div data-scroll-anchor="hero" data-tv-hero-zone className="relative">
-                {editMode && (
-                  <PinnedRowControls
-                    label={t("Featured hero")}
-                    hidden={false}
-                    onToggleHidden={() => handleToggleHidden("hero")}
-                  />
-                )}
-                <div className="-mx-[var(--studio-home-x)] -mb-1">
-                  <Profiled id="home.hero">
-                    <StudioHero
-                      slides={studioHeroSlides}
-                      playTrailers={settings.heroTrailers}
-                      onDismissCw={onDismissCw}
-                    >
-                      {/* Midwinter (or another season) sits right above Customize home. */}
-                      <div className="pointer-events-none absolute bottom-7 end-[var(--studio-home-x)] z-20 flex w-[min(360px,38%)] flex-col items-end gap-2.5">
-                        {seasonalInvitation && seasonalInvitationPlacement === "small" && (
-                          <div
-                            data-hero-overlay-slot="seasonal"
-                            className="flex w-full justify-end [&>*]:pointer-events-auto"
-                          >
-                            {seasonalInvitation}
-                          </div>
-                        )}
-                        {!editMode && (
-                          <div className="pointer-events-auto">
-                            <CustomizeBar
-                              plain
-                              editMode={editMode}
-                              customization={homeRowsCustom}
-                              onToggleEdit={() => setEditMode((v) => !v)}
-                              onReset={() => mutateHomeRows(resetHomeRows())}
-                            />
-                          </div>
-                        )}
-                      </div>
-                    </StudioHero>
-                  </Profiled>
-                </div>
+          {studio && settings.homeMode !== "classic" && !heroOff && heroShown && (
+            <div data-scroll-anchor="hero" data-tv-hero-zone className="relative">
+              {editMode && (
+                <PinnedRowControls
+                  label={t("Featured hero")}
+                  hidden={false}
+                  onToggleHidden={() => handleToggleHidden("hero")}
+                />
+              )}
+              <div className="-mx-[var(--studio-home-x)] -mb-1">
+                <Profiled id="home.hero">
+                  <StudioHero
+                    slides={studioHeroSlides}
+                    playTrailers={settings.heroTrailers}
+                    onDismissCw={onDismissCw}
+                  >
+                    {/* Midwinter (or another season) sits right above Customize home. */}
+                    <div className="pointer-events-none absolute bottom-7 end-[var(--studio-home-x)] z-20 flex w-[min(360px,38%)] flex-col items-end gap-2.5">
+                      {seasonalInvitation && seasonalInvitationPlacement === "small" && (
+                        <div
+                          data-hero-overlay-slot="seasonal"
+                          className="flex w-full justify-end [&>*]:pointer-events-auto"
+                        >
+                          {seasonalInvitation}
+                        </div>
+                      )}
+                      {!editMode && (
+                        <div className="pointer-events-auto">
+                          <CustomizeBar
+                            plain
+                            editMode={editMode}
+                            customization={homeRowsCustom}
+                            onToggleEdit={() => setEditMode((v) => !v)}
+                            onReset={resetHome}
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </StudioHero>
+                </Profiled>
               </div>
-            )}
+            </div>
+          )}
           {!studio &&
             settings.homeMode !== "classic" &&
-            !homeRowsCustom.hidden.includes("hero") &&
-            showHero && (
+            !heroOff &&
+            (tilesOn ? heroShown : showHero) && (
               <div
                 data-scroll-anchor="hero"
                 data-tv-hero-zone
@@ -1899,7 +2034,7 @@ export function Home({
                 )}
                 <Profiled id="home.hero">
                   <HeroCarousel
-                    slides={shownHeroSlides}
+                    slides={leadSlides}
                     full={heroFull}
                     fullQuality={settings.heroFullQuality}
                     playTrailers={settings.heroTrailers}
@@ -1914,7 +2049,7 @@ export function Home({
                       editMode={editMode}
                       customization={homeRowsCustom}
                       onToggleEdit={() => setEditMode((v) => !v)}
-                      onReset={() => mutateHomeRows(resetHomeRows())}
+                      onReset={resetHome}
                     />
                   </div>
                 )}
@@ -1928,128 +2063,141 @@ export function Home({
                 )}
               </div>
             )}
-          {editMode && homeRowsCustom.hidden.includes("hero") && (
+          {editMode && !tilesOn && homeRowsCustom.hidden.includes("hero") && (
             <PinnedRowControls
               label={t("Featured hero")}
               hidden
               onToggleHidden={() => handleToggleHidden("hero")}
             />
           )}
-          {!editMode &&
-            settings.homeMode !== "classic" &&
-            homeRowsCustom.hidden.includes("hero") && (
-              <div className="pointer-events-none absolute end-5 top-0 z-20 [&>*]:pointer-events-auto">
-                <CustomizeBar
-                  editMode={editMode}
-                  customization={homeRowsCustom}
-                  onToggleEdit={() => setEditMode((v) => !v)}
-                  onReset={() => mutateHomeRows(resetHomeRows())}
-                />
-              </div>
-            )}
-          {(seasonalInvitationPlacement === "below-hero" ||
-            settings.homeMode === "classic" ||
-            homeRowsCustom.hidden.includes("hero") ||
-            !heroShown) &&
+          {!editMode && settings.homeMode !== "classic" && (heroOff || (tilesOn && !heroShown)) && (
+            <div className="relative z-20 -mb-3 flex justify-end">
+              <CustomizeBar
+                editMode={editMode}
+                customization={homeRowsCustom}
+                onToggleEdit={() => setEditMode((v) => !v)}
+                onReset={resetHome}
+              />
+            </div>
+          )}
+          {!tileEditing &&
+            (seasonalInvitationPlacement === "below-hero" ||
+              settings.homeMode === "classic" ||
+              heroOff ||
+              !heroShown) &&
             seasonalInvitation}
-          <HomeLook studio={studio}>
-            {!cwTop && cwBlock}
-            {topRows.length > 0 && <CustomizableRows rows={topRows} {...rowsProps} />}
-            {settings.homeMode !== "classic" && (
-              <div data-scroll-anchor="streaming" className={studio ? "empty:hidden" : ""}>
-                <Profiled id="home.services">
-                  {studio ? (
-                    <StreamingMixRow services={enabledServices} />
-                  ) : (
-                    <StreamingRail services={enabledServices} />
-                  )}
+          {tileEditing ? (
+            <TileBoard
+              tiles={tiles}
+              rows={tileRows}
+              customization={homeRowsCustom}
+              bannerMetas={bannerMetas}
+              watching={cwItems}
+              wideLooks={studio}
+              edits={tileEdits}
+            />
+          ) : tilesOn ? (
+            <HomeLook studio={studio}>
+              <HomeTiles
+                tiles={lead ? tiles.slice(1) : tiles}
+                rows={tileRows}
+                rowsProps={rowsProps}
+                bannerMetas={bannerMetas}
+                continueWatching={cwBlock}
+                streaming={streamingRow}
+                collections={settings.tmdbKey ? <CollectionsRow /> : null}
+                loading={homeLoading}
+              />
+              {tiles.length === 0 && (
+                <p className="text-[15px] text-ink-muted">
+                  {t("Your Home is empty. Press Customize home to add a tile.")}
+                </p>
+              )}
+            </HomeLook>
+          ) : (
+            <HomeLook studio={studio}>
+              {!cwTop && cwBlock}
+              {topRows.length > 0 && <CustomizableRows rows={topRows} {...rowsProps} />}
+              {settings.homeMode !== "classic" && (
+                <div data-scroll-anchor="streaming" className={studio ? "empty:hidden" : ""}>
+                  <Profiled id="home.services">{streamingRow}</Profiled>
+                </div>
+              )}
+              {middleRows.length > 0 && <CustomizableRows rows={middleRows} {...rowsProps} />}
+              {settings.homeMode !== "classic" &&
+                !defaultRows &&
+                top10.length >= 10 &&
+                !homeRowsCustom.hidden.includes("top10") && (
+                  <div data-scroll-anchor="top10">
+                    {editMode && (
+                      <PinnedRowControls
+                        label={t("Top 10 Trending This Week")}
+                        hidden={false}
+                        onToggleHidden={() => handleToggleHidden("top10")}
+                      />
+                    )}
+                    {studio ? (
+                      <RankRow
+                        metas={top10}
+                        row={{
+                          title: top10Title,
+                          titleExtra: top10Tag,
+                        }}
+                      />
+                    ) : (
+                      <Row title={top10Title} titleExtra={top10Tag} min={180} shape="rank">
+                        {top10.map((m, i) => (
+                          <TopRankCard key={m.id} meta={m} rank={i + 1} />
+                        ))}
+                      </Row>
+                    )}
+                  </div>
+                )}
+              {editMode &&
+                settings.homeMode !== "classic" &&
+                top10.length >= 10 &&
+                homeRowsCustom.hidden.includes("top10") && (
+                  <PinnedRowControls
+                    label={t("Top 10 Trending This Week")}
+                    hidden
+                    onToggleHidden={() => handleToggleHidden("top10")}
+                  />
+                )}
+              {settings.homeMode !== "classic" &&
+                settings.tmdbKey &&
+                !homeRowsCustom.hidden.includes("collections") && (
+                  <div data-scroll-anchor="collections">
+                    {editMode && (
+                      <PinnedRowControls
+                        label={t("Collections")}
+                        hidden={false}
+                        onToggleHidden={() => handleToggleHidden("collections")}
+                      />
+                    )}
+                    <Profiled id="home.collections">
+                      <CollectionsRow />
+                    </Profiled>
+                  </div>
+                )}
+              {editMode &&
+                settings.homeMode !== "classic" &&
+                settings.tmdbKey &&
+                homeRowsCustom.hidden.includes("collections") && (
+                  <PinnedRowControls
+                    label={t("Collections")}
+                    hidden
+                    onToggleHidden={() => handleToggleHidden("collections")}
+                  />
+                )}
+              {homeLoading ? (
+                Array.from({ length: 4 }).map((_, i) => <RowSkeleton key={`skel-${i}`} />)
+              ) : (
+                <Profiled id="home.catalog-rows">
+                  <CustomizableRows rows={lowerRows} {...rowsProps} />
                 </Profiled>
-              </div>
-            )}
-            {middleRows.length > 0 && <CustomizableRows rows={middleRows} {...rowsProps} />}
-            {settings.homeMode !== "classic" &&
-              !defaultRows &&
-              top10.length >= 10 &&
-              !homeRowsCustom.hidden.includes("top10") && (
-                <div data-scroll-anchor="top10">
-                  {editMode && (
-                    <PinnedRowControls
-                      label={t("Top 10 Trending This Week")}
-                      hidden={false}
-                      onToggleHidden={() => handleToggleHidden("top10")}
-                    />
-                  )}
-                  {studio ? (
-                    <RankRow
-                      metas={top10}
-                      row={{
-                        title: top10Title,
-                        titleExtra: top10Tag,
-                      }}
-                    />
-                  ) : (
-                  <Row
-                    title={top10Title}
-                    titleExtra={top10Tag}
-                    min={180}
-                    shape="rank"
-                  >
-                    {top10.map((m, i) => (
-                      <TopRankCard key={m.id} meta={m} rank={i + 1} />
-                    ))}
-                  </Row>
-                  )}
-                </div>
               )}
-            {editMode &&
-              settings.homeMode !== "classic" &&
-              top10.length >= 10 &&
-              homeRowsCustom.hidden.includes("top10") && (
-                <PinnedRowControls
-                  label={t("Top 10 Trending This Week")}
-                  hidden
-                  onToggleHidden={() => handleToggleHidden("top10")}
-                />
-              )}
-            {settings.homeMode !== "classic" &&
-              settings.tmdbKey &&
-              !homeRowsCustom.hidden.includes("collections") && (
-                <div data-scroll-anchor="collections">
-                  {editMode && (
-                    <PinnedRowControls
-                      label={t("Collections")}
-                      hidden={false}
-                      onToggleHidden={() => handleToggleHidden("collections")}
-                    />
-                  )}
-                  <Profiled id="home.collections">
-                    <CollectionsRow />
-                  </Profiled>
-                </div>
-              )}
-            {editMode &&
-              settings.homeMode !== "classic" &&
-              settings.tmdbKey &&
-              homeRowsCustom.hidden.includes("collections") && (
-                <PinnedRowControls
-                  label={t("Collections")}
-                  hidden
-                  onToggleHidden={() => handleToggleHidden("collections")}
-                />
-              )}
-            {rows.length === 0 &&
-            traktRows.length === 0 &&
-            simklRows.length === 0 &&
-            animeRows.length === 0 &&
-            arabicRows.length === 0 &&
-            russianRows.length === 0 ? (
-              Array.from({ length: 4 }).map((_, i) => <RowSkeleton key={`skel-${i}`} />)
-            ) : (
-              <Profiled id="home.catalog-rows">
-                <CustomizableRows rows={lowerRows} {...rowsProps} />
-              </Profiled>
-            )}
-          </HomeLook>
+            </HomeLook>
+          )}
         </div>
       </ScrollRootContext.Provider>
       <BackToTop scrollRef={scrollRef} />
@@ -2057,8 +2205,22 @@ export function Home({
       <AddSourceModal
         isOpen={isAddSourceModalOpen}
         onClose={() => setAddSourceModalOpen(false)}
-        onSave={handleSaveCustomSources}
+        onSave={tileEditing ? tileEdits.addSources : handleSaveCustomSources}
       />
+      {tileEditing && tileEdits.pick && (
+        <TilePicker
+          pick={tileEdits.pick}
+          tiles={tiles}
+          rows={tileRows}
+          fresh={freshRows}
+          order={settings.homeRows.order}
+          customization={homeRowsCustom}
+          hasStreaming={enabledServices.length > 0}
+          hasCollections={!!settings.tmdbKey}
+          onChoose={tileEdits.choose}
+          onClose={tileEdits.closePicker}
+        />
+      )}
     </main>
   );
 }

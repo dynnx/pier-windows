@@ -16,11 +16,16 @@ export function downloadConfirmation(
 ): NonNullable<ContextAction["confirmation"]> {
   const receiptOnly = items.every((item) => item.kind === "ebook" && item.format === "pdf");
   const count = items.length;
-  const details = items.length === 1 ? `${scope}\n${items[0].path}` : scope;
-  const filename = items[0]?.path.split(/[\\/]/).pop() || items[0]?.title || scope;
+  // Files on Pier Server have no path worth showing, and a stopped one leaves nothing behind.
+  const onServer = items.some((item) => item.path.startsWith("saved://"));
+  const details = items.length === 1 && !onServer ? `${scope}\n${items[0].path}` : scope;
+  const filename =
+    (!onServer && items[0]?.path.split(/[\\/]/).pop()) || items[0]?.title || scope;
   const description =
     action === "cancel"
-      ? t("Cancel {count} downloads? Partial files are kept.\n\n{scope}", { count, scope })
+      ? onServer
+        ? t("Cancel {count} downloads", { count })
+        : t("Cancel {count} downloads? Partial files are kept.\n\n{scope}", { count, scope })
       : receiptOnly
         ? t(
             "Remove {count} PDF print records from Downloads? Pier did not save these PDF files.",
@@ -50,7 +55,9 @@ export function downloadConfirmation(
     description,
     summary:
       action === "cancel"
-        ? t("{count} downloads. Partial files are kept.", { count })
+        ? onServer
+          ? t("Cancel {count} downloads", { count })
+          : t("{count} downloads. Partial files are kept.", { count })
         : receiptOnly
           ? t("{count} print records; no saved PDF files.", { count })
           : count === 1

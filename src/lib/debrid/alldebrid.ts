@@ -120,6 +120,68 @@ export function createAllDebrid(apiKey: string): DebridStore {
     return { ok: true, data: merged };
   }
 
+  async function remove(id: number): Promise<void> {
+    // The person may have gone elsewhere already, so this doesn't stop with the rest.
+    const done = await postForm("/magnet/delete", { id: String(id) }, AbortSignal.timeout(10_000));
+    if (!done.ok) dwarn("[ad] could not remove an unfinished torrent", { code: done.code });
+  }
+
+  async function magnetFiles(id: number, signal: AbortSignal): Promise<AdMagnetLink[]> {
+    const r = await postForm<{ magnets: { id: number | string; files?: AdFileNode[] }[] }>(
+      "/magnet/files",
+      { "id[]": [String(id)] },
+      signal,
+    );
+    if (!r.ok) return [];
+    const entry = (r.data.magnets ?? []).find((magnet) => String(magnet.id) === String(id));
+    return flattenFiles(entry?.files ?? []);
+  }
+
+  /** Waits for a torrent's file. `fresh` says nothing of it was downloaded, so this call started it. */
+  async function waitForFile(
+    id: number,
+    hash: string,
+    signal: AbortSignal,
+    fileIdx?: number,
+    hint?: EpisodeHint,
+    fileName?: string,
+    selection?: SelectionContext,
+  ): Promise<{ chosen: DebridResult<AdMagnetLink>; fresh: boolean }> {
+    let fresh = false;
+    const end = (chosen: DebridResult<AdMagnetLink>) => ({ chosen, fresh });
+    const fail = (code: string, raw?: unknown) => end({ ok: false, code, status: 0, raw });
+
+    for (let attempt = 0; attempt < POLL_MAX_ATTEMPTS; attempt++) {
+      if (signal.aborted) return fail("aborted");
+      const s = await get<{ magnets: AdMagnetStatus | AdMagnetStatus[] }>(
+        `/magnet/status?id=${id}`,
+        signal,
+      );
+      if (!s.ok) return end(s);
+      // Accept both response shapes and never resolve a different magnet.
+      const magnets = Array.isArray(s.data.magnets) ? s.data.magnets : [s.data.magnets];
+      const entry = magnets.find((magnet) => magnet && String(magnet.id) === String(id));
+      if (!entry) {
+        await sleep(POLL_DELAY_MS, signal);
+        continue;
+      }
+      if (entry.statusCode === READY_STATUS_CODE) {
+        fresh = false;
+        // Newer answers leave the links out; then the file list has them.
+        const links = entry.links?.length ? entry.links : await magnetFiles(id, signal);
+        const pick = pickAdLink(links, fileIdx, hint, fileName, selection, hash);
+        return pick.ok ? end({ ok: true, data: pick.file }) : fail(pick.code);
+      }
+      fresh = (entry.downloaded ?? 0) <= 0;
+      if (TERMINAL_FAIL_STATUS.has(entry.statusCode)) {
+        return fail(`status-${entry.statusCode}`, { hash });
+      }
+      if (attempt >= 3) return fail("not-cached", { hash, statusCode: entry.statusCode });
+      await sleep(POLL_DELAY_MS, signal);
+    }
+    return fail("no-link");
+  }
+
   async function playableUrl(
     magnet: string,
     fileIdx: number | undefined,
@@ -144,43 +206,14 @@ export function createAllDebrid(apiKey: string): DebridStore {
     }
     const id = first.id;
 
-    let chosenLink: AdMagnetLink | null = null;
-
-    for (let attempt = 0; attempt < POLL_MAX_ATTEMPTS; attempt++) {
-      if (signal.aborted) return { ok: false, code: "aborted", status: 0 };
-      const s = await get<{ magnets: AdMagnetStatus | AdMagnetStatus[] }>(
-        `/magnet/status?id=${id}`,
-        signal,
-      );
-      if (!s.ok) return s;
-      // Accept both response shapes and never resolve a different magnet.
-      const magnets = Array.isArray(s.data.magnets) ? s.data.magnets : [s.data.magnets];
-      const entry = magnets.find((magnet) => magnet && String(magnet.id) === String(id));
-      if (!entry) {
-        await sleep(POLL_DELAY_MS, signal);
-        continue;
-      }
-      if (entry.statusCode === READY_STATUS_CODE) {
-        const pick = pickAdLink(entry.links ?? [], fileIdx, hint, fileName, selection, hash);
-        if (!pick.ok) return { ok: false, code: pick.code, status: 0 };
-        chosenLink = pick.file;
-        break;
-      }
-      if (TERMINAL_FAIL_STATUS.has(entry.statusCode)) {
-        return { ok: false, code: `status-${entry.statusCode}`, status: 0, raw: { hash } };
-      }
-      if (attempt >= 3) {
-        return {
-          ok: false,
-          code: "not-cached",
-          status: 0,
-          raw: { hash, statusCode: entry.statusCode },
-        };
-      }
-      await sleep(POLL_DELAY_MS, signal);
+    const readyAtUpload = first.ready === true;
+    const { chosen, fresh } = await waitForFile(id, hash, signal, fileIdx, hint, fileName, selection);
+    if (!chosen.ok) {
+      // Don't leave a torrent on the account that only this call started downloading.
+      if (!readyAtUpload && fresh) await remove(id);
+      return chosen;
     }
-
-    if (!chosenLink) return { ok: false, code: "no-link", status: 0 };
+    const chosenLink = chosen.data;
 
     const u = await get<AdUnlock>(
       `/link/unlock?link=${encodeURIComponent(chosenLink.link)}`,
@@ -323,6 +356,14 @@ async function wrap<T>(call: () => Promise<Response>): Promise<DebridResult<T>> 
   return { ok: true, data: body.data as T };
 }
 
+function flattenFiles(nodes: AdFileNode[], folder = ""): AdMagnetLink[] {
+  return nodes.flatMap((node) => {
+    const path = folder ? `${folder}/${node.n ?? ""}` : (node.n ?? "");
+    if (node.e) return flattenFiles(node.e, path);
+    return node.l ? [{ link: node.l, filename: path, size: node.s }] : [];
+  });
+}
+
 function pickAdLink(
   links: AdMagnetLink[],
   fileIdx: number | undefined,
@@ -396,6 +437,9 @@ type AdMagnetLink = {
   size?: number;
 };
 
+/** A file has a name, size and link; a folder has a name and entries. */
+type AdFileNode = { n?: string; s?: number; l?: string; e?: AdFileNode[] };
+
 type AdMagnetStatus = {
   id: number;
   hash?: string;
@@ -403,6 +447,7 @@ type AdMagnetStatus = {
   filename_original?: string;
   statusCode: number;
   size?: number;
+  downloaded?: number;
   links?: AdMagnetLink[];
 };
 

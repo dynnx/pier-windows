@@ -186,6 +186,7 @@ function mangaTracking(installed) {
       pushMalManga: async () => ({ result: "noop", id: null }),
     },
     "@/lib/manga/sync": { emitMangaSync: () => {} },
+    "@/lib/manga/sources": { isComicTitle: () => false },
     "@/lib/manga-match": {
       getMangaMatchEntry: () => null,
       getMangaMatchTitle: () => null,

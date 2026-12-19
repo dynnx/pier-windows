@@ -1,5 +1,13 @@
 // Words from many screens that had no translation yet, caught up on 2026-12-18.
 const catchUp: Record<string, string> = {
+  "Close Harbor and reopen Pier to bring over your profiles and sign-ins.":
+    "关闭 Harbor 并重新打开 Pier，即可导入你的个人资料和登录信息。",
+  "Close Harbor and reopen Pier to bring over the rest of your sign-ins and settings.":
+    "关闭 Harbor 并重新打开 Pier，即可导入其余的登录信息和设置。",
+  "If it does not show up, allow Pier on private networks in Windows Firewall.":
+    "如果没有出现，请在 Windows 防火墙中允许 Pier 使用专用网络。",
+  "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.":
+    "这台电脑上的另一个应用正在使用端口 {WEB_PORT}，因此无法从其他设备打开 Pier。请关闭该应用，然后重新检查。",
   "open Pier": "打开 Pier",
   "Pier is locked": "Pier 已锁定",
   Unlock: "解锁",
@@ -38,8 +46,7 @@ const catchUp: Record<string, string> = {
   "GitHub wants you to sign in again.": "GitHub 要求你重新登录。",
   "The sync file on GitHub can't be read, so it is left alone.":
     "无法读取 GitHub 上的同步文件，因此保持原样。",
-  "GitHub asks for a break. Pier tries again by itself.":
-    "GitHub 要求稍等片刻。Pier 会自动重试。",
+  "GitHub asks for a break. Pier tries again by itself.": "GitHub 要求稍等片刻。Pier 会自动重试。",
   "The last sync didn't work. Pier tries again by itself.": "上次同步未成功。Pier 会自动重试。",
   "Only profiles are synced while Nuvio is your account provider.":
     "账号提供方为 Nuvio 时，只同步个人资料。",
@@ -52,6 +59,10 @@ const catchUp: Record<string, string> = {
   "Lock Pier": "锁定 Pier",
   "Asks for Touch ID, your password or your profile's PIN when Pier opens.":
     "打开 Pier 时要求验证 Touch ID、你的密码或个人资料的 PIN。",
+  "Asks for Windows Hello or your profile's PIN when Pier opens.":
+    "打开 Pier 时要求验证 Windows Hello 或个人资料的 PIN。",
+  "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.":
+    "窗口和任务栏图标会立即更改。快捷方式和已固定的图标保持原样。",
   "Asks for your profile's PIN when Pier opens.": "打开 Pier 时要求输入个人资料的 PIN。",
   "Give your profile a PIN first.": "请先为你的个人资料设置 PIN。",
   "Live TV watch history": "直播电视观看记录",
@@ -151,7 +162,7 @@ const catchUp: Record<string, string> = {
     "已隐藏 {n} 个来源：虚假、不匹配或超出你的限制",
   "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.":
     "浏览器中的 Pier 无法自行打开种子。请在设置中添加 TorBox 或其他 debrid 服务，或选择其他来源。",
-  "Harbor community": "Harbor 社区",
+  "Community": "社区",
   "Enter this code at github.com/login/device": "在 github.com/login/device 输入此代码",
   "Copy code and open GitHub": "复制代码并打开 GitHub",
   "Copied. Paste it on GitHub; Pier goes on by itself.":
@@ -160,13 +171,26 @@ const catchUp: Record<string, string> = {
     "在每台设备上登录一次，你的个人资料、设置、主题、球队和列表就会在所有设备上保持一致。",
   "Everything is kept in a secret gist of your own GitHub account.":
     "所有内容都保存在你自己 GitHub 账号的私密 gist 中。",
-  "The original Harbor's own sign-in, only for public profiles and shared themes.":
-    "原版 Harbor 自己的登录，仅用于公开个人资料和共享主题。",
+  "Only for public profiles and shared themes. This sign-in is run by harborcommunity.site and is separate from your Pier account.": "仅用于公开个人资料和共享主题。此登录由 harborcommunity.site 运营，与你的 Pier 账号相互独立。",
   "Some recordings could not be moved to the Trash.": "部分录制内容无法移到废纸篓。",
   "Move {n} to the Trash": "将 {n} 项移到废纸篓",
   "Move to the Trash": "移到废纸篓",
-  "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.":
-    "中继是可选的：“一起看”不需要中继。“一起听”需要中继，如果你没有，则使用 Harbor 的中继。",
+  "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.": "中继是可选的：“一起看”不需要中继。“一起听”需要中继，如果你没有，则使用社区的中继。",
+  "Some recordings could not be moved to the Recycle Bin.": "部分录像无法移到回收站。",
+  "Move {n} to the Recycle Bin": "将 {n} 个移到回收站",
+  "Move to the Recycle Bin": "移到回收站",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here: Windows has no AirPlay. Use a Chromecast, Roku or DLNA TV, or Pier on the Apple TV.":
+    "需要输入代码的 Apple TV 和 AirPlay 2 电视不会显示在这里：Windows 没有 AirPlay。请使用 Chromecast、Roku 或 DLNA 电视，或 Apple TV 上的 Pier。",
+  "This PC can't make subtitles from the sound.": "这台电脑无法根据声音制作字幕。",
+  "This PC can't turn {language} speech into text.": "这台电脑无法将{language}语音转换为文字。",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "要根据声音编写字幕，Pier 需要 Whisper 语音文件。只需下载一次，约 {size} MB，适用于所有语言。声音在这台电脑上转换为文字，不会发送到其他地方。现在下载吗？",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "视频没有字幕时，Subling 会询问是否根据说话内容编写字幕。你随时可以在 Subling 的字幕菜单中自行开始。声音绝不会离开这台电脑。",
+  "Delete the speech files ({size} MB)": "删除语音文件（{size} MB）",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "正在制作字幕。请先停止，再删除文件。",
+  "The speech files couldn't be deleted.": "无法删除语音文件。",
 };
 
 export default catchUp;

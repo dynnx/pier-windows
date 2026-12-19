@@ -34,7 +34,9 @@ import { AddonDetail } from "./addons/addon-detail";
 import { AddonInstallModal } from "./addons/install-modal";
 import { OrganizeAddonsPage } from "./addons/organize/page";
 import { consumeAddonsTab, type Tab, type ToastInfo } from "./addons/addons-types";
+import { COMMUNITY_KINDS } from "@/lib/addons-store/community-lists";
 import { BrowsePane } from "./addons/browse-pane";
+import { CommunityBrowser } from "./addons/community/community-browser";
 import { DiscoverPane } from "./addons/discover-pane";
 import { ScrollToTop } from "./addons/scroll-to-top";
 import { InstalledPane } from "./addons/installed-pane";
@@ -623,15 +625,27 @@ export function AddonsView({ active = true }: { active?: boolean }) {
             onRefetch={refetch}
           />
         ) : tab === "browse" ? (
-          <BrowsePane
-            mode={browseMode}
-            category={trimmedQuery ? null : categoryFilter}
-            search={trimmedQuery || null}
-            allowAdult={settings.showAdultAddons}
-            installedIds={installedIds}
-            onOpen={openAddonDetail}
-            onRefetch={refetch}
-          />
+          <div className="flex flex-col gap-10">
+            {!categoryFilter && (
+              <CommunityBrowser place="addons" kinds={COMMUNITY_KINDS} search={trimmedQuery} />
+            )}
+            <section className="flex flex-col gap-5">
+              {!categoryFilter && (
+                <h2 className="text-[20px] font-semibold leading-7 text-ink">
+                  {t("Stremio add-ons")}
+                </h2>
+              )}
+              <BrowsePane
+                mode={browseMode}
+                category={trimmedQuery ? null : categoryFilter}
+                search={trimmedQuery || null}
+                allowAdult={settings.showAdultAddons}
+                installedIds={installedIds}
+                onOpen={openAddonDetail}
+                onRefetch={refetch}
+              />
+            </section>
+          </div>
         ) : (
           <InstalledPane
             installed={installed}

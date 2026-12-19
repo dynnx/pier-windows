@@ -194,7 +194,9 @@ async function verifyExperimentalAction(
   if (access === "unavailable") {
     set({
       status: "error",
-      error: t("Couldn't verify your Harbor account access. Check your connection and try again."),
+      error: t(
+        "Couldn't verify your community account access. Check your connection and try again.",
+      ),
     });
     return false;
   }
@@ -679,12 +681,26 @@ export async function installUpdate(): Promise<void> {
       clearStagedUpdate();
       return;
     }
+    if (IS_HARBOR_PLUS && (await import("@/lib/platform")).isWindowsDesktop()) {
+      await flushBeforeSetup();
+    }
+    // On Windows this starts the setup and ends the app; the setup opens the new version.
     await handle.install();
     const { relaunch } = await import("@tauri-apps/plugin-process");
     await relaunch();
   } catch (e) {
     set({ status: "error", error: String(e), installFailed: true, panelOpen: true });
   }
+}
+
+/** The Windows setup closes the app right away, so save what a normal quit would save. */
+async function flushBeforeSetup(): Promise<void> {
+  const saved = Promise.allSettled([
+    import("@/views/player/hooks/use-stremio-sync").then((m) => m.flushCloudSync()),
+    import("@/lib/torrent/local-engine").then((m) => m.flushPendingTorrentRemovals()),
+    import("@/lib/durable-store").then((m) => m.flushDurableStore()),
+  ]);
+  await Promise.race([saved, new Promise((r) => setTimeout(r, 3000))]);
 }
 
 function cmpVersion(a: string, b: string): number {

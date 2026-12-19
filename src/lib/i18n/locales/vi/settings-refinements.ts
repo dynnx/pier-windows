@@ -206,16 +206,14 @@ const settingsRefinements: Record<string, string> = {
     "Không thể lưu {name}. Thử lại và chọn thư mục có quyền ghi.",
   "Couldn't copy the address. Select it above and copy it manually.":
     "Không thể sao chép địa chỉ. Chọn địa chỉ ở trên và sao chép thủ công.",
-  "Couldn't reach Harbor. Check your connection and try again.":
-    "Không thể kết nối với Harbor. Hãy kiểm tra kết nối rồi thử lại.",
+  "Couldn't reach Pier. Check your connection and try again.": "Không thể kết nối với Pier. Hãy kiểm tra kết nối rồi thử lại.",
   "Covers everything. The taskbar is hidden.": "Phủ toàn màn hình. Thanh tác vụ được ẩn.",
   "Create a stream filter": "Tạo bộ lọc luồng",
-  "Create a theme or share one you've made with the Harbor community.":
-    "Tạo chủ đề hoặc chia sẻ chủ đề bạn đã làm với cộng đồng Harbor.",
+  "Create a theme or share one you've made with the community.": "Tạo chủ đề hoặc chia sẻ chủ đề bạn đã làm với cộng đồng.",
   "Create my account": "Tạo tài khoản của tôi",
   "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
     "Tạo hồ sơ cho những người dùng Pier. Mỗi hồ sơ có thể có giao diện, cài đặt và mã PIN riêng.",
-  "Create your Harbor account": "Tạo tài khoản Harbor",
+  "Create your community account": "Tạo tài khoản cộng đồng",
   "Create your first filter with the stream quality you prefer.":
     "Tạo bộ lọc đầu tiên với chất lượng luồng bạn muốn.",
   "Custom color": "Màu tùy chỉnh",
@@ -242,8 +240,7 @@ const settingsRefinements: Record<string, string> = {
   "Email address or Discord handle": "Địa chỉ email hoặc tên người dùng Discord",
   "Enable P2P streaming to run the local engine self-test.":
     "Bật phát trực tuyến P2P để chạy tự kiểm tra bộ máy cục bộ.",
-  "Enter a full http:// or https:// address, or leave blank to use Harbor's server.":
-    "Nhập địa chỉ http:// hoặc https:// đầy đủ, hoặc để trống để dùng máy chủ Harbor.",
+  "Enter a full http:// or https:// address, or leave blank to use the shared server.": "Nhập địa chỉ http:// hoặc https:// đầy đủ, hoặc để trống để dùng máy chủ cộng đồng.",
   "Enter a size of 0 or more.": "Nhập kích thước từ 0 trở lên.",
   "Enter a whole number of 0 or more.": "Nhập số nguyên từ 0 trở lên.",
   "Enter all 4 digits to save this PIN.": "Nhập đủ 4 chữ số để lưu mã PIN này.",
@@ -299,13 +296,10 @@ const settingsRefinements: Record<string, string> = {
     "Pier tìm phụ đề theo thứ tự này. Đặt ngôn ngữ bạn muốn ở đầu.",
   "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
     "Pier trên các thiết bị khác: ứng dụng web, điều khiển bằng điện thoại và điều khiển trình đọc manga.",
-  "Harbor profile showing watch statistics": "Hồ sơ Harbor hiển thị thống kê xem",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor dùng máy chủ cộng đồng riêng. Bạn có thể đổi sang máy chủ do chính mình vận hành.",
+  "Pier uses a shared community server. You can point it at a server you run yourself.": "Pier dùng một máy chủ cộng đồng dùng chung. Bạn có thể trỏ đến máy chủ do chính bạn vận hành.",
   "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "Bộ máy ngang hàng tích hợp của Pier, tính năng tự kiểm tra và máy chủ phát trực tuyến bạn chỉ định.",
-  "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "Giấy phép Harbor, các dự án nền tảng cùng những người và dịch vụ giúp tạo nên ứng dụng.",
+  "Pier's licence, the projects it is built on, and the people and services that make it possible.": "Giấy phép Pier, các dự án nền tảng cùng những người và dịch vụ giúp tạo nên ứng dụng.",
   "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "Máy chủ từ xa của Pier không phản hồi ở cổng {WEB_PORT}. Kiểm tra máy chủ trên máy tính có đang chạy không, hoặc tắt rồi bật lại cài đặt này để khởi động lại.",
   "Pier, with a few classics.": "Pier cùng một vài tác phẩm kinh điển.",
@@ -420,7 +414,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "Nguồn thông báo",
   "On your local network": "Trên mạng cục bộ của bạn",
   "On-screen controls": "Nút điều khiển trên màn hình",
-  "Open Harbor account": "Mở tài khoản Harbor",
+  "Open community account": "Mở tài khoản cộng đồng",
   "Open Stremio settings": "Mở cài đặt Stremio",
   "Open on YouTube": "Mở trên YouTube",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -531,8 +525,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up a destination": "Thiết lập nơi nhận",
   "Set up rating providers": "Thiết lập nguồn điểm đánh giá",
   "Set up song identification": "Thiết lập nhận diện bài hát",
-  "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "Thiết lập TV ngay tại đây. Mọi cài đặt trên trang này được lưu vào tài khoản Harbor và đồng bộ với Big Picture trên TV, nên bạn không cần nhập bằng điều khiển từ xa.",
+  "Set up your television from here. Everything on this page is written to your community account and picked up by Big Picture on the TV, so you never have to type on a remote.": "Thiết lập TV ngay tại đây. Mọi cài đặt trên trang này được lưu vào tài khoản cộng đồng và đồng bộ với Big Picture trên TV, nên bạn không cần nhập bằng điều khiển từ xa.",
   "Sets the age level for the kids space.": "Đặt độ tuổi cho không gian trẻ em.",
   "Setting up SVP…": "Đang thiết lập SVP…",
   "Share your style": "Chia sẻ phong cách của bạn",
@@ -620,8 +613,7 @@ const settingsRefinements: Record<string, string> = {
   "Testing remote streaming server": "Đang kiểm tra máy chủ phát từ xa",
   "Text is enlarged in this preview so you can judge the style.":
     "Chữ được phóng to trong phần xem trước để bạn đánh giá kiểu hiển thị.",
-  "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "Tài khoản Stremio đó đã liên kết với một tài khoản Harbor khác. Hãy hủy liên kết ở tài khoản đó trước.",
+  "That Stremio account is already linked to a different community account. Unlink it there first.": "Tài khoản Stremio đó đã liên kết với một tài khoản cộng đồng khác. Hãy hủy liên kết ở tài khoản đó trước.",
   "That Stremio sign-in did not go through. Try again.":
     "Đăng nhập Stremio không thành công. Hãy thử lại.",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
@@ -851,8 +843,7 @@ const settingsRefinements: Record<string, string> = {
   "Clip length": "Độ dài clip",
   "How many seconds Save video clip keeps, counting back from where you are.":
     "Số giây mà Lưu clip video giữ lại, tính ngược từ vị trí hiện tại.",
-  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Lưu những giây cuối của video, theo Độ dài clip, thành clip có âm thanh, có hoặc không có phụ đề. Lưu vào Pictures/Harbor.",
+  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "Lưu những giây cuối của video, theo Độ dài clip, thành clip có âm thanh, có hoặc không có phụ đề. Lưu vào Pictures/Pier.",
   "Cycle subtitles backward": "Chuyển phụ đề ngược lại",
   "Cycle through subtitle tracks in reverse order.": "Chuyển qua các phụ đề theo thứ tự ngược.",
   "Set loop start (A)": "Đặt điểm bắt đầu lặp (A)",
@@ -943,7 +934,7 @@ const settingsRefinements: Record<string, string> = {
   GIFs: "GIF",
   "Video clips": "Clip video",
   "Player captures": "Ảnh và clip từ trình phát",
-  "Pictures/Harbor": "Ảnh/Harbor",
+  "Pictures/Pier": "Ảnh/Pier",
   "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.":
     "Lưu khung hình hiện tại (chỉ video, không phụ đề) thành PNG vào thư mục ảnh chụp màn hình.",
   "Start or stop recording a GIF of the video (no subtitles). Saves to the GIFs folder.":
@@ -963,6 +954,15 @@ const settingsRefinements: Record<string, string> = {
   "Open the layout editor over the video, without leaving playback.":
     "Mở trình chỉnh sửa bố cục ngay trên video mà không rời khỏi phát lại.",
   Example: "Ví dụ",
+  "Ask who's watching when Pier opens": "Hỏi ai đang xem khi mở Pier",
+  "Use on all my devices": "Dùng trên mọi thiết bị của tôi",
+  "Use everywhere": "Dùng ở mọi nơi",
+  "Done. Your other devices change the next time they sync.":
+    "Xong. Các thiết bị khác sẽ thay đổi ở lần đồng bộ tiếp theo.",
+  "Turns the question off on every device in your Pier account.":
+    "Tắt câu hỏi trên mọi thiết bị trong tài khoản Pier của bạn.",
+  "Turns the question on for every device in your Pier account.":
+    "Bật câu hỏi trên mọi thiết bị trong tài khoản Pier của bạn.",
 };
 
 export default settingsRefinements;

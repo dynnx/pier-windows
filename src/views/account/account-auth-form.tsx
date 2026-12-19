@@ -197,7 +197,8 @@ export function AccountAuthForm({
     );
   }
 
-  const heading = mode === "register" ? t("Create your Harbor account") : t("Sign in to Harbor");
+  const heading =
+    mode === "register" ? t("Create your community account") : t("Sign in to the community");
   const subtitle =
     mode === "register"
       ? t("One free account for your handle, themes, and sync.")

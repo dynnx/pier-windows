@@ -10,6 +10,7 @@ import {
 } from "@/lib/manga-favorites";
 import { emitListToast } from "@/components/lists/list-toast";
 import { CollectionBadges } from "../collection-badge";
+import { isComicTitle } from "@/lib/manga/sources";
 import { useMangaContext } from "@/lib/use-manga-context";
 
 export function MangaCard({
@@ -73,7 +74,9 @@ export function MangaCard({
           </span>
         )}
         <div className="absolute start-1.5 bottom-1.5 flex items-center gap-1">
-          <CollectionBadges title={manga.title} size={28} side="top" awardsOnly />
+          {!isComicTitle(manga.id, manga.sourceId) && (
+            <CollectionBadges title={manga.title} size={28} side="top" awardsOnly />
+          )}
         </div>
       </div>
       <div className="flex flex-col gap-0.5">

@@ -29,7 +29,7 @@ const miscC: Record<string, string> = {
   "Services you have": "Sahip olduğunuz hizmetler",
   "Session ID or v4 access token": "Oturum kimliği veya v4 erişim belirteci",
   "Set a 4-digit PIN": "4 haneli bir PIN belirleyin",
-  "Set a Harbor profile picture first": "Önce bir Harbor profil resmi ayarlayın",
+  "Set a profile picture first": "Önce bir topluluk profil resmi ayarlayın",
   "Set as theme backdrop": "Tema arka planı olarak ayarla",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
     "<html> üzerinde ayarlanır. Stilleri belirli bir düzen, kart veya düğme seçimiyle sınırlamak için kullanın.",
@@ -178,8 +178,7 @@ const miscC: Record<string, string> = {
     "Gerçekte ne izlediğinizi oynatıcıda başlığın altında gösterir.",
   "Show what you're actually watching, under the title in the player.":
     "Gerçekte ne izlediğinizi oynatıcıda başlığın altında gösterir.",
-  "Show your Harbor profile picture on the community":
-    "Harbor profil fotoğrafını toplulukta göster",
+  "Show your profile picture on the community": "Topluluk profil fotoğrafını toplulukta göster",
   "Show your operating system's own title bar with its minimize, maximize, and close buttons. They stay reachable everywhere, including while a video is playing. Turn this off to use Pier's built-in window buttons.":
     "İşletim sisteminizin kendi başlık çubuğunu simge durumuna küçültme, ekranı kaplama ve kapatma düğmeleriyle birlikte gösterir. Video oynatılırken bile her yerden erişilebilirler. Pier'in yerleşik pencere düğmelerini kullanmak için bunu kapatın.",
   "Show {label}": "{label} öğesini göster",
@@ -221,8 +220,7 @@ const miscC: Record<string, string> = {
   "Sign in to get a shareable link.": "Paylaşılabilir bir bağlantı almak için giriş yapın.",
   "Sign in to mirror your Continue Watching, watchlist, and any addons you've already curated. Optional; Pier works fully signed-out.":
     "İzlemeye Devam Et listenizi, İzleme Listenizi ve daha önce düzenlediğiniz eklentileri eşitlemek için giriş yapın. Bu adım isteğe bağlıdır; Pier, giriş yapmadan da tüm özellikleriyle çalışır.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "Önce Harbor hesabınızda oturum açın. İçe aktarılan puanlar profilinize kaydedilir.",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "Önce topluluk hesabınızda oturum açın. İçe aktarılan puanlar profilinize kaydedilir.",
   "Sign in with": "Şununla giriş yap",
   "Sign in with Discord": "Discord ile oturum aç",
   "Sign in with Stremio": "Stremio ile oturum aç",
@@ -231,8 +229,7 @@ const miscC: Record<string, string> = {
   "Sign in, or make an account": "Oturum açın veya hesap oluşturun",
   "Sign-in failed": "Giriş başarısız oldu",
   "Signed in. Your library is on the TV.": "Oturum açıldı. Kütüphaneniz artık TV'de.",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
-    "Harbor hesabınızda oturum açılıyor. Profilleriniz birazdan görünecek.",
+  "Signing in to your community account. Your profiles will appear in a moment.": "Topluluk hesabınızda oturum açılıyor. Profilleriniz birazdan görünecek.",
   "Signing in...": "Oturum açılıyor...",
   "Signing in…": "Giriş yapılıyor…",
   "Signing the TV in to Stremio, Trakt, AniList and the metadata keys. Scan the code with your phone from the TV itself.":
@@ -1216,8 +1213,7 @@ const miscC: Record<string, string> = {
   "You are done.": "İşiniz tamam.",
   "You are not a member yet. Accept to join and take part.":
     "Henüz üye değilsiniz. Katılmak ve yer almak için daveti kabul edin.",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "Bir Harbor hesabında oturum açmadığınız için buradaki hiçbir şey TV'ye ulaşamaz.",
+  "You are not signed in to a community account, so nothing here can reach the TV.": "Bir topluluk hesabında oturum açmadığınız için buradaki hiçbir şey TV'ye ulaşamaz.",
   "You are set up": "Kurulumunuz hazır",
   'You buy something "in installments". That means you:':
     'Bir şeyi "taksitle" satın alıyorsunuz. Bu şu anlama gelir:',
@@ -1278,8 +1274,8 @@ const miscC: Record<string, string> = {
   "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Pier. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
     "HTML ve CSS'niz, Pier'in geri kalanından tamamen yalıtılmış korumalı bir çerçevede işlenir. Küçük ve bağımsız bir sayfa gibi yazın. Yukarıdaki yazı tipi ve sayfa arka planı ayrı denetimlerdir ve profilin tamamına uygulanır.",
   "Your Pier account": "Pier hesabınız",
-  "Your Harbor account": "Harbor hesabınız",
-  "Your Harbor account is signed in on the TV.": "TV'de Harbor hesabınızda oturum açıldı.",
+  "Your community account": "Topluluk hesabınız",
+  "Your community account is signed in on the TV.": "TV'de topluluk hesabınızda oturum açıldı.",
   "Your Lists": "Listeleriniz",
   "Your MAL Lists": "MAL Listeleriniz",
   "Your MAL: {name}": "MAL hesabınız: {name}",
@@ -1316,7 +1312,7 @@ const miscC: Record<string, string> = {
   "Your favorites": "Favorileriniz",
   "Your filters": "Filtreleriniz",
   "Your handle": "Kullanıcı adınız",
-  "Your handle across Harbor.": "Harbor genelindeki kullanıcı adınız.",
+  "Your handle across Pier.": "Pier genelindeki kullanıcı adınız.",
   "Your handle, your themes, your settings. Signed in once, waiting on the next machine you open.":
     "Kullanıcı adınız, temalarınız ve ayarlarınız. Bir kez oturum açın, açacağınız bir sonraki cihazda sizi beklesin.",
   "Your holiday plans": "Tatil planlarınızı",

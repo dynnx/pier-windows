@@ -269,11 +269,11 @@ pub fn run_loop(app: AppHandle) {
                 Some(s) => {
                     assets = assets
                         .small_image(s)
-                        .small_text(desired.small_text.as_deref().unwrap_or("Harbor"));
+                        .small_text(desired.small_text.as_deref().unwrap_or("Pier"));
                 }
                 // A badge over the logo itself would duplicate the mark.
                 None if desired.large_image.is_some() => {
-                    assets = assets.small_image(LOGO_ASSET).small_text("Harbor");
+                    assets = assets.small_image(LOGO_ASSET).small_text("Pier");
                 }
                 None => {}
             }

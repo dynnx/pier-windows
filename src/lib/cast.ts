@@ -39,6 +39,8 @@ export type CastTranscodeStats = {
   outTimeSec: number;
   running: boolean;
   error: string | null;
+  /** The graphics card failed at the start, so the processor converts instead. */
+  onProcessor?: boolean;
 };
 
 /** What the converter does to the source: "copy" keeps a stream as it is. */

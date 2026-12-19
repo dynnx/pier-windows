@@ -54,6 +54,8 @@ function fixture() {
       },
     },
     "@tauri-apps/plugin-opener": { revealItemInDir: async () => {} },
+    "@/lib/download/filename": { avoidReservedName: (name: string) => name },
+    "@/lib/platform": { isWindowsDesktop: () => false },
     "@/lib/download/video-download": {
       startDownload: (
         id: string,

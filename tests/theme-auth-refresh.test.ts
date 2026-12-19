@@ -79,7 +79,7 @@ function harness() {
 test("a failed durable write rejects Pier login instead of losing the session on restart", () => {
   const h = harness();
   h.blockSessionWrites(true);
-  assert.throws(() => h.login("author-a"), /Could not save your Harbor sign-in/);
+  assert.throws(() => h.login("author-a"), /Could not save your community sign-in/);
   assert.equal(h.auth.currentAuthor(), null);
   assert.equal(h.values.has("harbor.theme-session.a"), false);
 

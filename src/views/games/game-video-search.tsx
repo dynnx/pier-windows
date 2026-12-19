@@ -25,7 +25,7 @@ export function GameVideoSearchLinks({ name }: { name: string }) {
                 if (!isTauri()) return;
                 event.preventDefault();
                 setError(false);
-                void import("@tauri-apps/plugin-opener")
+                void import("@/lib/open-link")
                   .then(({ openUrl }) => openUrl(url))
                   .catch(() => setError(true));
               }}

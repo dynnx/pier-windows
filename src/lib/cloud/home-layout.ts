@@ -21,6 +21,8 @@ const NAME = "name|";
 /** `true` for a numbered Top 10, `false` for a Top 10 turned back into an ordinary row. */
 const TOP = "top|";
 const SHOWN = "shown|";
+/** One of the user's own lists as a row: the web keeps those apart, the keys have them in `shown`. */
+const LIST = "list-";
 
 /** Rows by their shared names. The lists other than `order` are sets, kept sorted. */
 export type SharedHome = {
@@ -264,7 +266,7 @@ export function saveHomeCarry(pid: string, carry: HomeCarry): void {
 }
 
 /** The web's own row keys for an addon's catalogs are `<manifest id>-<type>-<catalog id>`. */
-function addonNames(addons: readonly InstalledAddon[]) {
+export function homeNames(addons: readonly InstalledAddon[]) {
   const out = new Map<string, string>();
   const back = new Map<string, string>();
   for (const addon of addons) {
@@ -299,14 +301,14 @@ function webHome(
   if (!addons) return null;
   const rows: Rows = host.settings().homeRows;
   const carry = host.carry();
-  const { out, back } = addonNames(addons);
+  const { out, back } = homeNames(addons);
   const local: SharedHome = {
     order: rows.order ?? [],
     hidden: rows.hidden ?? [],
     names: rows.renamed ?? {},
     ranked: rows.numerals ?? [],
     plain: carry.plain,
-    shown: rows.shown ?? [],
+    shown: [...(rows.shown ?? []), ...(rows.listRows ?? []).map((id) => LIST + id)],
   };
   return { home: shareHome(local, (id) => out.get(id) ?? id), carry, back };
 }
@@ -319,7 +321,42 @@ function keep(host: HomeHost, carry: HomeCarry, known: string[], plain: string[]
     host.saveCarry({ known, plain });
 }
 
-/** `key|home|` for the web apps. */
+/** A row of an addon that wasn't here yet goes by its shared name until the addon arrives. */
+function placeWaiting(host: HomeHost, back: Map<string, string>): void {
+  const rows: Rows = host.settings().homeRows;
+  const ids = [
+    ...(rows.order ?? []),
+    ...(rows.hidden ?? []),
+    ...Object.keys(rows.renamed ?? {}),
+    ...(rows.numerals ?? []),
+    ...(rows.shown ?? []),
+    ...(rows.tiles ?? []).map((tile) => tile.source),
+    rows.heroSource,
+  ];
+  if (!ids.some((id) => id && back.has(id))) return;
+  const own = (id: string): string => back.get(id) ?? id;
+  const list = (held: string[] | undefined): string[] => unique((held ?? []).map(own));
+  host.update({
+    homeRows: {
+      ...rows,
+      order: list(rows.order),
+      hidden: list(rows.hidden),
+      renamed: Object.fromEntries(
+        Object.entries(rows.renamed ?? {}).map(([id, name]) => [own(id), name]),
+      ),
+      numerals: list(rows.numerals),
+      shown: list(rows.shown),
+      heroSource: rows.heroSource ? own(rows.heroSource) : rows.heroSource,
+      ...(rows.tiles && {
+        tiles: rows.tiles.map((tile) =>
+          tile.source ? { ...tile, source: own(tile.source) } : tile,
+        ),
+      }),
+    },
+  });
+}
+
+/** `key|home|` for the web apps: the rows. `homeLines` in home-extra.ts adds the other parts. */
 export function homeLine(host: HomeHost): SyncLine {
   let back = new Map<string, string>();
   return {
@@ -328,6 +365,7 @@ export function homeLine(host: HomeHost): SyncLine {
       const held = webHome(host);
       if (!held) return null;
       back = held.back;
+      placeWaiting(host, back);
       // Rows taken out of the order are still rows this device has heard of.
       const known = knownOf(held.home.order, held.carry.known);
       keep(host, held.carry, known, held.carry.plain);
@@ -341,12 +379,22 @@ export function homeLine(host: HomeHost): SyncLine {
       keep(host, held.carry, next.known, next.home.plain);
       const local = localHome(next.home, (id) => held.back.get(id) ?? id);
       const rows = host.settings().homeRows;
+      const lists = local.shown
+        .filter((id) => id.startsWith(LIST) && id.length > LIST.length)
+        .map((id) => id.slice(LIST.length));
+      const heldLists = rows.listRows ?? [];
       const changed: Partial<Rows> = {
         order: local.order,
         hidden: local.hidden,
         renamed: local.names,
         numerals: local.ranked,
-        shown: local.shown,
+        shown: local.shown.filter((id) => !id.startsWith(LIST)),
+        // The set says which lists are rows; the ones already here keep their places, and a list
+        // that can't travel stays.
+        listRows: unique([
+          ...heldLists.filter((id) => lists.includes(id) || !sendable(LIST + id)),
+          ...lists,
+        ]),
       };
       const before: Partial<Rows> = {
         order: rows.order,
@@ -354,6 +402,7 @@ export function homeLine(host: HomeHost): SyncLine {
         renamed: rows.renamed,
         numerals: rows.numerals,
         shown: rows.shown ?? [],
+        listRows: heldLists,
       };
       if (canonical(changed as unknown as Json) !== canonical(before as unknown as Json))
         host.update({ homeRows: { ...rows, ...changed } });

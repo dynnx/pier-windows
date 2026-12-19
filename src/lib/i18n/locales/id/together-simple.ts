@@ -17,7 +17,7 @@ const togetherSimple: Record<string, string> = {
     "Ruang berfungsi tanpa pengaturan apa pun. Relay sendiri hanya membantu jika jaringan Anda memblokirnya, atau jika teman memakai Pier versi lama.",
   "Use my own relay": "Gunakan relay saya sendiri",
   "Set up a relay": "Siapkan relay",
-  "Invite Harbor friends": "Undang teman Harbor",
+  "Invite friends": "Undang teman komunitas",
   "Room options": "Opsi ruang",
   "Send a friend the code or the link.": "Kirim kode atau tautan ke teman.",
   "Room open": "Ruang terbuka",

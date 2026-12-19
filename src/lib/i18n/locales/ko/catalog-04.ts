@@ -380,7 +380,7 @@ const catalog04: Record<string, string> = {
   "Frequent Collaborators": "자주 협업한 인물",
   "Fresh from the community": "커뮤니티 신규 테마",
   "Fresh from the studio": "스튜디오 최신작",
-  "Fresh looks shared by the Harbor community": "Harbor 커뮤니티가 공유한 새로운 디자인",
+  "Fresh looks shared by the community": "커뮤니티가 공유한 새로운 디자인",
   "Fresh on TV": "TV 신작",
   "Fresh tomato for 60%+, splat for under.":
     "60% 이상이면 신선한 토마토, 미만이면 으깨진 토마토를 표시합니다.",
@@ -633,13 +633,14 @@ const catalog04: Record<string, string> = {
   "Pier Relay": "Pier Relay",
   "Pier Shipyard did not finish updating Pier. Nothing was changed.":
     "Pier Shipyard에서 Pier 업데이트를 완료하지 못했습니다. 변경된 사항이 없습니다.",
-  "Harbor Staff": "Harbor 스태프",
+  "Staff": "커뮤니티 스태프",
   "Pier Voyages": "Pier Voyages",
   "Pier accepted that but returned no session. Try again.":
     "Pier에서 이를 수락했지만 세션이 반환되지 않았습니다. 다시 시도하세요.",
-  "Harbor account": "Harbor 계정",
-  "Harbor account linked as {name}": "{name}(으)로 Harbor 계정 연결됨",
-  "Harbor account signed in": "Harbor 계정에 로그인됨",
+  "Community account": "커뮤니티 계정",
+  "Pier account": "Pier 계정",
+  "Community account linked as {name}": "{name}(으)로 커뮤니티 계정 연결됨",
+  "Community account signed in": "커뮤니티 계정에 로그인됨",
   "Pier asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "Pier가 애드온에 이 언어로 제목과 설명을 요청합니다. TV 메뉴는 영어로 유지됩니다.",
   "Pier can open only HTTP or HTTPS destinations.":
@@ -772,8 +773,7 @@ const catalog04: Record<string, string> = {
     "Pier는 엔진만 제공하며 사이트는 제공하지 않습니다. CSS 선택자로 사이트를 설명하는 간단한 JSON 설정을 작성하면 Pier가 이를 사용해 사이트를 읽습니다. 아무것도 기본 제공되지 않으므로 읽을 권한이 있는 사이트만 지정하세요.",
   "Pier shows your AniList lists on the Anime page and keeps your progress in sync.":
     "Pier가 애니메이션 페이지에 AniList 목록을 표시하고 진도를 동기화합니다.",
-  "Harbor signed you up but returned no session. Try signing in instead.":
-    "Harbor 가입은 완료되었지만 세션이 반환되지 않았습니다. 대신 로그인해 보세요.",
+  "Pier signed you up but returned no session. Try signing in instead.": "Pier 가입은 완료되었지만 세션이 반환되지 않았습니다. 대신 로그인해 보세요.",
   "Pier sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
     "Pier가 작품마다 미리 받아 둘 분량을 정하고, 재생이 안정되면 그 분량을 늘립니다. 대부분의 경우에 알맞습니다.",
   "Pier snippet": "Pier 스니펫",
@@ -823,21 +823,19 @@ const catalog04: Record<string, string> = {
     "Pier의 앱 내 설치 프로그램은 매니페스트 설치 과정을 애니메이션으로 보여 주며 현재 화면을 벗어나지 않게 합니다. Pier에서 설치한 항목은 Stremio 계정에도 동기화되므로 공식 앱이 기준 라이브러리로 유지됩니다. 이 기능을 끄면 stremio:// 링크는 Stremio에서만 처리됩니다. 단, Pier 앱 안에서 실행한 설치(구성 및 설치, 붙여넣기, 끌어서 놓기)는 계속 Pier에서 처리됩니다.",
   "Pier's native player chrome.": "Pier 기본 플레이어 컨트롤.",
   "Pier's own bar": "Pier 자체 바",
-  "Harbor's own community server": "Harbor 자체 커뮤니티 서버",
+  "Shared community server": "공유 커뮤니티 서버",
   "Pier's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
     "Pier 자체 메뉴와 레이블에 적용됩니다. 자막 언어는 추후 지원되며, 둘 다 설정에서 변경할 수 있습니다.",
   "Pier's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "Pier 플레이어가 일반 재생처럼 내장된 상태로 직접 보간을 적용하며, 라이선스를 위해 시스템 트레이에서 SVP Manager를 시작합니다. 적용하려면 재생을 다시 시작하세요. 화면이 검게 변하거나 재생이 시작되지 않으면 이 기능을 끄세요.",
-  "Harbor's public relay": "Harbor 공개 릴레이",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Harbor의 공개 릴레이에는 아직 최신 프로토콜이 적용되지 않았습니다.",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "Harbor 공개 릴레이는 자동으로 업데이트되므로 별도의 작업이 필요하지 않습니다.",
+  "The public relay": "커뮤니티 공개 릴레이",
+  "The public relay has not rolled out the latest protocol yet.": "커뮤니티의 공개 릴레이에는 아직 최신 프로토콜이 적용되지 않았습니다.",
+  "The public relay updates automatically; nothing to do.": "커뮤니티 공개 릴레이는 자동으로 업데이트되므로 별도의 작업이 필요하지 않습니다.",
   "Pier's streaming server only runs in the desktop app.":
     "Pier 스트리밍 서버는 데스크톱 앱에서만 실행됩니다.",
   "Pier's temporary viewer requires HTTPS.":
     "Pier의 임시 뷰어를 사용하려면 HTTPS가 필요합니다.",
-  "Harbor, from a public domain frame": "퍼블릭 도메인 프레임에서 가져온 Harbor",
+  "From a public domain frame": "퍼블릭 도메인 프레임에서 가져옴",
   "Pier apps on your network": "네트워크의 Pier",
   "Hard Boiled": "하드보일드",
   "Hard outline": "선명한 외곽선",
@@ -888,7 +886,7 @@ const catalog04: Record<string, string> = {
   Help: "도움말",
   "Help & feedback": "도움말 및 의견 보내기",
   "Help & support": "도움말 및 지원",
-  "Help translate Harbor": "Harbor 번역 돕기",
+  "Help translate Pier": "Pier 번역 돕기",
   "Here for the late-night sci-fi": "심야 SF를 즐기러 왔어요",
   Hero: "영웅",
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails.":

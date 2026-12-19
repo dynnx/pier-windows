@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { updateSourceFolder, type SourceRow } from "@/lib/custom-sources";
 import { useSettings } from "@/lib/settings";
 import {
+  addCustomSources,
   addListRow,
   moveShownRow,
   renameRow,
@@ -64,19 +65,7 @@ export function useHomeRowEdits({ leadRows, rows }: HomeRowEditsInput) {
   const handleToggleAddonNames = useCallback(() => save(toggleAddonNames(saved)), [saved, save]);
 
   const handleSaveCustomSources = useCallback(
-    (newSources: SourceRow[]) => {
-      const existing = saved.customSources || [];
-      const next = [...existing];
-      for (const ns of newSources) {
-        const idx = next.findIndex((s) => s.id === ns.id);
-        if (idx >= 0) {
-          next[idx] = ns;
-        } else {
-          next.push(ns);
-        }
-      }
-      save({ ...saved, customSources: next });
-    },
+    (newSources: SourceRow[]) => save(addCustomSources(saved, newSources)),
     [saved, save],
   );
 

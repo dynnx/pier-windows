@@ -7,6 +7,7 @@ import { StremioRow } from "./stremio-row";
 import { FACET_DIMS, facetOptions, matchesFacets, type FacetState } from "./stream-facets";
 import { addonInstanceKey, buildAddonOptions, needsDownload } from "./picker-utils";
 import { useSettings } from "@/lib/settings";
+import { useDebridClients } from "@/lib/debrid/registry";
 import { useT } from "@/lib/i18n";
 import {
   INTENT_PREWARM_ABANDON_MS,
@@ -51,6 +52,7 @@ export function StremioLayout({
   const [filterOpen, setFilterOpen] = useState(false);
   const [facet, setFacet] = useState<FacetState>({});
   const { settings, update } = useSettings();
+  const hasDebrid = useDebridClients().length > 0;
   const customFilters = settings.customStreamFilters;
   const activeFilterId = settings.activeStreamFilterId;
   const setActiveFilterId = (id: string | null) => update({ activeStreamFilterId: id });
@@ -214,7 +216,7 @@ export function StremioLayout({
             match={matchFor ? matchFor(s) : null}
             onPlay={() => onPlay(s)}
             onIntent={
-              download
+              download || hasDebrid
                 ? undefined
                 : () =>
                     prewarmP2pStream(s, {

@@ -4,6 +4,7 @@ import { useT } from "@/lib/i18n";
 import { useMangaFavorites } from "@/lib/manga-favorites";
 import { useMangaProgressList } from "@/lib/manga-progress";
 import { mangaLists } from "@/lib/manga-lists";
+import { onShelf } from "@/lib/manga/sources";
 import type { MangaSummary } from "@/lib/manga/types";
 import { MyListsTab } from "../library/my-lists-tab";
 import { VirtualGrid } from "@/components/virtual-grid";
@@ -11,6 +12,7 @@ import { useMangaContext } from "@/lib/use-manga-context";
 import { observeWithin } from "@/lib/visibility";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { MangaReadingStats } from "./manga-reading-stats";
+import { MangaImportDialog } from "./manga-import-dialog";
 import { useOpenTitle } from "./use-open-title";
 
 type LibrarySection = "favorites" | "lists";
@@ -91,12 +93,18 @@ export function MangaLibrary({ scrollRef }: { scrollRef: React.RefObject<HTMLEle
     [],
   );
   const { items } = useMangaFavorites();
-  const completed = useMangaProgressList().filter((item) => item.titleStatus === "completed");
+  const completed = useMangaProgressList().filter(
+    (item) => item.titleStatus === "completed" && onShelf("manga", item.id, item.sourceId),
+  );
   const favs = useMemo(
-    (): MangaSummary[] => [...items.values()].sort((a, b) => b.addedAt - a.addedAt),
+    (): MangaSummary[] => 
+      [...items.values()]
+        .filter((one) => onShelf("manga", one.id, one.sourceId))
+        .sort((a, b) => b.addedAt - a.addedAt),
     [items],
   );
   const [active, setActive] = useState<LibrarySection>("favorites");
+  const [importing, setImporting] = useState(false);
   const swapRef = useRef<HTMLDivElement | null>(null);
 
   const jumpTo = (section: LibrarySection) => {
@@ -178,7 +186,16 @@ export function MangaLibrary({ scrollRef }: { scrollRef: React.RefObject<HTMLEle
       <div ref={swapRef} className="animate-media-swap flex flex-col gap-8">
         <MangaReadingStats />
         <section id="manga-favorites" className="flex flex-col gap-4 -mx-4 px-4 pb-4 -mb-4">
-          <h2 className="text-[22px] font-medium tracking-tight text-ink">{t("Favorites")}</h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h2 className="text-[22px] font-medium tracking-tight text-ink">{t("Favorites")}</h2>
+            <button
+              type="button"
+              onClick={() => setImporting(true)}
+              className="min-h-11 text-[14px] font-medium text-ink-muted transition-colors hover:text-ink"
+            >
+              {t("Import from another app")}
+            </button>
+          </div>
           {favs.length === 0 ? (
             <p className="rounded-2xl border border-dashed border-edge-soft bg-surface/40 px-6 py-10 text-center text-[14px] text-ink-muted">
               {t("Star any manga and it takes over this screen.")}
@@ -231,6 +248,8 @@ export function MangaLibrary({ scrollRef }: { scrollRef: React.RefObject<HTMLEle
           />
         </section>
       </div>
+
+      {importing && <MangaImportDialog onClose={() => setImporting(false)} />}
 
       <div className="fixed end-6 top-1/2 z-40 -translate-y-1/2">
         <div className="relative flex flex-col gap-2">

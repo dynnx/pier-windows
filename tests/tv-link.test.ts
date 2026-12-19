@@ -13,6 +13,7 @@ import {
   type MangaShelf,
   type Removals,
 } from "../src/lib/tv-link/manga";
+import { toLocalChapter, toSharedChapter } from "../src/lib/tv-link/manga-ids";
 import { LinkMonitor, publicArtwork } from "../src/lib/tv-link/monitor";
 import { LinkPairing, type LinkCode } from "../src/lib/tv-link/pairing";
 import {
@@ -117,7 +118,12 @@ function setup(gate: LinkGate = "open") {
     manga: {
       sync: () => ({ reading: [] }),
       open: () => true,
-      install: async (urls) => ({ added: urls }),
+      install: async ({ urls, addons }) => ({
+        added: [...urls, ...addons.map((one) => one.name)],
+        waiting: [],
+        failed: [],
+        extensions: [],
+      }),
     },
     sleep: async (ms) => {
       clock += ms;
@@ -336,11 +342,16 @@ function shelfOf(start: { reading?: MangaProgressEntry[]; follows?: MangaFavEntr
   const links = new Map<string, MangaListing>();
   const shelf: MangaShelf = {
     reading: () => reading,
-    saveReading: (entry) => void (reading = [entry, ...reading.filter((e) => e.id !== entry.id)]),
-    dropReading: (id) => void (reading = reading.filter((e) => e.id !== id)),
+    saveReading: (entries) =>
+      void (reading = [
+        ...entries,
+        ...reading.filter((e) => !entries.some((entry) => entry.id === e.id)),
+      ]),
+    dropReading: (ids) => void (reading = reading.filter((e) => !ids.includes(e.id))),
     follows: () => follows,
-    addFollow: (entry) => void (follows = [...follows, { ...entry, addedAt: 1 }]),
-    dropFollow: (entry) => void (follows = follows.filter((e) => e.id !== entry.id)),
+    addFollows: (entries) => void (follows = [...follows, ...entries]),
+    dropFollows: (entries) =>
+      void (follows = follows.filter((e) => !entries.some((entry) => entry.id === e.id))),
     removals: () => removals,
     saveRemovals: (next) => void (removals = next),
     listing: (id) => links.get(id) ?? null,
@@ -349,6 +360,8 @@ function shelfOf(start: { reading?: MangaProgressEntry[]; follows?: MangaFavEntr
   };
   return shelf;
 }
+
+const ONE = `sx:comix~${Buffer.from("one").toString("base64url")}`;
 
 const place = (patch: Partial<MangaProgressEntry> = {}): MangaProgressEntry => ({
   id: "sx-comix::one",
@@ -363,8 +376,21 @@ const place = (patch: Partial<MangaProgressEntry> = {}): MangaProgressEntry => (
 });
 
 test("ids carry over between the two apps", () => {
+  // The iPhone writes the extension's own id as base64url.
+  const shared = `sx:comix~${Buffer.from("a~b/ü?").toString("base64url")}`;
+  assert.equal(toSharedId("sx-comix::a~b/ü?"), shared);
+  assert.equal(toLocalId(shared), "sx-comix::a~b/ü?");
+  // Written plainly by an earlier version, or kept here as the phone sent it.
   assert.equal(toLocalId("sx:comix~a~b"), "sx-comix::a~b");
-  assert.equal(toSharedId("sx-comix::a~b"), "sx:comix~a~b");
+  assert.equal(toSharedId(shared.replace("sx:comix~", "sx-comix::")), shared);
+  for (const id of ["one-piece", "solo-leveling", "1234", "bleach", "naruto", "comic/55"])
+    assert.equal(toLocalId(toSharedId(`sx-comix::${id}`)!), `sx-comix::${id}`);
+  const chapter = `${shared}~${Buffer.from("ch-1").toString("base64url")}`;
+  assert.equal(toLocalChapter(chapter), "sx-comix::ch-1");
+  assert.equal(toSharedChapter("sx-comix::a~b/ü?", "sx-comix::ch-1"), chapter);
+  assert.equal(toSharedChapter("sx-comix::a~b/ü?", "ch-1"), chapter);
+  assert.equal(toSharedChapter("sx-comix::a~b/ü?", "other::ch-1"), null);
+  assert.equal(toSharedChapter("al::5", ""), null);
   assert.equal(toLocalId("mangadex~1"), null);
   assert.equal(toSharedId("suwayomi-1::7"), null);
 });
@@ -389,7 +415,8 @@ test("the newer reading place wins on both sides", () => {
     {
       title: "One",
       at: 5_000,
-      id: "sx:comix~one",
+      id: ONE,
+      chapterId: `${ONE}~${Buffer.from("c3").toString("base64url")}`,
       chapter: "3",
       label: "Chapter 3",
       page: 4,
@@ -419,13 +446,14 @@ test("a title from a source this TV lacks is kept by its AniList entry", () => {
     10_000,
   );
   assert.equal(shelf.reading()[0].id, "al::30013");
-  assert.equal(shelf.listing("al::30013")?.key, "a:30013");
+  // Its id says which title it is, so no link is spent on it.
+  assert.equal(shelf.listing("al::30013"), null);
   assert.deepEqual(
     shelf.follows().map((f) => f.id),
     ["al::30013"],
   );
   assert.deepEqual(answer.follows, [
-    { title: "Two", at: 1, al: 30013, mal: 13, cover: "https://s4.anilist.co/x.jpg" },
+    { title: "Two", at: 900, al: 30013, cover: "https://s4.anilist.co/x.jpg" },
   ]);
   assert.deepEqual(answer.extensions, ["comix"]);
   // Asking again changes nothing.
@@ -443,15 +471,15 @@ test("what was taken off on either side stays off", () => {
 
   const names = [removalKeys(shelf, "r", "sx-comix::one")];
   const removals = noteChanges(names, [], shelf.removals(), 12_000);
-  assert.equal(removals?.["r|sx:comix~one"], 12_000);
+  assert.equal(removals?.[`r|${ONE}`], 12_000);
   shelf.saveRemovals(removals!);
-  shelf.dropReading("sx-comix::one");
+  shelf.dropReading(["sx-comix::one"]);
   const back = {
     reading: [{ id: "sx:comix~one", title: "One", at: 11_000, chapter: "3", page: 1, pages: 9 }],
   };
   syncManga(back, shelf, 13_000);
   assert.equal(shelf.reading().length, 0);
-  assert.equal(noteChanges([], names, shelf.removals(), 14_000)?.["r|sx:comix~one"], undefined);
+  assert.equal(noteChanges([], names, shelf.removals(), 14_000)?.[`r|${ONE}`], undefined);
   assert.equal(noteChanges(names, names, {}, 1), null);
 });
 
@@ -474,6 +502,16 @@ test("a chapter sent to the TV is first in line there", () => {
   assert.equal(listing?.key, "a:5");
   const [entry] = shelf.reading();
   assert.deepEqual([entry.chapterNumber, entry.page, entry.totalPages], ["9", 4, 12]);
+  assert.equal(entry.chapterId, "");
+  // The very copy, from a source that is here too. One that was finished goes by its number,
+  // or stays that copy where it has none, as a comic's issues do.
+  const sent = { id: ONE, title: "One", chapterId: `${ONE}~YzEy`, label: "One-shot", page: 2, pages: 8 };
+  placeManga(sent, shelf, 21_000);
+  assert.equal(shelf.reading()[0].chapterId, "sx-comix::c12");
+  placeManga({ ...sent, done: true }, shelf, 22_000);
+  assert.equal(shelf.reading()[0].chapterId, "sx-comix::c12");
+  placeManga({ ...sent, chapter: "12", done: true }, shelf, 23_000);
+  assert.equal(shelf.reading()[0].chapterId, "");
   assert.equal(placeManga({ title: "No name to go by" }, shelf), null);
 });
 
@@ -530,4 +568,12 @@ test("keeping in sync needs a paired phone, an open profile and the switch", asy
     closed.devices[0].key = "known";
     assert.equal((await closed.call("/vault")).status, status);
   }
+});
+
+test("an iPhone is told how much it may send, and what is installed", () => {
+  const shelf = shelfOf();
+  assert.equal(syncManga({}, shelf).takes, 450_000);
+  assert.equal(syncManga({}, shelf, 1, 120_000).takes, 120_000);
+  shelf.extensions = () => ["comix", "fx-aidoku-en-abc"];
+  assert.deepEqual(syncManga({}, shelf).extensions, ["comix", "fx-aidoku-en-abc"]);
 });

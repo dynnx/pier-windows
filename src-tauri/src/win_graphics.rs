@@ -1,16 +1,16 @@
 const ENV: &str = "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS";
 
-fn settings_file() -> Option<std::path::PathBuf> {
+fn settings_file(identifier: &str) -> Option<std::path::PathBuf> {
     let base = std::env::var_os("APPDATA")?;
     Some(
         std::path::PathBuf::from(base)
-            .join("app.harbor")
+            .join(identifier)
             .join("settings.json"),
     )
 }
 
-fn stored_backend() -> Option<String> {
-    let raw = std::fs::read_to_string(settings_file()?).ok()?;
+fn stored_backend(identifier: &str) -> Option<String> {
+    let raw = std::fs::read_to_string(settings_file(identifier)?).ok()?;
     let parsed: serde_json::Value = serde_json::from_str(&raw).ok()?;
     let value = parsed.get("uiGraphicsBackend")?.as_str()?.to_string();
     Some(value)
@@ -26,10 +26,10 @@ fn flags_for(backend: &str) -> Option<&'static str> {
     }
 }
 
-pub fn configure_windows_graphics() {
+pub fn configure_windows_graphics(identifier: &str) {
     let backend = match std::env::var("HARBOR_UI_GFX") {
         Ok(v) if !v.is_empty() => v,
-        _ => match stored_backend() {
+        _ => match stored_backend(identifier) {
             Some(v) => v,
             None => return,
         },

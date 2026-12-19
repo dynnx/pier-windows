@@ -296,12 +296,10 @@ const repairs: Record<string, string> = {
     "URL ретранслятора можно передавать другим. Любой, у кого есть этот URL, сможет войти в комнаты совместного просмотра на вашем ретрансляторе. Уникальный",
   "To run a public relay, post the": "Чтобы сделать ретранслятор публичным, опубликуйте",
   "Watch Together needs a relay.": "Для совместного просмотра нужен ретранслятор.",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Публичный ретранслятор Harbor ещё не обновлён до последней версии протокола.",
+  "The public relay has not rolled out the latest protocol yet.": "Публичный ретранслятор сообщества ещё не обновлён до последней версии протокола.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "Ретранслятор устарел. На вашем ретрансляторе работает более старая версия.",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Разверните его заново, чтобы получить свежие исправления совместного просмотра. Публичный ретранслятор Harbor обновляется сам.",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.": "Разверните его заново, чтобы получить свежие исправления совместного просмотра. Публичный ретранслятор сообщества обновляется сам.",
   "Open relay settings": "Открыть настройки ретранслятора",
   "Once you're in a room you can copy a link that joins anyone instantly: it sets the relay URL and the room code in one click.":
     "Когда вы в комнате, можно скопировать ссылку для мгновенного подключения: она задаёт URL ретранслятора и код комнаты в один клик.",

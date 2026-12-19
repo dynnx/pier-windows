@@ -165,7 +165,7 @@ function CaptureFolders({ onError }: { onError: (e: string | null) => void }) {
             key={key}
             label={label}
             current={current}
-            placeholder={t("Pictures/Harbor")}
+            placeholder={t("Pictures/Pier")}
             custom={custom}
             onChoose={() => void pick(key)}
             onReset={() => update({ [key]: "" })}

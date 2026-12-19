@@ -4,6 +4,7 @@ import { Poster } from "@/components/poster";
 import { alertDialog } from "@/lib/dialog";
 import { useDownloads } from "@/lib/download/downloads-store";
 import { useT } from "@/lib/i18n";
+import { getInstallFeatures } from "@/lib/features/install";
 import { useMangaDownloadGroups } from "@/lib/manga-downloads";
 import { useMangaProgressList } from "@/lib/manga-progress";
 import { setSavedMangaIntent, type SavedMangaIntent } from "@/lib/manga/read-intent";
@@ -11,6 +12,7 @@ import { setOfflineByChoice, useOfflineByChoice } from "@/lib/offline-mode";
 import { useTabLocked } from "@/lib/parental";
 import { readResumeMs } from "@/lib/resume";
 import {
+  savedBooks,
   savedChapters,
   savedManga,
   savedPlace,
@@ -41,16 +43,18 @@ export function OfflineHome({
   const studio = useIsStudio();
   const { settings } = useSettings();
   const { openManga, setView } = useView();
-  const { play } = useDownloadActions();
+  const { play, read } = useDownloadActions();
   const byChoice = useOfflineByChoice();
   const groups = useMangaDownloadGroups();
   const progress = useMangaProgressList();
-  const videos = savedVideos(useDownloads());
+  const downloads = useDownloads();
+  const videos = savedVideos(downloads);
+  const books = getInstallFeatures().ebook ? savedBooks(downloads) : [];
   const mangaLocked = useTabLocked("manga");
   const manga = settings.mangaEnabled && !mangaLocked ? savedManga(groups) : [];
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const opened = [...videos, ...manga].find((title) => title.key === openKey);
+  const opened = [...videos, ...manga, ...books].find((title) => title.key === openKey);
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -85,6 +89,12 @@ export function OfflineHome({
       } finally {
         setBusy(false);
       }
+      return;
+    }
+    if (title.kind === "book") {
+      await read(partId).catch((error: unknown) =>
+        alertDialog(error instanceof Error ? error.message : String(error)),
+      );
       return;
     }
     const group = groups.find((one) => one.key === title.id);
@@ -126,8 +136,9 @@ export function OfflineHome({
   const shelves = [
     { kind: "video" as const, title: t("Movies and shows"), titles: videos },
     { kind: "manga" as const, title: t("Manga"), titles: manga },
+    { kind: "book" as const, title: t("Books"), titles: books },
   ].sort((a, b) => Number(b.kind === first) - Number(a.kind === first));
-  const nothing = videos.length === 0 && manga.length === 0;
+  const nothing = videos.length === 0 && manga.length === 0 && books.length === 0;
 
   return (
     <main
@@ -230,6 +241,7 @@ export function OfflineHome({
 function useAmount(title: SavedTitle): string | null {
   const t = useT();
   const n = title.parts.length;
+  if (title.kind === "book") return null;
   if (title.kind === "manga") return n === 1 ? t("{n} chapter", { n }) : t("{n} chapters", { n });
   if (!title.parts[0].watchAs) return null;
   return n === 1 ? title.parts[0].label : t("{n} episodes", { n });

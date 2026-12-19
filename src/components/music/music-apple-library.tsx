@@ -2,6 +2,8 @@ import { LoaderCircle, RefreshCw } from "@/components/icons/music-icons";
 import { useT } from "@/lib/i18n";
 import { APPLE_MUSIC, isAppleMusicError } from "@/lib/music/apple-music";
 import type { MusicCatalogItem } from "@/lib/music/types";
+import { isWindowsDesktop } from "@/lib/platform";
+import { MusicAppleApp } from "./music-apple-app";
 import { MusicCatalogRow } from "./music-catalog-row";
 import { MusicConnectCard } from "./music-connect-card";
 import { useMusicConnections } from "./music-connections";
@@ -27,12 +29,22 @@ export function MusicAppleLibrary({
   if (!connected) {
     if (connectionsStatus === "loading") return <Loading label={t("music.loading")} />;
     return (
-      <MusicConnectCard
-        sourceId={APPLE_MUSIC}
-        sourceName="Apple Music"
-        body={t("music.appleMusic.intro")}
-        connection={connection ?? null}
-      />
+      <div className="flex flex-col gap-6">
+        {isWindowsDesktop() && connection?.status === "unavailable" ? (
+          // Nothing to connect to, so there is no button for it either.
+          <p className="max-w-[68ch] text-[14px] leading-6 text-ink-muted">
+            {t(connection.detail ?? "music.appleMusic.missing")}
+          </p>
+        ) : (
+          <MusicConnectCard
+            sourceId={APPLE_MUSIC}
+            sourceName="Apple Music"
+            body={t("music.appleMusic.intro")}
+            connection={connection ?? null}
+          />
+        )}
+        <MusicAppleApp active={active} />
+      </div>
     );
   }
 

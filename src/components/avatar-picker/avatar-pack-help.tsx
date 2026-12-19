@@ -94,7 +94,7 @@ export function AvatarPackHelp({ onClose }: { onClose: () => void }) {
         </div>
         <div className="border-t border-edge-soft px-6 py-3">
           <p className="text-[11.5px] leading-relaxed text-ink-subtle">
-            {t("Full pack format reference: docs/avatar-packs.md in the Harbor repository.")}
+            {t("Full pack format reference: docs/avatar-packs.md in the Pier repository.")}
           </p>
         </div>
       </div>

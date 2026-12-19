@@ -22,7 +22,7 @@ export const BELL_CATEGORIES = [
   { id: "badges", label: "Earned a badge", group: "Pier" },
   { id: "game_sources", label: "Game source availability", group: "Pier" },
   { id: "diagnostics", label: "Diagnostics requests", group: "Pier" },
-  { id: "system", label: "Messages from Harbor", group: "Pier" },
+  { id: "system", label: "Messages from the community", group: "Pier" },
   { id: "other", label: "Other notifications", group: "Pier" },
 ] as const;
 export type BellCategory = (typeof BELL_CATEGORIES)[number]["id"];

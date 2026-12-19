@@ -14,6 +14,8 @@ import {
 import { useEffect, useState } from "react";
 import {
   lastMultiviewChannels,
+  layoutSlotCount,
+  maxTiles,
   QUALITY_HEIGHT,
   readMultiviewQuality,
   saveMultiviewQuality,
@@ -142,7 +144,7 @@ export function MultiviewView({
         {!hideControls && (
           <>
             <div className="flex items-center gap-1 rounded-xl border border-edge-soft/55 bg-elevated p-1">
-              {LAYOUTS.map((l) => {
+              {LAYOUTS.filter((l) => layoutSlotCount(l.id) <= maxTiles()).map((l) => {
                 const isActive = store.layout === l.id;
                 const label =
                   l.id === "1"

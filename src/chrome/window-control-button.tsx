@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ThreeLiquidGlassSurface } from "@/components/ThreeLiquidGlassSurface";
 import { useSettings } from "@/lib/settings";
+import { windowButton } from "@/lib/window";
 
 export function WindowControlGlyph({
   kind,
@@ -66,6 +67,7 @@ export function WindowControlButton({
       data-tauri-drag-region="false"
       aria-label={label}
       onClick={onClick}
+      data-window-button={windowButton(onClick)}
       className={`harbor-win-control ${danger ? "harbor-win-close" : ""} flex h-full w-full items-center justify-center rounded-[inherit] bg-transparent text-ink-muted outline-none transition-colors duration-150 ${
         danger ? "hover:bg-[#e5484d] hover:text-white" : "hover:bg-white/[0.06] hover:text-ink"
       }`}
@@ -94,6 +96,7 @@ export function WindowControlButton({
       data-tauri-drag-region="false"
       aria-label={label}
       onClick={onClick}
+      data-window-button={windowButton(onClick)}
       className={`harbor-win-control ${danger ? "harbor-win-close" : ""} flex h-11 w-12 items-center justify-center rounded-xl bg-elevated/70 text-ink-muted transition-colors duration-150 ${
         danger ? "hover:bg-[#e5484d] hover:text-white" : "hover:bg-elevated hover:text-ink"
       }`}

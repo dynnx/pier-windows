@@ -58,6 +58,7 @@ import { FullscreenClock } from "@/components/player/fullscreen-clock";
 import { TitleWordmark } from "./title-wordmark";
 import { ExtraControl, isExtraControl, type ExtraButtonStyle } from "./extra-controls";
 import type { PlayerExtras } from "./player-extras";
+import { harborServer } from "@/lib/server/info";
 
 const stremioExtraButton: ExtraButtonStyle = ({
   onClick,
@@ -457,7 +458,7 @@ export function RenderedStremioControl({
         />
       );
     case "aspect-menu":
-      if (ctx.engine === "html5" || !ctx.onCropMode) return null;
+      if (!ctx.onCropMode || (ctx.engine === "html5" && !harborServer())) return null;
       return (
         <AspectMenu
           mode={ctx.cropMode ?? "fit"}

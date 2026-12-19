@@ -607,6 +607,30 @@ async fn listing(ffmpeg: &std::path::Path, flag: &str) -> HashSet<String> {
         .collect()
 }
 
+/// The settings an H.264 encoder runs with, apart from its rate. [`caps`] tests the hardware
+/// encoders with the same ones, so a driver too old for them is found before a cast, not by it.
+fn encoder_args(encoder: &str) -> &'static [&'static str] {
+    match encoder {
+        "h264_nvenc" => &["-preset", "p4", "-tune", "hq", "-rc", "vbr", "-cq", "21", "-spatial-aq", "1", "-bf", "2", "-forced-idr", "1"],
+        "h264_qsv" => &["-preset", "faster", "-look_ahead", "0"],
+        "h264_amf" => &["-quality", "balanced", "-rc", "vbr_peak"],
+        "h264_videotoolbox" => &["-allow_sw", "1", "-realtime", "1"],
+        _ => &["-preset", "veryfast", "-crf", "21", "-sc_threshold", "0", "-x264-params", "scenecut=0:open_gop=0"],
+    }
+}
+
+/// A short real encode that shows whether this computer can use `encoder`.
+fn test_encode_args(encoder: &'static str) -> Vec<&'static str> {
+    let mut args = vec!["-f", "lavfi", "-i", "color=c=black:s=320x240:r=24:d=0.4", "-pix_fmt", "yuv420p", "-c:v", encoder];
+    // VideoToolbox's settings allow its software encoder, which would pass without the hardware.
+    if encoder != "h264_videotoolbox" {
+        args.extend(encoder_args(encoder));
+        args.extend(["-b:v", "2000k", "-maxrate", "3000k", "-bufsize", "4000k", "-profile:v", "high"]);
+    }
+    args.extend(["-f", "null", "-"]);
+    args
+}
+
 pub async fn caps() -> FfmpegCaps {
     CAPS.get_or_init(|| async {
         let Some(ffmpeg) = crate::transcode::locate_ffmpeg() else {
@@ -618,11 +642,7 @@ pub async fn caps() -> FfmpegCaps {
             let listed = encoders.contains(encoder);
             async move {
                 listed
-                    && ffmpeg_ok(
-                        &ffmpeg,
-                        &["-f", "lavfi", "-i", "color=c=black:s=320x240:r=24:d=0.4", "-pix_fmt", "yuv420p", "-c:v", encoder, "-f", "null", "-"],
-                    )
-                    .await
+                    && ffmpeg_ok(&ffmpeg, &test_encode_args(encoder)).await
             }
         };
         let nvenc = test_encode("h264_nvenc").await;
@@ -684,6 +704,9 @@ pub struct CastPlan {
     pub height: u32,
     pub fps: f64,
     pub bandwidth: u64,
+    /// The same conversion on the processor alone, for when the graphics card lets this one down
+    /// (a driver update, every encoder session in use). None when this plan does not use it.
+    pub software: Option<Box<CastPlan>>,
 }
 
 pub struct PlanInput<'a> {
@@ -1186,19 +1209,7 @@ pub fn build_plan(input: &PlanInput, caps: &FfmpegCaps) -> CastPlan {
             output.extend(["-vf".into(), vf.join(",")]);
         }
         output.extend(["-c:v".into(), encoder.into()]);
-        match encoder {
-            "h264_nvenc" => output.extend(
-                ["-preset", "p4", "-tune", "hq", "-rc", "vbr", "-cq", "21", "-spatial-aq", "1", "-bf", "2", "-forced-idr", "1"]
-                    .map(String::from),
-            ),
-            "h264_qsv" => output.extend(["-preset", "faster", "-look_ahead", "0"].map(String::from)),
-            "h264_amf" => output.extend(["-quality", "balanced", "-rc", "vbr_peak"].map(String::from)),
-            "h264_videotoolbox" => output.extend(["-allow_sw", "1", "-realtime", "1"].map(String::from)),
-            _ => output.extend(
-                ["-preset", "veryfast", "-crf", "21", "-sc_threshold", "0", "-x264-params", "scenecut=0:open_gop=0"]
-                    .map(String::from),
-            ),
-        }
+        output.extend(encoder_args(encoder).iter().map(|arg| arg.to_string()));
         if encoder != "libx264" {
             output.extend(["-b:v".into(), format!("{target_kbps}k")]);
         }
@@ -1323,7 +1334,15 @@ pub fn build_plan(input: &PlanInput, caps: &FfmpegCaps) -> CastPlan {
             .unwrap_or(8_000_000)
     };
     let bandwidth = video_bps.saturating_add(audio_bps).saturating_mul(11) / 10;
+    let software = (encode_video && (options.hardware_encoding || options.hardware_decoding))
+        .then(|| {
+            let options = CastOptions { hardware_encoding: false, hardware_decoding: false, ..options.clone() };
+            build_plan(&PlanInput { options: &options, ..*input }, caps)
+        })
+        .filter(|plan| plan.output != output || plan.pre_input != pre_input)
+        .map(Box::new);
     CastPlan {
+        software,
         pre_input,
         output,
         summary,
@@ -1351,6 +1370,8 @@ pub struct TranscodeStats {
     pub out_time_sec: f64,
     pub running: bool,
     pub error: Option<String>,
+    /// The graphics card failed, so the processor took over.
+    pub on_processor: bool,
 }
 
 pub type SharedStats = Arc<Mutex<TranscodeStats>>;
@@ -1373,6 +1394,10 @@ pub fn note_progress_line(stats: &SharedStats, line: &str) -> bool {
     }
     if line.starts_with("progress=") {
         s.running = line.trim() != "progress=end";
+        if s.on_processor && s.running {
+            // The last words of the conversion it replaced can arrive after it took over.
+            s.error = None;
+        }
         return true;
     }
     let is_progress_key = line
@@ -1417,17 +1442,38 @@ pub struct CastJob {
     pub duration_sec: Option<f64>,
 }
 
+/// Moves a burned subtitle in `plan` by `offset` seconds, and in its processor version too.
+fn shift_burned_subtitles(plan: &mut CastPlan, offset: f64) {
+    if let Some(i) = plan.output.iter().position(|arg| arg == "-vf") {
+        if let Some(vf) = plan.output.get_mut(i + 1).filter(|vf| vf.contains("subtitles=")) {
+            *vf = format!("setpts=PTS+{}/TB,{vf},setpts=PTS-STARTPTS", ffmpeg_number(offset));
+        }
+    }
+    if let Some(software) = plan.software.as_deref_mut() {
+        shift_burned_subtitles(software, offset);
+    }
+}
+
 impl CastJob {
+    /// The same conversion on the processor alone, when this one uses the graphics card.
+    pub fn on_processor(&self) -> Option<CastJob> {
+        let plan = self.plan.software.as_deref()?.clone();
+        Some(CastJob { plan, ..self.clone() })
+    }
+
+    /// Records that the conversion moved to the processor, so the panel stops naming the card.
+    pub fn note_on_processor(&self) {
+        if let Ok(mut stats) = self.stats.lock() {
+            *stats = TranscodeStats { on_processor: true, ..TranscodeStats::default() };
+        }
+    }
+
     /// The same conversion started `offset` seconds later, with a burned subtitle kept on the clock it was shifted for.
     pub fn starting_later(&self, offset: f64) -> CastJob {
         let mut job = self.clone();
         job.seek_sec += offset;
         if offset > 0.0 {
-            if let Some(i) = job.plan.output.iter().position(|arg| arg == "-vf") {
-                if let Some(vf) = job.plan.output.get_mut(i + 1).filter(|vf| vf.contains("subtitles=")) {
-                    *vf = format!("setpts=PTS+{}/TB,{vf},setpts=PTS-STARTPTS", ffmpeg_number(offset));
-                }
-            }
+            shift_burned_subtitles(&mut job.plan, offset);
         }
         job
     }
@@ -1563,6 +1609,53 @@ mod tests {
         let plan = self::plan(Some(&probe), &options, &caps);
         assert_eq!(plan.pre_input, ["-hwaccel", "cuda"]);
         assert!(plan.output.join(" ").contains("-c:v libx264"));
+    }
+
+    #[test]
+    fn each_hardware_encoder_is_tested_with_the_settings_it_casts_with() {
+        let probe = mario();
+        for (caps, encoder, label) in [
+            (FfmpegCaps { nvenc: true, ..Default::default() }, "h264_nvenc", "NVIDIA NVENC"),
+            (FfmpegCaps { qsv: true, ..Default::default() }, "h264_qsv", "Intel Quick Sync"),
+            (FfmpegCaps { amf: true, ..Default::default() }, "h264_amf", "AMD AMF"),
+        ] {
+            let plan = plan(Some(&probe), &CastOptions::default(), &caps);
+            let settings = encoder_args(encoder).join(" ");
+            assert!(plan.output.join(" ").contains(&format!("-c:v {encoder} {settings} ")), "{:?}", plan.output);
+            assert!(test_encode_args(encoder).join(" ").contains(&format!("-c:v {encoder} {settings} ")));
+            assert!(plan.summary.hardware.as_deref().is_some_and(|name| label.contains(name) || name.contains(label)), "{:?}", plan.summary.hardware);
+        }
+        // VideoToolbox's casting settings let its software encoder in, so its test leaves them out.
+        assert!(!test_encode_args("h264_videotoolbox").contains(&"-allow_sw"));
+    }
+
+    #[test]
+    fn a_replaced_conversion_leaves_no_error_behind() {
+        let stats = SharedStats::default();
+        stats.lock().unwrap().on_processor = true;
+        note_progress_line(&stats, "Conversion failed!");
+        assert!(stats.lock().unwrap().error.is_some());
+        note_progress_line(&stats, "progress=continue");
+        assert!(stats.lock().unwrap().error.is_none());
+    }
+
+    #[test]
+    fn a_plan_on_the_graphics_card_carries_one_for_the_processor() {
+        let probe = mario();
+        let caps = FfmpegCaps { available: true, amf: true, zscale_tonemap: true, ..Default::default() };
+        let plan = self::plan(Some(&probe), &CastOptions::default(), &caps);
+        let software = plan.software.as_deref().expect("a way out");
+        assert!(software.output.join(" ").contains("-c:v libx264"));
+        assert!(software.pre_input.is_empty() && software.summary.hardware.is_none() && software.software.is_none());
+        // The receiver was already told about the stream, so it must stay the same one.
+        assert_eq!((software.width, software.height), (plan.width, plan.height));
+        assert_eq!((&software.hls_codecs, software.hls_fmp4), (&plan.hls_codecs, plan.hls_fmp4));
+        // Nothing to fall back to without a graphics card, or when the picture is copied.
+        assert!(self::plan(Some(&probe), &CastOptions::default(), &FfmpegCaps::default()).software.is_none());
+        let h264 = video_probe(r#"{"index":0,"codec_type":"video","codec_name":"h264","profile":"High","level":40,"pix_fmt":"yuv420p","width":1920,"height":1080}"#);
+        let copied = self::plan(Some(&h264), &CastOptions::default(), &caps);
+        assert_eq!(copied.summary.video, "copy");
+        assert!(copied.software.is_none());
     }
 
     fn video_probe(stream: &str) -> MediaProbe {

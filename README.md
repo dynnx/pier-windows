@@ -1,131 +1,87 @@
-<div align="center">
+# Pier for Windows
 
-<img src="docs/google-tv/icon.png" width="110" alt="Pier icon">
+Movies, shows, live TV, sports, manga and books in one app. You bring your own add-ons and accounts, and Pier puts them in one place.
 
-# Pier for Mac
+![Movies in Pier for Windows](docs/windows/movies.jpg)
 
-Movies, shows, anime, manga, sports and live TV from the Stremio addons you choose, with Subling in the player, free live channels and your iPhone as the remote.
+This is the Windows version. There is also one for the [Mac](https://github.com/dynnx/pier-mac). See every version at [dynnx.github.io/pier](https://dynnx.github.io/pier).
 
-Questions or ideas? Join [PIER Community on Discord](https://discord.gg/XyCFpTjRcE).
+## What's in it
 
-[**Install**](#install) · [**What's added**](#whats-added) · [**Pier for Apple TV**](https://github.com/dynnx/pier-apple-tv) · [**Pier for iPhone and iPad**](https://github.com/dynnx/pier-ios) · [**Pier for Google TV**](https://github.com/dynnx/pier-google-tv)
+![Manga in Pier for Windows](docs/windows/manga.jpg)
 
-<img src="docs/mac/movies.jpg" width="90%" alt="Movies">
+- **Movies, shows and anime** from the Stremio add-ons you choose, with Real-Debrid, AllDebrid, Premiumize, Debrid-Link and TorBox.
+- **A player for nearly every format**, with subtitles, speed, skip intro, picture in picture and casting.
+- **Learn a language while you watch:** look up words in the subtitles, save them and review them later.
+- **Live TV and sports**, with a guide, scores and several channels at once.
+- **Manga, comics and books**, with a free book library.
+- **Gestures** on touch screens and trackpads: skip, volume, turn pages, zoom and go back.
+- **Profiles**, with a "Who's watching?" screen and a PIN if you want one.
+- **The same on every device:** sign in with GitHub, and your profiles and settings follow you.
 
-<img src="docs/mac/home.jpg" width="44%" alt="Home"> <img src="docs/mac/anime.jpg" width="44%" alt="Anime">
-
-<img src="docs/mac/subling.jpg" width="60%" alt="Subling in the player">
-
-</div>
-
-> [!NOTE]
-> Pier is based on [Harbor](https://github.com/HarborCommunity/Harbor) by HarborCommunity (MIT license). It is not the official Harbor. The two can sit side by side on one Mac. Please report problems with Pier [here](https://github.com/dynnx/pier-mac/issues), not there.
-
-## The Pier apps
-
-| Device | App | Get it |
-| --- | --- | --- |
-| Mac | **Pier for Mac** (you are here) | [Install](#install) |
-| iPhone, iPad | [Pier for iPhone and iPad](https://github.com/dynnx/pier-ios) | [Install](https://github.com/dynnx/pier-ios#install) |
-| Apple TV | [Pier for Apple TV](https://github.com/dynnx/pier-apple-tv) | [Install](https://github.com/dynnx/pier-apple-tv#install) |
-| Google TV, Android TV | [Pier for Google TV](https://github.com/dynnx/pier-google-tv) | [Install](https://github.com/dynnx/pier-google-tv#install) |
-| Any browser, from your own computer | [Pier Server](https://github.com/dynnx/pier-server) | [Install](https://github.com/dynnx/pier-server#install) |
-| Windows, Linux | [Harbor](https://github.com/HarborCommunity/Harbor), the original | [Releases](https://github.com/HarborCommunity/Harbor/releases) |
+It has what the Mac version has, except Apple Music. This is the first version for Windows, so some things may not work right yet. If you find one, [tell me here](https://github.com/dynnx/pier-windows/issues).
 
 ## Install
 
-You need a Mac with Apple silicon (M1 or newer) and macOS 15 or newer. Pick one:
+You need 64-bit Windows 10 or 11.
 
-### A. One command
+1. Download [Pier-Setup.exe](https://github.com/dynnx/pier-windows/releases/latest/download/Pier-Setup.exe) and open it.
+2. Windows will probably say **"Windows protected your PC"** and call the publisher unknown. Click **More info**, then **Run anyway**.
+3. Follow the steps. It installs only for you and does not ask for an administrator.
 
-Paste this in Terminal:
+Or paste this in PowerShell:
 
-```bash
-curl -fsSL https://github.com/dynnx/pier-mac/releases/latest/download/install.sh | bash
+```powershell
+irm https://github.com/dynnx/pier-windows/releases/latest/download/install.ps1 | iex
 ```
 
-It downloads Pier, checks the download, puts it in Applications and opens it.
+### Why the warning?
 
-### B. Download
+Pier has no paid code signing certificate, so Windows cannot tell who made it and warns about it. The warning can come back with a new version. Your browser may also ask whether to keep the file.
 
-1. Download **[Pier.dmg](https://github.com/dynnx/pier-mac/releases/latest/download/Pier.dmg)** and open it.
-2. Drag Pier onto Applications.
-3. Open it. macOS stops it the first time, because Pier isn't registered with Apple. Open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**. You only do this once.
+If Smart App Control is on in Windows 11, Windows can block Pier completely, with no "Run anyway".
 
-Pier updates itself after that. Choose **Public** or **Beta** in **Settings**.
+Only download Pier from this page. If you would rather not run it, the code is here to read and build.
 
-**Have version 1.3.2 or older (Harbor Plus)?** Installing Pier replaces it and keeps everything in it. The one command does that for you, and so does the update inside the old version. If you used the download instead, move Harbor Plus from Applications to the Trash, so you don't keep two.
+## Updates
 
-**Already use the official Harbor?** The first time Pier opens, it starts with a copy of your themes, profiles, sign-ins and history. After that, each app keeps its own.
+Pier looks for new versions and installs them when you say so. In Settings, under Updates, pick **Public** for finished versions or **Beta** to get new things early. Every update is checked against Pier's own key before it is installed.
 
-## What's added
+## Casting and phones do not find this PC
 
-- **Subling in the player.** Click a word in the subtitles for its meaning, with translations under the line and cards to learn from. Your words, cards and reader have their own page. Turn it on or off with <kbd>Shift</kbd> <kbd>U</kbd>.
-- **Sports:** only your teams, winter sports calendars, win probability, shot maps, injuries, esports rankings and replays, highlights, and alerts before games.
-- **Manga:** one catalogue over all your sources, a choice of source for each title, new chapters, reading stats, and extensions by link.
-- **Books:** one library over free sources such as Project Gutenberg, with downloads and reading aloud.
-- **Apple Music:** plays the library and playlists from your Mac's Music app. No key needed.
-- **Watch Together:** start a room and send friends with Pier the code. No account and nothing to set up: the messages travel encrypted over free public servers.
-- **The same on every device:** sign in with GitHub and your profiles, themes, teams and settings follow you to the other Pier apps. With a passphrase only you know, keys, sign-ins, addons and extensions come along too, encrypted.
-- **Casting** to AirPlay, Chromecast, Roku, DLNA and other Pier apps.
-- **A look to choose:** the new Studio look or the classic one, with the menu you prefer.
-- **Live TV:** free channel lists you can choose to add.
-- **Your iPhone as the remote.** See below.
-- **Around the app:** offline mode, kids pages that follow the profile's age, a PIN for manga and settings, and a festive look.
+Windows asks once whether Pier may use your network. If you closed that question or said no:
 
-Nothing is added to your channels or manga sources until you say yes.
+1. Search for **Allow an app through Windows Firewall** in the Start menu and open it.
+2. Click **Change settings**. Windows asks for an administrator here.
+3. Find **Pier** and tick it and **Private**. If it is not in the list, click **Allow another app**, then **Browse**, and choose `%LOCALAPPDATA%\Pier\Pier.exe`.
+4. Open Pier again. Your Wi-Fi must be set to **Private network** in Windows Settings.
 
-## Use your iPhone as the remote
+Pier never changes the firewall itself.
 
-1. On the Mac, open **Settings > Remotes** and turn on **Let iPhones find this computer**. If macOS asks about devices on your network, allow it.
-2. On the iPhone, open [Pier](https://github.com/dynnx/pier-ios), go to **Settings > TV remote** and choose your Mac. Both need the same Wi-Fi.
-3. Type the code the Mac shows. You only do this once.
+## Remove it
 
-It is off until you turn it on.
+Open Windows Settings, then Apps, find Pier and choose **Uninstall**. Tick **Delete the application data** if you also want your settings, sign-ins and downloads in Pier's own folder gone. Leave it empty to keep them for next time. If you allowed Pier in the Windows firewall, that entry stays in its list until you remove it there.
 
-## Subling's keys
+## Next to other apps
 
-While Subling shows the subtitles, a few keys are its own:
+Pier keeps its own data, so it can sit beside Harbor or Stremio. If another app already opens `harbor://` links, they stay with that app.
 
-| Key | What it does |
-| --- | --- |
-| <kbd>A</kbd> / <kbd>D</kbd> | Previous or next line |
-| <kbd>S</kbd> | Play the line again |
-| <kbd>Q</kbd> | Make a card |
-| <kbd>B</kbd> | Bookmark the line |
-| <kbd>1</kbd> to <kbd>4</kbd> over a word | How well you know it |
+## Build it yourself
 
-Prefer Pier's keys? Switch this off in **Settings**, with the other subtitle options.
+You need Visual Studio 2022 Build Tools with C++. The script gets everything else and keeps it in one folder.
 
-## If something goes wrong
-
-| What you see | What to do |
-| --- | --- |
-| "Pier" Not Opened | System Settings > Privacy & Security > **Open Anyway**. The one command install skips this |
-| "You can't use this version of the application" | Pier needs macOS 15 or newer |
-| A title has no streams | Add an addon that has it. Pier comes without any sources |
-
-Still stuck? [Open an issue](https://github.com/dynnx/pier-mac/issues).
-
-## For developers
-
-To build it you need a Mac with Apple silicon, Xcode, [Homebrew](https://brew.sh), Node, [pnpm](https://pnpm.io) and [Rust](https://rustup.rs).
-
-```bash
-brew install mpv pkg-config meson ninja libarchive
-scripts/mac-build.sh
+```powershell
+git clone https://github.com/dynnx/pier-windows C:\pb\src
+cd C:\pb\src
+powershell -ExecutionPolicy Bypass -File scripts\windows-build.ps1 -WorkRoot C:\pb -Jobs 2
 ```
 
-The app lands in `build-mac/Pier.app`. Add `--install` to put it in Applications. The first build takes a while because it builds the video player too.
+The installer ends up in `C:\pb\out`. `scripts\windows-clean.ps1 -WorkRoot C:\pb` lists everything the build left, and removes it when you add `-Confirm`.
 
-- A normal build only runs on the macOS version you build it on. `scripts/mac-build.sh --public` makes the one for macOS 15 and newer that releases use.
-- `scripts/mac-build.sh --check` builds a test copy with its own data that a script can ask questions, see `src-tauri/src/check_door.rs`.
-- Subling's files in `public/subling` come from its own project. Update them with `scripts/vendor-subling.mjs` and leave them as they are; everything that fits them into Pier is in `public/subling/host` and `src/lib/subling`.
-- `src-tauri/src/phone_link.rs` and `src/lib/tv-link` are the iPhone remote, the same one the TV apps have.
-- The Google TV app is in here too, in `android-tv`. Its own home is [pier-google-tv](https://github.com/dynnx/pier-google-tv).
+## Help
 
-## Credits and license
+Ask in the [PIER Community on Discord](https://discord.gg/XyCFpTjRcE).
 
-[MIT](LICENSE). Harbor is made by [HarborCommunity](https://github.com/HarborCommunity/Harbor) and its contributors; this version adds to it, under the name Pier. [Subling](https://github.com/dynnx/Subling) is MIT too.
+## Credits
 
-Pier hosts no media and comes with no content addons. Use it with media you have the right to watch. It is not affiliated with Stremio or Apple.
+Pier is based on [Harbor](https://github.com/HarborCommunity/Harbor) by HarborCommunity. It is not the official Harbor. The license is in [LICENSE](LICENSE).

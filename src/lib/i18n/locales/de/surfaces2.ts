@@ -216,8 +216,7 @@ const surfaces2: Record<string, string> = {
   "Saved to your library.": "In deiner Mediathek gespeichert.",
   "Say a title, actor, or genre": "Nenne einen Titel, Schauspieler oder ein Genre",
   "See all winners": "Alle Gewinner ansehen",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "Sendet den obigen Kontext direkt an das Harbor-Team. Keine Schlüssel oder Mediatheksdaten.",
+  "Sends the context above straight to the team. No keys or library data.": "Sendet den obigen Kontext direkt an das Community-Team. Keine Schlüssel oder Mediatheksdaten.",
   "Sent. Thanks for the help!": "Gesendet. Danke für deine Hilfe!",
   "Set as a backdrop": "Als Hintergrund festlegen",
   "Share diagnostics": "Diagnosedaten teilen",
@@ -272,7 +271,7 @@ const surfaces2: Record<string, string> = {
     "Verwendet den directdl-Endpunkt, der bei bereits zwischengespeicherten Inhalten die Warteschlange überspringt.",
   "Uses up to 150 MB": "Verwendet bis zu 150 MB",
   VS: "gegen",
-  "Verified Harbor Staff": "Verifizierte Harbor-Mitarbeiter",
+  "Verified staff": "Verifizierte Community-Mitarbeiter",
   Versions: "Versionen",
   "Versions ({count})": "Versionen ({count})",
   "View {title}": "{title} anzeigen",

@@ -206,16 +206,14 @@ const settingsRefinements: Record<string, string> = {
     "{name}을(를) 저장할 수 없습니다. 쓰기 가능한 폴더를 선택하고 다시 시도하세요.",
   "Couldn't copy the address. Select it above and copy it manually.":
     "주소를 복사하지 못했습니다. 위에서 주소를 선택해 직접 복사하세요.",
-  "Couldn't reach Harbor. Check your connection and try again.":
-    "Harbor에 연결할 수 없습니다. 연결 상태를 확인한 후 다시 시도하세요.",
+  "Couldn't reach Pier. Check your connection and try again.": "Pier에 연결할 수 없습니다. 연결 상태를 확인한 후 다시 시도하세요.",
   "Covers everything. The taskbar is hidden.": "화면 전체를 채우고 작업 표시줄을 숨깁니다.",
   "Create a stream filter": "스트림 필터 만들기",
-  "Create a theme or share one you've made with the Harbor community.":
-    "테마를 만들거나 직접 만든 테마를 Harbor 커뮤니티와 공유하세요.",
+  "Create a theme or share one you've made with the community.": "테마를 만들거나 직접 만든 테마를 커뮤니티와 공유하세요.",
   "Create my account": "내 계정 만들기",
   "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
     "Pier를 사용하는 사람마다 프로필을 만드세요. 각자 별도의 모양, 설정, PIN을 사용할 수 있습니다.",
-  "Create your Harbor account": "Harbor 계정 만들기",
+  "Create your community account": "커뮤니티 계정 만들기",
   "Create your first filter with the stream quality you prefer.":
     "선호하는 스트림 화질로 첫 필터를 만드세요.",
   "Custom color": "사용자 지정 색상",
@@ -242,8 +240,7 @@ const settingsRefinements: Record<string, string> = {
   "Email address or Discord handle": "이메일 주소 또는 Discord 사용자명",
   "Enable P2P streaming to run the local engine self-test.":
     "로컬 엔진 자체 검사를 실행하려면 P2P 스트리밍을 켜세요.",
-  "Enter a full http:// or https:// address, or leave blank to use Harbor's server.":
-    "http:// 또는 https://로 시작하는 전체 주소를 입력하세요. 비워 두면 Harbor 서버를 사용합니다.",
+  "Enter a full http:// or https:// address, or leave blank to use the shared server.": "http:// 또는 https://로 시작하는 전체 주소를 입력하세요. 비워 두면 커뮤니티 서버를 사용합니다.",
   "Enter a size of 0 or more.": "0 이상의 크기를 입력하세요.",
   "Enter a whole number of 0 or more.": "0 이상의 정수를 입력하세요.",
   "Enter all 4 digits to save this PIN.": "이 PIN을 저장하려면 네 자리 숫자를 모두 입력하세요.",
@@ -298,13 +295,10 @@ const settingsRefinements: Record<string, string> = {
     "Pier는 이 순서로 자막을 찾습니다. 선호하는 언어를 맨 위에 두세요.",
   "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
     "다른 기기에서 사용하는 Pier: 웹 앱, 휴대폰 리모컨, 만화 리더 리모컨.",
-  "Harbor profile showing watch statistics": "시청 통계가 표시된 Harbor 프로필",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor는 자체 커뮤니티 서버를 사용합니다. 직접 운영하는 서버를 사용하도록 설정할 수도 있습니다.",
+  "Pier uses a shared community server. You can point it at a server you run yourself.": "Pier는 공유 커뮤니티 서버를 사용합니다. 직접 운영하는 서버로 바꿀 수 있습니다.",
   "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "Pier의 내장 P2P 엔진, 자체 검사, 연결할 스트리밍 서버를 설정합니다.",
-  "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "Harbor의 라이선스, 기반 프로젝트, 이를 가능하게 하는 사람과 서비스를 소개합니다.",
+  "Pier's licence, the projects it is built on, and the people and services that make it possible.": "Pier의 라이선스, 기반 프로젝트, 이를 가능하게 하는 사람과 서비스를 소개합니다.",
   "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "Pier 원격 서버가 {WEB_PORT} 포트에서 응답하지 않습니다. 데스크톱 서버가 실행 중인지 확인하거나 이 설정을 껐다 켜서 다시 시작하세요.",
   "Pier, with a few classics.": "몇 편의 고전과 함께하는 Pier.",
@@ -418,7 +412,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "알림 소스",
   "On your local network": "내 로컬 네트워크에서",
   "On-screen controls": "화면 컨트롤",
-  "Open Harbor account": "Harbor 계정 열기",
+  "Open community account": "커뮤니티 계정 열기",
   "Open Stremio settings": "Stremio 설정 열기",
   "Open on YouTube": "YouTube에서 열기",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -528,8 +522,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up a destination": "수신 대상 설정",
   "Set up rating providers": "평점 제공업체 설정",
   "Set up song identification": "노래 식별 설정",
-  "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "여기에서 TV를 설정하세요. 이 페이지의 모든 설정은 Harbor 계정에 저장되어 TV의 Big Picture에 적용되므로 리모컨으로 입력할 필요가 없습니다.",
+  "Set up your television from here. Everything on this page is written to your community account and picked up by Big Picture on the TV, so you never have to type on a remote.": "여기에서 TV를 설정하세요. 이 페이지의 모든 설정은 커뮤니티 계정에 저장되어 TV의 Big Picture에 적용되므로 리모컨으로 입력할 필요가 없습니다.",
   "Sets the age level for the kids space.": "어린이 공간의 연령 수준을 설정합니다.",
   "Setting up SVP…": "SVP 설정 중…",
   "Share your style": "나만의 스타일 공유",
@@ -616,8 +609,7 @@ const settingsRefinements: Record<string, string> = {
   "Testing remote streaming server": "원격 스트리밍 서버 테스트 중",
   "Text is enlarged in this preview so you can judge the style.":
     "스타일을 확인하기 쉽도록 이 미리보기에서는 텍스트를 크게 표시합니다.",
-  "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "이 Stremio 계정은 다른 Harbor 계정에 연결되어 있습니다. 먼저 해당 계정에서 연결을 해제하세요.",
+  "That Stremio account is already linked to a different community account. Unlink it there first.": "이 Stremio 계정은 다른 커뮤니티 계정에 연결되어 있습니다. 먼저 해당 계정에서 연결을 해제하세요.",
   "That Stremio sign-in did not go through. Try again.":
     "Stremio 로그인에 실패했습니다. 다시 시도하세요.",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
@@ -846,8 +838,7 @@ const settingsRefinements: Record<string, string> = {
   "Clip length": "클립 길이",
   "How many seconds Save video clip keeps, counting back from where you are.":
     "동영상 클립 저장이 현재 위치에서 거슬러 올라가 보관하는 초 수입니다.",
-  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "클립 길이에 맞춰 영상의 마지막 몇 초를 오디오가 있는 클립으로 저장합니다. 자막 포함 여부를 고를 수 있습니다. Pictures/Harbor에 저장합니다.",
+  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "클립 길이에 맞춰 영상의 마지막 몇 초를 오디오가 있는 클립으로 저장합니다. 자막 포함 여부를 고를 수 있습니다. Pictures/Pier에 저장합니다.",
   "Cycle subtitles backward": "자막 역순 전환",
   "Cycle through subtitle tracks in reverse order.": "자막 트랙을 역순으로 전환합니다.",
   "Set loop start (A)": "반복 시작 지정 (A)",
@@ -938,7 +929,7 @@ const settingsRefinements: Record<string, string> = {
   GIFs: "GIF",
   "Video clips": "비디오 클립",
   "Player captures": "플레이어 캡처",
-  "Pictures/Harbor": "사진/Harbor",
+  "Pictures/Pier": "사진/Pier",
   "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.":
     "현재 프레임(영상만, 자막 없음)을 PNG로 스크린샷 폴더에 저장합니다.",
   "Start or stop recording a GIF of the video (no subtitles). Saves to the GIFs folder.":
@@ -958,6 +949,12 @@ const settingsRefinements: Record<string, string> = {
   "Open the layout editor over the video, without leaving playback.":
     "재생을 멈추지 않고 영상 위에서 레이아웃 편집기를 엽니다.",
   Example: "예시",
+  "Ask who's watching when Pier opens": "Pier를 열 때 누가 시청하는지 묻기",
+  "Use on all my devices": "내 모든 기기에 사용",
+  "Use everywhere": "모두 적용",
+  "Done. Your other devices change the next time they sync.": "완료했습니다. 다른 기기는 다음 동기화 때 바뀝니다.",
+  "Turns the question off on every device in your Pier account.": "Pier 계정의 모든 기기에서 질문을 끕니다.",
+  "Turns the question on for every device in your Pier account.": "Pier 계정의 모든 기기에서 질문을 켭니다.",
 };
 
 export default settingsRefinements;

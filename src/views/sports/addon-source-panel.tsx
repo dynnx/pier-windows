@@ -18,7 +18,7 @@ import { sportsAddonCatalogs, type SportsAddonListing } from "@/lib/sports/addon
 import type { Stream } from "@/lib/streams/types";
 import { parseStream } from "@/lib/streams/parser";
 import { resolveStream } from "@/lib/streams/resolve";
-import { registerStreamProxy, unregisterStreamProxy } from "@/lib/stream-proxy";
+import { proxyLink, unregisterStreamProxy } from "@/lib/stream-proxy";
 import { useSportsConsent } from "./access-gate";
 import "./addon-source-panel.css";
 
@@ -213,7 +213,7 @@ function AddonSources({ game, onAvailable }: AddonSourcesProps) {
       if (!result.ok) throw new Error("addon-source-resolution");
       let url = result.data.url;
       if (result.data.headers && Object.keys(result.data.headers).length) {
-        const proxy = await registerStreamProxy(url, result.data.headers);
+        const proxy = await proxyLink(result.data);
         url = proxy.url;
         proxySessionId = proxy.sessionId;
       }
@@ -315,7 +315,7 @@ function AddonSources({ game, onAvailable }: AddonSourcesProps) {
               >
                 {playing === index ? (
                   <Loader2 className="sh-addon-spinner" size={17} />
-                ) : !stream.url && (stream.externalUrl || stream.ytId) ? (
+                ) : !stream.url && stream.externalUrl ? (
                   <ExternalLink size={17} />
                 ) : (
                   <Play size={17} />

@@ -307,7 +307,7 @@ const settings: Record<string, string> = {
   "by {name}": "de {name}",
   "By default, addon rails that duplicate the built-in ones (Trending, Popular, Top Rated, etc.) are merged so you don't see the same row twice. Turn this on to show every one, duplicates and all.":
     "De forma predeterminada, las filas de complementos que duplican las integradas (Tendencias, Popular, Mejor valorados, etc.) se combinan para que no veas la misma fila dos veces. Activa esta opción para mostrarlas todas, incluso las duplicadas.",
-  "by Harbor contributors": "por colaboradores de Harbor",
+  "by Harbor contributors": "por colaboradores de Pier",
   "Caps file size. Unknown sizes still pass.":
     "Limita el tamaño de archivo. Los archivos de tamaño desconocido se aceptan de todos modos.",
   "Card overlays": "Superposiciones de tarjetas",
@@ -450,7 +450,7 @@ const settings: Record<string, string> = {
   "Cover Image URL": "URL de la imagen de portada",
   "Create Custom Token": "Crear token personalizado",
   "Create folders for movies and shows": "Crear carpetas para películas y series",
-  "Create Harbor account": "Crear cuenta de Harbor",
+  "Create community account": "Crear cuenta de la comunidad",
   "Create Token": "Crear token",
   "Credit (optional)": "Crédito (opcional)",
   "Credit me in the release notes if this report leads to a fix.":
@@ -618,8 +618,7 @@ const settings: Record<string, string> = {
     "Todas las variables, selectores, enlaces y recetas para crear temas personalizados de Pier.",
   "Everything releasing in the current month from TMDB.":
     "Todos los estrenos del mes actual según TMDB.",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "Todo lo que guardes aquí permanecerá en este navegador: tu inicio de sesión de Stremio, claves de API, progreso de reproducción, caché del selector y consejos descartados. Los servidores de Harbor nunca ven estos datos. Si borras los datos del navegador, se eliminarán.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "Todo lo que guardes aquí permanecerá en este navegador: tu inicio de sesión de Stremio, claves de API, progreso de reproducción, caché del selector y consejos descartados. Los servidores de Pier nunca ven estos datos. Si borras los datos del navegador, se eliminarán.",
   "Excludes direct and debrid streams with no seeders.":
     "Excluye las fuentes directas y las fuentes de debrid sin seeders.",
   "Exit playback and return to the previous view.":
@@ -707,8 +706,7 @@ const settings: Record<string, string> = {
     "Tomates frescos para 60% o más; mancha para cualquier valor inferior.",
   "From any browser on your Wi-Fi": "Desde cualquier navegador conectado a tu Wi-Fi",
   "From other devices on your Wi-Fi": "Desde otros dispositivos conectados a tu Wi-Fi",
-  "from the Harbor repo into a new directory as":
-    "desde el repositorio de Harbor a un directorio nuevo como",
+  "from the Pier repo into a new directory as": "desde el repositorio de Pier a un directorio nuevo como",
   "Full hero banner": "Banner principal completo",
   "Full mode — diary, friends & ratings enabled":
     "Modo completo: diario, amigos y calificaciones habilitados",
@@ -793,8 +791,7 @@ const settings: Record<string, string> = {
   "Pier's native player chrome.": "Interfaz nativa del reproductor de Pier.",
   "Pier's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "El reproductor de Pier aplica la interpolación por sí mismo, integrada como en la reproducción normal, e inicia SVP Manager en la bandeja para gestionar la licencia. Reinicia la reproducción para aplicarla. Si el video queda en negro o no se inicia, desactiva esta opción.",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "El retransmisor público de Harbor se actualiza automáticamente; no tienes que hacer nada.",
+  "The public relay updates automatically; nothing to do.": "El retransmisor público de la comunidad se actualiza automáticamente; no tienes que hacer nada.",
   "Hard stroke around each letter. High contrast.":
     "Trazo grueso alrededor de cada letra. Alto contraste.",
   "Hardware acceleration": "Aceleración por hardware",
@@ -837,8 +834,7 @@ const settings: Record<string, string> = {
     "Oculta en las listas de episodios los detalles que podrían revelar la trama hasta que los hayas visto.",
   "Hides streams with no detected preferred language. Multi-audio releases count as a match.":
     "Oculta las fuentes en las que no se detecte ningún idioma preferido. Las versiones con audio múltiple cuentan como coincidencia.",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "¿Alcanzaste tu cuota diaria? Usa el servidor de retransmisión público de Harbor o aloja el tuyo.",
+  "Hit your daily quota? Use the public relay, or host your own.": "¿Alcanzaste tu cuota diaria? Usa el servidor de retransmisión público de la comunidad o aloja el tuyo.",
   "Hitting Play jumps straight into playback with the best stream Pier finds.":
     "Al presionar Reproducir, la reproducción comienza de inmediato con la mejor fuente que encuentre Pier.",
   "Hitting Play opens the source list so you can choose quality, debrid, and audio yourself.":
@@ -1483,11 +1479,9 @@ const settings: Record<string, string> = {
     "Guarda una clave de OMDB en Biblioteca y metadatos para habilitar la obtención de calificaciones.",
   "Save layout": "Guardar diseño",
   "Save rule": "Guardar regla",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "Guarda el fotograma actual (solo video, sin subtítulos) como PNG en Imágenes/Harbor.",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "Guarda el fotograma actual (solo video, sin subtítulos) como PNG en Imágenes/Pier.",
   "Save the worker source. Copy": "Guarda el código fuente del worker. Copiar",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Guarda el código fuente del worker. Copia {code1} del repositorio de Harbor en un directorio nuevo con el nombre {code2}.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Guarda el código fuente del worker. Copia {code1} del repositorio de Pier en un directorio nuevo con el nombre {code2}.",
   "Save this": "Guardar esto",
   "Save this {code} next to it:": "Guarda este {code} junto a él:",
   "Saved {d} from Pier {a}.": "Se guardó {d} desde Pier {a}.",
@@ -1530,8 +1524,7 @@ const settings: Record<string, string> = {
   "Self-test": "Autodiagnóstico",
   "Self-test is disabled while strict remote streaming is on. It downloads a small test file over peer-to-peer on this machine.":
     "El autodiagnóstico está desactivado mientras la transmisión remota estricta está activa. Descarga un pequeño archivo de prueba mediante P2P en esta computadora.",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Envía un informe de errores directamente al equipo de Harbor. Puedes incluir capturas y grabaciones de pantalla.",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "Envía un informe de errores directamente al equipo de la comunidad. Puedes incluir capturas y grabaciones de pantalla.",
   "Send test": "Enviar prueba",
   "Send this to anyone you want to watch with. They paste it in their Settings → Pier Relay. After that, share a 6-character room code from the people icon up top.":
     "Comparte esto con quien quieras ver contenido. Esa persona debe pegarlo en Configuración → Pier Relay. Después, comparte un código de sala de 6 caracteres desde el icono de personas en la parte superior.",
@@ -1625,7 +1618,7 @@ const settings: Record<string, string> = {
     "Muestra tus catálogos de Letterboxd en la página de inicio y un panel de Letterboxd en las páginas de películas.",
   "Side rail": "Barra lateral",
   "Sidebar layout": "Diseño de la barra lateral",
-  "Sign in to Harbor": "Iniciar sesión en Harbor",
+  "Sign in to the community": "Iniciar sesión en la comunidad",
   "Sign in to Stremio first.": "Primero inicia sesión en Stremio.",
   "Sign in to Stremio first. The repair scans only the active profile's library.":
     "Primero inicia sesión en Stremio. La reparación solo analiza la biblioteca del perfil activo.",
@@ -1633,7 +1626,7 @@ const settings: Record<string, string> = {
     "Primero inicia sesión en Stremio. Tus complementos instalados se sincronizan desde allí.",
   "Sign in to sync your library, watch progress, and addons.":
     "Inicia sesión para sincronizar tu biblioteca, progreso de reproducción y complementos.",
-  "Sign out of Harbor account": "Cerrar sesión de la cuenta de Harbor",
+  "Sign out of the community account": "Cerrar sesión de la cuenta de la comunidad",
   "Single -1:12 label, both ends collapse.": "Una sola etiqueta -1:12; ambos extremos se contraen.",
   "Single 00:23 label, both ends collapse.": "Una sola etiqueta 00:23; ambos extremos se contraen.",
   "Sits above the title strip": "Aparece sobre la franja del título",
@@ -1682,8 +1675,7 @@ const settings: Record<string, string> = {
     "Marca cuadrada en la barra lateral. Un PNG transparente o un SVG ofrecen mejores resultados.",
   "SSimSuperRes detail refinement": "Refinamiento de detalles de SSimSuperRes",
   "Stable selectors": "Selectores estables",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "Inicia o detén la grabación de un GIF del video (sin subtítulos). Se guarda en Imágenes/Harbor.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "Inicia o detén la grabación de un GIF del video (sin subtítulos). Se guarda en Imágenes/Pier.",
   "Start server": "Iniciar servidor",
   "Step back one frame and pause. Frame-accurate on mpv.":
     "Retrocede un fotograma y pausa. Precisión de fotograma en mpv.",
@@ -1954,7 +1946,7 @@ const settings: Record<string, string> = {
   "Use exclusively (never fall back to local)":
     "Usar exclusivamente (nunca recurrir a datos locales)",
   "Use Pier's built-in engine (beta)": "Usar el motor integrado de Pier (beta)",
-  "Use Harbor's public relay": "Usar el relay público de Harbor",
+  "Use the public relay": "Usar el relay público de la comunidad",
   "Use in Nuvio": "Usar en Nuvio",
   "Use live web context": "Usar contexto web en vivo",
   "Use live web context (Jina Reader)": "Usar contexto web en vivo (Jina Reader)",

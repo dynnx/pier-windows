@@ -87,7 +87,7 @@ export default {
   "games.unified.playtime.most": "أكثر وقت مسجّل",
   "games.unified.playtime.steam": "{time} على Steam",
   "games.unified.playtime.zeroSteam": "لا يوجد وقت لعب مسجّل على Steam",
-  "games.unified.playtime.zeroHarbor": "لا يوجد وقت لعب مسجّل في Harbor",
+  "games.unified.playtime.zeroHarbor": "لا يوجد وقت لعب مسجّل في Pier",
   "games.unified.playtime.unknownHint":
     "وقت اللعب لحساب Steam غير متاح، أو أن هذا المصدر لا يوفّر وقت اللعب.",
   "games.unified.playtime.note":

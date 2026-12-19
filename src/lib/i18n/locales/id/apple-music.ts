@@ -1,3 +1,5 @@
+import { windowsTexts } from "../../windows";
+
 // Apple Music, played through the Music app.
 const appleMusic: Record<string, string> = {
   "music.appleMusic.title": "Perpustakaan Apple Music",
@@ -32,6 +34,41 @@ const appleMusic: Record<string, string> = {
   "music.appleMusic.row.artist-albums": "Album",
   "music.cast.appleMusic":
     "Apple Music diputar di dalam app Musik dan tidak dapat dikirim dari Pier. Gunakan AirPlay di Musik.",
+  "music.appleMusic.appOnly":
+    "Pier dapat menampilkan dan mengontrol yang diputar app Apple Music. Windows tidak mengizinkannya membaca perpustakaan atau memulai lagu di sana. Untuk itu, musik Anda harus ada di iTunes untuk Windows.",
+  "music.appleMusic.itunesEmpty":
+    "Tidak ada lagu di iTunes. Jika Anda memakai app Apple Music, perpustakaan Anda dipindahkan ke sana dan Pier tidak dapat membacanya.",
+  "music.appleMusic.app.title": "Diputar di app Apple Music",
+  "music.appleMusic.app.nothing": "Tidak ada yang diputar di app Apple Music.",
+  "music.appleMusic.app.failed": "App Apple Music tidak melakukannya. Coba lagi.",
+  "music.appleMusic.app.open": "Buka Apple Music",
 };
 
-export default appleMusic;
+/** iTunes takes the place of the Music app there. */
+export const onWindows: Record<string, string> = {
+  "music.appleMusic.intro":
+    "Jelajahi dan putar playlist, lagu, dan album dari iTunes di PC ini. Pier membuka iTunes untuk membacanya.",
+  "music.appleMusic.audio":
+    "Apple Music diputar melalui iTunes, jadi equalizer, crossfade, speaker, dan unduhan Pier tidak berlaku.",
+  "music.appleMusic.empty":
+    "Perpustakaan iTunes Anda masih kosong. Tambahkan lagu atau playlist di iTunes, lalu segarkan.",
+  "music.appleMusic.connecting":
+    "Membaca perpustakaan iTunes Anda. Jika besar, ini bisa memakan beberapa menit.",
+  "music.appleMusic.missing":
+    "iTunes tidak ditemukan di PC ini. Pier membaca dan memutar perpustakaan Apple Music Anda melalui iTunes untuk Windows.",
+  "music.appleMusic.unreachable":
+    "Pier tidak dapat menjangkau iTunes. Buka iTunes, lalu coba lagi.",
+  "music.appleMusic.timeout":
+    "iTunes terlalu lama merespons. Periksa apakah ada pesan yang ditampilkan, lalu coba lagi.",
+  "music.appleMusic.failed": "iTunes tidak dapat melakukannya. Coba lagi.",
+  "music.appleMusic.gone":
+    "Lagu ini tidak ada lagi di perpustakaan iTunes Anda. Segarkan Apple Music.",
+  "music.appleMusic.wontStart":
+    "iTunes tidak memulai lagu ini. Buka iTunes dan pastikan Anda sudah masuk, langganan aktif, dan lagu dapat diputar di sana.",
+  "music.appleMusic.outside":
+    "Apple Music diputar di dalam iTunes, jadi tidak dapat digunakan di sini.",
+  "music.cast.appleMusic":
+    "Apple Music diputar di dalam iTunes dan tidak dapat dikirim dari Pier. Gunakan AirPlay di iTunes.",
+};
+
+export default { ...appleMusic, ...windowsTexts(onWindows) };

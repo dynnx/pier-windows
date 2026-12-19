@@ -39,7 +39,7 @@ export function mediaKeyGate(source: "video" | "music" = "video"): boolean {
   return true;
 }
 
-/** What Control Center on the Mac shows besides. */
+/** What Control Center on the Mac and the media controls on Windows show besides. */
 export type MediaDetails = {
   live?: boolean;
   rate?: number;
@@ -137,6 +137,11 @@ export function notifyMediaSeeked(positionSec: number): void {
   lastPositionAt = Date.now();
   if (requestedSession) requestedSession[5] = lastPositionSec;
   if (lastState) send("media_controls_seeked", { positionSec });
+}
+
+/** How far one jump from the system's controls goes. */
+export function publishedStepSec(): number {
+  return requestedSession?.[9]?.stepSec ?? 10;
 }
 
 /** True while a video or song has published its controls (playing or paused). */

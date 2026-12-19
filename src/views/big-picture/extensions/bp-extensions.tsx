@@ -10,6 +10,7 @@ import {
   type PluginView,
   type RepoView,
 } from "@/lib/plugins";
+import { COMMUNITY_KINDS } from "@/lib/addons-store/community-lists";
 import { addressesToTrust } from "@/lib/plugins/trust";
 import { useProfiles } from "@/lib/profiles";
 import { useSettings } from "@/lib/settings";
@@ -24,6 +25,7 @@ import {
 } from "@/views/settings/plugins-panel/copy";
 import { BpAddonActions, type BpAddonAction } from "../addons/bp-addon-dialogs";
 import { BpAddonRow } from "../addons/bp-addon-row";
+import { BpCommunityRows } from "../addons/bp-community";
 import { BpActionRow } from "../bp-action-row";
 import { BpConfirm } from "../bp-confirm";
 import { useBpT } from "../bp-i18n";
@@ -51,7 +53,10 @@ import {
 } from "./bp-room";
 import { BpSettingsForm, type BpFormField } from "./bp-settings-form";
 
-type Pane = "installed" | "add" | "lists";
+type Pane = "installed" | "community" | "add" | "lists";
+
+/** Video sites have a page of their own. */
+const KINDS = COMMUNITY_KINDS.filter((kind) => kind !== "sites");
 
 const pluginKey = (plugin: { kind: PluginKind; id: string }) => `ext:${plugin.kind}:${plugin.id}`;
 
@@ -222,6 +227,7 @@ export function BpExtensions() {
 
   const panes: BpsTab<Pane>[] = [
     { id: "installed", label: t("Installed"), count: plugins.length },
+    { id: "community", label: t("Community add-ons") },
     { id: "add", label: t("Add by link") },
     { id: "lists", label: t("Lists"), count: repos.length },
   ];
@@ -259,6 +265,12 @@ export function BpExtensions() {
                 autofocus
                 restoreKey="ext-pane:installed"
                 onSelect={() => setPane("installed")}
+              />
+              <BpChip
+                label={t("Community add-ons")}
+                selected={at === "community"}
+                restoreKey="ext-pane:community"
+                onSelect={() => setPane("community")}
               />
               <BpChip
                 label={t("Add by link")}
@@ -331,6 +343,10 @@ export function BpExtensions() {
               />
             ))}
           </>
+        )}
+
+        {at === "community" && (
+          <BpCommunityRows place="tv-extensions" kinds={KINDS} from={rows} />
         )}
 
         {at === "add" && (

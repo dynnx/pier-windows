@@ -246,7 +246,8 @@ const appFill: Record<string, string> = {
     "Agrupa las películas y series que quieras tener a mano.",
   "Groups are where people watch and read together. Start one and invite your friends.":
     "Los grupos son espacios donde las personas ven y leen juntas. Crea uno e invita a tus amigos.",
-  "Harbor account": "Cuenta de Harbor",
+  "Community account": "Cuenta de la comunidad",
+  "Pier account": "Cuenta de Pier",
   "Pier checks a few times a day while it's open and lets you know here.":
     "Pier comprueba si hay novedades varias veces al día mientras está abierto y te avisa aquí.",
   "Pier couldn't analyze the audio for this source. Try again or adjust it manually.":
@@ -612,8 +613,7 @@ const appFill: Record<string, string> = {
     "Este subtítulo no contiene suficiente diálogo legible para medir su sincronización.",
   "There wasn't enough matching dialogue to make a safe correction.":
     "No hubo suficiente diálogo coincidente para realizar una corrección segura.",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "Estos avatares son originales de Harbor. Los paquetes importados se guardan solo en este dispositivo: tú eliges su contenido y eres responsable de él.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "Estos avatares son originales de Pier. Los paquetes importados se guardan solo en este dispositivo: tú eliges su contenido y eres responsable de él.",
   "This doesn't look like a Pier plugin repo. Pier expects a JSON file shaped { name, plugins: [ ... ] }.":
     "Esto no parece un repositorio de complementos de Pier. Pier espera un archivo JSON con la estructura { name, plugins: [ ... ] }.",
   "This group has not written a description yet.": "Este grupo aún no ha escrito una descripción.",
@@ -716,8 +716,7 @@ const appFill: Record<string, string> = {
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "Tus amigos aún no compartieron nada. Compartir actividad está desactivado de forma predeterminada.",
   "Your groups": "Tus grupos",
-  "Your handle across Harbor, and your verified status.":
-    "Tu identificador en Harbor y tu estado de verificación.",
+  "Your handle across Pier, and your verified status.": "Tu identificador en Pier y tu estado de verificación.",
   "Your MyAnimeList is empty": "Tu lista de MyAnimeList está vacía",
   "Your queue": "Tu cola",
   "Your queue is empty. Add movies or shows and they'll play back-to-back here.":

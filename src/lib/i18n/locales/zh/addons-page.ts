@@ -8,7 +8,6 @@ const addonsPage: Record<string, string> = {
   "From the lists you added": "来自你添加的列表",
   "Pier doesn't know what this is. It needs the link of an add-on, or of a list of add-ons.":
     "Pier 不知道这是什么。需要插件或插件列表的链接。",
-  "Pier has no list of book add-ons": "Pier 没有图书插件列表",
   "Pier knows this kind of add-on, but can't run anything in it.":
     "Pier 认识这种插件，但无法运行其中的任何内容。",
   "If you have a link to one, add it here.": "如果你有链接，请在这里添加。",

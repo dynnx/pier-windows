@@ -1,8 +1,8 @@
-import { openUrl as tauriOpenUrl } from "@tauri-apps/plugin-opener";
 import { getCurrentWindow, type Window } from "@tauri-apps/api/window";
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import { getWindowFullscreen } from "@/lib/fullscreen-state";
+import { openUrl as tauriOpenUrl } from "@/lib/open-link";
 import { isMacDesktop } from "@/lib/platform";
 import {
   openExternalUrlStrict as dispatchExternalUrlStrict,
@@ -32,6 +32,14 @@ export const toggleMaximize = async () => {
 };
 
 export const close = () => win?.close();
+
+/** Marks a look's own window button, so `WindowsCaption` can tell where they are on screen. */
+export function windowButton(onClick: unknown): "minimize" | "maximize" | "close" | undefined {
+  if (onClick === minimize) return "minimize";
+  if (onClick === toggleMaximize) return "maximize";
+  if (onClick === close) return "close";
+  return undefined;
+}
 
 export async function focusWindow(): Promise<void> {
   if (!win) {

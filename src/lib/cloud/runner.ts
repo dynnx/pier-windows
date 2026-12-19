@@ -7,6 +7,8 @@ import { cloudSession, cloudState, noteCloudWork, rememberGist } from "./session
 
 const FIRST_MS = 3_000;
 const AFTER_CHANGE_MS = 20_000;
+// A page turned is a change too, and the whole library goes along with it.
+const LATER_MS = 3 * 60_000;
 const EVERY_MS = 15 * 60_000;
 const OFFLINE_MS = 2 * 60_000;
 
@@ -14,11 +16,14 @@ type Host = {
   profile: CloudProfileHost | null;
   activeId: () => string | null;
   newId: () => string;
+  onAskWho: (on: boolean) => void;
 };
 
 export type CloudRunner = {
   /** Something was changed here. */
   changed: () => void;
+  /** Something that can wait a little, such as a page read. */
+  later: () => void;
   /** Just started, signed in or switched profile. */
   soon: () => void;
   now: () => Promise<void>;
@@ -58,7 +63,7 @@ export function startCloudRunner(host: () => Host): CloudRunner {
     const session = cloudSession();
     // Asking again with a sign-in GitHub has refused would only be refused again.
     if (!session || cloudState().trouble === "signin") return;
-    const { profile, activeId, newId } = host();
+    const { profile, activeId, newId, onAskWho } = host();
     const wanted = () => !stopped && cloudSession()?.token === session.token;
     noteCloudWork({ working: true });
     let next = EVERY_MS;
@@ -71,6 +76,7 @@ export function startCloudRunner(host: () => Host): CloudRunner {
         profile,
         activeId,
         newId,
+        onAskWho,
         now: Date.now,
         wanted,
         seal: await sealFor(),
@@ -113,13 +119,14 @@ export function startCloudRunner(host: () => Host): CloudRunner {
   const online = (): void => at(FIRST_MS);
   // Leaving is the last chance for a while, so what is waiting goes now.
   const hidden = (): void => {
-    if (document.visibilityState === "hidden" && due - Date.now() <= AFTER_CHANGE_MS) void run();
+    if (document.visibilityState === "hidden" && due - Date.now() <= LATER_MS) void run();
   };
   window.addEventListener("online", online);
   document.addEventListener("visibilitychange", hidden);
 
   return {
     changed: () => at(AFTER_CHANGE_MS),
+    later: () => at(LATER_MS),
     soon: () => at(FIRST_MS),
     now: () => run(),
     stop: () => {

@@ -79,8 +79,8 @@ export const BP_ONBOARD_STEPS: readonly BpOnboardStep[] = [
   },
   {
     id: "harbor",
-    eyebrow: "Harbor account",
-    headline: "Create a Harbor account",
+    eyebrow: "Community account",
+    headline: "Create a community account",
     body: "Sync your profile, themes, lists and friends. You can do this any time.",
     focus: "skip",
     primary: "Continue",

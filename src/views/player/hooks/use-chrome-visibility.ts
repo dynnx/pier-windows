@@ -64,6 +64,17 @@ export function useChromeVisibility(params: {
   const wakeChromeRef = useRef(wakeChrome);
   wakeChromeRef.current = wakeChrome;
 
+  /** A tap on the video in the touch version. */
+  const toggleChrome = useCallback(() => {
+    if (!chromeVisibleRef.current) {
+      wakeChromeRef.current();
+      return;
+    }
+    if (hideTimer.current) window.clearTimeout(hideTimer.current);
+    setChromeVisible(false);
+    setChromeHidden(true);
+  }, [setChromeHidden]);
+
   const hideForResume = useCallback(() => {
     resumeHideRef.current = true;
   }, []);
@@ -82,6 +93,11 @@ export function useChromeVisibility(params: {
       lastInputKeyboardRef.current = false;
       wakeChrome();
     };
+    const onTouch = (event: TouchEvent) => {
+      // The video decides for itself there what a finger means.
+      if ((event.target as Element | null)?.closest?.("[data-touch-gestures]")) return;
+      onMove();
+    };
     const onPointerDown = () => {
       lastInputKeyboardRef.current = false;
     };
@@ -89,13 +105,13 @@ export function useChromeVisibility(params: {
       lastInputKeyboardRef.current = true;
     };
     window.addEventListener("mousemove", onMove);
-    window.addEventListener("touchstart", onMove);
+    window.addEventListener("touchstart", onTouch);
     window.addEventListener("harbor:controller-activity", onMove);
     window.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("touchstart", onMove);
+      window.removeEventListener("touchstart", onTouch);
       window.removeEventListener("harbor:controller-activity", onMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
@@ -198,6 +214,7 @@ export function useChromeVisibility(params: {
   return {
     chromeVisible,
     wakeChrome,
+    toggleChrome,
     hideForResume,
     anyMenuOpen,
     setAnyMenuOpen,

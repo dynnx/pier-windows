@@ -761,7 +761,7 @@ const catalogPR: Record<string, string> = {
   Ratings: "रेटिंग",
   "Ratings count from {movie}+ votes, {tv}+ for TV":
     "फ़िल्मों के लिए {movie}+ और TV के लिए {tv}+ वोट मिलने पर रेटिंग गिनी जाती है",
-  "Ratings need a Harbor account": "रेटिंग के लिए Harbor अकाउंट चाहिए",
+  "Ratings need a community account": "रेटिंग के लिए कम्युनिटी अकाउंट चाहिए",
   "Raw Nerve": "दुखती रग",
   "Re-apply to the window and taskbar now": "अभी विंडो और टास्कबार पर फिर से लागू करें",
   "Re-authenticate": "फिर से प्रमाणित करें",
@@ -773,7 +773,7 @@ const catalogPR: Record<string, string> = {
   "Re-run deploy or paste the correct URL": "डिप्लॉय फिर से चलाएँ या सही URL पेस्ट करें",
   "Re-runs the welcome flow and clears every dismissed tip.":
     "स्वागत प्रक्रिया फिर से चलाता है और खारिज की गई हर टिप मिटा देता है।",
-  "Re-sync from your Harbor profile picture": "अपनी Harbor प्रोफ़ाइल फ़ोटो से फिर से सिंक करें",
+  "Re-sync from your profile picture": "अपनी कम्युनिटी प्रोफ़ाइल फ़ोटो से फिर से सिंक करें",
   "Re-test": "फिर से टेस्ट करें",
   Reach: "पहुँच",
   "Reach HTTP sources with harbor.http(url, opts), binary gRPC sources with harbor.grpc(url, protobufBytes, opts), and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
@@ -889,8 +889,7 @@ const catalogPR: Record<string, string> = {
   "Rede aberta": "खुला नेटवर्क",
   Redeploy: "फिर से डिप्लॉय करें",
   "Redeploy instructions": "फिर से डिप्लॉय करने के निर्देश",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Watch Together के नवीनतम सुधार पाने के लिए इसे फिर से डिप्लॉय करें। Harbor का सार्वजनिक रिले अपने-आप अपडेट होता है।",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.": "Watch Together के नवीनतम सुधार पाने के लिए इसे फिर से डिप्लॉय करें। कम्युनिटी का सार्वजनिक रिले अपने-आप अपडेट होता है।",
   "Redeploy relay": "रिले फिर से डिप्लॉय करें",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Watch Together के नवीनतम सुधार पाने के लिए फिर से डिप्लॉय करें। नया वर्ज़न लाइव होते ही इन-ऐप बैनर हट जाएगा।",
@@ -1354,9 +1353,9 @@ const catalogPR: Record<string, string> = {
   "profile.signIn": "Stremio में साइन इन करें",
   "profile.signOut": "Stremio से साइन आउट करें",
   "profile.signedIn": "Stremio में साइन इन हैं",
-  "Signed in to Harbor": "Harbor में साइन इन हैं",
-  "Signed out of Harbor": "Harbor से साइन आउट हैं",
-  "Sign out of Harbor": "Harbor से साइन आउट करें",
+  "Signed in to the community": "कम्युनिटी में साइन इन हैं",
+  "Signed out of the community": "कम्युनिटी से साइन आउट हैं",
+  "Sign out of the community": "कम्युनिटी से साइन आउट करें",
   "profile.switch": "प्रोफ़ाइल बदलें",
   "profile.whoWatching": "कौन देख रहा है",
   rated: "रेट किया गया",

@@ -1,8 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import type { ScoredStream } from "@/lib/streams/types";
 import type { SourceDescriptor } from "@/lib/together/protocol";
+import { isYoutubeRow } from "@/lib/streams/trust";
 import { engineP2pEligible } from "@/lib/torrent/stremio-stream";
-import { hasInstantMarker, streamMatchesLangs, torrentFilename } from "./picker-utils";
+import type { DebridSlug } from "@/lib/debrid/types";
+import {
+  debridMayHold,
+  hasInstantMarker,
+  streamMatchesLangs,
+  torrentFilename,
+} from "./picker-utils";
 import { episodeVariantMatch } from "@/lib/streams/episode-file";
 import { episodeSpanContains } from "@/lib/episode-span";
 import type { AddonProgress } from "@/lib/streams/addons";
@@ -26,6 +33,7 @@ export function useAutoFire(args: {
   pipelineDone: boolean;
   firstResultAt: number | null;
   isCached: (s: ScoredStream) => boolean;
+  debrids: ReadonlyArray<{ slug: DebridSlug }>;
   p2pAutoConsent: boolean;
   preferredLangs: string[];
   hasStrongAddon: boolean;
@@ -54,6 +62,7 @@ export function useAutoFire(args: {
     pipelineDone,
     firstResultAt,
     isCached,
+    debrids,
     p2pAutoConsent,
     preferredLangs,
     hasStrongAddon,
@@ -72,7 +81,7 @@ export function useAutoFire(args: {
     onPlay,
   } = args;
   const episodeQualifies = (s: ScoredStream) => {
-    if (episode == null) return true;
+    if (episode == null || isYoutubeRow(s)) return true;
     if (season != null && s.season != null && episodeSpanContains(s, season, episode)) return true;
     if (s.episode === episode && (season == null || s.season == null || s.season === season))
       return true;
@@ -81,7 +90,7 @@ export function useAutoFire(args: {
   };
   const nameAbsent = (s: ScoredStream) => s.nameAbsent === true;
   const topInstantPlayable = (s: ScoredStream) =>
-    isCached(s) || !!s.url || (p2pAutoConsent && engineP2pEligible(s));
+    isCached(s) || !!s.url || isYoutubeRow(s) || (p2pAutoConsent && engineP2pEligible(s));
   const isHighConfidence = (s: ScoredStream, langOk: boolean) =>
     hasInstantMarker(s) &&
     isCached(s) &&
@@ -231,15 +240,15 @@ export function useAutoFire(args: {
     const idx = Math.min((attempt ?? 0) + autoAttemptIdx, autoCandidates.length - 1);
     const pick = autoCandidates[idx];
     if (!pick) return;
-    const pickInstant = isCached(pick) || !!pick.url || (p2pAutoConsent && engineP2pEligible(pick));
-    if (!pickInstant) {
+    if (!topInstantPlayable(pick) && !debridMayHold(pick, debrids)) {
       if (pipelineDone) setAutoCancelled(true);
       return;
     }
     autoFiredRef.current = true;
     const p2pConsentPick =
       !isCached(pick) && !pick.url && p2pAutoConsent && engineP2pEligible(pick);
-    onPlay(pick, p2pConsentPick, p2pConsentPick, true);
+    const askDebrid = !pick.url && debridMayHold(pick, debrids);
+    onPlay(pick, p2pConsentPick || askDebrid, p2pConsentPick, true);
   }, [
     autoActive,
     rememberedHandledFirst,
@@ -250,6 +259,7 @@ export function useAutoFire(args: {
     autoSettleReady,
     pipelineDone,
     isCached,
+    debrids,
     preferredLangs,
     hasStrongAddon,
     isTorrentioStream,

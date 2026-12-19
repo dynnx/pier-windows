@@ -93,7 +93,7 @@ export default {
   "games.unified.playtime.most": "Waktu tercatat paling banyak",
   "games.unified.playtime.steam": "{time} di Steam",
   "games.unified.playtime.zeroSteam": "Belum ada waktu bermain tercatat di Steam",
-  "games.unified.playtime.zeroHarbor": "Belum ada waktu bermain tercatat di Harbor",
+  "games.unified.playtime.zeroHarbor": "Belum ada waktu bermain tercatat di Pier",
   "games.unified.playtime.unknownHint":
     "Waktu bermain akun Steam tidak tersedia, atau sumber ini tidak melaporkan waktu bermain.",
   "games.unified.playtime.note":

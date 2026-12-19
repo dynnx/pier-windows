@@ -34,9 +34,8 @@ const profileFill: Record<string, string> = {
   "Add a review": "レビューを追加",
   "Edit your review": "レビューを編集",
   "Save changes": "変更を保存",
-  "Ratings need a Harbor account": "評価にはHarborアカウントが必要です",
-  "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "HarborアカウントはStremioのサインインとは別です。無料で作成するか、「設定」からサインインしてください。",
+  "Ratings need a community account": "評価にはコミュニティアカウントが必要です",
+  "Your community account is separate from your Stremio sign in. Create one free or sign in from Settings.": "コミュニティアカウントはStremioのサインインとは別です。無料で作成するか、「設定」からサインインしてください。",
   "Open account settings": "アカウント設定を開く",
   "Save rating": "評価を保存",
   "Rate this": "評価する",
@@ -56,8 +55,7 @@ const profileFill: Record<string, string> = {
     "評価の間隔が短すぎます。しばらくしてからもう一度お試しください",
   "Could not save your rating": "評価を保存できませんでした",
   "Could not remove your rating": "評価を削除できませんでした",
-  "Couldn't reach Harbor, check your connection":
-    "Harborに接続できませんでした。接続を確認してください",
+  "Couldn't reach Pier, check your connection": "Pierに接続できませんでした。接続を確認してください",
   "Pier is having trouble, try again in a moment":
     "Pierで問題が発生しています。しばらくしてからもう一度お試しください",
   Ratings: "評価",
@@ -227,7 +225,7 @@ const profileFill: Record<string, string> = {
   Share: "共有",
   "Share profile": "プロフィールを共有",
   "Profile link": "プロフィールリンク",
-  "{name} on Harbor": "Harborの{name}",
+  "{name} on Pier": "Pierの{name}",
   "Removing...": "削除中...",
   "Remove friend": "フレンドから削除",
   "Accepting...": "承認中...",
@@ -246,8 +244,7 @@ const profileFill: Record<string, string> = {
   "Change banner": "バナーを変更",
   "Add banner": "バナーを追加",
   "Could not load this profile": "このプロフィールを読み込めませんでした",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
-    "Harborに接続できませんでした。接続を確認して、もう一度お試しください。",
+  "Something went wrong reaching Pier. Check your connection and try again.": "Pierに接続できませんでした。接続を確認して、もう一度お試しください。",
   "No such captain": "船長が見つかりません",
   "We could not find anyone at @{handle}. The handle may have changed or the profile was removed.":
     "@{handle}のユーザーが見つかりませんでした。ハンドルネームが変更されたか、プロフィールが削除された可能性があります。",

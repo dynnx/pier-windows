@@ -16,24 +16,24 @@ export function TmdbNudge({ suppress }: { suppress?: boolean } = {}) {
   if (settings.tmdbKey || isDismissed(KEY) || suppress) return null;
 
   return (
-    <div className="group animate-nudge-in flex items-center gap-4 rounded-2xl border border-edge-soft bg-elevated/95 px-5 py-4 backdrop-blur-md shadow-[0_18px_50px_-20px_rgba(0,0,0,0.6)]">
+    <div className="group animate-nudge-in flex items-center gap-4 rounded-2xl border border-edge-soft bg-elevated/95 px-5 py-4 max-sm:gap-2 max-sm:px-4 max-sm:py-2.5 backdrop-blur-md shadow-[0_18px_50px_-20px_rgba(0,0,0,0.6)]">
       <img
         src={tmdbLogo}
         alt="TMDB"
-        className="h-10 w-10 shrink-0 rounded-full object-cover"
+        className="h-10 w-10 shrink-0 rounded-full object-cover max-sm:hidden"
         draggable={false}
       />
       <div className="min-w-0 flex-1">
         <p className="text-[13.5px] font-medium text-ink">
           {t("Add a TMDB key for the full Pier")}
         </p>
-        <p className="text-[12.5px] text-ink-subtle">
+        <p className="text-[12.5px] text-ink-subtle max-sm:hidden">
           {t("Free key unlocks Trending, In Theaters, and per-service catalogs. 60 seconds.")}
         </p>
       </div>
       <button
         onClick={() => openSettings("library", "providers", "Metadata providers")}
-        className="flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-semibold text-canvas transition-transform hover:scale-[1.03] active:scale-[0.97]"
+        className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 text-[13px] font-semibold text-canvas transition-transform hover:scale-[1.03] active:scale-[0.97]"
       >
         {t("Set up")}
         <ArrowRight size={13} strokeWidth={2.6} className="dir-icon" />

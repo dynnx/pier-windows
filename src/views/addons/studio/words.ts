@@ -8,6 +8,7 @@ export const COVERS: AddonCover[] = [
   "video",
   "anime",
   "manga",
+  "comics",
   "books",
   "subtitles",
   "live",
@@ -23,6 +24,8 @@ export function coverLabel(t: T, cover: AddonCover): string {
       return t("Anime");
     case "manga":
       return t("Manga");
+    case "comics":
+      return t("Comics");
     case "books":
       return t("Books");
     case "subtitles":

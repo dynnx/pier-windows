@@ -1,7 +1,15 @@
 import type { Meta } from "@/lib/cinemeta";
 import type { LocalEntry } from "@/lib/local-library";
+import { isSavedUrl } from "@/lib/server/saved";
 import type { PlayEpisode, PlayerSrc } from "@/lib/view";
 import type { DownloadItem } from "./downloads-store";
+
+/** A file on Pier Server is known by a number, so there the title has to do. */
+export function fileNameOf(item: DownloadItem): string {
+  if (isSavedUrl(item.path)) return [item.title, item.subtitle].filter(Boolean).join(" · ");
+  const cut = Math.max(item.path.lastIndexOf("/"), item.path.lastIndexOf("\\"));
+  return cut >= 0 ? item.path.slice(cut + 1) : item.path;
+}
 
 export function downloadPlayerSrc(
   meta: Meta,
@@ -9,8 +17,7 @@ export function downloadPlayerSrc(
   item: DownloadItem,
   opts?: { imdbId?: string | null; isAnime?: boolean },
 ): PlayerSrc {
-  const cut = Math.max(item.path.lastIndexOf("/"), item.path.lastIndexOf("\\"));
-  const filename = cut >= 0 ? item.path.slice(cut + 1) : item.path;
+  const filename = fileNameOf(item);
   return {
     meta,
     imdbId: opts?.imdbId ?? undefined,
@@ -25,11 +32,10 @@ export function downloadPlayerSrc(
 }
 
 export function downloadLocalEntry(item: DownloadItem): LocalEntry {
-  const cut = Math.max(item.path.lastIndexOf("/"), item.path.lastIndexOf("\\"));
   return {
     id: `download:${item.id}`,
     path: item.path,
-    filename: cut >= 0 ? item.path.slice(cut + 1) : item.path,
+    filename: fileNameOf(item),
     title: item.title,
     year: null,
     type: item.season != null && item.episode != null ? "show" : "movie",

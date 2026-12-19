@@ -86,10 +86,8 @@ const catalog03: Record<string, string> = {
   "Couldn't reach AniList. Check the connection and reopen Big Picture.":
     "AniList에 연결할 수 없습니다. 연결을 확인하고 Big Picture를 다시 여세요.",
   "Couldn't reach AniList. Try refreshing.": "AniList에 연결할 수 없습니다. 새로고침해 보세요.",
-  "Couldn't reach Harbor, check your connection":
-    "Harbor에 연결할 수 없습니다. 연결 상태를 확인하세요",
-  "Couldn't reach Harbor. Showing this device only.":
-    "Harbor에 연결할 수 없습니다. 이 기기의 항목만 표시합니다.",
+  "Couldn't reach Pier, check your connection": "Pier에 연결할 수 없습니다. 연결 상태를 확인하세요",
+  "Couldn't reach Pier. Showing this device only.": "Pier에 연결할 수 없습니다. 이 기기의 항목만 표시합니다.",
   "Couldn't reach Letterboxd. Try refreshing.":
     "Letterboxd에 연결하지 못했습니다. 새로고침해 보세요.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
@@ -155,9 +153,9 @@ const catalog03: Record<string, string> = {
   Crash: "충돌",
   Create: "만들기",
   "Create Custom Token": "사용자 지정 토큰 만들기",
-  "Create Harbor account": "Harbor 계정 만들기",
+  "Create community account": "커뮤니티 계정 만들기",
   "Create Token": "토큰 만들기",
-  "Create a Harbor account": "Harbor 계정 만들기",
+  "Create a community account": "커뮤니티 계정 만들기",
   "Create a folder by movie or series name": "영화 또는 시리즈 이름으로 폴더 만들기",
   "Create a free account to publish. No email required.":
     "무료 계정을 만들어 게시하세요. 이메일은 필요하지 않습니다.",
@@ -548,7 +546,7 @@ const catalog03: Record<string, string> = {
   "Don't ask me again": "다시 묻지 않기",
   "Don't have an account?": "계정이 없으신가요?",
   "Don't have an account? Create one →": "계정이 없으신가요? 만들기 →",
-  "Donating to Harbor": "Harbor에 기부하기",
+  "Donating to Pier": "Pier에 기부하기",
   Done: "완료",
   "Done editing": "편집 완료",
   "Done.": "완료되었습니다.",
@@ -939,8 +937,7 @@ const catalog03: Record<string, string> = {
   "Everything here is already in your account.": "여기의 모든 항목이 이미 계정에 있습니다.",
   "Everything here took effect straight away, and it is saved on this device.":
     "여기의 모든 변경 사항은 즉시 적용되었으며 이 기기에 저장되었습니다.",
-  "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
-    "이 페이지의 모든 설정은 Harbor 계정에 저장됩니다. 다음 확인 시 TV에 반영되므로 리모컨을 전혀 사용하지 않고 여기서 모두 설정할 수 있습니다.",
+  "Everything on this page is written to your community account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.": "이 페이지의 모든 설정은 커뮤니티 계정에 저장됩니다. 다음 확인 시 TV에 반영되므로 리모컨을 전혀 사용하지 않고 여기서 모두 설정할 수 있습니다.",
   "Everything on this page of {genre} is hidden by your anime filter.":
     "이 {genre} 페이지의 모든 항목이 애니메이션 필터로 숨겨졌습니다.",
   "Everything originally in {name}: movies and series across every genre, era, and hidden gems.":
@@ -950,8 +947,7 @@ const catalog03: Record<string, string> = {
   "Everything releasing this month from TMDB": "TMDB의 이번 달 모든 공개작",
   "Everything you pick is saved into one file. Restoring it later only touches what is in the file. Your Stremio sign-in is always left out.":
     "선택한 모든 항목이 하나의 파일에 저장됩니다. 나중에 복원하면 파일에 포함된 항목만 변경됩니다. Stremio 로그인 정보는 항상 제외됩니다.",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "여기에 저장하는 모든 데이터는 이 브라우저에만 보관됩니다. Stremio 로그인, API 키, 시청 진행 상황, 선택기 캐시, 닫은 팁이 포함됩니다. Harbor 서버에서는 어떤 데이터도 볼 수 없습니다. 브라우저 데이터를 삭제하면 모두 지워집니다.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "여기에 저장하는 모든 데이터는 이 브라우저에만 보관됩니다. Stremio 로그인, API 키, 시청 진행 상황, 선택기 캐시, 닫은 팁이 포함됩니다. Pier 서버에서는 어떤 데이터도 볼 수 없습니다. 브라우저 데이터를 삭제하면 모두 지워집니다.",
   "Everything your addons offer, shown as posters. Scroll, search, or filter to what you want.":
     "애드온에서 제공하는 모든 콘텐츠를 포스터로 표시합니다. 스크롤하거나 검색 또는 필터링해 원하는 콘텐츠를 찾으세요.",
   Excellence: "탁월함",

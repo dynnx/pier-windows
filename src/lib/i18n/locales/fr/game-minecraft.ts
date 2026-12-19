@@ -44,7 +44,7 @@ export default {
   "games.minecraft.lifecycle.exportNote":
     "Crée un fichier .mrpack portable avec tes mods et leur configuration.",
   "games.minecraft.lifecycle.privateNote":
-    "Les données du compte Harbor, les fichiers d’exécution et les journaux sont exclus. Vérifie la configuration des mods avant de partager.",
+    "Les données du compte Pier, les fichiers d’exécution et les journaux sont exclus. Vérifie la configuration des mods avant de partager.",
   "games.minecraft.lifecycle.included": "Fichiers inclus",
   "games.minecraft.lifecycle.referenced": "Références de téléchargement",
   "games.minecraft.lifecycle.referenceNote":

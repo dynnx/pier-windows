@@ -177,10 +177,10 @@ export async function archiveEpub(ids: string[]): Promise<{ id: string; buffer: 
   throw new Error(lastError);
 }
 
-/** Which of these Internet Archive items have an openly downloadable EPUB (one query for the lot). */
-export async function archiveOpenIds(ids: string[], signal?: AbortSignal): Promise<Set<string>> {
+/** Which of these Internet Archive items have an openly downloadable EPUB, with their titles (one query for the lot). */
+export async function archiveOpenIds(ids: string[], signal?: AbortSignal): Promise<Map<string, string>> {
   const unique = [...new Set(ids)].filter((id) => /^[A-Za-z0-9._-]+$/.test(id));
-  const found = new Set<string>();
+  const found = new Map<string, string>();
   const batches: string[][] = [];
   for (let i = 0; i < unique.length; i += 20) batches.push(unique.slice(i, i + 20));
   await Promise.all(
@@ -191,12 +191,26 @@ export async function archiveOpenIds(ids: string[], signal?: AbortSignal): Promi
         output: "json",
       });
       params.append("fl[]", "identifier");
+      params.append("fl[]", "title");
       const response = await archiveQueryJson(params, signal);
-      const data = (await response.json().catch(() => null)) as { response?: { docs?: { identifier?: string }[] } } | null;
-      for (const doc of data?.response?.docs ?? []) if (doc.identifier) found.add(doc.identifier);
+      const data = (await response.json().catch(() => null)) as { response?: { docs?: { identifier?: string; title?: unknown }[] } } | null;
+      for (const doc of data?.response?.docs ?? []) {
+        if (doc.identifier) found.set(doc.identifier, asList(doc.title)[0] ?? "");
+      }
     }),
   );
   return found;
+}
+
+const plainTitle = (title: string): string =>
+  (title.normalize("NFKD").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).join(" ");
+
+/** The scans that can be opened. Open Library lists translations among them, so those named like the book go first. */
+export function openScans(ids: string[], open: Map<string, string>, title: string): string[] {
+  const wanted = plainTitle(title);
+  const named = (id: string) => !!wanted && plainTitle(open.get(id) ?? "").startsWith(wanted);
+  const found = ids.filter((id) => open.has(id));
+  return [...found.filter(named), ...found.filter((id) => !named(id))];
 }
 
 /* ------------------------------ Open Library ------------------------------ */
@@ -224,8 +238,8 @@ export async function openLibrarySearch(term: string, offset: number, signal?: A
     signal,
   );
   return docs.flatMap((doc) => {
-    const ia = asList(doc.ia).filter((id) => open.has(id)).slice(0, 8);
     const title = typeof doc.title === "string" ? doc.title : "";
+    const ia = openScans(asList(doc.ia), open, title).slice(0, 8);
     if (!ia.length || !title) return [];
     return [
       {

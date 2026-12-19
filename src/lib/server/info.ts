@@ -23,6 +23,9 @@ export type AddonAnswer = {
 };
 export type AddonFetch = (request: AddonRequest) => Promise<AddonAnswer>;
 
+/** Play torrents, record live TV, and keep videos, chapters and books on its own disk. */
+export type ServerCan = { torrents: boolean; recordings: boolean; saved: boolean };
+
 /**
  * Harbor Server: the web app opened in a browser, with a small server of the owner's behind it.
  * `boot.ts` fills this in before the app starts, so it is missing in every other build.
@@ -32,6 +35,8 @@ export type HarborServer = {
   page: string;
   version: string;
   ffmpeg: boolean;
+  /** What this server may do besides showing the app. An older server does not say, so: nothing. */
+  can?: ServerCan;
   /** Read from the global by the picture code, so it needs nothing of the server version itself. */
   images?: ServerImages;
   /** How everything an add-on asks for leaves this page. */
@@ -46,6 +51,11 @@ declare global {
 
 export function harborServer(): HarborServer | null {
   return (typeof window !== "undefined" && window.__HARBOR_SERVER__) || null;
+}
+
+/** True in the server version when its owner left this on. */
+export function serverCan(what: keyof ServerCan): boolean {
+  return harborServer()?.can?.[what] === true;
 }
 
 /** A call to our own server. The header is what another site can't add. */
@@ -84,7 +94,6 @@ const NEEDS_THE_APP = new Set([
   "mpv",
   "shaders",
   "anime",
-  "p2p",
   "remotes#Pier on other devices",
   "remotes#Phone remote",
   "remotes#Manga reader remote",
@@ -93,12 +102,18 @@ const NEEDS_THE_APP = new Set([
   "storage.video",
 ]);
 
+const ON_WITH_TORRENTS = new Set(["p2p", "p2p.engine", "p2p#Power tools & diagnostics"]);
+
 export function offOnServer(id: string): boolean {
+  // The server has its own torrent engine. Its cache and its folder are set where the server runs.
+  if (harborServer() != null && id.startsWith("p2p"))
+    return !(serverCan("torrents") && ON_WITH_TORRENTS.has(id));
   return harborServer() != null && NEEDS_THE_APP.has(id);
 }
 
 /** The same for a page in the menu. Its names are not those of the settings: "anime" is fine here.
  * Games and Music run on the computer itself, so the install features also leave them out. */
 export function pageOffOnServer(id: string): boolean {
+  if (id === "downloads" && (serverCan("saved") || serverCan("recordings"))) return false;
   return harborServer() != null && (id === "downloads" || id === "games" || id === "music");
 }

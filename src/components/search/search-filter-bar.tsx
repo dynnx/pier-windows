@@ -8,6 +8,7 @@ export type SearchFilterKey =
   | "live"
   | "anime"
   | "manga"
+  | "comics"
   | "music"
   | "ebooks"
   | "sports";
@@ -23,6 +24,7 @@ const ORDER: { key: SearchFilterKey; label: string }[] = [
   { key: "live", label: "Live TV" },
   { key: "anime", label: "Anime" },
   { key: "manga", label: "Manga" },
+  { key: "comics", label: "Comics" },
   { key: "music", label: "Music" },
   { key: "ebooks", label: "eBooks" },
   { key: "sports", label: "Sports" },

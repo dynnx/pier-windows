@@ -94,7 +94,13 @@ function heldExtensions(): Held[] {
 const heldAs = (key: string): Held | undefined =>
   heldExtensions().find((extension) => extensionKey(extension) === key);
 
-async function install({ format, id, url }: SharedExtension): Promise<void> {
+/** Whether this Harbor runs what is made for that format. */
+export const knownExtension = (format: string): boolean => Object.hasOwn(KINDS, format);
+
+/** What is installed, as far as it has been read from disk by now. */
+export const loadedExtensions = (): SharedExtension[] => heldExtensions();
+
+export async function installExtension({ format, id, url }: SharedExtension): Promise<void> {
   const { kind, prefix = "" } = KINDS[format]!;
   if (format === "seanime-manga") {
     const found = await lookUpSeanime(url);
@@ -138,7 +144,7 @@ export function createExtensionStore(pid: () => string, changed: () => void) {
     if (!wanted) return;
     if (!held) {
       try {
-        await install(wanted);
+        await installExtension(wanted);
         if (pid() !== owner) return;
         held = heldAs(key);
         if (!held) throw new Error("It was installed under another name.");

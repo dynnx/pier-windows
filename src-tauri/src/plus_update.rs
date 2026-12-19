@@ -1,17 +1,57 @@
-//! Harbor Plus updates come from its own GitHub (dynnx/pier-mac), not upstream Harbor.
+//! Harbor Plus updates come from its own GitHub (dynnx/pier-mac, or
+//! dynnx/pier-windows on Windows), not upstream Harbor.
 //!
 //! The web side picks the release for the chosen channel (Public or Beta) from the GitHub releases
 //! list and passes its tag here. This checks that release's `latest.json` with the updater
-//! plugin, so the download is verified against the Harbor Plus key in tauri.mac-plus.conf.json.
+//! plugin, so the download is verified against the Harbor Plus key in
+//! tauri.mac-plus.conf.json and tauri.windows-plus.conf.json.
 //! The result has the same shape as the plugin's own `check`, so the web side can wrap it in the
 //! plugin's `Update` class and reuse its download and install calls.
 
 use serde::Serialize;
-use tauri::{Manager, Runtime, Webview};
+use tauri::{Manager, Webview};
 use tauri_plugin_updater::UpdaterExt;
 
 const PLUS_ID: &str = "io.github.dynnx.harborplus";
+#[cfg(not(windows))]
 const REPO_DOWNLOADS: &str = "https://github.com/dynnx/pier-mac/releases/download";
+#[cfg(windows)]
+const REPO_DOWNLOADS: &str = "https://github.com/dynnx/pier-windows/releases/download";
+
+/// The Windows setup replaces the running app, and the updater ends this process without the usual
+/// teardown. Run it first, but never let one slow service hold the update back.
+#[cfg(windows)]
+fn finish_before_setup(app: &tauri::AppHandle) {
+    let (done, wait) = std::sync::mpsc::channel();
+    let app = app.clone();
+    std::thread::spawn(move || {
+        crate::shutdown_services(&app);
+        let _ = done.send(());
+    });
+    let _ = wait.recv_timeout(std::time::Duration::from_secs(5));
+}
+
+/// The updater leaves each downloaded setup in its own %TEMP% folder. Remove those a day later.
+#[cfg(windows)]
+fn remove_old_setups(app_name: &str) {
+    let prefix = format!("{app_name}-");
+    let Ok(entries) = std::fs::read_dir(std::env::temp_dir()) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let old = entry
+            .metadata()
+            .ok()
+            .filter(|meta| meta.is_dir())
+            .and_then(|meta| meta.modified().ok())
+            .and_then(|at| at.elapsed().ok())
+            .is_some_and(|age| age.as_secs() > 24 * 60 * 60);
+        if old && name.starts_with(&prefix) && name.contains("-updater-") {
+            let _ = std::fs::remove_dir_all(entry.path());
+        }
+    }
+}
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -45,8 +85,8 @@ pub(crate) fn valid_tag(tag: &str) -> bool {
 }
 
 #[tauri::command]
-pub async fn plus_update_check<R: Runtime>(
-    webview: Webview<R>,
+pub async fn plus_update_check(
+    webview: Webview,
     tag: String,
     timeout_ms: Option<u64>,
 ) -> Result<Option<PlusUpdate>, String> {
@@ -65,6 +105,13 @@ pub async fn plus_update_check<R: Runtime>(
         .map_err(|e| e.to_string())?;
     if let Some(ms) = timeout_ms {
         builder = builder.timeout(std::time::Duration::from_millis(ms));
+    }
+    #[cfg(windows)]
+    {
+        let name = webview.app_handle().package_info().name.clone();
+        std::thread::spawn(move || remove_old_setups(&name));
+        let app = webview.app_handle().clone();
+        builder = builder.on_before_exit(move || finish_before_setup(&app));
     }
     let updater = builder.build().map_err(|e| e.to_string())?;
     let update = match updater.check().await {

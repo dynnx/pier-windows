@@ -1016,6 +1016,39 @@ fn unknown_length_body() -> Body {
     Body::from_stream(futures_util::stream::empty::<Result<axum::body::Bytes, std::io::Error>>())
 }
 
+type CastTsProcess = (tokio::process::Child, tokio_util::io::ReaderStream<Box<dyn tokio::io::AsyncRead + Send + Unpin>>);
+
+/// Starts the conversion behind [`serve_cast_ts`] and returns it with its output.
+fn spawn_cast_ts(
+    ffmpeg: &std::path::Path,
+    job: &CastJob,
+    caps: &crate::cast_transcode::FfmpegCaps,
+) -> Result<CastTsProcess, String> {
+    let mut cmd = tokio::process::Command::new(ffmpeg);
+    // The receiver's reading paces the conversion through the pipe, so no read-rate limit.
+    cmd.args(job.input_args(false, caps))
+        .args(&job.plan.output)
+        .args(["-f", "mpegts", "-mpegts_flags", "+resend_headers+initial_discontinuity", "-muxdelay", "0", "pipe:1"]);
+    #[cfg(windows)]
+    cmd.creation_flags(0x0800_0000);
+    cmd.kill_on_drop(true)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped());
+    crate::proc_guard::configure_command(&mut cmd);
+    let mut child = cmd.spawn().map_err(|error| format!("ffmpeg spawn failed: {error}"))?;
+    crate::proc_guard::adopt(&child);
+    eprintln!(
+        "[harbor::proxy] cast MPEG-TS started seek={:.1} video={} audio={}",
+        job.seek_sec, job.plan.summary.video, job.plan.summary.audio
+    );
+    if let Some(stderr) = crate::child_pipe::take_stderr(&mut child) {
+        crate::cast_hls::watch_stderr(stderr, job.stats.clone(), "cast-ts");
+    }
+    let stdout = crate::child_pipe::take_stdout(&mut child).ok_or("ffmpeg stdout missing")?;
+    Ok((child, tokio_util::io::ReaderStream::with_capacity(stdout, 64 * 1024)))
+}
+
 /// One continuous MPEG-TS response converted on the fly. A HEAD request (receivers probe before
 /// they play) is answered without starting FFmpeg.
 async fn serve_cast_ts(
@@ -1060,43 +1093,31 @@ async fn serve_cast_ts(
     let response = cancel.child_token();
     take_over_response(&current, response.clone());
     let caps = crate::cast_transcode::caps().await;
-    let mut cmd = tokio::process::Command::new(&ffmpeg);
-    // The receiver's reading paces the conversion through the pipe, so no read-rate limit.
-    cmd.args(job.input_args(false, &caps))
-        .args(&job.plan.output)
-        .args(["-f", "mpegts", "-mpegts_flags", "+resend_headers+initial_discontinuity", "-muxdelay", "0", "pipe:1"]);
-    #[cfg(windows)]
-    cmd.creation_flags(0x0800_0000);
-    cmd.kill_on_drop(true)
-        .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::piped())
-        .stderr(std::process::Stdio::piped());
-    crate::proc_guard::configure_command(&mut cmd);
-    let mut child = match cmd.spawn() {
-        Ok(child) => child,
-        Err(error) => {
-            return (StatusCode::INTERNAL_SERVER_ERROR, format!("ffmpeg spawn failed: {error}")).into_response();
-        }
-    };
-    crate::proc_guard::adopt(&child);
-    eprintln!(
-        "[harbor::proxy] cast MPEG-TS started seek={:.1} video={} audio={}",
-        job.seek_sec, job.plan.summary.video, job.plan.summary.audio
-    );
-    if let Some(stderr) = crate::child_pipe::take_stderr(&mut child) {
-        crate::cast_hls::watch_stderr(stderr, job.stats.clone(), "cast-ts");
-    }
-    let Some(stdout) = crate::child_pipe::take_stdout(&mut child) else {
-        return (StatusCode::INTERNAL_SERVER_ERROR, "ffmpeg stdout missing").into_response();
+    let running = match spawn_cast_ts(&ffmpeg, &job, &caps) {
+        Ok(running) => running,
+        Err(error) => return (StatusCode::INTERNAL_SERVER_ERROR, error).into_response(),
     };
     // The stream owns the child: when the receiver disconnects or the cast is stopped, dropping the
     // body kills FFmpeg.
-    let body = tokio_util::io::ReaderStream::with_capacity(stdout, 64 * 1024)
-        .map(move |chunk| {
-            let _owned = &child;
-            chunk
-        })
-        .take_until(response.cancelled_owned());
+    let body = futures_util::stream::unfold(
+        (running, job.on_processor(), caps, ffmpeg),
+        |(mut running, mut software, caps, ffmpeg)| async move {
+            loop {
+                if let Some(chunk) = running.1.next().await {
+                    // Once something was sent, starting over would repeat it.
+                    software = None;
+                    return Some((chunk, (running, software, caps, ffmpeg)));
+                }
+                let job = software.take()?;
+                eprintln!("[harbor::proxy] conversion on the graphics card failed, using the processor");
+                job.note_on_processor();
+                running = spawn_cast_ts(&ffmpeg, &job, &caps)
+                    .inspect_err(|error| eprintln!("[harbor::proxy] {error}"))
+                    .ok()?;
+            }
+        },
+    )
+    .take_until(response.cancelled_owned());
     (StatusCode::OK, headers, Body::from_stream(body)).into_response()
 }
 

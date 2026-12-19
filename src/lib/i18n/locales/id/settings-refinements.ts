@@ -209,16 +209,14 @@ const settingsRefinements: Record<string, string> = {
     "{name} tidak dapat disimpan. Coba lagi dan pilih folder yang dapat ditulisi.",
   "Couldn't copy the address. Select it above and copy it manually.":
     "Alamat tidak dapat disalin. Pilih alamat di atas dan salin secara manual.",
-  "Couldn't reach Harbor. Check your connection and try again.":
-    "Tidak dapat menghubungi Harbor. Periksa koneksi Anda lalu coba lagi.",
+  "Couldn't reach Pier. Check your connection and try again.": "Tidak dapat menghubungi Pier. Periksa koneksi Anda lalu coba lagi.",
   "Covers everything. The taskbar is hidden.": "Memenuhi seluruh layar. Bilah tugas disembunyikan.",
   "Create a stream filter": "Buat filter stream",
-  "Create a theme or share one you've made with the Harbor community.":
-    "Buat tema atau bagikan tema buatan Anda kepada komunitas Harbor.",
+  "Create a theme or share one you've made with the community.": "Buat tema atau bagikan tema buatan Anda kepada komunitas.",
   "Create my account": "Buat akun saya",
   "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
     "Buat profil untuk orang yang menggunakan Pier. Masing-masing dapat memiliki tampilan, pengaturan, dan PIN sendiri.",
-  "Create your Harbor account": "Buat akun Harbor Anda",
+  "Create your community account": "Buat akun komunitas Anda",
   "Create your first filter with the stream quality you prefer.":
     "Buat filter pertama dengan kualitas stream pilihan Anda.",
   "Custom color": "Warna kustom",
@@ -245,8 +243,7 @@ const settingsRefinements: Record<string, string> = {
   "Email address or Discord handle": "Alamat email atau nama pengguna Discord",
   "Enable P2P streaming to run the local engine self-test.":
     "Aktifkan streaming P2P untuk menjalankan uji mandiri mesin lokal.",
-  "Enter a full http:// or https:// address, or leave blank to use Harbor's server.":
-    "Masukkan alamat http:// atau https:// lengkap, atau biarkan kosong untuk menggunakan server Harbor.",
+  "Enter a full http:// or https:// address, or leave blank to use the shared server.": "Masukkan alamat http:// atau https:// lengkap, atau biarkan kosong untuk menggunakan server komunitas.",
   "Enter a size of 0 or more.": "Masukkan ukuran 0 atau lebih.",
   "Enter a whole number of 0 or more.": "Masukkan bilangan bulat 0 atau lebih.",
   "Enter all 4 digits to save this PIN.": "Masukkan keempat digit untuk menyimpan PIN ini.",
@@ -303,13 +300,10 @@ const settingsRefinements: Record<string, string> = {
     "Pier mencari subtitle dalam urutan ini. Tempatkan bahasa pilihan Anda di urutan pertama.",
   "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
     "Pier di perangkat lain: aplikasi web, remote ponsel, dan remote pembaca manga.",
-  "Harbor profile showing watch statistics": "Profil Harbor yang menampilkan statistik tontonan",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor menggunakan server komunitasnya sendiri. Anda dapat mengarahkannya ke server yang Anda kelola sendiri.",
+  "Pier uses a shared community server. You can point it at a server you run yourself.": "Pier menggunakan server komunitas bersama. Anda dapat mengarahkannya ke server yang Anda jalankan sendiri.",
   "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "Mesin peer-to-peer bawaan Pier, uji mandirinya, dan server streaming yang Anda gunakan.",
-  "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "Lisensi Harbor, proyek yang menjadi fondasinya, serta orang dan layanan yang mendukungnya.",
+  "Pier's licence, the projects it is built on, and the people and services that make it possible.": "Lisensi Pier, proyek yang menjadi fondasinya, serta orang dan layanan yang mendukungnya.",
   "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "Server jarak jauh Pier tidak merespons pada port {WEB_PORT}. Pastikan server desktop berjalan, atau nonaktifkan lalu aktifkan pengaturan ini untuk memulainya ulang.",
   "Pier, with a few classics.": "Pier, dengan beberapa film klasik.",
@@ -426,7 +420,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "Sumber notifikasi",
   "On your local network": "Di jaringan lokal Anda",
   "On-screen controls": "Kontrol di layar",
-  "Open Harbor account": "Buka akun Harbor",
+  "Open community account": "Buka akun komunitas",
   "Open Stremio settings": "Buka pengaturan Stremio",
   "Open on YouTube": "Buka di YouTube",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -537,8 +531,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up a destination": "Siapkan tujuan",
   "Set up rating providers": "Siapkan penyedia rating",
   "Set up song identification": "Siapkan identifikasi lagu",
-  "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "Atur televisi Anda dari sini. Semua pengaturan di halaman ini disimpan ke akun Harbor dan diterapkan oleh Big Picture di TV, sehingga Anda tidak perlu mengetik dengan remote.",
+  "Set up your television from here. Everything on this page is written to your community account and picked up by Big Picture on the TV, so you never have to type on a remote.": "Atur televisi Anda dari sini. Semua pengaturan di halaman ini disimpan ke akun komunitas dan diterapkan oleh Big Picture di TV, sehingga Anda tidak perlu mengetik dengan remote.",
   "Sets the age level for the kids space.": "Mengatur batas usia untuk ruang anak.",
   "Setting up SVP…": "Menyiapkan SVP…",
   "Share your style": "Bagikan gaya Anda",
@@ -626,8 +619,7 @@ const settingsRefinements: Record<string, string> = {
   "Testing remote streaming server": "Menguji server streaming jarak jauh",
   "Text is enlarged in this preview so you can judge the style.":
     "Teks diperbesar dalam pratinjau ini agar Anda dapat menilai gayanya.",
-  "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "Akun Stremio itu sudah ditautkan ke akun Harbor lain. Putuskan tautannya di akun tersebut terlebih dahulu.",
+  "That Stremio account is already linked to a different community account. Unlink it there first.": "Akun Stremio itu sudah ditautkan ke akun komunitas lain. Putuskan tautannya di akun tersebut terlebih dahulu.",
   "That Stremio sign-in did not go through. Try again.":
     "Proses masuk ke Stremio tidak berhasil. Coba lagi.",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
@@ -858,8 +850,7 @@ const settingsRefinements: Record<string, string> = {
   "Clip length": "Panjang klip",
   "How many seconds Save video clip keeps, counting back from where you are.":
     "Berapa detik yang disimpan Simpan klip video, dihitung mundur dari posisi Anda.",
-  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Simpan detik terakhir video, sesuai Panjang klip, sebagai klip dengan audio, dengan atau tanpa subtitle. Disimpan ke Pictures/Harbor.",
+  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "Simpan detik terakhir video, sesuai Panjang klip, sebagai klip dengan audio, dengan atau tanpa subtitle. Disimpan ke Pictures/Pier.",
   "Cycle subtitles backward": "Ganti subtitel mundur",
   "Cycle through subtitle tracks in reverse order.":
     "Berpindah antar trek subtitel dalam urutan terbalik.",
@@ -953,7 +944,7 @@ const settingsRefinements: Record<string, string> = {
   GIFs: "GIF",
   "Video clips": "Klip video",
   "Player captures": "Tangkapan pemutar",
-  "Pictures/Harbor": "Gambar/Harbor",
+  "Pictures/Pier": "Gambar/Pier",
   "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.":
     "Simpan bingkai saat ini (hanya video, tanpa subtitle) sebagai PNG ke folder tangkapan layar.",
   "Start or stop recording a GIF of the video (no subtitles). Saves to the GIFs folder.":
@@ -973,6 +964,15 @@ const settingsRefinements: Record<string, string> = {
   "Open the layout editor over the video, without leaving playback.":
     "Buka editor tata letak di atas video, tanpa meninggalkan pemutaran.",
   Example: "Contoh",
+  "Ask who's watching when Pier opens": "Tanyakan siapa yang menonton saat Pier dibuka",
+  "Use on all my devices": "Gunakan di semua perangkat saya",
+  "Use everywhere": "Gunakan di semua",
+  "Done. Your other devices change the next time they sync.":
+    "Selesai. Perangkat lainnya berubah saat sinkronisasi berikutnya.",
+  "Turns the question off on every device in your Pier account.":
+    "Mematikan pertanyaan di semua perangkat pada akun Pier Anda.",
+  "Turns the question on for every device in your Pier account.":
+    "Menyalakan pertanyaan di semua perangkat pada akun Pier Anda.",
 };
 
 export default settingsRefinements;

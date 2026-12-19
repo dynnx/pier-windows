@@ -53,7 +53,7 @@ const sweep: Record<string, string> = {
     "Une adresse .m3u ou .m3u8 directe fournie par votre opérateur",
   "A filter applies everywhere Pier picks a stream: the source picker, the instant pick, and Big Picture on TV.":
     "Un filtre s’applique partout où Pier choisit un flux : dans le sélecteur de source, la sélection instantanée et le mode Grand écran sur TV.",
-  "A Harbor account": "Un compte Harbor",
+  "A community account": "Un compte communautaire",
   "A hero up top, then Top 10, Trending, In Theaters and your service rows.":
     "Une mise en avant en haut, puis les rangées Top 10, Tendances, Au cinéma et celles de vos services.",
   "A high quality chroma upscaler. Fixes the color blur and bleeding of default chroma scaling, most visible on saturated edges and subtitles.":
@@ -129,8 +129,7 @@ const sweep: Record<string, string> = {
   "All times": "Toutes les périodes",
   "All video": "Toutes les vidéos",
   "All-time bests": "Les meilleurs de tous les temps",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.": "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.",
   "Always re-encode when casting": "Toujours réencoder lors du cast",
   "Always stream P2P": "Toujours diffuser en P2P",
   Amber: "Ambre",
@@ -315,8 +314,7 @@ const sweep: Record<string, string> = {
   "Change server": "Changer de serveur",
   "Change source, current source {name}": "Changer de source, source actuelle : {name}",
   "Change the look": "Modifier l’apparence",
-  "Changes not saved to your Harbor account yet":
-    "Modifications pas encore enregistrées dans votre compte Harbor",
+  "Changes not saved to your community account yet": "Modifications pas encore enregistrées dans votre compte communautaire",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Pier, not something you did.":
     "Les modifications ci-dessous seront enregistrées sur cet ordinateur, mais ne seront pas appliquées sur votre téléviseur. Il s’agit d’un problème de Pier, vous n’y êtes pour rien.",
   Chapters: "Chapitres",
@@ -423,8 +421,7 @@ const sweep: Record<string, string> = {
   "Couldn't post right now, try again": "Publication impossible pour le moment, réessayez",
   "Couldn't reach AniList. Check the connection and reopen Big Picture.":
     "Impossible de joindre AniList. Vérifiez la connexion et rouvrez le mode Big Picture.",
-  "Couldn't reach Harbor. Showing this device only.":
-    "Impossible de joindre Harbor. Seul cet appareil est affiché.",
+  "Couldn't reach Pier. Showing this device only.": "Impossible de joindre Pier. Seul cet appareil est affiché.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
     "Impossible de joindre MyAnimeList. Vérifiez la connexion et rouvrez le mode Big Picture.",
   "Couldn't reach TMDB for {genre} titles.":
@@ -433,7 +430,7 @@ const sweep: Record<string, string> = {
   "Couldn't save the playlist. Free up storage space in Settings and try again.":
     "Impossible d’enregistrer la playlist. Libérez de l’espace de stockage dans les paramètres et réessayez.",
   Create: "Créer",
-  "Create a Harbor account": "Créer un compte Harbor",
+  "Create a community account": "Créer un compte communautaire",
   "Create your account": "Créez votre compte",
   Critical: "Critique",
   "Critics + audiences": "Critique + public",
@@ -579,8 +576,7 @@ const sweep: Record<string, string> = {
   Everything: "Tout",
   "Everything here took effect straight away, and it is saved on this device.":
     "Toutes les modifications effectuées ici ont pris effet immédiatement et sont enregistrées sur cet appareil.",
-  "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
-    "Tout ce qui figure sur cette page est enregistré dans votre compte Harbor. Votre téléviseur le récupérera lors de sa prochaine synchronisation. Vous pouvez donc tout configurer ici sans jamais toucher à la télécommande.",
+  "Everything on this page is written to your community account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.": "Tout ce qui figure sur cette page est enregistré dans votre compte communautaire. Votre téléviseur le récupérera lors de sa prochaine synchronisation. Vous pouvez donc tout configurer ici sans jamais toucher à la télécommande.",
   "Everything on this page of {genre} is hidden by your anime filter.":
     "Tout le contenu de cette page de {genre} est masqué par votre filtre d’anime.",
   "Everything you pick is saved into one file. Restoring it later only touches what is in the file. Your Stremio sign-in is always left out.":
@@ -656,8 +652,7 @@ const sweep: Record<string, string> = {
     "Gratuit, deux minutes. Débloque les tendances, les films au cinéma, les mieux notés et les rubriques de tous les services.",
   "French cinema": "Cinéma français",
   "Fresh from the studio": "Tout juste sorti du studio",
-  "Fresh looks shared by the Harbor community":
-    "De nouveaux thèmes partagés par la communauté Harbor",
+  "Fresh looks shared by the community": "De nouveaux thèmes partagés par la communauté",
   Friends: "Amis",
   "Frightening & Intense Scenes": "Scènes effrayantes et intenses",
   "From a hosted link, your own images, or a .zip.":
@@ -703,8 +698,8 @@ const sweep: Record<string, string> = {
     "Gère la lecture P2P et le transcodage sur cet appareil.",
   "Pier accepted that but returned no session. Try again.":
     "Pier a accepté la demande, mais n’a renvoyé aucune session. Réessayez.",
-  "Harbor account linked as {name}": "Compte Harbor associé en tant que {name}",
-  "Harbor account signed in": "Connexion au compte Harbor réussie",
+  "Community account linked as {name}": "Compte communautaire associé en tant que {name}",
+  "Community account signed in": "Connexion au compte communautaire réussie",
   "Pier asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "Pier demande à vos extensions les titres et descriptions dans cette langue. Les menus TV restent en anglais.",
   "Pier cannot find this TV's network address, so the phone hand-off is unavailable here.":
@@ -734,8 +729,7 @@ const sweep: Record<string, string> = {
   "Pier Rank": "Classement Pier",
   "Pier reads the speech in the audio, then slides the subtitle track until the two line up.":
     "Pier analyse les dialogues de la piste audio, puis décale la piste de sous-titres jusqu’à ce qu’elles soient synchronisées.",
-  "Harbor signed you up but returned no session. Try signing in instead.":
-    "Harbor vous a bien inscrit, mais n’a renvoyé aucune session. Essayez plutôt de vous connecter.",
+  "Pier signed you up but returned no session. Try signing in instead.": "Pier vous a bien inscrit, mais n’a renvoyé aucune session. Essayez plutôt de vous connecter.",
   "Pier speaks this everywhere. You can change it later in Settings.":
     "Pier utilise cette langue partout. Vous pourrez la modifier plus tard dans les Paramètres.",
   "Pier tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
@@ -745,8 +739,8 @@ const sweep: Record<string, string> = {
   "Pier's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
     "La conversion HDR vers SDR intégrée à Pier est activée. Désactivez-la dans Paramètres vidéo pour utiliser cette option à la place. Si les deux sont activées, l’image est traitée deux fois.",
   "Pier's own bar": "La barre de Pier",
-  "Harbor's own community server": "Le serveur communautaire de Harbor",
-  "Harbor's public relay": "Le relais public de Harbor",
+  "Shared community server": "Serveur communautaire partagé",
+  "The public relay": "Le relais public de la communauté",
   "Pier apps on your network": "Instances de Pier sur votre réseau",
   "Hard outline": "Contour net",
   "Hardware acceleration (hwdec)": "Accélération matérielle (hwdec)",
@@ -762,7 +756,7 @@ const sweep: Record<string, string> = {
   HELP: "AIDE",
   Help: "Aide",
   "Help & support": "Aide et assistance",
-  "Help translate Harbor": "Aider à traduire Harbor",
+  "Help translate Pier": "Aider à traduire Pier",
   "Hero trailer preview": "Aperçu de la bande-annonce du bandeau principal",
   "Hero trailers": "Bandes-annonces du bandeau principal",
   "Hidden gems": "Pépites méconnues",
@@ -897,8 +891,7 @@ const sweep: Record<string, string> = {
   "Leave Big Picture and open settings": "Quitter le mode Big Picture et ouvrir les paramètres",
   "Leave setup": "Quitter la configuration",
   "Leave setup?": "Quitter la configuration ?",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "Laissez ce champ vide pour utiliser le serveur communautaire de Harbor, ou saisissez l’adresse d’un serveur que vous gérez vous-même.",
+  "Leave this blank to use the shared community server, or enter the address of a server you run yourself.": "Laissez ce champ vide pour utiliser le serveur de la communauté, ou saisissez l’adresse d’un serveur que vous gérez vous-même.",
   "Let the TV keep its own theme": "Conserver le thème du téléviseur",
   Letterboxd: "Letterboxd",
   "Letterboxd connection": "Connexion à Letterboxd",
@@ -913,7 +906,7 @@ const sweep: Record<string, string> = {
   "Link a title": "Associer un titre",
   "Link Discord": "Associer Discord",
   "Linked as {username}": "Associé sous le nom {username}",
-  "Linked to your Harbor account.": "Associé à votre compte Harbor.",
+  "Linked to your community account.": "Associé à votre compte communautaire.",
   "Listening for Pier apps": "Détection des Pier",
   Lists: "Listes",
   "Live action": "Prises de vues réelles",
@@ -1049,7 +1042,7 @@ const sweep: Record<string, string> = {
   "No files from your computer yet. Add a folder in Settings.":
     "Aucun fichier de votre ordinateur pour le moment. Ajoutez un dossier dans les paramètres.",
   "No filter": "Aucun filtre",
-  "No Harbor account yet": "Pas encore de compte Harbor",
+  "No community account yet": "Pas encore de compte communautaire",
   "No Label": "Aucun libellé",
   "No language matches that search.": "Aucune langue ne correspond à cette recherche.",
   "No movies to show yet": "Aucun film à afficher pour le moment",
@@ -1399,8 +1392,7 @@ const sweep: Record<string, string> = {
   "Saturn Award": "Prix Saturn",
   "Saturn Awards": "Prix Saturn",
   "Save it anyway": "Enregistrer quand même",
-  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Enregistrez les 30 dernières secondes sous forme d’extrait vidéo avec le son, avec ou sans sous-titres. L’extrait est enregistré dans Pictures/Harbor.",
+  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "Enregistrez les 30 dernières secondes sous forme d’extrait vidéo avec le son, avec ou sans sous-titres. L’extrait est enregistré dans Pictures/Pier.",
   "Save video clip": "Enregistrer l’extrait vidéo",
   "Save your recovery code": "Enregistrez votre code de récupération",
   "Saved on that device. You can close this page, or use this phone as a remote.":
@@ -1511,8 +1503,7 @@ const sweep: Record<string, string> = {
   "Sign in with Discord": "Se connecter avec Discord",
   "Signed in. Your library is on the TV.":
     "Connexion réussie. Votre bibliothèque est disponible sur le téléviseur.",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
-    "Connexion à votre compte Harbor. Vos profils apparaîtront dans un instant.",
+  "Signing in to your community account. Your profiles will appear in a moment.": "Connexion à votre compte communautaire. Vos profils apparaîtront dans un instant.",
   "Signing the TV in to Stremio, Trakt, AniList and the metadata keys. Scan the code with your phone from the TV itself.":
     "Connexion du téléviseur à Stremio, Trakt, AniList et aux clés de métadonnées. Scannez avec votre téléphone le code affiché sur le téléviseur.",
   "Silence notifications": "Mettre les notifications en sourdine",
@@ -1977,8 +1968,7 @@ const sweep: Record<string, string> = {
   Yesterday: "Hier",
   "You are aboard.": "Vous êtes à bord.",
   "You are done.": "C’est terminé.",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "Vous n’êtes pas connecté à un compte Harbor, donc rien ici ne peut être envoyé sur le téléviseur.",
+  "You are not signed in to a community account, so nothing here can reach the TV.": "Vous n’êtes pas connecté à un compte communautaire, donc rien ici ne peut être envoyé sur le téléviseur.",
   "You are set up": "Tout est configuré",
   "You have no lists yet.": "Vous n’avez pas encore de listes.",
   "You have not made a collection yet.": "Vous n’avez pas encore créé de collection.",
@@ -1995,9 +1985,8 @@ const sweep: Record<string, string> = {
   "Your handle, your themes, your settings. Signed in once, waiting on the next machine you open.":
     "Votre identifiant, vos thèmes, vos paramètres. Une seule connexion suffit, tout vous attend sur le prochain appareil que vous ouvrirez.",
   "Your Pier account": "Votre compte Pier",
-  "Your Harbor account": "Votre compte Harbor",
-  "Your Harbor account is signed in on the TV.":
-    "Votre compte Harbor est connecté sur le téléviseur.",
+  "Your community account": "Votre compte communautaire",
+  "Your community account is signed in on the TV.": "Votre compte communautaire est connecté sur le téléviseur.",
   "Your library": "Votre médiathèque",
   "Your library is aboard.": "Votre médiathèque est à bord.",
   "Your password stays on this phone. Only the sign-in token Stremio returns is sent to your TV.":

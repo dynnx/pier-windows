@@ -50,7 +50,7 @@ const uiFallback: Record<string, string> = {
   "Chapter language": "Chapter language",
   "What chapters are opened in. A title can be set to another one on its own page.":
     "What chapters are opened in. A title can be set to another one on its own page.",
-  Layout: "Layout",
+  "Layout": "Layout",
   "Choose for me scrolls webtoons and turns pages for manga. What you pick in the reader is remembered for that title.":
     "Choose for me scrolls webtoons and turns pages for manga. What you pick in the reader is remembered for that title.",
   "Data saver": "Data saver",
@@ -72,12 +72,12 @@ const uiFallback: Record<string, string> = {
   "Background: dark": "Background: dark",
   "Background: gray": "Background: gray",
   "Background: light": "Background: light",
-  Reading: "Reading",
+  "Reading": "Reading",
   "Long strip": "Long strip",
-  Horizontal: "Horizontal",
-  Single: "Single",
-  Double: "Double",
-  Book: "Book",
+  "Horizontal": "Horizontal",
+  "Single": "Single",
+  "Double": "Double",
+  "Book": "Book",
   "Newest first": "Newest first",
   "Oldest first": "Oldest first",
   "Pier is based on Harbor by HarborCommunity (MIT license). It is not the official Harbor.":
@@ -104,14 +104,14 @@ const uiFallback: Record<string, string> = {
   "That code ran out. Choose {name} again for a new one.":
     "That code ran out. Choose {name} again for a new one.",
   "{name} asks for a new code.": "{name} asks for a new code.",
-  Computer: "Computer",
+  "Computer": "Computer",
   "Only on your own Wi-Fi, and only after typing the code this computer shows once.":
     "Only on your own Wi-Fi, and only after typing the code this computer shows once.",
   "This computer couldn't be announced on your Wi-Fi. Turn this off and on to try again.":
     "This computer couldn't be announced on your Wi-Fi. Turn this off and on to try again.",
-  Reader: "Reader",
-  Words: "Words",
-  Subling: "Subling",
+  "Reader": "Reader",
+  "Words": "Words",
+  "Subling": "Subling",
   "Turn Subling off": "Turn Subling off",
   "Turn Subling on": "Turn Subling on",
   "Learn from what you watch: translations, word look-ups and flashcards.":
@@ -176,8 +176,8 @@ const uiFallback: Record<string, string> = {
   "{n} new chapters": "{n} new chapters",
   "Ch. {first} to {last}": "Ch. {first} to {last}",
   "Mahou Shoujo": "Mahou Shoujo",
-  Manhwa: "Manhwa",
-  Manhua: "Manhua",
+  "Manhwa": "Manhwa",
+  "Manhua": "Manhua",
   "Best rated": "Best rated",
   "Most loved": "Most loved",
   "Manga (Japan)": "Manga (Japan)",
@@ -200,7 +200,7 @@ const uiFallback: Record<string, string> = {
   "There are no manga extensions at that link.": "There are no manga extensions at that link.",
   "That link isn't an extension. It should end in .json: the extension's manifest, or a list of them.":
     "That link isn't an extension. It should end in .json: the extension's manifest, or a list of them.",
-  Extension: "Extension",
+  "Extension": "Extension",
   "Works with manga extensions made for Seanime. Pier runs them apart from your files.":
     "Works with manga extensions made for Seanime. Pier runs them apart from your files.",
   "music.lyrics.providers": "Lyrics providers",
@@ -241,8 +241,8 @@ const uiFallback: Record<string, string> = {
     "This generated Mix saves the current queue as a snapshot. Sync refreshes that snapshot; the lineup may change and does not include endless radio continuations. Local edits are overwritten. Unlink to keep them permanently.",
   "Status unavailable": "Status unavailable",
   "Copy message": "Copy message",
-  Copy: "Copy",
-  Copied: "Copied",
+  "Copy": "Copy",
+  "Copied": "Copied",
   "Chat appearance": "Chat appearance",
   "Reset appearance": "Reset appearance",
   "Chat preview": "Chat preview",
@@ -277,8 +277,8 @@ const uiFallback: Record<string, string> = {
   "Text size": "Text size",
   "Message spacing": "Message spacing",
   "Check delivery": "Check delivery",
-  Failed: "Failed",
-  Sent: "Sent",
+  "Failed": "Failed",
+  "Sent": "Sent",
   "Sending…": "Sending…",
   "Send anyway": "Send anyway",
   "Discard message": "Discard message",
@@ -333,7 +333,7 @@ const uiFallback: Record<string, string> = {
   "Metadata source priority": "Metadata source priority",
   "Choose which addons and configured providers supply each section. The first source with a value wins.":
     "Choose which addons and configured providers supply each section. The first source with a value wins.",
-  Configure: "Configure",
+  "Configure": "Configure",
   "Configure metadata sources": "Configure metadata sources",
   "Each section falls through in order until a source provides a value.":
     "Each section falls through in order until a source provides a value.",
@@ -344,10 +344,10 @@ const uiFallback: Record<string, string> = {
   "Only configured providers appear here. Episode and season numbering is kept from one source at a time.":
     "Only configured providers appear here. Episode and season numbering is kept from one source at a time.",
   "Reset section": "Reset section",
-  Backdrop: "Backdrop",
+  "Backdrop": "Backdrop",
   "Episode and Seasons": "Episode and Seasons",
   "Search / Top Match": "Search / Top Match",
-  Synopsis: "Synopsis",
+  "Synopsis": "Synopsis",
   "No matching chapters are available on your sources.":
     "No matching chapters are available on your sources.",
   "Add a manga source to read chapters.": "Add a manga source to read chapters.",
@@ -361,14 +361,14 @@ const uiFallback: Record<string, string> = {
   "Show source labels on the detail page": "Show source labels on the detail page",
   "Useful for checking which addon or provider supplied each part.":
     "Useful for checking which addon or provider supplied each part.",
-  Addon: "Addon",
-  Key: "Key",
-  Transform: "Transform",
+  "Addon": "Addon",
+  "Key": "Key",
+  "Transform": "Transform",
   "Controlled by disabled built-in metadata": "Controlled by disabled built-in metadata",
   "Controlled by addon-only metadata": "Controlled by addon-only metadata",
   "Use installed addons for movie and series metadata, artwork, and episodes. Disable Pier's built-in providers and fallbacks. Missing addon metadata stays unavailable. Restart Pier after changing this option.":
     "Use installed addons for movie and series metadata, artwork, and episodes. Disable Pier's built-in providers and fallbacks. Missing addon metadata stays unavailable. Restart Pier after changing this option.",
-  Original: "Original",
+  "Original": "Original",
   "Hide watched movies": "Hide watched movies",
   "Checking watched movies...": "Checking watched movies...",
   "No unwatched titles available": "No unwatched titles available",
@@ -441,7 +441,7 @@ const uiFallback: Record<string, string> = {
   "Follow Pier": "Follow Pier",
   "Open on the same monitor as Pier": "Open on the same monitor as Pier",
   "Open on {name}": "Open on {name}",
-  Primary: "Primary",
+  "Primary": "Primary",
   "A source couldn't be reached": "A source couldn't be reached",
   "{n} sources couldn't be reached": "{n} sources couldn't be reached",
   "blocked by the network policy": "blocked by the network policy",
@@ -453,7 +453,7 @@ const uiFallback: Record<string, string> = {
   "Refresh subtitle": "Refresh subtitle",
   "Translating… try again in a minute": "Translating… try again in a minute",
   "Translating… we'll add it when it's ready": "Translating… we'll add it when it's ready",
-  Translations: "Translations",
+  "Translations": "Translations",
   "Showing {lang}": "Showing {lang}",
   "Sends HDR to the display through macOS EDR instead of mapping it down to SDR. Needs HDR-to-SDR tonemapping off, mpv embedded, and a display with HDR headroom. Takes effect on the next video. Experimental: color can look flat, and an SDR video after an HDR one may need a window resize.":
     "Sends HDR to the display through macOS EDR instead of mapping it down to SDR. Needs HDR-to-SDR tonemapping off, mpv embedded, and a display with HDR headroom. Takes effect on the next video. Experimental: color can look flat, and an SDR video after an HDR one may need a window resize.",
@@ -469,7 +469,7 @@ const uiFallback: Record<string, string> = {
   "Could not sync your display name. Check your connection and try again.":
     "Could not sync your display name. Check your connection and try again.",
   "Syncing display name…": "Syncing display name…",
-  "Display name saved to your Harbor account.": "Display name saved to your Harbor account.",
+  "Display name saved to your community account.": "Display name saved to your community account.",
   "Show ignore title button": "Show ignore title button",
   "Display a button on the content advisory card to permanently ignore the title.":
     "Display a button on the content advisory card to permanently ignore the title.",
@@ -485,7 +485,7 @@ const uiFallback: Record<string, string> = {
   "Click to choose": "Click to choose",
   "Default drifts through backdrops from what's trending. Boat plays a hand drawn illustration. Custom plays your own videos, GIFs, or images.":
     "Default drifts through backdrops from what's trending. Boat plays a hand drawn illustration. Custom plays your own videos, GIFs, or images.",
-  Boat: "Boat",
+  "Boat": "Boat",
   "Your screensavers": "Your screensavers",
   "Add videos, GIFs, or images from this computer. Videos loop with the sound off, and everything fills the screen.":
     "Add videos, GIFs, or images from this computer. Videos loop with the sound off, and everything fills the screen.",
@@ -510,9 +510,9 @@ const uiFallback: Record<string, string> = {
     "No shows are set to add new episodes automatically.",
   "Add video, GIF, or image": "Add video, GIF, or image",
   "Try it now": "Try it now",
-  GIF: "GIF",
+  "GIF": "GIF",
   "{kind} · In use": "{kind} · In use",
-  Use: "Use",
+  "Use": "Use",
   "Who's watching background": "Who's watching background",
   "Shown behind the profile picker only. It does not change the app theme or wallpaper.":
     "Shown behind the profile picker only. It does not change the app theme or wallpaper.",
@@ -532,8 +532,8 @@ const uiFallback: Record<string, string> = {
   "A short note about this list": "A short note about this list",
   "Return to beta": "Return to beta",
   "Experimental {version} · Build {buildId}": "Experimental {version} · Build {buildId}",
-  "Couldn't verify your Harbor account access. Check your connection and try again.":
-    "Couldn't verify your Harbor account access. Check your connection and try again.",
+  "Couldn't verify your community account access. Check your connection and try again.":
+    "Couldn't verify your community account access. Check your connection and try again.",
   "No verified experimental build is available for this device yet.":
     "No verified experimental build is available for this device yet.",
   "No tested return to beta is available for this build.":
@@ -579,11 +579,11 @@ const uiFallback: Record<string, string> = {
   "Checking the selected beta…": "Checking the selected beta…",
   "Experimental builds": "Experimental builds",
   "Return to a regular build": "Return to a regular build",
-  "Experimental access requires a Harbor account with a Tester, Moderator, Admin, or Dev badge.":
-    "Experimental access requires a Harbor account with a Tester, Moderator, Admin, or Dev badge.",
+  "Experimental access requires a community account with a Tester, Moderator, Admin, or Dev badge.":
+    "Experimental access requires a community account with a Tester, Moderator, Admin, or Dev badge.",
   "Checking experimental builds…": "Checking experimental builds…",
-  Likes: "Likes",
-  Comments: "Comments",
+  "Likes": "Likes",
+  "Comments": "Comments",
   "Most liked": "Most liked",
   "Sort ratings": "Sort ratings",
   "Open review discussion": "Open review discussion",
@@ -603,8 +603,8 @@ const uiFallback: Record<string, string> = {
     "Experimental updates are enabled on this device.",
   "Experimental updates are off.": "Experimental updates are off.",
   "Test upcoming changes": "Test upcoming changes",
-  "Available to Harbor accounts with a Tester, Moderator, Admin, or Dev badge.":
-    "Available to Harbor accounts with a Tester, Moderator, Admin, or Dev badge.",
+  "Available to community accounts with a Tester, Moderator, Admin, or Dev badge.":
+    "Available to community accounts with a Tester, Moderator, Admin, or Dev badge.",
   "These builds may crash or change your settings. Back up Pier before installing. Downloads and installation still require your approval.":
     "These builds may crash or change your settings. Back up Pier before installing. Downloads and installation still require your approval.",
   "Installed: Pier {version}": "Installed: Pier {version}",
@@ -629,14 +629,13 @@ const uiFallback: Record<string, string> = {
     "No match on your extensions. Edit the query above or check the language filter in the manga tab.",
   "Everything from {name}": "Everything from {name}",
   "Filter, sort and search the full catalogue": "Filter, sort and search the full catalogue",
-  Launch: "Launch",
+  "Launch": "Launch",
   "Start Pier in the couch-friendly Big Picture layout whenever the app opens.":
     "Start Pier in the couch-friendly Big Picture layout whenever the app opens.",
   "Animate backdrop art on Big Picture screens.": "Animate backdrop art on Big Picture screens.",
   "Press Esc to stop.": "Press Esc to stop.",
-  "Pier and the installer": "Pier and the installer",
-  "The Big Picture opener and the boat that builds itself while Pier installs.":
-    "The Big Picture opener and the boat that builds itself while Pier installs.",
+  "Pier opening animation": "Pier opening animation",
+  "Plays when Big Picture opens.": "Plays when Big Picture opens.",
   "The General": "The General",
   "Anime upscalers": "Anime upscalers",
   "Screensaver style": "Screensaver style",
@@ -662,7 +661,7 @@ const uiFallback: Record<string, string> = {
   "Reorder extensions": "Reorder extensions",
   "Reset order": "Reset order",
   "Filter sources...": "Filter sources...",
-  Scanlator: "Scanlator",
+  "Scanlator": "Scanlator",
   "Resolving pages": "Resolving pages",
   "Match manga": "Match manga",
   "Choose a match, or select None to skip": "Choose a match, or select None to skip",
@@ -712,7 +711,7 @@ const uiFallback: Record<string, string> = {
   "Enable manga upscaling to automatically prepare downloaded chapters.":
     "Enable manga upscaling to automatically prepare downloaded chapters.",
   "Upscaling queue": "Upscaling queue",
-  Adaptive: "Adaptive",
+  "Adaptive": "Adaptive",
   "Mixed models": "Mixed models",
   "Model not recorded": "Model not recorded",
   "Model pending": "Model pending",
@@ -753,10 +752,10 @@ const uiFallback: Record<string, string> = {
   "Remove from queue": "Remove from queue",
   "Cancel upscaling": "Cancel upscaling",
   "Upscaling progress": "Upscaling progress",
-  Queued: "Queued",
-  Upscaling: "Upscaling",
-  Paused: "Paused",
-  Completed: "Completed",
+  "Queued": "Queued",
+  "Upscaling": "Upscaling",
+  "Paused": "Paused",
+  "Completed": "Completed",
   "Prepare enhanced pages after each chapter finishes downloading. Original images stay unchanged; enhanced pages use the selected upscale model and cache.":
     "Prepare enhanced pages after each chapter finishes downloading. Original images stay unchanged; enhanced pages use the selected upscale model and cache.",
   "Download destination": "Download destination",
@@ -802,7 +801,7 @@ const uiFallback: Record<string, string> = {
   "No detailed notes submitted for this category.":
     "No detailed notes submitted for this category.",
   "Content advisory theme": "Content advisory theme",
-  Monochrome: "Monochrome",
+  "Monochrome": "Monochrome",
   "#": "#",
   "%": "%",
   "1 minute": "1 minute",
@@ -836,7 +835,7 @@ const uiFallback: Record<string, string> = {
   "API-Sports": "API-Sports",
   "API-Sports key": "API-Sports key",
   "API-Sports · leagues ESPN does not carry": "API-Sports · leagues ESPN does not carry",
-  Acknowledgements: "Acknowledgements",
+  "Acknowledgements": "Acknowledgements",
   "Add a Discord or Telegram destination first. Rules need somewhere to send their alerts.":
     "Add a Discord or Telegram destination first. Rules need somewhere to send their alerts.",
   "Add a Discord webhook URL on the Destinations tab first.":
@@ -861,9 +860,9 @@ const uiFallback: Record<string, string> = {
   "Aggregator addons": "Aggregator addons",
   "All listed rules": "All listed rules",
   "All selected": "All selected",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
-  "Also joins Harbor's Discord server.": "Also joins Harbor's Discord server.",
+  "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.":
+    "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.",
+  "Also joins the community's Discord server.": "Also joins the community's Discord server.",
   "Always use for {league}": "Always use for {league}",
   "An accent line down the side, with each line revealed as it arrives.":
     "An accent line down the side, with each line revealed as it arrives.",
@@ -881,12 +880,12 @@ const uiFallback: Record<string, string> = {
   "Attach a stream": "Attach a stream",
   "Auto uses mpv when Pier can reach it and falls back to the built in player. Pick one yourself if playback misbehaves.":
     "Auto uses mpv when Pier can reach it and falls back to the built in player. Pick one yourself if playback misbehaves.",
-  Automatic: "Automatic",
-  Avatar: "Avatar",
+  "Automatic": "Automatic",
+  "Avatar": "Avatar",
   "Badge art packs you installed from the community store. Remove one to put its badges back to Pier's default.":
     "Badge art packs you installed from the community store. Remove one to put its badges back to Pier's default.",
   "Badges you have changed": "Badges you have changed",
-  Bench: "Bench",
+  "Bench": "Bench",
   "Both shows direct, debrid, and peer-to-peer results together. Direct/debrid keeps torrents out of the way unless nothing else is available. P2P puts torrents first.":
     "Both shows direct, debrid, and peer-to-peer results together. Direct/debrid keeps torrents out of the way unless nothing else is available. P2P puts torrents first.",
   "Bring your Letterboxd watchlist, diary, liked films and lists into Pier through the Stremboxd bridge.":
@@ -907,7 +906,7 @@ const uiFallback: Record<string, string> = {
     "Caps how many score chips a poster shows. Extras drop off the end of the chip. You have {n} turned on.",
   "Caps what Pier asks {name} to send. Original streams the file exactly as it is stored.":
     "Caps what Pier asks {name} to send. Original streams the file exactly as it is stored.",
-  Carousel: "Carousel",
+  "Carousel": "Carousel",
   "Centered along the top edge, clear of the subtitles.":
     "Centered along the top edge, clear of the subtitles.",
   "Change the ratio while watching": "Change the ratio while watching",
@@ -933,12 +932,12 @@ const uiFallback: Record<string, string> = {
     "Clearing these is always safe. Nothing you downloaded on purpose is removed.",
   "Cloudflare is a single origin, so on a very fast line this can read lower than a multi-server test. Uses up to 150 MB, with a 90 second cooldown.":
     "Cloudflare is a single origin, so on a very fast line this can read lower than a multi-server test. Uses up to 150 MB, with a 90 second cooldown.",
-  Colored: "Colored",
+  "Colored": "Colored",
   "Colors your name, your cursor in Watch Together, and the ring around your avatar.":
     "Colors your name, your cursor in Watch Together, and the ring around your avatar.",
   "Comments and reviews posted by other Trakt members.":
     "Comments and reviews posted by other Trakt members.",
-  Compatibility: "Compatibility",
+  "Compatibility": "Compatibility",
   "Connect Discord or Telegram and Pier posts a message when something you follow is about to drop. Hit Send test to send yourself a sample first.":
     "Connect Discord or Telegram and Pier posts a message when something you follow is about to drop. Hit Send test to send yourself a sample first.",
   "Connect Jellyfin, Emby, and Plex libraries on this device. Credentials stay in native secret storage. Each server keeps its own refresh schedule, and cached titles stay available while a server is offline.":
@@ -979,34 +978,34 @@ const uiFallback: Record<string, string> = {
     "Describe what Pier did instead, including any message on screen.",
   "Didn't get it? Send another code": "Didn't get it? Send another code",
   "Direct media link": "Direct media link",
-  Direct3D: "Direct3D",
+  "Direct3D": "Direct3D",
   "Directed by {names}": "Directed by {names}",
   "Discord confirmed. Pick a username and password to finish.":
     "Discord confirmed. Pick a username and password to finish.",
   "Discord linked": "Discord linked",
-  Display: "Display",
+  "Display": "Display",
   "Displays the raw release filename under each source in the condensed picker. Off keeps rows compact. The Stremio layout always shows it.":
     "Displays the raw release filename under each source in the condensed picker. Off keeps rows compact. The Stremio layout always shows it.",
-  Donate: "Donate",
+  "Donate": "Donate",
   "Download folder": "Download folder",
   "Downloaded and ready to use. Re-download to pick up a newer version from the author.":
     "Downloaded and ready to use. Re-download to pick up a newer version from the author.",
-  Draws: "Draws",
-  Drew: "Drew",
+  "Draws": "Draws",
+  "Drew": "Drew",
   "Each title gets its own folder holding its EPUB or PDF.":
     "Each title gets its own folder holding its EPUB or PDF.",
   "Egyptian, Qatari, Emirati and Korean football plus the KHL on the sports page.":
     "Egyptian, Qatari, Emirati and Korean football plus the KHL on the sports page.",
   "ElfHosted plans": "ElfHosted plans",
-  Elsewhere: "Elsewhere",
+  "Elsewhere": "Elsewhere",
   "Email address or Discord handle": "Email address or Discord handle",
   "Embedded player": "Embedded player",
   "Enable the Books API on your app. Lists refresh weekly.":
     "Enable the Books API on your app. Lists refresh weekly.",
   "Enter a full http:// or https:// address.": "Enter a full http:// or https:// address.",
   "Enter your code": "Enter your code",
-  Essentials: "Essentials",
-  Estimated: "Estimated",
+  "Essentials": "Essentials",
+  "Estimated": "Estimated",
   "Every change on this page shows up here first. The art you pick below rides on rows exactly like this one.":
     "Every change on this page shows up here first. The art you pick below rides on rows exactly like this one.",
   "Every format badge Pier can show on streams. Pick one to swap its art, hide it, or put it back. Changes apply everywhere badges appear.":
@@ -1058,16 +1057,16 @@ const uiFallback: Record<string, string> = {
     "Full mode is active, so diary, friends activity and your ratings all work.",
   "Full mode signs in with your Letterboxd password so your diary, friends activity and personal ratings work too. The password goes only to Stremboxd to fetch a token, and Pier never stores it.":
     "Full mode signs in with your Letterboxd password so your diary, friends activity and personal ratings work too. The password goes only to Stremboxd to fetch a token, and Pier never stores it.",
-  "Full pack format reference: docs/avatar-packs.md in the Harbor repository.":
-    "Full pack format reference: docs/avatar-packs.md in the Harbor repository.",
+  "Full pack format reference: docs/avatar-packs.md in the Pier repository.":
+    "Full pack format reference: docs/avatar-packs.md in the Pier repository.",
   "Full time": "Full time",
-  GB: "GB",
-  GD: "GD",
-  GP: "GP",
+  "GB": "GB",
+  "GD": "GD",
+  "GP": "GP",
   "GPU (compatibility)": "GPU (compatibility)",
   "GPU next": "GPU next",
-  Goals: "Goals",
-  Graphics: "Graphics",
+  "Goals": "Goals",
+  "Graphics": "Graphics",
   "Groups Refresh beside Back at the start of the picker header. Off keeps it at the far end, across from Back.":
     "Groups Refresh beside Back at the start of the picker header. Off keeps it at the far end, across from Back.",
   "Pier did not draw its own icons. Two people did, and they are worth hiring.":
@@ -1111,8 +1110,8 @@ const uiFallback: Record<string, string> = {
     "Pier signs out and stops updating your progress. Your list on MyAnimeList is left as it is.",
   "Pier tries HTTP, HTTPS, reverse proxies, and the provider's default port. Credentials are stored separately.":
     "Pier tries HTTP, HTTPS, reverse proxies, and the provider's default port. Credentials are stored separately.",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor uses its own community server. You can point it at a server you run yourself.",
+  "Pier uses a shared community server. You can point it at a server you run yourself.":
+    "Pier uses a shared community server. You can point it at a server you run yourself.",
   "Head to head": "Head to head",
   "Heads-up time": "Heads-up time",
   "Hide email address": "Hide email address",
@@ -1162,7 +1161,7 @@ const uiFallback: Record<string, string> = {
   "How the navigation icons behave.": "How the navigation icons behave.",
   "How thick the timeline sits at the bottom of the player.":
     "How thick the timeline sits at the bottom of the player.",
-  Hue: "Hue",
+  "Hue": "Hue",
   "If a stream or the video player misbehaves, the log usually names the cause.":
     "If a stream or the video player misbehaves, the log usually names the cause.",
   "If this account has Discord linked, we'll DM you a code to reset your password without the recovery key.":
@@ -1179,7 +1178,7 @@ const uiFallback: Record<string, string> = {
     "Include film releases from every source you turned on above.",
   "Include series premieres and new episodes. Anime is counted separately.":
     "Include series premieres and new episodes. Anime is counted separately.",
-  Independence: "Independence",
+  "Independence": "Independence",
   "Instant playback preparation": "Instant playback preparation",
   "Instant starts the best-ranked stream straight away. Pick a source opens the stream list every time, so you choose the release, quality and provider yourself.":
     "Instant starts the best-ranked stream straight away. Pick a source opens the stream list every time, so you choose the release, quality and provider yourself.",
@@ -1187,17 +1186,17 @@ const uiFallback: Record<string, string> = {
   "Keeps subtitles visible when the player shrinks into the small floating window. Turn off to hide them there.":
     "Keeps subtitles visible when the player shrinks into the small floating window. Turn off to hide them there.",
   "Keyboard size": "Keyboard size",
-  L: "L",
+  "L": "L",
   "Latest chapters": "Latest chapters",
   "Letterboxd asked for a second step. Enter the six digit code, then connect again.":
     "Letterboxd asked for a second step. Enter the six digit code, then connect again.",
   "Licence texts": "Licence texts",
   "Lift subtitles clear of a letterbox bar or a burned-in logo.":
     "Lift subtitles clear of a letterbox bar or a burned-in logo.",
-  Lineups: "Lineups",
+  "Lineups": "Lineups",
   "Link Discord": "Link Discord",
   "Linked as {username}": "Linked as {username}",
-  "Linked to your Harbor account.": "Linked to your Harbor account.",
+  "Linked to your community account.": "Linked to your community account.",
   "Live TV, {scope}, {minutes} min lead": "Live TV, {scope}, {minutes} min lead",
   "Live now": "Live now",
   "Live preview is on. Save keeps what you've picked as your Custom theme. Reset reverts the editor to the saved palette.":
@@ -1207,7 +1206,7 @@ const uiFallback: Record<string, string> = {
     "Loads a backup file and restores exactly what it contains, without touching the rest of your setup. Your Stremio sign-in on this device stays as is.",
   "Look any of them up before you give, or find a cause of your own.":
     "Look any of them up before you give, or find a cause of your own.",
-  Lost: "Lost",
+  "Lost": "Lost",
   "Low end lifted, for weight on speakers that do not have it.":
     "Low end lifted, for weight on speakers that do not have it.",
   "Low end pulled back, kinder to small speakers and to the neighbours.":
@@ -1220,17 +1219,17 @@ const uiFallback: Record<string, string> = {
   "Match report": "Match report",
   "Match stats": "Match stats",
   "Measure this connection": "Measure this connection",
-  Meetings: "Meetings",
+  "Meetings": "Meetings",
   "Mid range lifted, so dialogue sits forward of the music and effects.":
     "Mid range lifted, so dialogue sits forward of the music and effects.",
   "Modern renderer with higher-quality processing. The right choice for almost every machine.":
     "Modern renderer with higher-quality processing. The right choice for almost every machine.",
   "Monochrome (White)": "Monochrome (White)",
-  Motion: "Motion",
+  "Motion": "Motion",
   "MyAnimeList is a free site for tracking the anime you watch. Open it to read more or to make an account.":
     "MyAnimeList is a free site for tracking the anime you watch. Open it to read more or to make an account.",
-  NR: "NR",
-  NRR: "NRR",
+  "NR": "NR",
+  "NRR": "NRR",
   "Name of the badge": "Name of the badge",
   "Name or pattern": "Name or pattern",
   "Name what broke in one sentence. Maintainers read this line first.":
@@ -1269,7 +1268,7 @@ const uiFallback: Record<string, string> = {
     "Nvidia RTX GPUs only. Upconverts SDR video to HDR on the GPU (turn on RTX Video HDR in the Nvidia app; needs GPU decode). Experimental. Unavailable while SVP is active for the current video.",
   "Nvidia RTX GPUs only. Upscales SDR video with AI on the GPU (turn on RTX Video Super Resolution in the Nvidia app; needs GPU decode). Experimental. Unavailable while SVP is active for the current video.":
     "Nvidia RTX GPUs only. Upscales SDR video with AI on the GPU (turn on RTX Video Super Resolution in the Nvidia app; needs GPU decode). Experimental. Unavailable while SVP is active for the current video.",
-  OTL: "OTL",
+  "OTL": "OTL",
   "Off the row": "Off the row",
   "Older, simpler renderer. Use it only if the modern one shows a black screen, wrong colors, or won't start on your graphics card.":
     "Older, simpler renderer. Use it only if the modern one shows a black screen, wrong colors, or won't start on your graphics card.",
@@ -1286,7 +1285,7 @@ const uiFallback: Record<string, string> = {
   "Open myanimelist.net": "Open myanimelist.net",
   "Open simkl.com": "Open simkl.com",
   "Open trakt.tv": "Open trakt.tv",
-  OpenGL: "OpenGL",
+  "OpenGL": "OpenGL",
   "Opens Stremio's donation page in your browser.":
     "Opens Stremio's donation page in your browser.",
   "Opens anilist.co in your browser, where you can read what AniList does and make a free account.":
@@ -1299,13 +1298,13 @@ const uiFallback: Record<string, string> = {
     "Opens trakt.tv in your browser, where you can read what Trakt does and make a free account.",
   "Optional. Point at a png, webp, or svg to show a picture instead of a text badge.":
     "Optional. Point at a png, webp, or svg to show a picture instead of a text badge.",
-  P: "P",
-  PCT: "PCT",
-  PD: "PD",
-  PTS: "PTS",
+  "P": "P",
+  "PCT": "PCT",
+  "PD": "PD",
+  "PTS": "PTS",
   "Page metadata": "Page metadata",
   "Page source": "Page source",
-  Pages: "Pages",
+  "Pages": "Pages",
   "Paste a link to a png, webp, or svg. Pier will use it for this badge everywhere streams show format chips.":
     "Paste a link to a png, webp, or svg. Pier will use it for this badge everywhere streams show format chips.",
   "Paste a stream": "Paste a stream",
@@ -1335,7 +1334,7 @@ const uiFallback: Record<string, string> = {
     "Pick which languages Pier looks for first, and which ones it falls back to.",
   "Pick who this rule watches. With nobody picked, everyone you track counts.":
     "Pick who this rule watches. With nobody picked, everyone you track counts.",
-  Picked: "Picked",
+  "Picked": "Picked",
   "Pin this competition": "Pin this competition",
   "Play opens the stream list so you pick the release yourself.":
     "Play opens the stream list so you pick the release yourself.",
@@ -1373,7 +1372,7 @@ const uiFallback: Record<string, string> = {
   "Recommended: sign in with Plex": "Recommended: sign in with Plex",
   "Recover via Discord": "Recover via Discord",
   "Recover via a code sent to Discord": "Recover via a code sent to Discord",
-  Red: "Red",
+  "Red": "Red",
   "Red cards": "Red cards",
   "Refresh every": "Refresh every",
   "Refresh this library": "Refresh this library",
@@ -1381,21 +1380,21 @@ const uiFallback: Record<string, string> = {
   "Remove comment": "Remove comment",
   "Remove from your teams": "Remove from your teams",
   "Remove this stream": "Remove this stream",
-  Renderer: "Renderer",
+  "Renderer": "Renderer",
   "Rendering backend": "Rendering backend",
   "Renders mpv inline so playback lives in Pier itself. Turn off to open it in a separate window instead.":
     "Renders mpv inline so playback lives in Pier itself. Turn off to open it in a separate window instead.",
   "Renders subtitles in a heavier weight. Turn off to use your font's normal weight.":
     "Renders subtitles in a heavier weight. Turn off to use your font's normal weight.",
   "Replace selected data?": "Replace selected data?",
-  Required: "Required",
+  "Required": "Required",
   "Reset size": "Reset size",
   "Resolved from {host}": "Resolved from {host}",
   "Rest the cursor on a poster to peek at the rating, story, and quick actions without opening it. Off by default.":
     "Rest the cursor on a poster to peek at the rating, story, and quick actions without opening it. Off by default.",
   "Right in the middle of the picture, hard to miss.":
     "Right in the middle of the picture, hard to miss.",
-  Role: "Role",
+  "Role": "Role",
   "Rule is active": "Rule is active",
   "Rule name": "Rule name",
   "Rulesets bring a full badge set with their own matching. Art remaps only swap the pictures on Pier's built-in badges. Anything shared as a badges.json link imports here too.":
@@ -1403,8 +1402,8 @@ const uiFallback: Record<string, string> = {
   "Run your own relay": "Run your own relay",
   "Running version {version} of the Watch Together protocol.":
     "Running version {version} of the Watch Together protocol.",
-  "Running version {version}. Harbor's public relay updates itself, so there is nothing for you to do.":
-    "Running version {version}. Harbor's public relay updates itself, so there is nothing for you to do.",
+  "Running version {version}. The public relay updates itself, so there is nothing for you to do.":
+    "Running version {version}. The public relay updates itself, so there is nothing for you to do.",
   "Running version {version}. Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Running version {version}. Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.",
   "Runs a short download test against Cloudflare and shows the result here, so you can pick a cap that matches your real line.":
@@ -1478,12 +1477,12 @@ const uiFallback: Record<string, string> = {
   "Signed in as {email}. Your library, add-ons and watch history sync with Stremio.":
     "Signed in as {email}. Your library, add-ons and watch history sync with Stremio.",
   "Signed in. Enter your server address below.": "Signed in. Enter your server address below.",
-  Collections: "Collections",
-  Daily: "Daily",
-  Minutes: "Minutes",
-  Hours: "Hours",
-  Days: "Days",
-  Weeks: "Weeks",
+  "Collections": "Collections",
+  "Daily": "Daily",
+  "Minutes": "Minutes",
+  "Hours": "Hours",
+  "Days": "Days",
+  "Weeks": "Weeks",
   "Refresh interval": "Refresh interval",
   "Refresh unit": "Refresh unit",
   "No collections on these servers.": "No collections on these servers.",
@@ -1498,11 +1497,11 @@ const uiFallback: Record<string, string> = {
   "Size of the controller on-screen keyboard.": "Size of the controller on-screen keyboard.",
   "Small outlined pills that slide in under the title.":
     "Small outlined pills that slide in under the title.",
-  Software: "Software",
+  "Software": "Software",
   "Source extension": "Source extension",
   "Space in use": "Space in use",
-  Standings: "Standings",
-  Starter: "Starter",
+  "Standings": "Standings",
+  "Starter": "Starter",
   "Starting soon": "Starting soon",
   "Still watching check-in": "Still watching check-in",
   "Stops syncing on this device. Your library stays safe in your Stremio account.":
@@ -1519,7 +1518,7 @@ const uiFallback: Record<string, string> = {
   "Switch relay": "Switch relay",
   "Switch to sharing? This profile will use {name}'s library, watchlist and addons. Its own data is kept but hidden until you switch back.":
     "Switch to sharing? This profile will use {name}'s library, watchlist and addons. Its own data is kept but hidden until you switch back.",
-  T: "T",
+  "T": "T",
   "TMDB, Fanart, TVDB, OMDb and RPDB supply posters, artwork and ratings. Adding your own free keys makes artwork load faster and more completely.":
     "TMDB, Fanart, TVDB, OMDb and RPDB supply posters, artwork and ratings. Adding your own free keys makes artwork load faster and more completely.",
   "Takes effect the next time Pier starts.": "Takes effect the next time Pier starts.",
@@ -1582,8 +1581,8 @@ const uiFallback: Record<string, string> = {
     "The volume bar stops at 100 percent. No boost is available.",
   "Theme and appearance": "Theme and appearance",
   "Then notify": "Then notify",
-  "These are Harbor's own, drawn for Harbor. Take them for a theme, a fork, a mockup, a personal project. Keep the credit on the artists and do not sell the set on its own.":
-    "These are Harbor's own, drawn for Harbor. Take them for a theme, a fork, a mockup, a personal project. Keep the credit on the artists and do not sell the set on its own.",
+  "These are Pier's own, drawn for Pier. Take them for a theme, a fork, a mockup, a personal project. Keep the credit on the artists and do not sell the set on its own.":
+    "These are Pier's own, drawn for Pier. Take them for a theme, a fork, a mockup, a personal project. Keep the credit on the artists and do not sell the set on its own.",
   "These organisations provide their services to Pier at no cost.":
     "These organisations provide their services to Pier at no cost.",
   "These rows are switched on but hidden from your home page. Choose Show to bring one back.":
@@ -1600,12 +1599,12 @@ const uiFallback: Record<string, string> = {
     "This file restores its {n} saved entries and replaces only those parts of your setup. Anything it does not contain stays exactly as it is.",
   "Tile your own artwork across the timeline instead of a plain fill.":
     "Tile your own artwork across the timeline instead of a plain fill.",
-  Timeline: "Timeline",
+  "Timeline": "Timeline",
   "Titles you are part-way through in your local downloads, even offline.":
     "Titles you are part-way through in your local downloads, even offline.",
   "Torrentio 4K": "Torrentio 4K",
   "Trakt progress": "Trakt progress",
-  Trigger: "Trigger",
+  "Trigger": "Trigger",
   "Tucked into the upper corner, clear of the subtitles.":
     "Tucked into the upper corner, clear of the subtitles.",
   "Turn on AniList comments first.": "Turn on AniList comments first.",
@@ -1625,7 +1624,7 @@ const uiFallback: Record<string, string> = {
     "Unavailable while Continue Watching is kept private to each profile, because Trakt progress is shared across every profile on this account.",
   "Unavailable while Continue Watching is kept private to each profile.":
     "Unavailable while Continue Watching is kept private to each profile.",
-  Unlink: "Unlink",
+  "Unlink": "Unlink",
   "Unpin this competition": "Unpin this competition",
   "Up to 3840 × 2160 when the source has it. Takes a beat longer to start.":
     "Up to 3840 × 2160 when the source has it. Takes a beat longer to start.",
@@ -1643,8 +1642,8 @@ const uiFallback: Record<string, string> = {
   "Using these": "Using these",
   "Video element": "Video element",
   "Volume {n}": "Volume {n}",
-  Vulkan: "Vulkan",
-  W: "W",
+  "Vulkan": "Vulkan",
+  "W": "W",
   "Warming up…": "Warming up…",
   "Watched history": "Watched history",
   "Watchlist ({n})": "Watchlist ({n})",
@@ -1680,15 +1679,15 @@ const uiFallback: Record<string, string> = {
   "Your MyAnimeList account": "Your MyAnimeList account",
   "Your Simkl account": "Your Simkl account",
   "Your Trakt account": "Your Trakt account",
-  "Your own Harbor account progress. The primary source for almost everyone.":
-    "Your own Harbor account progress. The primary source for almost everyone.",
+  "Your own community account progress. The primary source for almost everyone.":
+    "Your own community account progress. The primary source for almost everyone.",
   "Your pick for this competition": "Your pick for this competition",
   "Your preferences, layout state, and small lookup caches. Clearing caches shrinks this.":
     "Your preferences, layout state, and small lookup caches. Clearing caches shrinks this.",
   "Your teams": "Your teams",
-  at: "at",
+  "at": "at",
   "contains login credentials": "contains login credentials",
-  icons: "icons",
+  "icons": "icons",
   "in 4d 6h": "in 4d 6h",
   "in {d}d": "in {d}d",
   "in {d}d {h}h": "in {d}d {h}h",
@@ -1698,8 +1697,8 @@ const uiFallback: Record<string, string> = {
   "in {n}m": "in {n}m",
   "in {n}s": "in {n}s",
   "nowhere yet": "nowhere yet",
-  username: "username",
-  vs: "vs",
+  "username": "username",
+  "vs": "vs",
   "{count} installed. Their results are merged in with everything else.":
     "{count} installed. Their results are merged in with everything else.",
   "{ms} ms": "{ms} ms",
@@ -1723,7 +1722,7 @@ const uiFallback: Record<string, string> = {
   "Ten-foot uses large controls built for a remote across the room. Desktop keeps the same player you use in the normal window, which is quicker with a mouse and keyboard.":
     "Ten-foot uses large controls built for a remote across the room. Desktop keeps the same player you use in the normal window, which is quicker with a mouse and keyboard.",
   "Ten-foot": "Ten-foot",
-  Desktop: "Desktop",
+  "Desktop": "Desktop",
   "Downloads the whole torrent into Pier's stream cache in the background as you watch, even while paused, so big remuxes pre-load. P2P only: debrid and other HTTPS streams stay in memory and are never written to disk. Uses more disk and bandwidth; cleared when you switch or close.":
     "Downloads the whole torrent into Pier's stream cache in the background as you watch, even while paused, so big remuxes pre-load. P2P only: debrid and other HTTPS streams stay in memory and are never written to disk. Uses more disk and bandwidth; cleared when you switch or close.",
   "Sizes the cache from this computer's memory: about 1/16 of RAM, between 256 MB and 1 GB, split 75% ahead and 25% behind. Recommended for most connections.":
@@ -1791,7 +1790,7 @@ const uiFallback: Record<string, string> = {
   "music.quick.empty": "music.quick.empty",
   "music.quick.emptyNote": "music.quick.emptyNote",
   "music.card.openPlaying": "music.card.openPlaying",
-  Nuvio: "Nuvio",
+  "Nuvio": "Nuvio",
   "Waiting in browser...": "Waiting in browser...",
   "Sign in with Nuvio": "Sign in with Nuvio",
   "Opens nuvio.tv/link in your browser. Enter code or approve online.":
@@ -1825,7 +1824,7 @@ const uiFallback: Record<string, string> = {
   "Signature works by winners of the Nobel Prize": "Signature works by winners of the Nobel Prize",
   "Twentieth century books that never left the shelf":
     "Twentieth century books that never left the shelf",
-  Dystopias: "Dystopias",
+  "Dystopias": "Dystopias",
   "Futures nobody would choose to live in": "Futures nobody would choose to live in",
   "Crime and Mystery Essentials": "Crime and Mystery Essentials",
   "The cases that set the genre": "The cases that set the genre",
@@ -1849,7 +1848,7 @@ const uiFallback: Record<string, string> = {
   "games.savedEmpty": "games.savedEmpty",
   "Snapshot {date}": "Snapshot {date}",
   "Inducted {year}": "Inducted {year}",
-  Credits: "Credits",
+  "Credits": "Credits",
   "Essay by {name}": "Essay by {name}",
   "Essay from the Library": "Essay from the Library",
   "Showing {shown} of {total} from the last snapshot.":
@@ -1859,8 +1858,8 @@ const uiFallback: Record<string, string> = {
   "One other screen version": "One other screen version",
   "{n} other screen versions": "{n} other screen versions",
   "Read it": "Read it",
-  Television: "Television",
-  Private: "Private",
+  "Television": "Television",
+  "Private": "Private",
   "Remove {title} from {list} on PMDB": "Remove {title} from {list} on PMDB",
   "Add {title} to {list} on PMDB": "Add {title} to {list} on PMDB",
   "In PMDB": "In PMDB",
@@ -1870,21 +1869,21 @@ const uiFallback: Record<string, string> = {
   "{n} episodes · Apple Podcasts": "{n} episodes · Apple Podcasts",
   "Open in Apple Podcasts": "Open in Apple Podcasts",
   "Based on": "Based on",
-  Soundtrack: "Soundtrack",
+  "Soundtrack": "Soundtrack",
   "Discussed on": "Discussed on",
   "Cinema release": "Cinema release",
   "Digital release": "Digital release",
   "Remove from {list} on PMDB": "Remove from {list} on PMDB",
   "Add to {list} on PMDB": "Add to {list} on PMDB",
-  ShotOnWhat: "ShotOnWhat",
-  Digital: "Digital",
+  "ShotOnWhat": "ShotOnWhat",
+  "Digital": "Digital",
   "Shot on": "Shot on",
-  Camera: "Camera",
-  Cameras: "Cameras",
-  Lens: "Lens",
-  Lenses: "Lenses",
+  "Camera": "Camera",
+  "Cameras": "Cameras",
+  "Lens": "Lens",
+  "Lenses": "Lenses",
   "Film stock": "Film stock",
-  Finish: "Finish",
+  "Finish": "Finish",
   "Shares crew with 1 other film": "Shares crew with 1 other film",
   "Shares crew with {n} other films": "Shares crew with {n} other films",
   "Shares crew with": "Shares crew with",
@@ -1892,14 +1891,14 @@ const uiFallback: Record<string, string> = {
   "Same source": "Same source",
   "Shares {n} crew": "Shares {n} crew",
   "Synced to Nuvio Cloud": "Synced to Nuvio Cloud",
-  Editions: "Editions",
+  "Editions": "Editions",
   "{n} published": "{n} published",
-  Readers: "Readers",
+  "Readers": "Readers",
   "{n} ratings": "{n} ratings",
   "Want to read": "Want to read",
   "{n} readers": "{n} readers",
-  Setting: "Setting",
-  Period: "Period",
+  "Setting": "Setting",
+  "Period": "Period",
   "The series that carried {name} beyond its own borders":
     "The series that carried {name} beyond its own borders",
   "The films that carried {name} beyond its own borders":
@@ -2506,7 +2505,7 @@ const uiFallback: Record<string, string> = {
   "Born today": "Born today",
   "Seen all {total} films": "Seen all {total} films",
   "Seen {n} of {total} films": "Seen {n} of {total} films",
-  Editing: "Editing",
+  "Editing": "Editing",
   "Production Design": "Production Design",
   "Costume Design": "Costume Design",
   "Searching streams": "Searching streams",
@@ -2551,8 +2550,8 @@ const uiFallback: Record<string, string> = {
   "Find someone whose rating to quote": "Find someone whose rating to quote",
   "People you can quote": "People you can quote",
   "No one here has ratings to quote.": "No one here has ratings to quote.",
-  Anyone: "Anyone",
-  Selected: "Selected",
+  "Anyone": "Anyone",
+  "Selected": "Selected",
   "Ratings you can quote": "Ratings you can quote",
   "Loading ratings…": "Loading ratings…",
   "No ratings to quote from this person.": "No ratings to quote from this person.",
@@ -2622,7 +2621,7 @@ const uiFallback: Record<string, string> = {
   "Choose whether Nuvio operates with its own isolated addons or merges with your Stremio library.":
     "Choose whether Nuvio operates with its own isolated addons or merges with your Stremio library.",
   "Maintain separate addons": "Maintain separate addons",
-  Isolated: "Isolated",
+  "Isolated": "Isolated",
   "Maintain an independent addon roster for Nuvio. Stremio addons are kept separate and will not leach into Nuvio pages or playback stream sources.":
     "Maintain an independent addon roster for Nuvio. Stremio addons are kept separate and will not leach into Nuvio pages or playback stream sources.",
   "Display combined addons": "Display combined addons",
@@ -2642,9 +2641,9 @@ const uiFallback: Record<string, string> = {
   "Allow switching account provider": "Allow switching account provider",
   "Allows secondary profiles to access the Account Provider tab and switch between Stremio and Nuvio modes.":
     "Allows secondary profiles to access the Account Provider tab and switch between Stremio and Nuvio modes.",
-  "Allow managing Harbor account": "Allow managing Harbor account",
-  "Allows secondary profiles to access the Harbor account tab to view sync status and manage cloud credentials.":
-    "Allows secondary profiles to access the Harbor account tab to view sync status and manage cloud credentials.",
+  "Allow managing Pier account": "Allow managing Pier account",
+  "Allows secondary profiles to access the Pier account tab to view sync status and manage cloud credentials.":
+    "Allows secondary profiles to access the Pier account tab to view sync status and manage cloud credentials.",
   "Allow managing Stremio & Nuvio account": "Allow managing Stremio & Nuvio account",
   "Allows secondary profiles to access the Stremio or Nuvio account tab to view credentials, profile mapping, install links, and synced addons.":
     "Allows secondary profiles to access the Stremio or Nuvio account tab to view credentials, profile mapping, install links, and synced addons.",
@@ -2656,8 +2655,8 @@ const uiFallback: Record<string, string> = {
   "Accessible for primary profile": "Accessible for primary profile",
   "Account provider settings allow switching between Stremio and Nuvio. This action is restricted to the primary profile.":
     "Account provider settings allow switching between Stremio and Nuvio. This action is restricted to the primary profile.",
-  "Harbor master cloud account management is restricted to the primary profile.":
-    "Harbor master cloud account management is restricted to the primary profile.",
+  "Pier account settings are restricted to the primary profile.":
+    "Pier account settings are restricted to the primary profile.",
   "Nuvio account credentials, profile slot mapping, and cloud addons are restricted to the primary profile.":
     "Nuvio account credentials, profile slot mapping, and cloud addons are restricted to the primary profile.",
   "Stremio account credentials, install links, and synced addons are restricted to the primary profile.":
@@ -2719,8 +2718,8 @@ const uiFallback: Record<string, string> = {
   "Picture in picture style": "Picture in picture style",
   "Resize shrinks the Pier window itself, so the app goes with it. Detached moves the video into its own floating window and hands Pier back to you, so you can keep browsing while it plays.":
     "Resize shrinks the Pier window itself, so the app goes with it. Detached moves the video into its own floating window and hands Pier back to you, so you can keep browsing while it plays.",
-  Resize: "Resize",
-  Detached: "Detached",
+  "Resize": "Resize",
+  "Detached": "Detached",
   "Pier could not start the runtime that Android extensions need. Reinstall Pier, or install Java 17 or newer, then try again.":
     "Pier could not start the runtime that Android extensions need. Reinstall Pier, or install Java 17 or newer, then try again.",
   "Plugins are disabled for this installation. Use Modify installation in Settings to enable them.":
@@ -2751,7 +2750,7 @@ const uiFallback: Record<string, string> = {
   "Refresh all": "Refresh all",
   "Runs every plugin Pier stood down. One that answers comes back; the others stay paused.":
     "Runs every plugin Pier stood down. One that answers comes back; the others stay paused.",
-  Android: "Android",
+  "Android": "Android",
   "Paste the manifest link of a repository you trust. Pier reads its own plugin repositories, provider-script repositories and Android extension repositories as they are, and installs nothing until you choose to.":
     "Paste the manifest link of a repository you trust. Pier reads its own plugin repositories, provider-script repositories and Android extension repositories as they are, and installs nothing until you choose to.",
   "Reopen playing broadcasts after changing this setting.":
@@ -2797,15 +2796,15 @@ const uiFallback: Record<string, string> = {
   "Playback scrobbling and resume point sync with PublicMetaDB will stop for this profile.":
     "Playback scrobbling and resume point sync with PublicMetaDB will stop for this profile.",
   "Choose trailer playback quality.": "Choose trailer playback quality.",
-  Seconds: "Seconds",
-  sec: "sec",
+  "Seconds": "Seconds",
+  "sec": "sec",
   "More like this at the end": "More like this at the end",
   "Show recommendations when a movie, series finale or anime film finishes. At the end the card fills the screen; before the end the film shrinks to a corner and keeps playing behind it.":
     "Show recommendations when a movie, series finale or anime film finishes. At the end the card fills the screen; before the end the film shrinks to a corner and keeps playing behind it.",
   "Custom lead time": "Custom lead time",
   "Type an exact time up to 30 minutes. Minutes alone count as 00 seconds; seconds alone count as 0 minutes.":
     "Type an exact time up to 30 minutes. Minutes alone count as 00 seconds; seconds alone count as 0 minutes.",
-  Countdown: "Countdown",
+  "Countdown": "Countdown",
   "Act automatically if nothing is chosen before time runs out.":
     "Act automatically if nothing is chosen before time runs out.",
   "Countdown length": "Countdown length",
@@ -2832,7 +2831,7 @@ const uiFallback: Record<string, string> = {
     "If you were going to send something, send it to Stremio above, or to one of the charities below. They all do more good with it.",
   "Support Stremio, or give to any charity below, and the badge lands on your profile.":
     "Support Stremio, or give to any charity below, and the badge lands on your profile.",
-  Halloween: "Halloween",
+  "Halloween": "Halloween",
   "Spooktober banner": "Spooktober banner",
   "Resize row headings, titles under poster cards, and the player title independently. You can also lead the player title with the series name instead of the episode.":
     "Resize row headings, titles under poster cards, and the player title independently. You can also lead the player title with the series name instead of the episode.",
@@ -2853,11 +2852,12 @@ const uiFallback: Record<string, string> = {
     "Match list only; bracket structure is not available for this title.",
   "Race time": "Race time",
   "Average speed (mph)": "Average speed (mph)",
-  Leader: "Leader",
+  "Leader": "Leader",
   "Full score": "Full score",
   "Could not copy to the clipboard.": "Could not copy to the clipboard.",
   "Open my profile": "Open my profile",
-  "Sign in to Harbor to open your profile.": "Sign in to Harbor to open your profile.",
+  "Sign in to the community to open your profile.":
+    "Sign in to the community to open your profile.",
   "Go to": "Go to",
   "Page actions": "Page actions",
   "Open collection": "Open collection",
@@ -2958,7 +2958,7 @@ const uiFallback: Record<string, string> = {
   "This destination is full.": "This destination is full.",
   "Add to": "Add to",
   'Remove from "{name}"': 'Remove from "{name}"',
-  source: "source",
+  "source": "source",
   "Read chapter": "Read chapter",
   "Could not save the change. Check available storage and try again.":
     "Could not save the change. Check available storage and try again.",
@@ -2969,8 +2969,8 @@ const uiFallback: Record<string, string> = {
   "Delete collection": "Delete collection",
   "Only your saved copy is deleted. The original remains available.":
     "Only your saved copy is deleted. The original remains available.",
-  "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.":
-    "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.",
+  "Local-only deletion removes this collection from this device. Any copy in your community account remains unchanged; its current status has not been verified.":
+    "Local-only deletion removes this collection from this device. Any copy in your community account remains unchanged; its current status has not been verified.",
   "Pier will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.":
     "Pier will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.",
   "Retry account check": "Retry account check",
@@ -3008,8 +3008,8 @@ const uiFallback: Record<string, string> = {
   "The post deletion could not be confirmed. Refresh its current state.":
     "The post deletion could not be confirmed. Refresh its current state.",
   "Copy Text": "Copy Text",
-  Unlike: "Unlike",
-  Like: "Like",
+  "Unlike": "Unlike",
+  "Like": "Like",
   "Edit post": "Edit post",
   "Delete post…": "Delete post…",
   "Delete this post from the group?": "Delete this post from the group?",
@@ -3046,7 +3046,7 @@ const uiFallback: Record<string, string> = {
   "Comment deleted": "Comment deleted",
   "You no longer have permission to delete this comment.":
     "You no longer have permission to delete this comment.",
-  Comment: "Comment",
+  "Comment": "Comment",
   "Remove friend…": "Remove friend…",
   "Friend removed": "Friend removed",
   "The relationship changed. Open the menu again.":
@@ -3060,8 +3060,8 @@ const uiFallback: Record<string, string> = {
   "Open page": "Open page",
   "Already in my profile": "Already in my profile",
   "Add to my profile": "Add to my profile",
-  "Sign in to Harbor to add items to your profile.":
-    "Sign in to Harbor to add items to your profile.",
+  "Sign in to the community to add items to your profile.":
+    "Sign in to the community to add items to your profile.",
   "Copy game link": "Copy game link",
   "This comment cannot be deleted.": "This comment cannot be deleted.",
   "Could not copy comment text.": "Could not copy comment text.",
@@ -3252,11 +3252,11 @@ const uiFallback: Record<string, string> = {
   "Failed to transfer primary profile.": "Failed to transfer primary profile.",
   "Failed to transfer primary profile. Please check credentials and try again.":
     "Failed to transfer primary profile. Please check credentials and try again.",
-  Fast: "Fast",
+  "Fast": "Fast",
   "Fast 2x model": "Fast 2x model",
   "Fast is instant. MangaJaNai is slower but keeps lines and screentone closer to print. Color pages, including most manhwa and manhua, use the fast model.":
     "Fast is instant. MangaJaNai is slower but keeps lines and screentone closer to print. Color pages, including most manhwa and manhua, use the fast model.",
-  Feed: "Feed",
+  "Feed": "Feed",
   "Find external subtitles for Auto sync": "Find external subtitles for Auto sync",
   "Find manga adaptations": "Find manga adaptations",
   "Force your size, font, and color onto styled subs so every file looks consistent. Best for Arabic or subs showing boxes.":
@@ -3331,7 +3331,7 @@ const uiFallback: Record<string, string> = {
   "Manage Moonshine models": "Manage Moonshine models",
   "Manga Shaders": "Manga Shaders",
   "Manga upscaling": "Manga upscaling",
-  MangaJaNai: "MangaJaNai",
+  "MangaJaNai": "MangaJaNai",
   "MangaJaNai 2x": "MangaJaNai 2x",
   "Manually stopped for this episode": "Manually stopped for this episode",
   "Match my size": "Match my size",
@@ -3519,7 +3519,7 @@ const uiFallback: Record<string, string> = {
     "Choose who can start a new conversation. Existing conversations stay open, and blocked accounts can never message you.",
   "Close messages": "Close messages",
   "Contains spoilers — show review": "Contains spoilers — show review",
-  Conversation: "Conversation",
+  "Conversation": "Conversation",
   "Could not load more comments.": "Could not load more comments.",
   "Could not load more ratings.": "Could not load more ratings.",
   "Could not load reviews": "Could not load reviews",
@@ -3539,19 +3539,19 @@ const uiFallback: Record<string, string> = {
   "Direct message alerts": "Direct message alerts",
   "Edit message": "Edit message",
   "Everyone you can invite is already invited.": "Everyone you can invite is already invited.",
-  Friend: "Friend",
+  "Friend": "Friend",
   "Friends average score": "Friends average score",
   "Friends only": "Friends only",
-  "Harbor users average score": "Harbor users average score",
+  "Community average score": "Community average score",
   "No ratings yet. Be the first to rate!": "No ratings yet. Be the first to rate!",
   "No available ratings yet.": "No available ratings yet.",
-  "Recently rated by Harbor users": "Recently rated by Harbor users",
+  "Recently rated by the community": "Recently rated by the community",
   "Highest mutual": "Highest mutual",
   "How your card looks when someone opens it from a review list. Your profile page keeps its own banner and theme, and this never changes it.":
     "How your card looks when someone opens it from a review list. Your profile page keeps its own banner and theme, and this never changes it.",
   "Invitations could not be sent.": "Invitations could not be sent.",
   "Invite friends": "Invite friends",
-  Invited: "Invited",
+  "Invited": "Invited",
   "Invited you to a watch party": "Invited you to a watch party",
   "Invited you to watch {title}": "Invited you to watch {title}",
   "Join party": "Join party",
@@ -3565,11 +3565,11 @@ const uiFallback: Record<string, string> = {
   "Message preview toast": "Message preview toast",
   "Message sound alert": "Message sound alert",
   "Message {name}": "Message {name}",
-  Messages: "Messages",
+  "Messages": "Messages",
   "Minimize messages": "Minimize messages",
   "Most comments": "Most comments",
   "Hide conversation from inbox": "Hide conversation from inbox",
-  React: "React",
+  "React": "React",
   "Remove {emoji} reaction": "Remove {emoji} reaction",
   "Open conversation": "Open conversation",
   "Mute conversation": "Mute conversation",
@@ -3615,7 +3615,7 @@ const uiFallback: Record<string, string> = {
   "Replace custom sound": "Replace custom sound",
   "Review scope": "Review scope",
   "Reviews could not be loaded. Retry": "Reviews could not be loaded. Retry",
-  Room: "Room",
+  "Room": "Room",
   "Save edit": "Save edit",
   "Say hello. Messages here are private between the two of you.":
     "Say hello. Messages here are private between the two of you.",
@@ -3625,7 +3625,7 @@ const uiFallback: Record<string, string> = {
   "Search their reviews": "Search their reviews",
   "See reviews": "See reviews",
   "See reviews of this title": "See reviews of this title",
-  Seen: "Seen",
+  "Seen": "Seen",
   "Select friends to invite": "Select friends to invite",
   "Send message": "Send message",
   "Send to a friend": "Send to a friend",
@@ -3642,8 +3642,8 @@ const uiFallback: Record<string, string> = {
   "Social reviews": "Social reviews",
   "Some match scores could not be loaded.": "Some match scores could not be loaded.",
   "Sort mutual ratings": "Sort mutual ratings",
-  "Start a private conversation with someone on Harbor.":
-    "Start a private conversation with someone on Harbor.",
+  "Start a private conversation with someone in the community.":
+    "Start a private conversation with someone in the community.",
   "Test sound": "Test sound",
   "That account only accepts messages from friends.":
     "That account only accepts messages from friends.",
@@ -3691,11 +3691,11 @@ const uiFallback: Record<string, string> = {
   "{n} apart": "{n} apart",
   "{score}% match": "{score}% match",
   "Choose a reaction": "Choose a reaction",
-  Back: "Back",
-  Community: "Community",
+  "Back": "Back",
+  "Community": "Community",
   "Discover people": "Discover people",
-  "Explore Harbor profiles, find new friends, and discover what they rate.":
-    "Explore Harbor profiles, find new friends, and discover what they rate.",
+  "Explore profiles, find new friends, and discover what they rate.":
+    "Explore profiles, find new friends, and discover what they rate.",
   "Discover people filters": "Discover people filters",
   "Search by name or @handle": "Search by name or @handle",
   "Sort by": "Sort by",
@@ -3718,10 +3718,10 @@ const uiFallback: Record<string, string> = {
   "Could not send request.": "Could not send request.",
   "Open {alias} profile": "Open {alias} profile",
   "Sign in to add friends": "Sign in to add friends",
-  Friends: "Friends",
-  Requested: "Requested",
+  "Friends": "Friends",
+  "Requested": "Requested",
   "Sending...": "Sending...",
-  Add: "Add",
+  "Add": "Add",
   "Joined {date}": "Joined {date}",
   "Loading profile": "Loading profile",
   "Choose the theme visitors see on your cards in discovery, reviews, DMs and hover previews. Your profile page keeps its own theme.":
@@ -3732,11 +3732,11 @@ const uiFallback: Record<string, string> = {
     "Choose which notifications appear in your bell. Disabled categories will not add to its unread count.",
   "Enter a valid hex color, such as #1a2b3c.": "Enter a valid hex color, such as #1a2b3c.",
   "Custom colors": "Custom colors",
-  Gradient: "Gradient",
+  "Gradient": "Gradient",
   "Start color": "Start color",
   "Background color": "Background color",
   "End color": "End color",
-  Accent: "Accent",
+  "Accent": "Accent",
   "{label} hex": "{label} hex",
   "Apply colors": "Apply colors",
   "Liked your review": "Liked your review",
@@ -3753,21 +3753,21 @@ const uiFallback: Record<string, string> = {
   "Watch parties": "Watch parties",
   "Someone joined your watch party": "Someone joined your watch party",
   "Commented on your theme": "Commented on your theme",
-  Themes: "Themes",
+  "Themes": "Themes",
   "Theme download milestones": "Theme download milestones",
   "Theme rating milestones": "Theme rating milestones",
   "Earned a badge": "Earned a badge",
-  Pier: "Pier",
+  "Pier": "Pier",
   "Game source availability": "Game source availability",
   "Diagnostics requests": "Diagnostics requests",
-  "Messages from Harbor": "Messages from Harbor",
+  "Messages from the community": "Messages from the community",
   "Other notifications": "Other notifications",
   "Notification settings": "Notification settings",
   "Choose your card colors and the shared background used on your profile and cards.":
     "Choose your card colors and the shared background used on your profile and cards.",
   "Friend request accepted": "Friend request accepted",
-  Close: "Close",
-  Alphabetical: "Alphabetical",
+  "Close": "Close",
+  "Alphabetical": "Alphabetical",
   "Match score": "Match score",
   "Sign in to compare your ratings.": "Sign in to compare your ratings.",
   "Compare scores on titles you both rated.": "Compare scores on titles you both rated.",
@@ -3795,27 +3795,27 @@ const uiFallback: Record<string, string> = {
   "Saving...": "Saving...",
   "Apply appearance": "Apply appearance",
   "Reset colors": "Reset colors",
-  Name: "Name",
-  Handle: "Handle",
-  Bio: "Bio",
+  "Name": "Name",
+  "Handle": "Handle",
+  "Bio": "Bio",
   "Other text": "Other text",
-  Default: "Default",
-  Aurora: "Aurora",
-  Midnight: "Midnight",
-  Ember: "Ember",
-  Forest: "Forest",
-  Rose: "Rose",
-  Mono: "Mono",
+  "Default": "Default",
+  "Aurora": "Aurora",
+  "Midnight": "Midnight",
+  "Ember": "Ember",
+  "Forest": "Forest",
+  "Rose": "Rose",
+  "Mono": "Mono",
   "These discovery filters require the latest backend deployment.":
     "These discovery filters require the latest backend deployment.",
   "Card appearance requires the latest backend deployment. Your changes have not been saved.":
     "Card appearance requires the latest backend deployment. Your changes have not been saved.",
   "Profile theme live preview": "Profile theme live preview",
   "Live preview": "Live preview",
-  About: "About",
-  Ratings: "Ratings",
+  "About": "About",
+  "Ratings": "Ratings",
   "Your profile text appears here.": "Your profile text appears here.",
-  Watched: "Watched",
+  "Watched": "Watched",
   "Text colors adjust automatically when needed to stay readable.":
     "Text colors adjust automatically when needed to stay readable.",
   "Name, handle and other text colors adjust automatically when needed to stay readable.":
@@ -3827,57 +3827,57 @@ const uiFallback: Record<string, string> = {
   "Written reviews": "Written reviews",
   "Based on at least {n} shared ratings": "Based on at least {n} shared ratings",
   "{score}% Match & above": "{score}% Match & above",
-  Customize: "Customize",
+  "Customize": "Customize",
   "Filter by match score": "Filter by match score",
   "Match filters use titles you both rated. A minimum of 0 total ratings includes all accounts.":
     "Match filters use titles you both rated. A minimum of 0 total ratings includes all accounts.",
   "Sorts apply in selection order.": "Sorts apply in selection order.",
   "Shuffle matching people. Selected sorts stay applied.":
     "Shuffle matching people. Selected sorts stay applied.",
-  Refresh: "Refresh",
+  "Refresh": "Refresh",
   "Play from": "Play from",
-  to: "to",
-  end: "end",
+  "to": "to",
+  "end": "end",
   "m:ss": "m:ss",
-  Minecraft: "Minecraft",
+  "Minecraft": "Minecraft",
   "Show a Minecraft card on your profile. Leave the username blank to hide it.":
     "Show a Minecraft card on your profile. Leave the username blank to hide it.",
-  Username: "Username",
+  "Username": "Username",
   "Background image": "Background image",
-  optional: "optional",
-  Done: "Done",
-  Checking: "Checking",
-  Available: "Available",
-  Yours: "Yours",
-  Taken: "Taken",
+  "optional": "optional",
+  "Done": "Done",
+  "Checking": "Checking",
+  "Available": "Available",
+  "Yours": "Yours",
+  "Taken": "Taken",
   "Could not update privacy. Try again.": "Could not update privacy. Try again.",
-  Everyone: "Everyone",
+  "Everyone": "Everyone",
   "Add a display name first. It is the name shown on your profile.":
     "Add a display name first. It is the name shown on your profile.",
   "That custom url is not available.": "That custom url is not available.",
   "Only me": "Only me",
   "Edit profile": "Edit profile",
-  Cancel: "Cancel",
-  Saving: "Saving",
-  Save: "Save",
-  General: "General",
+  "Cancel": "Cancel",
+  "Saving": "Saving",
+  "Save": "Save",
+  "General": "General",
   "Your name and the details shown at the top of your profile.":
     "Your name and the details shown at the top of your profile.",
-  Alias: "Alias",
+  "Alias": "Alias",
   "Display name": "Display name",
-  Status: "Status",
+  "Status": "Status",
   "Shows as a bubble on your profile": "Shows as a bubble on your profile",
   "Here for the late-night sci-fi": "Here for the late-night sci-fi",
-  Pronouns: "Pronouns",
+  "Pronouns": "Pronouns",
   "they/them": "they/them",
-  Location: "Location",
+  "Location": "Location",
   "Custom url": "Custom url",
   "Profile song": "Profile song",
   "YouTube, SoundCloud or Spotify link": "YouTube, SoundCloud or Spotify link",
-  Look: "Look",
+  "Look": "Look",
   "Your avatar, banner, and how the whole profile is styled.":
     "Your avatar, banner, and how the whole profile is styled.",
-  Remove: "Remove",
+  "Remove": "Remove",
   "Hide shortcut in tooltip": "Hide shortcut in tooltip",
   "Show shortcut in tooltip": "Show shortcut in tooltip",
   "Show player shortcuts in tooltips": "Show player shortcuts in tooltips",
@@ -3888,36 +3888,36 @@ const uiFallback: Record<string, string> = {
     "Custom font, page background, and a freeform HTML/CSS canvas",
   "Arrange cards": "Arrange cards",
   "Reorder or hide the cards on your profile": "Reorder or hide the cards on your profile",
-  Arrange: "Arrange",
-  Showcase: "Showcase",
+  "Arrange": "Arrange",
+  "Showcase": "Showcase",
   "Pick what appears on your profile, and the order it shows in.":
     "Pick what appears on your profile, and the order it shows in.",
   "Featured lists": "Featured lists",
   "Show up to 6 of your lists on your profile": "Show up to 6 of your lists on your profile",
-  Manage: "Manage",
-  Favourites: "Favourites",
+  "Manage": "Manage",
+  "Favourites": "Favourites",
   "Show your favourite games, books and music on your profile":
     "Show your favourite games, books and music on your profile",
-  Games: "Games",
-  Books: "Books",
-  Music: "Music",
+  "Games": "Games",
+  "Books": "Books",
+  "Music": "Music",
   "Shown badges": "Shown badges",
   "Choose which badges appear by your name, and their order":
     "Choose which badges appear by your name, and their order",
-  Choose: "Choose",
+  "Choose": "Choose",
   "Hero stats": "Hero stats",
   "Choose which stats show in the row at the top of your profile":
     "Choose which stats show in the row at the top of your profile",
   "Profile cards": "Profile cards",
   "Showing {name}": "Showing {name}",
   "Show a Minecraft card with your username": "Show a Minecraft card with your username",
-  Privacy: "Privacy",
+  "Privacy": "Privacy",
   "Control who can see your friends, activity, and stats.":
     "Control who can see your friends, activity, and stats.",
   "Private profile": "Private profile",
   "Show join date": "Show join date",
-  "Show when you joined Harbor on your profile, cards, and other public views.":
-    "Show when you joined Harbor on your profile, cards, and other public views.",
+  "Show when you joined on your profile, cards, and other public views.":
+    "Show when you joined on your profile, cards, and other public views.",
   "Friends list": "Friends list",
   "Choose who can see the friends on your profile":
     "Choose who can see the friends on your profile",
@@ -3938,8 +3938,8 @@ const uiFallback: Record<string, string> = {
   "Customize filters": "Customize filters",
   "Join-date privacy requires the latest backend deployment.":
     "Join-date privacy requires the latest backend deployment.",
-  Cached: "Cached",
-  Caching: "Caching",
+  "Cached": "Cached",
+  "Caching": "Caching",
   "Toggle P2P stats": "Toggle P2P stats",
   "Refract sync": "Refract sync",
   "Sync watched history and Pier watchlist changes with Refract.":
@@ -4016,9 +4016,9 @@ const uiFallback: Record<string, string> = {
   "Install as a second copy and keep the existing one":
     "Install as a second copy and keep the existing one",
   "Could not remove source": "Could not remove source",
-  pack: "pack",
-  works: "works",
-  windows: "windows",
+  "pack": "pack",
+  "works": "works",
+  "windows": "windows",
   "Not downloaded yet": "Not downloaded yet",
   "Anime identity data": "Anime identity data",
   "Delete local data": "Delete local data",
@@ -4082,7 +4082,7 @@ const uiFallback: Record<string, string> = {
     "Pauses and waits up to 2 minutes for them to rejoin",
   "Waiting for {names} to reconnect…": "Waiting for {names} to reconnect…",
   "Rejoin watch party": "Rejoin watch party",
-  Rejoin: "Rejoin",
+  "Rejoin": "Rejoin",
   "Keep watching": "Keep watching",
   "Update your relay to use this": "Update your relay to use this",
   "Only I control playback": "Only I control playback",
@@ -4094,7 +4094,7 @@ const uiFallback: Record<string, string> = {
   "{name} resumed": "{name} resumed",
   "{name} skipped to {time}": "{name} skipped to {time}",
   "{name} skipped": "{name} skipped",
-  Reactions: "Reactions",
+  "Reactions": "Reactions",
   " · loading": " · loading",
   " · {n}s behind": " · {n}s behind",
   " · {n}s ahead": " · {n}s ahead",
@@ -4102,10 +4102,10 @@ const uiFallback: Record<string, string> = {
   "+{n}s": "+{n}s",
   // The Harbor Modern picker look. Each language says these in its picker-modern.ts.
   "Single episode": "Single episode",
-  Batch: "Batch",
-  Subbed: "Subbed",
-  Dubbed: "Dubbed",
-  Dual: "Dual",
+  "Batch": "Batch",
+  "Subbed": "Subbed",
+  "Dubbed": "Dubbed",
+  "Dual": "Dual",
   "More filters": "More filters",
   "Fewer filters": "Fewer filters",
   "{n} source so far": "{n} source so far",
@@ -4153,7 +4153,7 @@ const uiFallback: Record<string, string> = {
   "Back to addon order": "Back to addon order",
   "Back to Watch Together order": "Back to Watch Together order",
   "The list has changed.": "The list has changed.",
-  Seeders: "Seeders",
+  "Seeders": "Seeders",
   "Pier's pick": "Pier's pick",
   "Pier Modern": "Pier Modern",
   "Pier Modern puts the picture and the filters at the side and every source in one list you sort by its headings.":
@@ -4175,10 +4175,10 @@ const uiFallback: Record<string, string> = {
   "Smart picture": "Smart picture",
   "Switch Smart picture off in Settings, Shaders to choose shaders yourself.":
     "Switch Smart picture off in Settings, Shaders to choose shaders yourself.",
-  Faithful: "Faithful",
+  "Faithful": "Faithful",
   "Keeps the drawing as it is: a neural upscaler, a gentle restore and thinner lines.":
     "Keeps the drawing as it is: a neural upscaler, a gentle restore and thinner lines.",
-  Stylized: "Stylized",
+  "Stylized": "Stylized",
   "Hands anime to Anime4K, with the preset chosen under Anime Shaders. Sharper and more processed.":
     "Hands anime to Anime4K, with the preset chosen under Anime Shaders. Sharper and more processed.",
   "No neural upscaler. For laptops and older graphics cards.":
@@ -4198,15 +4198,15 @@ const uiFallback: Record<string, string> = {
   "Resting: RTX Video Super Resolution is on and upscales the video itself.":
     "Resting: RTX Video Super Resolution is on and upscales the video itself.",
   "Anime4K, fast": "Anime4K, fast",
-  Upscaler: "Upscaler",
+  "Upscaler": "Upscaler",
   "Anime look": "Anime look",
-  Strength: "Strength",
+  "Strength": "Strength",
   "Automatic step-down": "Automatic step-down",
   "Playback stuttered before, so Smart picture now runs lighter for that kind of video on this computer.":
     "Playback stuttered before, so Smart picture now runs lighter for that kind of video on this computer.",
   "If a video stutters, Smart picture runs lighter for that kind of video and remembers it.":
     "If a video stutters, Smart picture runs lighter for that kind of video and remembers it.",
-  Finishing: "Finishing",
+  "Finishing": "Finishing",
   "Adaptive sharpening, tuned for each resolution.":
     "Adaptive sharpening, tuned for each resolution.",
   "Thinner anime lines": "Thinner anime lines",
@@ -4305,8 +4305,8 @@ const uiFallback: Record<string, string> = {
   "Copy path": "Copy path",
   "Remove file from Pier": "Remove file from Pier",
   "Loading file from disk...": "Loading file from disk...",
-  lines: "lines",
-  chars: "chars",
+  "lines": "lines",
+  "chars": "chars",
   "Edits write directly to the real file on disk.":
     "Edits write directly to the real file on disk.",
   "Save (Ctrl+S)": "Save (Ctrl+S)",
@@ -4322,7 +4322,7 @@ const uiFallback: Record<string, string> = {
   "Could not reach {name}.": "Could not reach {name}.",
   "Free account: streaming needs premium": "Free account: streaming needs premium",
   "Premium until {date}": "Premium until {date}",
-  Premium: "Premium",
+  "Premium": "Premium",
   "A debrid service downloads torrents on its own servers and hands Pier a normal video link. Pick yours and add its key.":
     "A debrid service downloads torrents on its own servers and hands Pier a normal video link. Pick yours and add its key.",
   "Press OK on the field to type, or use the Pier remote on your phone.":
@@ -4344,15 +4344,15 @@ const uiFallback: Record<string, string> = {
   "Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link":
     "Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link",
   "Get add-ons": "Get add-ons",
-  Artist: "Artist",
-  Albums: "Albums",
-  Album: "Album",
+  "Artist": "Artist",
+  "Albums": "Albums",
+  "Album": "Album",
   "The search didn't go through. Check the connection and try again.":
     "The search didn't go through. Check the connection and try again.",
   "Nothing found for “{query}”.": "Nothing found for “{query}”.",
-  Songs: "Songs",
-  Artists: "Artists",
-  Address: "Address",
+  "Songs": "Songs",
+  "Artists": "Artists",
+  "Address": "Address",
   "{name} is ready.": "{name} is ready.",
   "Join link": "Join link",
   "Scan to join from a phone or a computer": "Scan to join from a phone or a computer",
@@ -4408,10 +4408,10 @@ const uiFallback: Record<string, string> = {
     "No answer from {host}. Check the address and your connection, then try again.",
   "Type a relay address (wss://…) or an invite link.":
     "Type a relay address (wss://…) or an invite link.",
-  "Rooms run on a small relay. Use Harbor's public one, or the relay you deployed from Pier on your computer.":
-    "Rooms run on a small relay. Use Harbor's public one, or the relay you deployed from Pier on your computer.",
-  "Run by Harbor for everyone. It passes on play, pause and chat, never video.":
-    "Run by Harbor for everyone. It passes on play, pause and chat, never video.",
+  "Rooms run on a small relay. Use the public one, or the relay you deployed from Pier on your computer.":
+    "Rooms run on a small relay. Use the public one, or the relay you deployed from Pier on your computer.",
+  "Shared by everyone. It passes on play, pause and chat, never video.":
+    "Shared by everyone. It passes on play, pause and chat, never video.",
   "In use": "In use",
   "Save and test": "Save and test",
   "The relay is over its daily limit. Try again later, or leave the room and pick another relay.":
@@ -4471,7 +4471,7 @@ const uiFallback: Record<string, string> = {
   "Find something": "Find something",
   "Add a free TMDB key in Settings to see every movie release and series premiere of the month, not only the titles you follow.":
     "Add a free TMDB key in Settings to see every movie release and series premiere of the month, not only the titles you follow.",
-  Premiere: "Premiere",
+  "Premiere": "Premiere",
   "1 movie": "1 movie",
   "{n} movies": "{n} movies",
   "Upcoming this week": "Upcoming this week",
@@ -4511,7 +4511,7 @@ const uiFallback: Record<string, string> = {
   "{name} was removed.": "{name} was removed.",
   "Page {n} didn't load. Press OK, then Try again.":
     "Page {n} didn't load. Press OK, then Try again.",
-  off: "off",
+  "off": "off",
   "Private reading lasts until you close the reader. Nothing is kept here or sent to your lists.":
     "Private reading lasts until you close the reader. Nothing is kept here or sent to your lists.",
   "Back returns to the menu": "Back returns to the menu",
@@ -4565,7 +4565,7 @@ const uiFallback: Record<string, string> = {
   "Continue {chapter}": "Continue {chapter}",
   "No source has it": "No source has it",
   "Finding sources…": "Finding sources…",
-  Follow: "Follow",
+  "Follow": "Follow",
   "AniList: {status}": "AniList: {status}",
   "Your list": "Your list",
   "AniList didn't save that. Try again in a moment.":
@@ -4609,7 +4609,7 @@ const uiFallback: Record<string, string> = {
   "It can't control this TV until it is paired again.":
     "It can't control this TV until it is paired again.",
   "Didn't load. Try again.": "Didn't load. Try again.",
-  Ages: "Ages",
+  "Ages": "Ages",
   "Movies rated {rating} and under": "Movies rated {rating} and under",
   "Family and animated picks only. A TMDB key in Settings adds shows and age ratings.":
     "Family and animated picks only. A TMDB key in Settings adds shows and age ratings.",
@@ -4621,16 +4621,16 @@ const uiFallback: Record<string, string> = {
   "Starts in {n} minutes": "Starts in {n} minutes",
   "Starting now": "Starting now",
   "{name} is live": "{name} is live",
-  Races: "Races",
+  "Races": "Races",
   "This season": "This season",
   "Dates from the ISU's 2026/27 event calendars.": "Dates from the ISU's 2026/27 event calendars.",
   "Dates from the FIS and IBU 2026/27 calendars; races called off for weather are left out, and more can be.":
     "Dates from the FIS and IBU 2026/27 calendars; races called off for weather are left out, and more can be.",
-  Men: "Men",
-  Women: "Women",
-  Pairs: "Pairs",
+  "Men": "Men",
+  "Women": "Women",
+  "Pairs": "Pairs",
   "Ice dance": "Ice dance",
-  Medals: "Medals",
+  "Medals": "Medals",
   "Medals could not be loaded.": "Medals could not be loaded.",
   "No medals have been listed yet.": "No medals have been listed yet.",
   "Results from Wikipedia (CC BY-SA)": "Results from Wikipedia (CC BY-SA)",
@@ -4640,10 +4640,10 @@ const uiFallback: Record<string, string> = {
   "Watch replay": "Watch replay",
   "No statistics were published for this game.": "No statistics were published for this game.",
   "Updated about a minute behind play.": "Updated about a minute behind play.",
-  Gold: "Gold",
-  Towers: "Towers",
-  Dragons: "Dragons",
-  Barons: "Barons",
+  "Gold": "Gold",
+  "Towers": "Towers",
+  "Dragons": "Dragons",
+  "Barons": "Barons",
   "Level {n}": "Level {n}",
   "Recent form": "Recent form",
   "Highlights for you": "Highlights for you",
@@ -4664,21 +4664,21 @@ const uiFallback: Record<string, string> = {
   "Hit chart": "Hit chart",
   "Shot map": "Shot map",
   "Pressure and possession": "Pressure and possession",
-  Drives: "Drives",
+  "Drives": "Drives",
   "Last five games": "Last five games",
-  Injuries: "Injuries",
+  "Injuries": "Injuries",
   "Biggest swings": "Biggest swings",
-  Out: "Out",
-  Made: "Made",
-  Missed: "Missed",
-  Goal: "Goal",
+  "Out": "Out",
+  "Made": "Made",
+  "Missed": "Missed",
+  "Goal": "Goal",
   "On target": "On target",
   "Missed or blocked": "Missed or blocked",
   "Both teams": "Both teams",
   "{team} attacks to the right": "{team} attacks to the right",
   "Point at or choose a mark to read what happened.":
     "Point at or choose a mark to read what happened.",
-  Pressure: "Pressure",
+  "Pressure": "Pressure",
   "Worked out from shots, corners and goals, five minutes at a time.":
     "Worked out from shots, corners and goals, five minutes at a time.",
   "{home} goal line on the left, {away} goal line on the right.":
@@ -4706,7 +4706,7 @@ const uiFallback: Record<string, string> = {
   "In the hunt": "In the hunt",
   "College Football Playoff": "College Football Playoff",
   "To be decided": "To be decided",
-  Last: "Last",
+  "Last": "Last",
   "No injuries are listed by this source.": "No injuries are listed by this source.",
   "No news from this source.": "No news from this source.",
   "Games your own Live TV channels should be showing.":
@@ -4716,9 +4716,9 @@ const uiFallback: Record<string, string> = {
   "Usually carries it": "Usually carries it",
   "Match in focus": "Match in focus",
   "First round": "First round",
-  Quarterfinals: "Quarterfinals",
-  Semifinals: "Semifinals",
-  Championship: "Championship",
+  "Quarterfinals": "Quarterfinals",
+  "Semifinals": "Semifinals",
+  "Championship": "Championship",
   "Making subtitles from the sound needs macOS 26 or later.":
     "Making subtitles from the sound needs macOS 26 or later.",
   "This Mac can't turn {language} speech into text.":
@@ -4737,6 +4737,17 @@ const uiFallback: Record<string, string> = {
   "Offer subtitles made from the sound": "Offer subtitles made from the sound",
   "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. It needs macOS 26, and the sound never leaves this Mac.":
     "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. It needs macOS 26, and the sound never leaves this Mac.",
+  "This PC can't make subtitles from the sound.": "This PC can't make subtitles from the sound.",
+  "This PC can't turn {language} speech into text.":
+    "This PC can't turn {language} speech into text.",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.",
+  "Delete the speech files ({size} MB)": "Delete the speech files ({size} MB)",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "Subtitles are being made right now. Stop them first, then delete the files.",
+  "The speech files couldn't be deleted.": "The speech files couldn't be deleted.",
   "Pauses in {n} min": "Pauses in {n} min",
   "Remove comb lines": "Remove comb lines",
   "Older TV broadcasts and DVDs send every picture in two halves, which shows as thin lines when something moves. When needed fixes only those videos.":
@@ -4761,13 +4772,13 @@ const uiFallback: Record<string, string> = {
   "Nothing counted yet": "Nothing counted yet",
   "Watch something and it will show up here. Pier starts counting from now.":
     "Watch something and it will show up here. Pier starts counting from now.",
-  Year: "Year",
+  "Year": "Year",
   "{hours} hours watched in {year}": "{hours} hours watched in {year}",
   "{days} days with something playing, {titles} different titles.":
     "{days} days with something playing, {titles} different titles.",
   "Movies and series": "Movies and series",
-  Movies: "Movies",
-  Series: "Series",
+  "Movies": "Movies",
+  "Series": "Series",
   "Busiest month": "Busiest month",
   "Favourite day of the week": "Favourite day of the week",
   "Longest single day": "Longest single day",
@@ -4790,11 +4801,11 @@ const uiFallback: Record<string, string> = {
   "Pitch mix": "Pitch mix",
   "At-bat": "At-bat",
   "At-bat results (MLB feed)": "At-bat results (MLB feed)",
-  Earlier: "Earlier",
-  Later: "Later",
-  count: "count",
-  avg: "avg",
-  top: "top",
+  "Earlier": "Earlier",
+  "Later": "Later",
+  "count": "count",
+  "avg": "avg",
+  "top": "top",
   "Where each pitch crossed the plate": "Where each pitch crossed the plate",
   "Skip sponsor segments in YouTube videos": "Skip sponsor segments in YouTube videos",
   "Uses SponsorBlock (sponsor.ajay.app, CC BY-NC-SA 3.0, community-made) to skip sponsor, self-promo and reminder segments in YouTube videos Pier plays itself: trailers and sports video cards. YouTube players that Pier only embeds cannot be skipped.":
@@ -4820,7 +4831,7 @@ const uiFallback: Record<string, string> = {
     "Addons, keys, sign-ins and PINs sync only between devices where you entered the same sync passphrase, your iPhone too. Enter it on each one.",
   "Sync passphrase": "Sync passphrase",
   "Change passphrase": "Change passphrase",
-  Lock: "Lock",
+  "Lock": "Lock",
   "At least 8 characters": "At least 8 characters",
   "Change the sync passphrase?": "Change the sync passphrase?",
   "Your other devices ask for the new one before they bring keys and sign-ins again.":
@@ -4832,8 +4843,6 @@ const uiFallback: Record<string, string> = {
     "A browser can't scan for Roku or DLNA TVs. Use AirPlay in Safari or Google Cast in Chrome, or the Pier app on a computer for every kind of TV.",
   "Google TV can't cast to Chromecast, Roku or DLNA TVs: Pier's casting engine is in the desktop app only. Play on another Pier still works.":
     "Google TV can't cast to Chromecast, Roku or DLNA TVs: Pier's casting engine is in the desktop app only. Play on another Pier still works.",
-  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here. Use Screen Mirroring in Control Center, or pick the built-in player in Settings, Player to get the AirPlay picker.":
-    "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here. Use Screen Mirroring in Control Center, or pick the built-in player in Settings, Player to get the AirPlay picker.",
   "A browser can't look for other Pier apps on your Wi-Fi. To play on an Apple TV or Google TV Pier, send it from the Pier app on your iPhone or computer.":
     "A browser can't look for other Pier apps on your Wi-Fi. To play on an Apple TV or Google TV Pier, send it from the Pier app on your iPhone or computer.",
   "Google TV can't cast to other TVs. Use Play on another Pier.":
@@ -4846,13 +4855,13 @@ const uiFallback: Record<string, string> = {
     "This stream can't be sent with Chrome's picker. Use Chrome's menu, Cast, then Cast tab.",
   "Couldn't start Google Cast.": "Couldn't start Google Cast.",
   "Cast with this device's picker": "Cast with this device's picker",
-  AirPlay: "AirPlay",
+  "AirPlay": "AirPlay",
   "No AirPlay device found yet": "No AirPlay device found yet",
   "Apple TV, AirPlay 2 TVs and speakers": "Apple TV, AirPlay 2 TVs and speakers",
   "Google Cast": "Google Cast",
   "Chromecast and Google TV": "Chromecast and Google TV",
   "Update channel": "Update channel",
-  Public: "Public",
+  "Public": "Public",
   "Beta gets test builds first, plus every public release.":
     "Beta gets test builds first, plus every public release.",
   "Public gets finished releases only.": "Public gets finished releases only.",

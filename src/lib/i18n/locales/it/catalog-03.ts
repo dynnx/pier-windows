@@ -244,7 +244,7 @@ const catalog03: Record<string, string> = {
   "Don't ask me again": "Non chiedermelo più",
   "Don't have an account?": "Non hai un account?",
   "Don't have an account? Create one →": "Non hai un account? Creane uno →",
-  "Donating to Harbor": "Donazioni a Harbor",
+  "Donating to Pier": "Donazioni a Pier",
   Done: "Fatto",
   "Done editing": "Termina modifica",
   "Done.": "Fatto.",
@@ -634,8 +634,7 @@ const catalog03: Record<string, string> = {
   "Everything here is already in your account.": "Tutto ciò che vedi qui è già nel tuo account.",
   "Everything here took effect straight away, and it is saved on this device.":
     "Tutto ciò che vedi qui è stato applicato subito ed è salvato su questo dispositivo.",
-  "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
-    "Tutto ciò che vedi in questa pagina viene salvato nel tuo account Harbor. La TV lo leggerà al prossimo controllo, così puoi configurare tutto da qui senza mai toccare il telecomando.",
+  "Everything on this page is written to your community account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.": "Tutto ciò che vedi in questa pagina viene salvato nel tuo account della community. La TV lo leggerà al prossimo controllo, così puoi configurare tutto da qui senza mai toccare il telecomando.",
   "Everything on this page of {genre} is hidden by your anime filter.":
     "Tutto il contenuto di questa pagina di {genre} è nascosto dal filtro anime.",
   "Everything originally in {name}: movies and series across every genre, era, and hidden gems.":
@@ -645,8 +644,7 @@ const catalog03: Record<string, string> = {
   "Everything releasing this month from TMDB": "Tutte le uscite di questo mese da TMDB",
   "Everything you pick is saved into one file. Restoring it later only touches what is in the file. Your Stremio sign-in is always left out.":
     "Tutto ciò che selezioni viene salvato in un unico file. Un ripristino successivo interesserà solo ciò che contiene il file. L'accesso a Stremio è sempre escluso.",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "Tutto ciò che salvi qui resta in questo browser: accesso a Stremio, chiavi API, avanzamento di visione, cache del selettore e suggerimenti ignorati. I server di Harbor non vedono mai questi dati. Se cancelli i dati del browser, andranno persi.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "Tutto ciò che salvi qui resta in questo browser: accesso a Stremio, chiavi API, avanzamento di visione, cache del selettore e suggerimenti ignorati. I server di Pier non vedono mai questi dati. Se cancelli i dati del browser, andranno persi.",
   "Everything your addons offer, shown as posters. Scroll, search, or filter to what you want.":
     "Tutto ciò che offrono i tuoi Add-on, mostrato come locandine. Scorri, cerca o applica filtri per trovare ciò che vuoi.",
   Excellence: "Eccellenza",
@@ -1055,7 +1053,7 @@ const catalog03: Record<string, string> = {
   "Frequent Collaborators": "Collaboratori abituali",
   "Fresh from the community": "Novità dalla community",
   "Fresh from the studio": "Appena uscito dallo studio",
-  "Fresh looks shared by the Harbor community": "Nuovi stili condivisi dalla community di Harbor",
+  "Fresh looks shared by the community": "Nuovi stili condivisi dalla community della community",
   "Fresh tomato for 60%+, splat for under.": "Pomodoro fresco dal 60% in su, macchia sotto il 60%.",
   "Fresh tomatoes for 60% and up, splat for anything under.":
     "Pomodori freschi dal 60% in su, macchia per tutto ciò che è sotto.",

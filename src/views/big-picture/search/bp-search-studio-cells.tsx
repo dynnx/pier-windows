@@ -5,6 +5,7 @@ import type { MangaSummary } from "@/lib/manga/model";
 import type { SearchPerson } from "@/lib/search";
 import { SFX } from "@/lib/sfx";
 import { BP_TILE_BOX, bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "../bp-art";
+import { useBpT } from "../bp-i18n";
 import { BpResultCard } from "../bp-result-card";
 import { animeMeta } from "../bp-search-rows";
 import { BpTile } from "../bp-tile";
@@ -92,11 +93,20 @@ function PersonCell({ person, onOpen }: { person: SearchPerson; onOpen: () => vo
   );
 }
 
-function MangaCell({ manga, onOpen }: { manga: MangaSummary; onOpen: () => void }) {
+function MangaCell({
+  manga,
+  source,
+  onOpen,
+}: {
+  manga: MangaSummary;
+  source?: string;
+  onOpen: () => void;
+}) {
+  const t = useBpT();
   return (
     <BpsPosterCard
       title={manga.title}
-      subtitle={[manga.year, manga.author].filter(Boolean).join(" · ") || undefined}
+      subtitle={source ? t(source) : ([manga.year, manga.author].filter(Boolean).join(" · ") || undefined)}
       image={bpCardArt(manga.cover, bpBoxPx(BP_TILE_BOX.poster))}
       onSelect={onOpen}
       restoreKey={`manga:${manga.id}`}
@@ -168,6 +178,18 @@ export function bpStudioSearchCells(
       return section.manga.map((m) => ({
         key: `manga:${m.id}`,
         node: <MangaCell manga={m} onOpen={() => openManga(m.id, m, h.onCommit)} />,
+      }));
+
+    case "comics":
+      return section.comics.map((m) => ({
+        key: `comics:${m.id}`,
+        node: (
+          <MangaCell
+            manga={m}
+            source={m.sourceName}
+            onOpen={() => openManga(m.id, m, h.onCommit)}
+          />
+        ),
       }));
 
     case "collections":

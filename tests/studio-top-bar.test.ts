@@ -31,11 +31,11 @@ function onServer(check: () => void) {
   }
 }
 
-test("somebody who never chose gets the menu at the top, as icons", () => {
+test("somebody who never chose gets the menu at the left", () => {
   const { theme } = parseStoredSettings("{}").settings;
-  assert.equal(studioMenuPosition(theme), "top");
+  assert.equal(studioMenuPosition(theme), "left");
   assert.equal(activeLayout(theme), "studio");
-  assert.equal(studioTopStyle(theme), "icons");
+  assert.equal(studioTopStyle(theme), null);
   assert.equal("menuPosition" in theme, false, "the default is not written down");
   assert.equal("topBarStyle" in theme, false);
 });
@@ -49,7 +49,7 @@ test("a saved side stays", () => {
   assert.equal(studioTopStyle(saved("top")), "icons");
 });
 
-test("Pier Server still starts with the menu at the left", () => {
+test("Pier Server starts with the menu at the left", () => {
   onServer(() => {
     assert.equal(studioMenuPosition(DEFAULT_THEME), "left");
     assert.equal(activeLayout(DEFAULT_THEME), "studio");
@@ -57,7 +57,6 @@ test("Pier Server still starts with the menu at the left", () => {
     assert.equal(studioTopStyle({ ...DEFAULT_THEME, topBarStyle: "full" }), null);
     assert.equal(studioTopStyle({ ...DEFAULT_THEME, menuPosition: "top" }), "icons");
   });
-  assert.equal(studioMenuPosition(DEFAULT_THEME), "top");
 });
 
 test("an unknown style is icons, and only known styles are kept", () => {
@@ -69,8 +68,9 @@ test("an unknown style is icons, and only known styles are kept", () => {
   assert.equal(load("wavy"), undefined);
 });
 
-test("Full is the older top menu, and only Studio is changed by the new default", () => {
-  const full = { ...DEFAULT_THEME, topBarStyle: "full" as const };
+test("Full is the older top menu, and needs the top to be picked", () => {
+  const full = { ...DEFAULT_THEME, menuPosition: "top" as const, topBarStyle: "full" as const };
+  assert.equal(activeLayout({ ...DEFAULT_THEME, topBarStyle: "full" }), "studio");
   assert.equal(activeLayout(full), "topdock");
   assert.equal(studioTopStyle(full), null);
   assert.equal(activeLayout({ ...full, menuPosition: "left" }), "studio");
@@ -125,4 +125,12 @@ test("the style never leaves this device", () => {
     "utf8",
   );
   assert.doesNotMatch(shared, /topBarStyle|menuPosition/);
+});
+
+test("the classic menu is the first choice, and either can be picked", async () => {
+  const { studioMenuStyle } = await import("../src/chrome/studio/rail-open.tsx");
+  assert.equal(studioMenuStyle(null), "classic");
+  onServer(() => assert.equal(studioMenuStyle(null), "classic"));
+  assert.equal(studioMenuStyle("floating"), "floating");
+  assert.equal(studioMenuStyle("classic"), "classic");
 });

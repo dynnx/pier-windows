@@ -174,8 +174,7 @@ const used: Record<string, string> = {
   "Show card": "Показать карточку",
   "Shows a small green dot on the player's subtitle button while a subtitle track is active. Turn it off if you would rather keep the controls clean.":
     "Показывает небольшую зелёную точку на кнопке субтитров в плеере, когда дорожка субтитров активна. Выключите, если хотите, чтобы элементы управления оставались чистыми.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "Сначала войдите в аккаунт Harbor. Импортированные оценки сохраняются в вашем профиле.",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "Сначала войдите в аккаунт сообщества. Импортированные оценки сохраняются в вашем профиле.",
   "Skip ad": "Пропустить рекламу",
   "Skipped, not rated or not supported": "Пропущено: без оценки или не поддерживается",
   Sort: "Сортировка",
@@ -219,7 +218,7 @@ const used: Record<string, string> = {
   "You were mentioned": "Вас упомянули",
   "Your Lists": "Ваши списки",
   "Your MAL Lists": "Ваши списки MAL",
-  "Your handle across Harbor.": "Ваш ник во всём Harbor.",
+  "Your handle across Pier.": "Ваш ник во всём Pier.",
   "and {count} more": "и ещё {count}",
   "and {n} more": "и ещё {n}",
   "avg rating {r} across {n} titles": "средняя оценка {r} по {n} названиям",

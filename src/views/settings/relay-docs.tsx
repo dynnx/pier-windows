@@ -122,7 +122,7 @@ export function RelayDocs({ onBack }: { onBack: () => void }) {
             </li>
             <li>
               {t("Save the worker source. Copy")} <DocsCode>src-tauri/relay/worker.js</DocsCode>{" "}
-              {t("from the Harbor repo into a new directory as")} <DocsCode>worker.js</DocsCode>.
+              {t("from the Pier repo into a new directory as")} <DocsCode>worker.js</DocsCode>.
             </li>
             <li>
               {t("Save this")} <DocsCode>wrangler.toml</DocsCode> {t("next to it:")}

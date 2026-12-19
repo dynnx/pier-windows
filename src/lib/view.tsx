@@ -156,6 +156,8 @@ export type PlayerSrc = {
   };
   startPositionMs?: number;
   startPaused?: boolean;
+  /** Played by the Mac's own player instead of mpv, which is what AirPlay can send to a TV. */
+  forAirPlay?: boolean;
 };
 
 export type PlayerStreamRef = {

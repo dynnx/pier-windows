@@ -1,4 +1,5 @@
 import type { PlayerSnapshot } from "../bridge";
+import { plainCaption, type Listen } from "./pip-captions";
 import { t } from "@/lib/i18n";
 import { matchPlayerKey, storedHotkeyOverrides } from "@/lib/hotkeys";
 import { observeStoredHarborCursor } from "@/lib/harbor-cursor";
@@ -8,7 +9,7 @@ export function mountCustomPip(
   pipWin: Window,
   video: HTMLVideoElement,
   _host: HTMLElement,
-  emit: () => void,
+  listen: Listen,
   getSnap: () => PlayerSnapshot,
 ): void {
   const doc = pipWin.document;
@@ -32,6 +33,16 @@ export function mountCustomPip(
   video.style.objectFit = "contain";
   video.style.background = "black";
   stage.appendChild(video);
+
+  const caption = doc.createElement("div");
+  caption.className = "pip-caption";
+  stage.appendChild(caption);
+  const showCaption = (snap: PlayerSnapshot) => {
+    const text = plainCaption(snap);
+    if (caption.textContent !== text) caption.textContent = text;
+  };
+  const stopCaptions = listen(showCaption);
+  showCaption(getSnap());
 
   const topBar = doc.createElement("div");
   topBar.className = "pip-top";
@@ -132,8 +143,6 @@ export function mountCustomPip(
       fillEl.style.width = `${pct}%`;
     }
     volRange.value = String(video.muted ? 0 : video.volume);
-    emit();
-    void getSnap;
   };
 
   video.addEventListener("play", sync);
@@ -147,6 +156,7 @@ export function mountCustomPip(
     "pagehide",
     () => {
       stopCursor();
+      stopCaptions();
       video.removeEventListener("play", sync);
       video.removeEventListener("pause", sync);
       video.removeEventListener("timeupdate", sync);
@@ -184,6 +194,14 @@ const PIP_CSS = `
   .pip-root { position: relative; width: 100%; height: 100%; }
   .pip-stage { position: relative; width: 100%; height: 100%; background: #000; }
   .pip-stage video { display: block; }
+  .pip-caption {
+    position: absolute; left: 6%; right: 6%; bottom: 7%; pointer-events: none;
+    text-align: center; white-space: pre-wrap; font-weight: 500; line-height: 1.25;
+    font-size: clamp(14px, 6.5vh, 44px); color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.95), 0 2px 6px rgba(0,0,0,0.85);
+    transition: bottom 200ms ease;
+  }
+  .pip-stage:hover .pip-caption, .pip-stage:focus-within .pip-caption { bottom: 78px; }
   .pip-top {
     position: absolute; top: 0; left: 0; right: 0; padding: 10px 12px;
     background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0));

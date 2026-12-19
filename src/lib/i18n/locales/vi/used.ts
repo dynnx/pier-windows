@@ -170,8 +170,7 @@ const used: Record<string, string> = {
   "Show card": "Thẻ phim bộ",
   "Shows a small green dot on the player's subtitle button while a subtitle track is active. Turn it off if you would rather keep the controls clean.":
     "Hiển thị một chấm xanh nhỏ trên nút phụ đề của trình phát khi đang bật một rãnh phụ đề. Tắt tùy chọn này nếu bạn muốn giao diện điều khiển gọn hơn.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "Trước tiên, hãy đăng nhập vào tài khoản Harbor. Các đánh giá đã nhập sẽ được lưu vào hồ sơ của bạn.",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "Trước tiên, hãy đăng nhập vào tài khoản cộng đồng. Các đánh giá đã nhập sẽ được lưu vào hồ sơ của bạn.",
   "Skip ad": "Bỏ qua quảng cáo",
   "Skipped, not rated or not supported": "Đã bỏ qua, chưa đánh giá hoặc không được hỗ trợ",
   Sort: "Sắp xếp",
@@ -215,7 +214,7 @@ const used: Record<string, string> = {
   "You were mentioned": "Bạn được nhắc đến",
   "Your Lists": "Danh sách của bạn",
   "Your MAL Lists": "Danh sách MAL của bạn",
-  "Your handle across Harbor.": "Tên định danh của bạn trên Harbor.",
+  "Your handle across Pier.": "Tên định danh của bạn trên Pier.",
   "and {count} more": "và {count} mục khác",
   "and {n} more": "và {n} mục khác",
   "avg rating {r} across {n} titles": "điểm trung bình {r} trên {n} tựa phim",

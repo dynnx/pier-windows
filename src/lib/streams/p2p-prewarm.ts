@@ -1,8 +1,10 @@
 import { magnetFromHash } from "@/lib/debrid/types";
+import { harborServer } from "@/lib/server/info";
 import type { AddResult } from "@/lib/torrent/local-engine";
 import { scheduleAbandonedTorrentRemoval, torrentEngineAdd } from "@/lib/torrent/local-engine";
 import {
   directStreamAvailable,
+  directTorrentAgreed,
   isHostedTorrentServerUrl,
   trackersFromSources,
 } from "@/lib/torrent/stremio-stream";
@@ -42,6 +44,8 @@ let intentKey: string | null = null;
 export type PrewarmOptions = {
   abandonAfterMs?: number;
   intent?: boolean;
+  /** This very source was agreed to. Without it only a lasting yes lets a torrent start early. */
+  agreed?: boolean;
 };
 
 /** The minimum a stream must expose to be prewarmed. */
@@ -107,9 +111,9 @@ export function releaseIntentPrewarm(): void {
  * until playback asks for bytes, and the play path's own add then finds it
  * already managed.
  *
- * Used while the consent prompt is open, when a source row gains focus or is
- * hovered, and when the play handler commits to a P2P source with auto-consent
- * (where no prompt is shown at all).
+ * Used when a source row gains focus or is hovered, and when the play handler
+ * commits to a P2P source. Other people in a torrent see this device's internet
+ * address, so nothing starts here before somebody has said yes to that.
  *
  * Returns the shared in-flight add, or null when this source is not eligible or
  * was prewarmed moments ago.
@@ -119,8 +123,11 @@ export function prewarmP2pStream(
   options?: PrewarmOptions,
 ): Promise<AddResult | null> | null {
   if (typeof window === "undefined") return null;
+  // Pier Server may have several people on it, so there a torrent starts only when it is played.
+  if (harborServer()) return null;
   const key = keyOf(stream);
   if (!key || !directStreamAvailable(stream)) return null;
+  if (!options?.agreed && !directTorrentAgreed()) return null;
   // A plain URL source is resolved directly; only a hosted torrent-server URL
   // still ends up on the local engine.
   if (stream.url && !isHostedTorrentServerUrl(stream.url)) return null;

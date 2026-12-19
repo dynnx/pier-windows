@@ -94,7 +94,7 @@ export default {
   "games.unified.playtime.most": "Meiste erfasste Spielzeit",
   "games.unified.playtime.steam": "{time} auf Steam",
   "games.unified.playtime.zeroSteam": "Keine Spielzeit auf Steam erfasst",
-  "games.unified.playtime.zeroHarbor": "Keine Spielzeit in Harbor erfasst",
+  "games.unified.playtime.zeroHarbor": "Keine Spielzeit in Pier erfasst",
   "games.unified.playtime.unknownHint":
     "Die Spielzeit des Steam-Kontos ist nicht verfügbar oder diese Quelle meldet keine Spielzeit.",
   "games.unified.playtime.note":

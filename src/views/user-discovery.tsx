@@ -75,7 +75,7 @@ export function UserDiscoveryView({ onClose }: { onClose: () => void }) {
               {t("Discover people")}
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted">
-              {t("Explore Harbor profiles, find new friends, and discover what they rate.")}
+              {t("Explore profiles, find new friends, and discover what they rate.")}
             </p>
           </header>
           <DiscoveryControls

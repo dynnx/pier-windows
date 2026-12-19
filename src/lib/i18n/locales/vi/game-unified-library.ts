@@ -93,7 +93,7 @@ export default {
   "games.unified.playtime.most": "Thời gian ghi nhận nhiều nhất",
   "games.unified.playtime.steam": "{time} trên Steam",
   "games.unified.playtime.zeroSteam": "Chưa có thời gian chơi được ghi nhận trên Steam",
-  "games.unified.playtime.zeroHarbor": "Chưa có thời gian chơi được ghi nhận trong Harbor",
+  "games.unified.playtime.zeroHarbor": "Chưa có thời gian chơi được ghi nhận trong Pier",
   "games.unified.playtime.unknownHint":
     "Không có dữ liệu thời gian chơi của tài khoản Steam hoặc nguồn này không cung cấp thời gian chơi.",
   "games.unified.playtime.note":

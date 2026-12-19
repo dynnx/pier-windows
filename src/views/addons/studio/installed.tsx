@@ -12,10 +12,13 @@ import {
 import type { ResolvedAddon } from "@/lib/addons-store/store";
 import { useT } from "@/lib/i18n";
 import {
+  knownMangaSources,
   listMangaSources,
   removeMangaSource,
+  sourceHolds,
   sourceIconUrl,
   subscribeMangaSources,
+  type MangaSource,
 } from "@/lib/manga/sources";
 import { useInstalledSites } from "@/lib/video-sites/sites";
 import { removeSite, setSiteOn, type InstalledSite } from "@/lib/video-sites/store";
@@ -55,6 +58,11 @@ type Actions = {
   onUpdateSite: (site: InstalledSite) => Promise<void>;
 };
 
+const readingCovers = (source: MangaSource): AddonCover[] => {
+  const holds = sourceHolds(source);
+  return holds === "both" ? ["manga", "comics"] : [holds];
+};
+
 /** Everything the user has installed, from each part of Harbor that keeps its own list. */
 export function useInstalledRows(
   addons: ResolvedAddon[],
@@ -73,6 +81,12 @@ export function useInstalledRows(
       stop();
     };
   }, []);
+
+  const reads = new Map(
+    knownMangaSources()
+      .filter((source) => !source.builtin)
+      .map((source) => [source.id, readingCovers(source)]),
+  );
 
   return [
     ...addons.map((r): AddonRow => {
@@ -122,7 +136,7 @@ export function useInstalledRows(
             size="xl"
           />
         ),
-        covers: coversOfPlugin(adapter.kind, plugin.format, plugin.types),
+        covers: reads.get(plugin.id) ?? coversOfPlugin(adapter.kind, plugin.format, plugin.types),
         family: familyOfFormat(plugin.format),
         on: plugin.enabled && !copy.lock,
         locked: !!copy.lock,
@@ -153,7 +167,7 @@ export function useInstalledRows(
             size="xl"
           />
         ),
-        covers: ["manga"],
+        covers: readingCovers(source),
         family: "harbor",
         on: true,
         remove: async () => removeMangaSource(source.id),

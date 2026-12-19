@@ -40,8 +40,7 @@ export default {
   "games.minecraft.lifecycle.worlds": "包含世界",
   "games.minecraft.lifecycle.settings": "包含操作设置和服务器列表",
   "games.minecraft.lifecycle.exportNote": "创建包含模组和配置的便携 .mrpack 文件。",
-  "games.minecraft.lifecycle.privateNote":
-    "不包含 Harbor 账户数据、运行文件和日志。分享前请检查模组配置。",
+  "games.minecraft.lifecycle.privateNote": "不包含 Pier 账户数据、运行文件和日志。分享前请检查模组配置。",
   "games.minecraft.lifecycle.included": "包含的文件",
   "games.minecraft.lifecycle.referenced": "下载引用",
   "games.minecraft.lifecycle.referenceNote":

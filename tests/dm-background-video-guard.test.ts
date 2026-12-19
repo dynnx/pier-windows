@@ -23,6 +23,8 @@ const PLAYERS = new Set([
   "lib/music/video-host.ts",
   "lib/social/bbcode.ts",
   "views/pip.tsx",
+  // Never on screen: only asks whether a page may set the volume here.
+  "views/player/hooks/use-touch-gestures.ts",
   "views/multiview/multi-player.tsx",
   "views/detail/native-trailer-player.tsx",
   "views/big-picture/bp-trailer.tsx",

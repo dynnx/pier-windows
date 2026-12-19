@@ -91,7 +91,7 @@ export default {
   "games.unified.playtime.most": "기록 시간 많은 순",
   "games.unified.playtime.steam": "Steam에서 {time}",
   "games.unified.playtime.zeroSteam": "Steam에 기록된 플레이 시간 없음",
-  "games.unified.playtime.zeroHarbor": "Harbor에 기록된 플레이 시간 없음",
+  "games.unified.playtime.zeroHarbor": "Pier에 기록된 플레이 시간 없음",
   "games.unified.playtime.unknownHint":
     "Steam 계정의 플레이 시간을 확인할 수 없거나 이 출처가 플레이 시간을 제공하지 않습니다.",
   "games.unified.playtime.note":

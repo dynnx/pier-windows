@@ -209,8 +209,7 @@ const appFill: Record<string, string> = {
   "Switch profile": "تبديل الملف الشخصي",
   "Use your Pier color": "استخدم لون Pier الخاص بك",
   "{n} in your library": "{n} في مكتبتك",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "هذه الصور الرمزية من إبداع Harbor. تُخزَّن الحزم المستوردة على هذا الجهاز فقط: أنت من يختار ما يوضع فيها، وأنت المسؤول عن ذلك المحتوى.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "هذه الصور الرمزية من إبداع Pier. تُخزَّن الحزم المستوردة على هذا الجهاز فقط: أنت من يختار ما يوضع فيها، وأنت المسؤول عن ذلك المحتوى.",
   "Import images": "استيراد الصور",
   "Pick one or many images. They collect in an Uploads set in your library. PNG, JPG, WebP, and GIF all work.":
     "اختر صورة واحدة أو عدة صور. تُجمَع في مجموعة Uploads داخل مكتبتك. تعمل جميع صيغ PNG وJPG وWebP وGIF.",
@@ -989,8 +988,9 @@ const appFill: Record<string, string> = {
   "Season {n} has started": "بدأ الموسم {n}",
   "S{s} E{e} is out now": "الموسم {s} الحلقة {e} متاحة الآن",
   "{n} new episodes are out": "{n} حلقات جديدة متاحة",
-  "Harbor account": "حساب Harbor",
-  "Your handle across Harbor, and your verified status.": "معرّفك عبر Harbor، وحالة توثيقك.",
+  "Community account": "حساب المجتمع",
+  "Pier account": "حساب Pier",
+  "Your handle across Pier, and your verified status.": "معرّفك عبر Pier، وحالة توثيقك.",
   Titles: "العناوين",
   "No titles found in this collection.": "لم يتم العثور على عناوين في هذه المجموعة.",
   ID: "ID",
@@ -1244,7 +1244,7 @@ const appFill: Record<string, string> = {
   "Use Cinemeta for title metadata": "استخدام Cinemeta لبيانات العناوين",
   "Turn this off to take Cinemeta out entirely and use only your own metadata addons, such as AIOMetadata or AIOStreams. Cinemeta can go stale and show already released episodes as TBA. Leave it on unless you have a metadata addon installed, or titles will have no details.":
     "عطّل هذا لإزالة Cinemeta تمامًا واستخدام إضافات البيانات الخاصة بك فقط، مثل AIOMetadata أو AIOStreams. قد تصبح بيانات Cinemeta قديمة وتعرض حلقات صدرت بالفعل على أنها قريبًا. اتركه مفعّلًا ما لم تكن لديك إضافة بيانات مثبتة، وإلا فلن تظهر تفاصيل العناوين.",
-  "Join Harbor": "انضم Harbor",
+  "Join the community": "انضم إلى المجتمع",
   "One free account for your handle, themes, and sync.":
     "حساب مجاني واحد لاسم المستخدم، والسمات، والمزامنة.",
   "Sign in to pick up where you left off.": "سجّل الدخول لاستكمال ما بدأته.",
@@ -1263,7 +1263,7 @@ const appFill: Record<string, string> = {
   "Recovery key": "مفتاح الاسترداد",
   Paste: "الصق",
   "Signed in as {username}": "تم تسجيل الدخول ك{username}",
-  "Signed in to your Harbor account": "تم تسجيل الدخول لحسابك في Harbor",
+  "Signed in to your community account": "تم تسجيل الدخول لحسابك في المجتمع",
   "Claim your @handle": "احجز @المعرّف",
   "A name people can find you by across Pier.": "اسم يمكن للآخرين العثور عليك به عبر Pier.",
   "Sync everywhere": "مزامنة في كل مكان",
@@ -1294,7 +1294,7 @@ const appFill: Record<string, string> = {
     "احجز معرفًا ليتمكن الآخرون من العثور عليك عبر Pier.",
   "Checking availability": "جارٍ التحقق من التوفر",
   "That handle is yours to claim.": "هذا المعرّف متاح للحجز.",
-  "Sign in to Harbor to check availability.": "سجل الدخول إلى Harbor للتحقق من توفر المعرّف.",
+  "Sign in to the community to check availability.": "سجل الدخول إلى المجتمع للتحقق من توفر المعرّف.",
   "That handle is taken.": "هذا المعرّف مستخدم.",
   "That handle is reserved.": "هذا المعرّف محجوز.",
   "That handle is not valid.": "هذا المعرّف غير صالح.",

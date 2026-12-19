@@ -1,5 +1,9 @@
+import type { MangaFavEntry } from "@/lib/manga-favorites";
+import type { MangaProgressEntry } from "@/lib/manga-progress";
+import type { MangaShelf } from "@/lib/tv-link/manga";
 import assert from "node:assert/strict";
 import test from "node:test";
+import { ASK_KEY, askEverywhere, forgetAskOrder } from "../src/lib/cloud/ask-everywhere";
 import { CloudError, GitHub, ROSTER_FILE, type Fetch } from "../src/lib/cloud/github";
 import { cloudRound, type CloudProfileHost, type SealOptions } from "../src/lib/cloud/round";
 import { CloudSeal, SEAL_CHECK_FILE } from "../src/lib/cloud/seal";
@@ -120,6 +124,9 @@ function device(github: ReturnType<typeof pretendGitHub>, people: LocalProfileLi
     sealChanged: 0,
     sealProblem: null as string | null,
     sealed: true,
+    library: null as MangaShelf | null,
+    asks: true,
+    followed: 0,
     keep(key: string, value: Json, at: number) {
       const held = (vault[self.active] ??= {});
       if (value === null) delete held[key];
@@ -156,6 +163,10 @@ function device(github: ReturnType<typeof pretendGitHub>, people: LocalProfileLi
           now: () => now,
           newId: () => `${people[0].id}-${++self.n}`,
           wanted: () => self.wanted,
+          onAskWho: (on) => {
+            self.asks = on;
+            self.followed += 1;
+          },
           seal: self.seal ? sealOptions(self.seal) : null,
         }),
       );
@@ -201,6 +212,7 @@ function device(github: ReturnType<typeof pretendGitHub>, people: LocalProfileLi
     lines,
     book: () => (books[self.active] ??= emptyBook()),
     save: (book) => void (books[self.active] = book),
+    library: () => self.library,
     sealed: {
       ready: () => self.sealed && !self.people.find((one) => one.id === self.active)?.kid,
       lines: vaultLines,
@@ -374,6 +386,48 @@ test("a child's own choices stay here, the list of profiles goes along", async (
   assert.equal(await mac.round(NOW + 10), false);
   const [gist] = github.gists.values();
   assert.deepEqual(Object.keys(gist.files), [ROSTER_FILE]);
+});
+
+test("who's watching on all devices is an order each follows once", async () => {
+  const github = pretendGitHub();
+  const mac = device(github, [person("m1", "Sam", { isPrimary: true })]);
+  const tv = device(github, [person("t1", "Sam", { isPrimary: true })]);
+  await mac.round(NOW);
+  await tv.round(NOW + 10);
+  const order = () => {
+    const [gist] = github.gists.values();
+    return JSON.parse(gist.files[ROSTER_FILE]).items[ASK_KEY];
+  };
+  assert.equal(order(), undefined);
+
+  mac.asks = false;
+  mac.at(() => askEverywhere(false, NOW + 20));
+  await mac.round(NOW + 30);
+  assert.deepEqual(order(), { at: NOW + 20, v: false });
+  assert.equal(mac.followed, 0, "the one who gives it has it already");
+  await tv.round(NOW + 40);
+  assert.equal(tv.asks, false);
+  tv.asks = true;
+  await tv.round(NOW + 50);
+  await mac.round(NOW + 60);
+  await tv.round(NOW + 70);
+  assert.deepEqual([tv.asks, tv.followed, mac.asks], [true, 1, false]);
+
+  tv.at(() => askEverywhere(true, NOW + 80));
+  await tv.round(NOW + 90);
+  await mac.round(NOW + 100);
+  assert.deepEqual([mac.asks, mac.followed], [true, 1]);
+
+  // Another account: the old order isn't given there, nor followed again on coming back.
+  tv.at(forgetAskOrder);
+  const other = device(pretendGitHub(), [person("o1", "Sam", { isPrimary: true })]);
+  other.at(() => askEverywhere(false, NOW + 110));
+  other.at(forgetAskOrder);
+  await other.round(NOW + 120);
+  assert.equal(other.followed, 0);
+  await tv.round(NOW + 130);
+  assert.equal(tv.followed, 1);
+  assert.deepEqual(order(), { at: NOW + 80, v: true });
 });
 
 test("a file that can't be read is left alone, and so is this device", async () => {
@@ -575,4 +629,59 @@ test("a child's profile sends and takes nothing sealed", async () => {
   const files = Object.keys([...github.gists.values()][0].files);
   assert.ok(!files.some((name) => name.startsWith("sealed")), files.join());
   assert.ok(!JSON.stringify([...github.gists.values()]).includes("abc"));
+});
+
+function shelfWith(follows: MangaFavEntry[], reading: MangaProgressEntry[]) {
+  const held = { follows, reading };
+  const shelf: MangaShelf = {
+    reading: () => held.reading,
+    saveReading: (entries) =>
+      void (held.reading = [
+        ...held.reading.filter((one) => !entries.some((entry) => entry.id === one.id)),
+        ...entries,
+      ]),
+    dropReading: (ids) => void (held.reading = held.reading.filter((e) => !ids.includes(e.id))),
+    follows: () => held.follows,
+    addFollows: (entries) => void (held.follows = [...held.follows, ...entries]),
+    dropFollows: (gone) =>
+      void (held.follows = held.follows.filter((e) => !gone.some((one) => one.id === e.id))),
+    removals: () => ({}),
+    saveRemovals: () => {},
+    listing: () => null,
+    link: () => {},
+    sources: () => new Set(),
+  };
+  return { held, shelf };
+}
+
+test("a manga library goes through GitHub in files of its own", async () => {
+  const github = pretendGitHub();
+  const mac = device(github, [person("mac", "Sam")]);
+  const tv = device(github, [person("tv", "Sam")]);
+  const follows = Array.from({ length: 2_500 }, (_, i) => ({
+    id: `al::${30_000 + i}`,
+    title: `Title ${i}`,
+    addedAt: NOW - 5_000_000 - i,
+  }));
+  const place: MangaProgressEntry = {
+    id: "al::30000",
+    title: "Title 0",
+    chapterId: "",
+    chapterNumber: "42",
+    page: 0,
+    totalPages: 0,
+    updatedAt: NOW - 1_000_000,
+    completed: true,
+  };
+  mac.library = shelfWith(follows, [place]).shelf;
+  const there = shelfWith([], []);
+  tv.library = there.shelf;
+
+  for (const [who, at] of [[mac, 0], [tv, 1_000], [mac, 2_000], [tv, 3_000]] as const)
+    await who.round(NOW + at);
+  assert.equal(there.held.follows.length, 2_500);
+  assert.deepEqual(
+    there.held.reading.map((one) => [one.id, one.chapterNumber, one.completed, one.updatedAt]),
+    [["al::30000", "42", true, NOW - 1_000_000]],
+  );
 });

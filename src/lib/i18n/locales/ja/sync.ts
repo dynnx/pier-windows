@@ -29,13 +29,11 @@ const sync: Record<string, string> = {
   "Keep chat history open": "チャット履歴を開いたままにする",
   "Shows earlier messages over the video": "以前のメッセージを動画の上に表示します",
   "Prompts guests to choose instead of auto-matching": "自動で照合せず、ゲストに選択を求めます",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Harborの公開リレーには、まだ最新のプロトコルが導入されていません。",
+  "The public relay has not rolled out the latest protocol yet.": "コミュニティの公開リレーには、まだ最新のプロトコルが導入されていません。",
   "It updates automatically; nothing to do.": "自動的に更新されるため、対応は不要です。",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "リレーが古くなっています。セルフホストしているリレーは旧バージョンです。",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "最新の同時視聴の修正を適用するには、再デプロイしてください。Harborの公開リレーは自動的に更新されます。",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.": "最新の同時視聴の修正を適用するには、再デプロイしてください。コミュニティの公開リレーは自動的に更新されます。",
   "Open relay settings": "リレー設定を開く",
   Dismiss: "閉じる",
   "Start a room first.": "先にルームを作成してください。",

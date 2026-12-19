@@ -632,7 +632,7 @@ const catalog: Record<string, string> = {
   "Change the look": "Ubah tampilan",
   "Change the order addons are tried in": "Ubah urutan percobaan addon",
   "Change your handle?": "Ubah nama pengguna Anda?",
-  "Changes not saved to your Harbor account yet": "Perubahan belum disimpan ke akun Harbor Anda",
+  "Changes not saved to your community account yet": "Perubahan belum disimpan ke akun komunitas Anda",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Pier, not something you did.":
     "Perubahan yang Anda buat di bawah akan disimpan di komputer ini, tetapi tidak akan diterapkan di TV Anda. Ini adalah masalah pada Pier, bukan kesalahan Anda.",
   "Change…": "Ubah…",

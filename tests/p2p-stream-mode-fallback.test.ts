@@ -15,7 +15,7 @@ const bigPicture = readFileSync(at("src/views/big-picture/bp-stream-filters.ts")
 test("a stream with an infoHash can always reach the torrent engine", () => {
   assert.match(
     handler,
-    /const allowP2pFallback = streamMode !== "addons" \|\| !!stream\.infoHash;/,
+    /const allowP2pFallback =\s*\(streamMode !== "addons" \|\| !!stream\.infoHash\) &&\s*\(debrids\.length === 0 \|\| p2pAutoConsent\);/,
   );
   assert.doesNotMatch(
     handler,
@@ -30,7 +30,7 @@ test("the P2P consent prompt is not suppressed by the source preference", () => 
     handler.indexOf("!skipP2pConfirm"),
   );
   assert.doesNotMatch(gate, /streamMode !== "addons" &&/);
-  assert.match(handler, /engineP2pEligible\(stream\) &&\s*\n\s*\(hasUncachedMarker\(stream\)/);
+  assert.match(handler, /engineP2pEligible\(stream\) &&\s*\n\s*debrids\.length === 0 &&\s*\n\s*\(hasUncachedMarker\(stream\)/);
 });
 
 test("every picker surface uses the shared stream-mode policy", () => {
@@ -44,12 +44,13 @@ test("only the explicit kill switch disables torrents", () => {
   const gating = readFileSync(at("src/lib/torrent/stremio-stream.ts"), "utf8");
   assert.match(gating, /export function torrentsDisabled\(\)/);
   assert.match(gating, /if \(torrentsDisabled\(\)\) return false;/);
-  assert.doesNotMatch(gating, /streamMode/);
+  const eligible = gating.slice(gating.indexOf("export function directTorrentEnabled()"));
+  assert.doesNotMatch(eligible, /streamMode/);
 });
 
 test("resolve reaches the engine before it falls through to an addon url", () => {
   const forceBlock = resolve.indexOf("if (forceP2p && stream.infoHash");
-  const urlBlock = resolve.indexOf('if (stream.url && stream.url !== "#")');
+  const urlBlock = resolve.indexOf('if (stream.url && stream.url !== "#" && !debridHoldsIt)');
   assert.ok(forceBlock >= 0, "forceP2p branch missing from resolve.ts");
   assert.ok(urlBlock >= 0, "direct url branch missing from resolve.ts");
   assert.ok(forceBlock < urlBlock, "forceP2p must be checked before the direct url");

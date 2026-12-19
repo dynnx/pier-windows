@@ -203,16 +203,14 @@ const settingsRefinements: Record<string, string> = {
     "تعذّر حفظ {name}. حاول مجددًا واختر مجلدًا يمكن الكتابة فيه.",
   "Couldn't copy the address. Select it above and copy it manually.":
     "تعذّر نسخ العنوان. حدّده أعلاه وانسخه يدويًا.",
-  "Couldn't reach Harbor. Check your connection and try again.":
-    "تعذّر الاتصال بـ Harbor. تحقّق من اتصالك وحاول مجددًا.",
+  "Couldn't reach Pier. Check your connection and try again.": "تعذّر الاتصال بـ Pier. تحقّق من اتصالك وحاول مجددًا.",
   "Covers everything. The taskbar is hidden.": "يغطّي الشاشة بالكامل ويخفي شريط المهام.",
   "Create a stream filter": "إنشاء مرشّح بث",
-  "Create a theme or share one you've made with the Harbor community.":
-    "أنشئ سمة أو شارك سمة صمّمتها مع مجتمع Harbor.",
+  "Create a theme or share one you've made with the community.": "أنشئ سمة أو شارك سمة صمّمتها مع المجتمع.",
   "Create my account": "إنشاء حسابي",
   "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
     "أنشئ ملفات شخصية لمستخدمي Pier. يمكن أن يكون لكل منها مظهر وإعدادات ورمز PIN خاص.",
-  "Create your Harbor account": "إنشاء حساب Harbor",
+  "Create your community account": "إنشاء حساب المجتمع",
   "Create your first filter with the stream quality you prefer.":
     "أنشئ أول مرشّح بجودة البث التي تفضّلها.",
   "Custom color": "لون مخصّص",
@@ -239,8 +237,7 @@ const settingsRefinements: Record<string, string> = {
   "Email address or Discord handle": "البريد الإلكتروني أو اسم المستخدم في Discord",
   "Enable P2P streaming to run the local engine self-test.":
     "فعّل بث P2P لتشغيل الاختبار الذاتي للمحرك المحلي.",
-  "Enter a full http:// or https:// address, or leave blank to use Harbor's server.":
-    "أدخل عنوانًا كاملًا يبدأ بـ http:// أو https://، أو اتركه فارغًا لاستخدام خادم Harbor.",
+  "Enter a full http:// or https:// address, or leave blank to use the shared server.": "أدخل عنوانًا كاملًا يبدأ بـ http:// أو https://، أو اتركه فارغًا لاستخدام خادم المجتمع.",
   "Enter a size of 0 or more.": "أدخل حجمًا يساوي 0 أو أكثر.",
   "Enter a whole number of 0 or more.": "أدخل عددًا صحيحًا يساوي 0 أو أكثر.",
   "Enter all 4 digits to save this PIN.": "أدخل الأرقام الأربعة لحفظ رمز PIN هذا.",
@@ -294,13 +291,10 @@ const settingsRefinements: Record<string, string> = {
     "يبحث Pier عن الترجمات بهذا الترتيب. ضع لغتك المفضّلة أولًا.",
   "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
     "Pier على أجهزتك الأخرى: تطبيق الويب، والتحكم عبر الهاتف، والتحكم بقارئ المانغا.",
-  "Harbor profile showing watch statistics": "ملف شخصي في Harbor يعرض إحصاءات المشاهدة",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "يستخدم Harbor خادم المجتمع الخاص به. يمكنك توجيهه إلى خادم تديره بنفسك.",
+  "Pier uses a shared community server. You can point it at a server you run yourself.": "يستخدم Pier خادمًا مجتمعيًا مشتركًا. يمكنك توجيهه إلى خادم تديره بنفسك.",
   "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "محرك الند للند المدمج في Pier، واختباره الذاتي، وأي خادم بث تختاره.",
-  "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "ترخيص Harbor، والمشاريع التي يعتمد عليها، والأشخاص والخدمات التي تجعله ممكنًا.",
+  "Pier's licence, the projects it is built on, and the people and services that make it possible.": "ترخيص Pier، والمشاريع التي يعتمد عليها، والأشخاص والخدمات التي تجعله ممكنًا.",
   "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "خادم Pier البعيد لا يستجيب على المنفذ {WEB_PORT}. تأكّد من تشغيل الخادم على الكمبيوتر، أو أوقف هذا الإعداد ثم فعّله لإعادة تشغيله.",
   "Pier, with a few classics.": "Pier مع بعض الكلاسيكيات.",
@@ -413,7 +407,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "مصادر الإشعارات",
   "On your local network": "على شبكتك المحلية",
   "On-screen controls": "عناصر التحكم على الشاشة",
-  "Open Harbor account": "فتح حساب Harbor",
+  "Open community account": "فتح حساب المجتمع",
   "Open Stremio settings": "فتح إعدادات Stremio",
   "Open on YouTube": "فتح على YouTube",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -521,8 +515,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up a destination": "إعداد وجهة",
   "Set up rating providers": "إعداد مزوّدي التقييمات",
   "Set up song identification": "إعداد التعرّف على الأغاني",
-  "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "اضبط تلفزيونك من هنا. تُحفظ جميع إعدادات هذه الصفحة في حساب Harbor ويتلقاها Big Picture على التلفزيون، فلا تحتاج إلى الكتابة باستخدام جهاز التحكم عن بُعد.",
+  "Set up your television from here. Everything on this page is written to your community account and picked up by Big Picture on the TV, so you never have to type on a remote.": "اضبط تلفزيونك من هنا. تُحفظ جميع إعدادات هذه الصفحة في حساب المجتمع ويتلقاها Big Picture على التلفزيون، فلا تحتاج إلى الكتابة باستخدام جهاز التحكم عن بُعد.",
   "Sets the age level for the kids space.": "يحدّد المستوى العمري لمساحة الأطفال.",
   "Setting up SVP…": "جارٍ إعداد SVP…",
   "Share your style": "شارك أسلوبك",
@@ -616,8 +609,7 @@ const settingsRefinements: Record<string, string> = {
   "Testing remote streaming server": "جارٍ اختبار خادم البث البعيد",
   "Text is enlarged in this preview so you can judge the style.":
     "تم تكبير النص في هذه المعاينة لتتمكن من تقييم مظهره.",
-  "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "حساب Stremio هذا مرتبط بالفعل بحساب Harbor آخر. ألغِ ربطه من هناك أولًا.",
+  "That Stremio account is already linked to a different community account. Unlink it there first.": "حساب Stremio هذا مرتبط بالفعل بحساب المجتمع آخر. ألغِ ربطه من هناك أولًا.",
   "That Stremio sign-in did not go through. Try again.":
     "لم ينجح تسجيل الدخول إلى Stremio. حاول مجددًا.",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
@@ -871,8 +863,7 @@ const settingsRefinements: Record<string, string> = {
   "Clip length": "طول المقطع",
   "How many seconds Save video clip keeps, counting back from where you are.":
     "عدد الثواني التي يحفظها «حفظ مقطع الفيديو»، بالعد إلى الوراء من موضعك الحالي.",
-  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "حفظ آخر ثوانٍ من الفيديو، بحسب «طول المقطع»، كمقطع مع الصوت، مع اختيار إظهار الترجمة أو إخفائها. يُحفظ في Pictures/Harbor.",
+  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "حفظ آخر ثوانٍ من الفيديو، بحسب «طول المقطع»، كمقطع مع الصوت، مع اختيار إظهار الترجمة أو إخفائها. يُحفظ في Pictures/Pier.",
   "Cycle subtitles backward": "تبديل الترجمات للخلف",
   "Cycle through subtitle tracks in reverse order.": "التنقل بين مسارات الترجمة بترتيب عكسي.",
   "Set loop start (A)": "تعيين بداية الحلقة (A)",
@@ -960,7 +951,7 @@ const settingsRefinements: Record<string, string> = {
   GIFs: "صور GIF",
   "Video clips": "مقاطع الفيديو",
   "Player captures": "لقطات المشغّل",
-  "Pictures/Harbor": "الصور/Harbor",
+  "Pictures/Pier": "الصور/Pier",
   "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.":
     "يحفظ الإطار الحالي (الفيديو فقط بدون ترجمة) بصيغة PNG في مجلد لقطات الشاشة.",
   "Start or stop recording a GIF of the video (no subtitles). Saves to the GIFs folder.":
@@ -980,6 +971,15 @@ const settingsRefinements: Record<string, string> = {
   "Open the layout editor over the video, without leaving playback.":
     "يفتح محرر التخطيط فوق الفيديو دون مغادرة التشغيل.",
   Example: "مثال",
+  "Ask who's watching when Pier opens": "اسأل من يشاهد عند فتح Pier",
+  "Use on all my devices": "استخدامه على كل أجهزتي",
+  "Use everywhere": "استخدامه في كل مكان",
+  "Done. Your other devices change the next time they sync.":
+    "تم. ستتغير أجهزتك الأخرى عند المزامنة التالية.",
+  "Turns the question off on every device in your Pier account.":
+    "يوقف السؤال على كل الأجهزة في حساب Pier الخاص بك.",
+  "Turns the question on for every device in your Pier account.":
+    "يشغّل السؤال على كل الأجهزة في حساب Pier الخاص بك.",
 };
 
 export default settingsRefinements;

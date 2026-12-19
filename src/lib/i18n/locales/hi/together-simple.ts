@@ -17,7 +17,7 @@ const togetherSimple: Record<string, string> = {
     "रूम बिना कुछ सेट किए चलते हैं। आपका अपना रिले तभी काम आता है जब आपका नेटवर्क इन्हें रोकता हो, या किसी दोस्त के पास पुराना Pier हो।",
   "Use my own relay": "मेरा अपना रिले इस्तेमाल करें",
   "Set up a relay": "रिले सेट करें",
-  "Invite Harbor friends": "Harbor दोस्तों को बुलाएँ",
+  "Invite friends": "कम्युनिटी दोस्तों को बुलाएँ",
   "Room options": "रूम के विकल्प",
   "Send a friend the code or the link.": "किसी दोस्त को कोड या लिंक भेजें।",
   "Room open": "रूम खुला है",

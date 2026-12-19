@@ -561,7 +561,7 @@ const wired: Record<string, string> = {
   "Pier Relay docs": "Documentation de Pier Relay",
   "Pier Relay Documentation": "Documentation de Pier Relay",
   "Pier snippet": "Extrait Pier",
-  "Harbor Staff": "Équipe Harbor",
+  "Staff": "Équipe de la communauté",
   "Pier test message ({service}). If you can read this, your webhook is wired up.":
     "Message de test de Pier ({service}). Si vous pouvez le lire, votre webhook est bien configuré.",
   "Pier theme": "Thème Pier",
@@ -569,7 +569,7 @@ const wired: Record<string, string> = {
     "Pier utilise ffmpeg pour convertir les flux dans des formats compatibles avec les TV. L’installation ne se fait qu’une fois, puis Pier le détecte automatiquement.",
   "Pier's temporary viewer requires HTTPS.":
     "La visionneuse temporaire de Pier nécessite HTTPS.",
-  "Harbor, from a public domain frame": "Harbor, d’après une image du domaine public",
+  "From a public domain frame": "D’après une image du domaine public",
   "Have a file?": "Vous avez un fichier ?",
   "Have a token from another device?": "Vous avez un jeton provenant d’un autre appareil ?",
   "HDR10 unsupported": "HDR10 non pris en charge",
@@ -1061,7 +1061,7 @@ const wired: Record<string, string> = {
   "Rate this pack": "Noter ce pack",
   "Rate this theme": "Noter ce thème",
   "Rate {count} stars": "Attribuer {count} étoiles",
-  "Re-sync from your Harbor profile picture": "Resynchroniser depuis votre photo de profil Harbor",
+  "Re-sync from your profile picture": "Resynchroniser depuis votre photo de profil de la communauté",
   "Re-test": "Retester",
   "Reach HTTP sources with harbor.http(url, opts), binary gRPC sources with harbor.grpc(url, protobufBytes, opts), and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
     "Accédez aux sources HTTP avec harbor.http(url, opts), aux sources gRPC binaires avec harbor.grpc(url, protobufBytes, opts), et analysez le HTML avec harbor.parseHtml(html). Il n’y a ni fetch, ni DOM, ni stockage dans le bac à sable.",
@@ -1220,11 +1220,10 @@ const wired: Record<string, string> = {
   "Sending to {provider}": "Envoi vers {provider}",
   "Sends only the chapter you open to DeepSeek. Volumes, chapters, and metadata stay unchanged.":
     "Envoie à DeepSeek uniquement le chapitre que vous ouvrez. Les tomes, les chapitres et les métadonnées restent inchangés.",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "Envoie directement le contexte ci-dessus à l’équipe Harbor. Aucune clé ni donnée de bibliothèque.",
+  "Sends the context above straight to the team. No keys or library data.": "Envoie directement le contexte ci-dessus à l’équipe de la communauté. Aucune clé ni donnée de bibliothèque.",
   "Sent. Thanks for the help!": "Envoyé. Merci pour votre aide !",
   "Services on the TV": "Services sur le téléviseur",
-  "Set a Harbor profile picture first": "Définissez d’abord une photo de profil Harbor",
+  "Set a profile picture first": "Définissez d’abord une photo de profil de la communauté",
   "Set as a backdrop": "Définir comme arrière-plan",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
     "À définir sur <html>. Utilisez-les pour limiter les styles à une mise en page ou à un choix de carte ou de bouton spécifique.",
@@ -1273,8 +1272,7 @@ const wired: Record<string, string> = {
   "Show them anyway": "Les afficher quand même",
   "Show translation": "Afficher la traduction",
   "Show up to 6 of your lists on your profile": "Afficher jusqu’à 6 de vos listes sur votre profil",
-  "Show your Harbor profile picture on the community":
-    "Afficher votre photo de profil Harbor dans la communauté",
+  "Show your profile picture on the community": "Afficher votre photo de profil de la communauté dans la communauté",
   "Show {name}": "Afficher {name}",
   "Showing {shown} of {total}. Refine the search to see more.":
     "{shown} sur {total} affichés. Affinez la recherche pour en voir plus.",
@@ -1438,8 +1436,7 @@ const wired: Record<string, string> = {
     "Cette disposition affiche uniquement les icônes, les libellés ne sont donc pas affichés.",
   "This layout shows icons only, so renaming is off here. Reorder and hide still apply.":
     "Cette disposition affiche uniquement les icônes, le changement de nom est donc désactivé ici. Vous pouvez toujours réorganiser et masquer les éléments.",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "Ce lien mène à un site externe que Pier ne contrôle ni ne cautionne. Vérifiez trois fois l’adresse avant de continuer et ne saisissez jamais votre mot de passe Harbor ailleurs que sur Pier.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "Ce lien mène à un site externe que Pier ne contrôle ni ne cautionne. Vérifiez trois fois l’adresse avant de continuer et ne saisissez jamais votre mot de passe Pier ailleurs que sur Pier.",
   "This PC": "Ce PC",
   "This playlist hasn't been loaded yet, or it has no channels.":
     "Cette playlist n’a pas encore été chargée ou ne contient aucune chaîne.",
@@ -1542,7 +1539,7 @@ const wired: Record<string, string> = {
     "Utilise le point de terminaison directdl, qui évite la file d’attente pour tout contenu déjà en cache.",
   "Uses up to 150 MB": "Utilise jusqu’à 150 Mo",
   "Venice Film Festival": "Mostra de Venise",
-  "Verified Harbor Staff": "Personnel Harbor vérifié",
+  "Verified staff": "Personnel de la communauté vérifié",
   Versions: "Versions",
   "Versions ({count})": "Versions ({count})",
   Video: "Vidéo",

@@ -54,6 +54,7 @@ function engineResolver({ files: listed, remote = false, completed = null }: Eng
         return { files, guessedFileIdx: null };
       },
       directTorrentEnabled: () => true,
+      mayGoDirect: () => true,
       engineP2pEligible: () => true,
       localTorrentAllowed: () => true,
     },
@@ -62,6 +63,9 @@ function engineResolver({ files: listed, remote = false, completed = null }: Eng
       remoteStreamServerStrict: () => false,
       remoteStreamServerUrl: () => (remote ? "http://remote.example:11470" : ""),
     },
+    "@/lib/platform": { isAndroid: () => false, isWeb: () => false },
+    "@/lib/player/youtube-frame": { youtubeFrameWorks: () => false },
+    "./youtube": { isBorrowedYoutubeLink: () => false },
     "./episode-file": episodeFile,
     "./selection": selection,
   };

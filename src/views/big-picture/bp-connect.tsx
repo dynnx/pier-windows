@@ -105,7 +105,7 @@ function BpConnectBody({ onBack }: { onBack?: () => void }) {
               on={!!facts.stremioName}
             />
             <BpConnectStatus
-              label={t("Harbor account")}
+              label={t("Community account")}
               value={
                 facts.harborName
                   ? t("Signed in as {name}", { name: facts.harborName })

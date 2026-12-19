@@ -1,4 +1,4 @@
-import { harborServer } from "@/lib/server/info";
+import { harborServer, serverCan } from "@/lib/server/info";
 import { readActiveSettingsRaw } from "@/lib/settings/profile-store";
 import {
   DEFAULT_BUNDLED_PORT,
@@ -144,7 +144,7 @@ function fileName(f: RawFile): string {
 }
 
 export function localTorrentAllowed(): boolean {
-  if (harborServer()) return false;
+  if (harborServer() && !serverCan("torrents")) return false;
   try {
     const raw = readActiveSettingsRaw();
     if (!raw) return true;
@@ -164,6 +164,23 @@ export function torrentsDisabled(): boolean {
   }
 }
 
+/** Somebody said yes, for good, to connecting straight to the other people in a torrent. */
+export function directTorrentAgreed(): boolean {
+  try {
+    const raw = readActiveSettingsRaw();
+    if (!raw) return false;
+    const saved = JSON.parse(raw) as { p2pAutoConsent?: boolean; streamMode?: string };
+    return saved.p2pAutoConsent === true || saved.streamMode === "p2p";
+  } catch {
+    return false;
+  }
+}
+
+/** With a debrid account, what debrid can't play goes to a direct connection only after a yes. */
+export function mayGoDirect(debrids: readonly unknown[]): boolean {
+  return debrids.length === 0 || directTorrentAgreed();
+}
+
 export function directTorrentEnabled(): boolean {
   if (torrentsDisabled()) return false;
   if (remoteStreamServerUrl()) return true;
@@ -173,7 +190,7 @@ export function directTorrentEnabled(): boolean {
 export function directStreamAvailable(stream: { infoHash?: string | null }): boolean {
   if (torrentsDisabled()) return false;
   if (!stream.infoHash) return false;
-  if (!("__TAURI_INTERNALS__" in window)) return false;
+  if (!("__TAURI_INTERNALS__" in window) && !serverCan("torrents")) return false;
   return directTorrentEnabled();
 }
 

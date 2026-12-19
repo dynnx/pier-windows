@@ -344,7 +344,7 @@ const catalog02: Record<string, string> = {
   "Change the look": "디자인 변경",
   "Change the order addons are tried in": "애드온을 시도하는 순서 변경",
   "Change your handle?": "핸들을 변경하시겠어요?",
-  "Changes not saved to your Harbor account yet": "변경 사항이 아직 Harbor 계정에 저장되지 않음",
+  "Changes not saved to your community account yet": "변경 사항이 아직 커뮤니티 계정에 저장되지 않음",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Pier, not something you did.":
     "아래에서 변경한 내용은 이 컴퓨터에 저장되지만 TV에는 반영되지 않습니다. 사용자의 문제가 아니라 Pier의 오류입니다.",
   "Change…": "변경…",

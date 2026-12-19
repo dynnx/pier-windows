@@ -55,7 +55,7 @@ export type ModernRowProps = {
   queued: boolean;
   mostSeeders: number;
   onPlay: (s: ScoredStream) => void;
-  onIntent: (s: ScoredStream) => void;
+  onIntent?: (s: ScoredStream) => void;
   onIntentCancel: (s: ScoredStream) => void;
 };
 
@@ -86,7 +86,7 @@ export const ModernRow = memo(function ModernRow({
 }: ModernRowProps) {
   const t = useT();
   const intent = useIntent(
-    () => onIntent(stream),
+    () => onIntent?.(stream),
     () => onIntentCancel(stream),
   );
   const title = sourceTitle(stream);

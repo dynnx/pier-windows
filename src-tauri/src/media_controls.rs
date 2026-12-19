@@ -4,8 +4,10 @@ mod win {
     use tauri::{AppHandle, Emitter, Manager};
     use windows::core::HSTRING;
     use windows::Foundation::{TimeSpan, TypedEventHandler, Uri};
+    use std::sync::atomic::{AtomicU32, Ordering};
     use windows::Media::{
-        MediaPlaybackStatus, MediaPlaybackType, SystemMediaTransportControls,
+        MediaPlaybackStatus, MediaPlaybackType, PlaybackPositionChangeRequestedEventArgs,
+        SystemMediaTransportControls,
         SystemMediaTransportControlsButton, SystemMediaTransportControlsButtonPressedEventArgs,
         SystemMediaTransportControlsTimelineProperties,
     };
@@ -19,6 +21,9 @@ mod win {
 
     static SMTC: OnceLock<Option<Holder>> = OnceLock::new();
 
+    /// Whole seconds one press of fast-forward or rewind jumps.
+    static STEP_SEC: AtomicU32 = AtomicU32::new(10);
+
     #[derive(PartialEq)]
     struct Published {
         playing: bool,
@@ -29,6 +34,10 @@ mod win {
         art_url: Option<String>,
         duration_ticks: i64,
         position_ticks: i64,
+        rate: f64,
+        previous: bool,
+        next: bool,
+        jumps: bool,
     }
 
     static LAST_PUSHED: OnceLock<Mutex<Option<Published>>> = OnceLock::new();
@@ -75,7 +84,16 @@ mod win {
                 SystemMediaTransportControlsButtonPressedEventArgs,
             >| {
                 if let Some(a) = args.as_ref() {
+                    let step = f64::from(STEP_SEC.load(Ordering::Relaxed));
                     let name = match a.Button()? {
+                        SystemMediaTransportControlsButton::FastForward => {
+                            let _ = handle.emit("harbor://media-seek-relative", step);
+                            return Ok(());
+                        }
+                        SystemMediaTransportControlsButton::Rewind => {
+                            let _ = handle.emit("harbor://media-seek-relative", -step);
+                            return Ok(());
+                        }
                         SystemMediaTransportControlsButton::Play => "play",
                         SystemMediaTransportControlsButton::Pause => "pause",
                         SystemMediaTransportControlsButton::Next => "next",
@@ -84,6 +102,16 @@ mod win {
                         _ => return Ok(()),
                     };
                     let _ = handle.emit("harbor://media-key", name);
+                }
+                Ok(())
+            },
+        ))?;
+        let handle = app.clone();
+        smtc.PlaybackPositionChangeRequested(&TypedEventHandler::new(
+            move |_, args: windows::core::Ref<'_, PlaybackPositionChangeRequestedEventArgs>| {
+                if let Some(a) = args.as_ref() {
+                    let seconds = a.RequestedPlaybackPosition()?.Duration as f64 / 10_000_000.0;
+                    let _ = handle.emit("harbor://media-seek-absolute", seconds.max(0.0));
                 }
                 Ok(())
             },
@@ -128,6 +156,7 @@ mod win {
         smtc.UpdateTimelineProperties(&timeline)
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn update(
         playing: bool,
         title: &str,
@@ -137,8 +166,11 @@ mod win {
         art_url: Option<&str>,
         duration_sec: Option<f64>,
         position_sec: Option<f64>,
+        details: &super::MediaDetails,
     ) {
         let Some(smtc) = controls() else { return };
+        STEP_SEC.store(details.step(), Ordering::Relaxed);
+        let timeline = !details.live;
         let next = Published {
             playing,
             music: media_type == "music",
@@ -146,10 +178,18 @@ mod win {
             subtitle: sanitize(subtitle),
             album: sanitize(album.unwrap_or("")),
             art_url: art_url
-                .filter(|url| url.starts_with("https://") && url.len() <= 2048)
+                .filter(|url| (url.starts_with("https://") || url.starts_with("http://")) && url.len() <= 2048)
                 .map(str::to_owned),
-            duration_ticks: ticks(duration_sec),
-            position_ticks: ticks(position_sec),
+            // Live TV has no length, so Windows draws no bar for it.
+            duration_ticks: ticks(duration_sec.filter(|_| timeline)),
+            position_ticks: ticks(position_sec.filter(|_| timeline)),
+            rate: details
+                .rate
+                .filter(|rate| rate.is_finite() && *rate > 0.0)
+                .unwrap_or(1.0),
+            previous: details.previous.unwrap_or(true),
+            next: details.next.unwrap_or(true),
+            jumps: timeline && media_type != "music",
         };
 
         let last = LAST_PUSHED.get_or_init(|| Mutex::new(None));
@@ -167,7 +207,13 @@ mod win {
                 old.duration_ticks != next.duration_ticks
                     || old.position_ticks != next.position_ticks
             });
-        if !metadata_changed && !status_changed && !timeline_changed {
+        let buttons_changed = guard.as_ref().is_none_or(|old| {
+            old.rate != next.rate
+                || old.previous != next.previous
+                || old.next != next.next
+                || old.jumps != next.jumps
+        });
+        if !metadata_changed && !status_changed && !timeline_changed && !buttons_changed {
             return;
         }
 
@@ -212,6 +258,13 @@ mod win {
                     }
                 }
                 du.Update()?;
+            }
+            if buttons_changed {
+                smtc.SetIsPreviousEnabled(next.previous)?;
+                smtc.SetIsNextEnabled(next.next)?;
+                smtc.SetIsFastForwardEnabled(next.jumps)?;
+                smtc.SetIsRewindEnabled(next.jumps)?;
+                smtc.SetPlaybackRate(next.rate)?;
             }
             if timeline_changed {
                 update_timeline(smtc, next.duration_ticks, next.position_ticks)?;
@@ -907,16 +960,24 @@ pub fn ensure_started_on_setup(app: &tauri::AppHandle) {
     let _ = app;
 }
 
-/// What only Control Center on the Mac shows.
+/// What only Control Center on the Mac and the media controls on Windows show.
 #[derive(Default, serde::Deserialize)]
 #[serde(default, rename_all = "camelCase")]
-#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+#[cfg_attr(not(any(windows, target_os = "macos")), allow(dead_code))]
 pub struct MediaDetails {
     live: bool,
     rate: Option<f64>,
     previous: Option<bool>,
     next: Option<bool>,
     step_sec: Option<f64>,
+}
+
+#[cfg(windows)]
+impl MediaDetails {
+    fn step(&self) -> u32 {
+        let step = self.step_sec.filter(|step| step.is_finite()).unwrap_or(10.0);
+        step.clamp(1.0, 600.0).round() as u32
+    }
 }
 
 #[tauri::command]
@@ -953,8 +1014,10 @@ pub fn media_controls_update(
             "step": details.step_sec.unwrap_or(10.0),
         }));
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(not(any(windows, target_os = "macos")))]
     let _ = details;
+    #[cfg(windows)]
+    let details = details.unwrap_or_default();
     #[cfg(windows)]
     win::update(
         playing,
@@ -965,9 +1028,20 @@ pub fn media_controls_update(
         art_url.as_deref(),
         duration_sec,
         position_sec,
+        &details,
     );
     #[cfg(windows)]
-    crate::taskbar::set_playing(playing);
+    if media_type == "music" {
+        crate::taskbar::set_playing(playing);
+    } else {
+        crate::taskbar::set_video(Some(crate::taskbar::Video {
+            playing,
+            previous: details.previous.unwrap_or(true),
+            next: details.next.unwrap_or(true),
+            jumps: !details.live,
+            step: details.step(),
+        }));
+    }
     #[cfg(windows)]
     let _ = volume;
     #[cfg(target_os = "linux")]
@@ -1027,7 +1101,10 @@ pub fn media_controls_seeked(position_sec: f64) {
 #[tauri::command]
 pub fn media_controls_clear() {
     #[cfg(windows)]
-    win::clear();
+    {
+        win::clear();
+        crate::taskbar::set_video(None);
+    }
     #[cfg(target_os = "linux")]
     linux::clear();
     #[cfg(target_os = "macos")]

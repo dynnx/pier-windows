@@ -15,6 +15,10 @@ test("HTML5 reads a Windows subtitle path through the file API and selects its c
     self: dom.window,
     document: dom.window.document,
     HTMLMediaElement: dom.window.HTMLMediaElement,
+    ResizeObserver: class {
+      observe() {}
+      disconnect() {}
+    },
   };
   const previous = Object.keys(globals).map(
     (name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const,

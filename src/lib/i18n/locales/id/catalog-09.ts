@@ -131,10 +131,8 @@ const catalog: Record<string, string> = {
   "Short seek (Shift + arrows)": "Lompatan pendek (Shift + tombol panah)",
   "Short seek back": "Lompat mundur sebentar",
   "Short seek forward": "Lompat maju sebentar",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "Singkatnya: jangan. Harbor tidak menerima donasi maupun bagian apa pun dari apa pun di halaman ini.",
-  "Short version: don't. Harbor takes no donations.":
-    "Singkatnya: jangan. Harbor tidak menerima donasi.",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "Singkatnya: jangan. Pier tidak menerima donasi maupun bagian apa pun dari apa pun di halaman ini.",
+  "Short version: don't. Pier takes no donations.": "Singkatnya: jangan. Pier tidak menerima donasi.",
   "Short {word} {n} seconds": "{word} singkat {n} detik",
   Shortcuts: "Pintasan",
   Shots: "Tembakan",
@@ -323,8 +321,7 @@ const catalog: Record<string, string> = {
     "Tampilkan daftar AniList Anda sebagai baris horizontal di halaman Anime, terus sinkronkan progres tontonan Anda saat menyelesaikan episode, dan gunakan avatar AniList sebagai foto Pier Anda. Gratis di anilist.co.",
   "Show your AniList profile picture as your Pier avatar.":
     "Tampilkan foto profil AniList Anda sebagai avatar Pier.",
-  "Show your Harbor profile picture on the community":
-    "Tampilkan foto profil Harbor Anda di komunitas",
+  "Show your profile picture on the community": "Tampilkan foto profil komunitas Anda di komunitas",
   "Show your Letterboxd card": "Tampilkan kartu Letterboxd Anda",
   "Show your Simkl card": "Tampilkan kartu Simkl Anda",
   "Show your favourite games, books and music on your profile":
@@ -402,8 +399,8 @@ const catalog: Record<string, string> = {
   "Sign in from the sidebar after saving. Library and addons stay separate.":
     "Masuk dari bilah samping setelah menyimpan. Perpustakaan dan addon tetap terpisah.",
   "Sign in to": "Masuk ke",
-  "Sign in to Harbor": "Masuk ke Harbor",
-  "Sign in to Harbor to check availability.": "Masuk ke Harbor untuk memeriksa ketersediaan.",
+  "Sign in to the community": "Masuk ke komunitas",
+  "Sign in to the community to check availability.": "Masuk ke komunitas untuk memeriksa ketersediaan.",
   "Sign in to Stremio": "Masuk ke Stremio",
   "Sign in to Stremio first so Pier knows which watchlist to sync.":
     "Masuk ke Stremio terlebih dahulu agar Pier tahu daftar tontonan mana yang akan disinkronkan.",
@@ -439,8 +436,7 @@ const catalog: Record<string, string> = {
   "Sign in to sync your library, watch progress, and addons.":
     "Masuk untuk menyinkronkan perpustakaan, progres menonton, dan addon Anda.",
   "Sign in to upload a custom image.": "Masuk untuk mengunggah gambar khusus.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "Masuk ke akun Harbor Anda terlebih dahulu. Rating yang diimpor disimpan ke profil Anda.",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "Masuk ke akun komunitas Anda terlebih dahulu. Rating yang diimpor disimpan ke profil Anda.",
   "Sign in with": "Masuk dengan",
   "Sign in with Discord": "Masuk dengan Discord",
   "Sign in with Stremio": "Masuk dengan Stremio",
@@ -449,15 +445,14 @@ const catalog: Record<string, string> = {
   "Sign in with email": "Masuk dengan email",
   "Sign in, or make an account": "Masuk, atau buat akun",
   "Sign out": "Keluar",
-  "Sign out of Harbor account": "Keluar dari akun Harbor",
+  "Sign out of the community account": "Keluar dari akun komunitas",
   "Sign-in failed": "Gagal masuk",
   "Sign-in failed.": "Gagal masuk.",
   "Signed in as {name}": "Masuk sebagai {name}",
   "Signed in as {username}": "Masuk sebagai {username}",
-  "Signed in to your Harbor account": "Berhasil masuk ke akun Harbor Anda",
+  "Signed in to your community account": "Berhasil masuk ke akun komunitas Anda",
   "Signed in. Your library is on the TV.": "Berhasil masuk. Perpustakaan Anda kini ada di TV.",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
-    "Sedang masuk ke akun Harbor Anda. Profil Anda akan segera muncul.",
+  "Signing in to your community account. Your profiles will appear in a moment.": "Sedang masuk ke akun komunitas Anda. Profil Anda akan segera muncul.",
   "Signing in...": "Sedang masuk...",
   "Signing in…": "Sedang masuk…",
   "Signing the TV in to Stremio, Trakt, AniList and the metadata keys. Scan the code with your phone from the TV itself.":
@@ -597,8 +592,7 @@ const catalog: Record<string, string> = {
   "Something unexpected went wrong. Nothing may have been written. Retry to re-check.":
     "Terjadi masalah tak terduga. Mungkin tidak ada yang tersimpan. Coba lagi untuk memeriksa ulang.",
   "Something went wrong on the way there.": "Terjadi masalah dalam perjalanan ke sana.",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
-    "Terjadi masalah saat menghubungi Harbor. Periksa koneksi Anda dan coba lagi.",
+  "Something went wrong reaching Pier. Check your connection and try again.": "Terjadi masalah saat menghubungi Pier. Periksa koneksi Anda dan coba lagi.",
   "Something went wrong reaching the ranking feed.":
     "Terjadi masalah saat menghubungi feed peringkat.",
   "Something went wrong.": "Terjadi masalah.",
@@ -726,10 +720,8 @@ const catalog: Record<string, string> = {
   "Start here. The ones almost everyone has.":
     "Mulai di sini. Pilihan yang dimiliki hampir semua orang.",
   "Start import": "Mulai impor",
-  "Start of manga":
-    "Mulai atau hentikan perekaman GIF video (tanpa subtitle). Disimpan ke Pictures/Harbor.",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "Mulai dari awal",
+  "Start of manga": "Mulai atau hentikan perekaman GIF video (tanpa subtitle). Disimpan ke Pictures/Pier.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "Mulai dari awal",
   "Start over": "Mulai pemutaran",
   "Start playback": "Mulai merekam",
   "Start recording": "Mulai server",
@@ -886,8 +878,7 @@ const catalog: Record<string, string> = {
     "Stream di atas {cap} Mbps akan mendapat peringkat lebih rendah, meski tersedia di cache.",
   Stremio: "Stremio",
   "Stremio ID": "ID Stremio",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Pendukung Stremio mendapatkan lencana khusus di profil Harbor mereka.",
+  "Stremio Supporters get a special badge on their profile.": "Pendukung Stremio mendapatkan lencana khusus di profil komunitas mereka.",
   "Stremio account": "Akun Stremio",
   "Stremio account (email / sign out)": "Akun Stremio (email / keluar)",
   "Stremio addon, packaged into Pier's catalog.": "Addon Stremio, dikemas dalam katalog Pier.",

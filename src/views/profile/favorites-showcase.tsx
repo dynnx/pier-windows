@@ -73,7 +73,7 @@ function Tile({
           active: isInOwnProfile(item) === true,
           disabled: !currentAuthor()?.handle || isInOwnProfile(item) === true,
           reason: !currentAuthor()?.handle
-            ? t("Sign in to Harbor to add items to your profile.")
+            ? t("Sign in to the community to add items to your profile.")
             : undefined,
           run: () => addFavoriteToMyProfile(item),
         },

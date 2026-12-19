@@ -2,6 +2,7 @@ import { Check, ChevronDown, ImageDown, RefreshCw, Trash2, Upload } from "../ico
 import { useEffect, useRef, useState } from "react";
 import { applyAppIcon } from "@/lib/app-icon";
 import { useInstallFeatures } from "@/lib/features/install";
+import { isWindowsDesktop } from "@/lib/platform";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 import { SettingRow } from "../kit";
@@ -199,9 +200,15 @@ function AppIconPicker() {
       <SettingRow
         wide
         label={t("App icon")}
-        desc={t(
-          "The window and taskbar icon updates right away. The installed shortcut refreshes on the next update.",
-        )}
+        desc={
+          isWindowsDesktop()
+            ? t(
+                "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.",
+              )
+            : t(
+                "The window and taskbar icon updates right away. The installed shortcut refreshes on the next update.",
+              )
+        }
       >
         <div className="flex w-full flex-wrap items-center gap-3">
           <span className="flex h-14 w-14 shrink-0 items-center justify-center">

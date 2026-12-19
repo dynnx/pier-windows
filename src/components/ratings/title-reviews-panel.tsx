@@ -167,9 +167,7 @@ export function TitleReviewsPanel({
                 <>
                   <span aria-hidden>·</span>
                   <span className="font-semibold text-ink-muted">
-                    {tab === "friends"
-                      ? t("Friends average score")
-                      : t("Harbor users average score")}
+                    {tab === "friends" ? t("Friends average score") : t("Community average score")}
                     {" · "}
                     {average}/10
                   </span>

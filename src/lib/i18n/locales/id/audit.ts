@@ -330,7 +330,7 @@ const audit: Record<string, string> = {
     "Lakukan sekali di halaman jelajah, sekali di halaman serial, dan sekali di tampilan baca.",
   "Documentary & Discovery": "Dokumenter & Eksplorasi",
   "Does this stream look right?": "Apakah tampilan stream ini sudah benar?",
-  "Donating to Harbor": "Berdonasi untuk Harbor",
+  "Donating to Pier": "Berdonasi untuk Pier",
   "Double page gap": "Jarak antardua halaman",
   "Down {n} this week": "Turun {n} posisi minggu ini",
   "Download Subtitle": "Unduh subtitle",
@@ -385,8 +385,7 @@ const audit: Record<string, string> = {
     "Semua rilisan tahun {year}, diurutkan berdasarkan tren, peringkat tertinggi, dan pilihan tersembunyi.",
   "Everything you pick is saved into one file. Restoring it later only touches what is in the file. Your Stremio sign-in is always left out.":
     "Semua yang Anda pilih disimpan dalam satu file. Saat dipulihkan nanti, prosesnya hanya memengaruhi isi file tersebut. Informasi login Stremio Anda selalu dikecualikan.",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "Semua yang Anda simpan di sini tetap berada di browser ini. Data login Stremio Anda, kunci API, progres tontonan, cache pemilih, tips yang ditutup. Server Harbor tidak pernah menerima data tersebut. Menghapus data browser akan menghapus semuanya.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "Semua yang Anda simpan di sini tetap berada di browser ini. Data login Stremio Anda, kunci API, progres tontonan, cache pemilih, tips yang ditutup. Server Pier tidak pernah menerima data tersebut. Menghapus data browser akan menghapus semuanya.",
   "Export your Pier setup to a single file — pick exactly what goes in. Restore brings back only what the file contains. Your Stremio sign-in is always left out.":
     "Ekspor pengaturan Pier Anda ke satu file - pilih dengan tepat apa saja yang disertakan. Pemulihan hanya mengembalikan isi file tersebut. Informasi login Stremio Anda selalu dikecualikan.",
   "Export your entire Pier setup to a single file, then restore it on a new computer or keep it as a backup. Everything is included except your Stremio sign-in.":
@@ -508,7 +507,7 @@ const audit: Record<string, string> = {
     "Penginstal dalam aplikasi Pier menampilkan animasi pemasangan manifes tanpa mengalihkan Anda dari halaman saat ini. Apa pun yang diinstal Pier juga disinkronkan ke akun Stremio Anda, sehingga aplikasi resmi tetap menjadi perpustakaan acuan. Nonaktifkan opsi ini agar Stremio menjadi satu-satunya penangan tautan stremio://; Pier tetap menginstal apa pun yang Anda picu dari dalam aplikasi (Konfigurasikan & instal, tempel, seret dan lepas).",
   "Pier's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
     "Menu dan label Pier sendiri. Bahasa subtitle ditentukan nanti, dan keduanya dapat Anda ubah di Pengaturan.",
-  "Harbor, from a public domain frame": "Harbor, dari cuplikan domain publik",
+  "From a public domain frame": "Dari frame domain publik",
   "Harvey Winner": "Pemenang Harvey Award",
   "Have the policy cancelled automatically": "Atur agar polis dibatalkan secara otomatis",
   "Heads up: {keys} can load outside scripts or open your player to the network. Only keep these if you know exactly what they do.":
@@ -538,8 +537,7 @@ const audit: Record<string, string> = {
   "Highest rated": "Peringkat tertinggi",
   "Highly Rated, Quietly Loved": "Berperingkat Tinggi, Disukai Tanpa Banyak Sorotan",
   "His Comedy": "Karya Komedinya",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "Kuota harian habis? Gunakan relay publik Harbor, atau host relay Anda sendiri.",
+  "Hit your daily quota? Use the public relay, or host your own.": "Kuota harian habis? Gunakan relay publik komunitas, atau host relay Anda sendiri.",
   Hits: "Populer",
   "Holdover Picks": "Pilihan yang Masih Tayang",
   "Horror & Supernatural": "Horor & Supranatural",
@@ -648,13 +646,11 @@ const audit: Record<string, string> = {
   "Launch straight into Big Picture when Pier starts. Press Esc at any time to leave.":
     "Langsung buka Big Picture saat Pier dijalankan. Tekan Esc kapan saja untuk keluar.",
   "Learn Lagoon": "Learn Lagoon",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Kosongkan untuk menggunakan server komunitas Harbor. Masukkan URL untuk menggunakan server Anda sendiri. Mode privat di bawah akan menghentikan semua komunikasi dalam kedua kasus.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "Kosongkan untuk menggunakan server komunitas. Masukkan URL untuk menggunakan server Anda sendiri. Mode privat di bawah akan menghentikan semua komunikasi dalam kedua kasus.",
   "Leave everything below it alone. Scroll down, click {b1}, then {b2}. Copy the long string it shows you (you only see it once) and bring it back here.":
     "Biarkan semua yang ada di bawahnya apa adanya. Gulir ke bawah, klik {b1}, lalu {b2}. Salin string panjang yang ditampilkan (hanya dapat dilihat sekali), lalu masukkan di sini.",
   "Leave the show?": "Tinggalkan tayangan ini?",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "Kosongkan untuk menggunakan server komunitas milik Harbor sendiri, atau masukkan alamat server yang Anda jalankan sendiri.",
+  "Leave this blank to use the shared community server, or enter the address of a server you run yourself.": "Kosongkan untuk menggunakan server komunitas milik komunitas sendiri, atau masukkan alamat server yang Anda jalankan sendiri.",
   "Leftover installers from past updates, cached trailers, and casting scratch files. Pier clears old ones on launch, keeping only the most recent installer.":
     "Penginstal sisa pembaruan sebelumnya, trailer yang tersimpan di cache, dan file sementara untuk casting. Pier menghapus file lama saat diluncurkan dan hanya menyimpan penginstal terbaru.",
   "Less bass": "Bass lebih rendah",
@@ -1058,8 +1054,7 @@ const audit: Record<string, string> = {
   "Save sharper frames instead of light thumbnails. They look crisper on the card but take more space, so fewer are kept before the oldest roll off.":
     "Simpan frame yang lebih tajam alih-alih thumbnail hemat ruang. Frame tampak lebih tajam pada kartu, tetapi menggunakan lebih banyak ruang, sehingga lebih sedikit yang disimpan sebelum yang terlama dihapus.",
   "Save the worker source. Copy": "Simpan kode sumber worker. Salin",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Simpan kode sumber worker. Salin {code1} dari repo Harbor ke direktori baru sebagai {code2}.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Simpan kode sumber worker. Salin {code1} dari repo Pier ke direktori baru sebagai {code2}.",
   "Saved audio deleted": "Audio yang disimpan telah dihapus",
   "Saved for Now": "Disimpan untuk sementara",
   "Saved from @{handle}. You can share their link, but only they can list it in the community.":
@@ -1144,8 +1139,7 @@ const audit: Record<string, string> = {
   "Shared collections from across Pier will show up here soon.":
     "Koleksi yang dibagikan dari seluruh Pier akan segera muncul di sini.",
   "Shift + Arrows": "Shift + Arrows",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "Singkatnya: jangan. Harbor tidak menerima donasi maupun komisi apa pun dari apa pun di halaman ini.",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "Singkatnya: jangan. Pier tidak menerima donasi maupun komisi apa pun dari apa pun di halaman ini.",
   "Short {word} {n} seconds": "Persingkat {word} {n} detik",
   "Show a Skip Intro / Skip Credits button when Pier detects one. Turn this off to never show it. You can also tap the X on the button to dismiss a wrong one for the rest of the episode.":
     "Tampilkan tombol Lewati Intro / Lewati Kredit saat Pier mendeteksinya. Nonaktifkan ini agar tombol tidak pernah ditampilkan. Anda juga dapat mengetuk X pada tombol untuk menutup tombol yang keliru selama sisa episode.",
@@ -1214,8 +1208,7 @@ const audit: Record<string, string> = {
   "Start a room first.": "Buat ruang terlebih dahulu.",
   "Start anyway ({n} still loading)": "Mulai saja ({n} masih dimuat)",
   "Start of manga": "Awal manga",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "Mulai atau hentikan perekaman GIF video (tanpa subtitle). Disimpan ke Pictures/Harbor.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "Mulai atau hentikan perekaman GIF video (tanpa subtitle). Disimpan ke Pictures/Pier.",
   "Start over": "Mulai dari awal",
   "Start playback": "Mulai pemutaran",
   "Start recording": "Mulai merekam",
@@ -1246,8 +1239,7 @@ const audit: Record<string, string> = {
     "Stream torrent langsung dari mesin bawaan Pier saat debrid belum disiapkan atau torrent tidak tersedia di cache. Ini terhubung ke peer melalui koneksi Anda sendiri. Nonaktifkan agar hanya memutar tautan debrid dan tautan langsung.",
   "Stream torrents through Pier's own Rust peer-to-peer engine instead of the bundled Stremio Server. Falls back automatically if it can't connect. Status and a self-test live in the Local engine card below.":
     "Stream torrent melalui mesin peer-to-peer Rust milik Pier, bukan Stremio Server bawaan. Jika tidak dapat terhubung, Pier otomatis kembali menggunakan Stremio Server. Status dan uji mandiri tersedia di kartu Mesin lokal di bawah.",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Stremio Supporters mendapatkan lencana khusus di profil Harbor mereka.",
+  "Stremio Supporters get a special badge on their profile.": "Stremio Supporters mendapatkan lencana khusus di profil komunitas mereka.",
   "Stremio didn't confirm the save. Your collection may be unchanged. Retry will re-check before writing again.":
     "Stremio tidak mengonfirmasi penyimpanan. Koleksi Anda mungkin tidak berubah. Saat mencoba lagi, sistem akan memeriksa ulang sebelum menulis kembali.",
   "Stretch the featured hero edge to edge and taller, across every layout.":
@@ -1343,8 +1335,7 @@ const audit: Record<string, string> = {
     "Instalasi yang sama persis ini disajikan sebagai aplikasi web. Buka di browser ponsel, laptop, atau TV, lalu lakukan streaming melalui komputer ini.",
   "This instance of Pier is made for desktop. Our standalone iOS and Android apps are coming soon, each with a bespoke, mobile-first experience built for its native platform.":
     "Versi Pier ini dibuat untuk desktop. Aplikasi mandiri kami untuk iOS dan Android akan segera hadir, masing-masing dengan pengalaman khusus yang mengutamakan perangkat seluler dan dirancang untuk platformnya sendiri.",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "Tautan ini menuju situs eksternal yang tidak dikendalikan atau dijamin tepercaya oleh Pier. Periksa alamatnya tiga kali sebelum melanjutkan, dan jangan pernah memasukkan kata sandi Harbor Anda di tempat selain Pier.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "Tautan ini menuju situs eksternal yang tidak dikendalikan atau dijamin tepercaya oleh Pier. Periksa alamatnya tiga kali sebelum melanjutkan, dan jangan pernah memasukkan kata sandi Pier Anda di tempat selain Pier.",
   "This member has hidden their showcase, activity and friends from public view.":
     "Anggota ini menyembunyikan etalase, aktivitas, dan daftar temannya dari publik.",
   "This one also replaces Pier's bundled players and tools, so it installs through Pier Shipyard. Pier closes, the installer finishes, then Pier reopens.":
@@ -1560,8 +1551,7 @@ const audit: Record<string, string> = {
     "Tulis scraper untuk situs apa pun, host scraper tersebut, lalu instal seperti plugin lainnya",
   "Wrong channel or source?": "Saluran atau sumbernya salah?",
   "Wrong episode or quality?": "Episode atau kualitasnya salah?",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "Anda belum masuk ke akun Harbor, jadi tidak ada apa pun dari sini yang dapat dikirim ke TV.",
+  "You are not signed in to a community account, so nothing here can reach the TV.": "Anda belum masuk ke akun komunitas, jadi tidak ada apa pun dari sini yang dapat dikirim ke TV.",
   "You have unsaved anchors. They will be lost.":
     "Anda memiliki titik acuan yang belum disimpan. Titik acuan tersebut akan hilang.",
   "You must install this addon in your Stremio account first so Pier can fetch its works.":

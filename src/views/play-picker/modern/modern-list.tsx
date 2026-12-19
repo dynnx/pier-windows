@@ -237,7 +237,7 @@ export function ModernList({
               queued={stream.infoHash != null && queuedHash === stream.infoHash}
               mostSeeders={mostSeeders}
               onPlay={play}
-              onIntent={warmUp}
+              onIntent={debrids.length > 0 ? undefined : warmUp}
               onIntentCancel={abandonPrewarmedStream}
             />
           ))}

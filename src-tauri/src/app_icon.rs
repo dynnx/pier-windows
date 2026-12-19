@@ -1,5 +1,44 @@
-#[cfg(not(target_os = "macos"))]
+#[cfg(not(any(target_os = "macos", windows)))]
 use tauri::Manager;
+
+/// A picture as a square icon of `side` pixels: a wide or tall one gets clear edges, not a squeeze.
+#[cfg(any(windows, test))]
+fn square_icon(picture: &image::DynamicImage, side: u32) -> image::RgbaImage {
+    let scaled = picture
+        .resize(side, side, image::imageops::FilterType::Lanczos3)
+        .to_rgba8();
+    let mut icon = image::RgbaImage::new(side, side);
+    let left = i64::from((side - scaled.width()) / 2);
+    let top = i64::from((side - scaled.height()) / 2);
+    image::imageops::replace(&mut icon, &scaled, left, top);
+    icon
+}
+
+#[cfg(test)]
+mod tests {
+    use super::square_icon;
+    use image::{DynamicImage, Rgba, RgbaImage};
+
+    #[test]
+    fn a_wide_picture_keeps_its_shape() {
+        let red = Rgba([255, 0, 0, 255]);
+        let wide = DynamicImage::ImageRgba8(RgbaImage::from_pixel(200, 100, red));
+        let icon = square_icon(&wide, 64);
+        assert_eq!(icon.dimensions(), (64, 64));
+        assert_eq!(icon.get_pixel(32, 4)[3], 0);
+        assert_eq!(*icon.get_pixel(32, 32), red);
+        assert_eq!(icon.get_pixel(32, 60)[3], 0);
+    }
+
+    #[test]
+    fn a_square_picture_fills_the_icon() {
+        let blue = Rgba([0, 0, 255, 255]);
+        for side in [16, 256, 300] {
+            let square = DynamicImage::ImageRgba8(RgbaImage::from_pixel(side, side, blue));
+            assert!(square_icon(&square, 64).pixels().all(|pixel| *pixel == blue));
+        }
+    }
+}
 
 #[cfg(target_os = "macos")]
 fn set_macos_dock_icon(image_bytes: Option<Vec<u8>>) -> Result<(), String> {
@@ -58,7 +97,20 @@ pub async fn set_app_icon(
         rx.await
             .map_err(|e| format!("app icon result channel closed: {e}"))?
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(windows)]
+    {
+        // Tauri's own set_icon reaches only the title bar; the taskbar asks for the big one.
+        let _ = app;
+        match image_bytes {
+            Some(bytes) => {
+                let picture = image::load_from_memory(&bytes)
+                    .map_err(|e| format!("failed to decode app icon: {e}"))?;
+                crate::taskbar::set_icons(|side| Some(square_icon(&picture, side)))
+            }
+            None => crate::taskbar::reset_icons(),
+        }
+    }
+    #[cfg(not(any(target_os = "macos", windows)))]
     {
         let window = app
             .get_webview_window("main")

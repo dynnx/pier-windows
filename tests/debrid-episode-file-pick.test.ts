@@ -452,3 +452,12 @@ test("actionable provider codes are not treated as retryable outages", () => {
     assert.equal(isDebridFailure(code, [{ slug: "tb", code: "timeout" }]), false);
   }
 });
+
+test("a sample listed first never stands in for its episode", async () => {
+  const { matchEpisodeFileIndex } = await import("../src/lib/streams/episode-file.ts");
+  const hint = { season: 1, episode: 1 };
+  const sample = "Show.S01/Sample/show.s01e01.sample.mkv";
+  assert.equal(matchEpisodeFileIndex([sample, "Show.S01/Show.S01E02.mkv", "Show.S01/Show.S01E01.mkv"], hint), 2);
+  assert.equal(matchEpisodeFileIndex([sample], hint), 0);
+  assert.equal(matchEpisodeFileIndex(["The.Sampler.S01E01.mkv"], hint), 0);
+});

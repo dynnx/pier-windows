@@ -204,8 +204,7 @@ const surfaces5: Record<string, string> = {
   "That's a normal security setting. Use the button below to open it in your browser instead.":
     "Это обычная настройка безопасности. Нажмите кнопку ниже, чтобы открыть страницу в браузере.",
   "You're leaving Pier": "Вы покидаете Pier",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "Эта ссылка ведёт на внешний сайт, который Pier не контролирует и не гарантирует его надёжность. Трижды проверьте адрес, прежде чем продолжить, и вводите пароль Harbor только в Pier.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "Эта ссылка ведёт на внешний сайт, который Pier не контролирует и не гарантирует его надёжность. Трижды проверьте адрес, прежде чем продолжить, и вводите пароль Pier только в Pier.",
   Destination: "Адрес назначения",
   "Only continue if you fully trust this link":
     "Продолжайте, только если полностью доверяете этой ссылке",
@@ -278,8 +277,7 @@ const surfaces5: Record<string, string> = {
     "Все остальные источники через собственный сервер (Suwayomi)",
   "Expand {title} image": "Развернуть изображение «{title}»",
   "Getting manga sources into Pier": "Добавление источников манги в Pier",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Pier также поддерживает экспериментальную среду выполнения плагинов. Если вы хотите написать плагин источника, ознакомьтесь с файлом {path} в репозитории Harbor. Устанавливайте плагины только из доверенных репозиториев.",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "Pier также поддерживает экспериментальную среду выполнения плагинов. Если вы хотите написать плагин источника, ознакомьтесь с файлом {path} в репозитории Pier. Устанавливайте плагины только из доверенных репозиториев.",
   "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
     "Pier не поставляет мангу и скраперы, это приложение для чтения. Источники добавляете вы, а за их содержимое отвечают владельцы этих источников, а не Pier. Добавить источники можно двумя способами.",
   "Import failed": "Не удалось импортировать",
@@ -319,8 +317,7 @@ const surfaces5: Record<string, string> = {
   "didn't see that coming": "вот это поворот",
   "no way 😂": "да ладно 😂",
   "this scene is wild": "эта сцена просто огонь",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "Сразу открывает собственный профиль вошедшего пользователя Harbor, когда загружено его имя пользователя. Возвращает true, если переход начался, и false в противном случае.",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "Сразу открывает собственный профиль вошедшего пользователя сообщества, когда загружено его имя пользователя. Возвращает true, если переход начался, и false в противном случае.",
   "AI search failed.": "Не удалось выполнить поиск с помощью ИИ.",
   "Add a debrid provider in Settings first.": "Сначала добавьте debrid-провайдера в настройках.",
   "Cancelled.": "Отменено.",

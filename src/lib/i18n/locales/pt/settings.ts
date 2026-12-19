@@ -2,11 +2,11 @@ const settings: Record<string, string> = {
   "Smooth scrolling": "Rolagem suave",
   "Eases mouse-wheel scrolling instead of jumping line by line. Turn off if you prefer an instant response or notice any lag.":
     "Suaviza a rolagem da roda do mouse em vez de pular linha por linha. Desative se preferir uma resposta imediata ou notar lentidão.",
-  "Sign in to Harbor": "Entrar no Harbor",
-  "Create Harbor account": "Criar conta Harbor",
+  "Sign in to the community": "Entrar na comunidade",
+  "Create community account": "Criar conta da comunidade",
   "Claim your handle": "Escolher seu identificador (@handle)",
   "Reset password (recovery key)": "Redefinir senha (chave de recuperação)",
-  "Sign out of Harbor account": "Sair da conta Harbor",
+  "Sign out of the community account": "Sair da conta da comunidade",
   "Verified status": "Status de verificação",
   "Settings for this profile (shared or independent)":
     "Configurações deste perfil (compartilhadas ou independentes)",
@@ -552,8 +552,7 @@ const settings: Record<string, string> = {
   "Push upcoming releases to Discord or Telegram. Pick which calendars feed the notifications.":
     "Envie os próximos lançamentos para o Discord ou Telegram. Escolha quais calendários alimentam as notificações.",
   "Report a bug": "Reportar um bug",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Envie um relatório de bug diretamente para a equipe do Harbor. Capturas de tela e gravações de tela são bem-vindas.",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "Envie um relatório de bug diretamente para a equipe da comunidade. Capturas de tela e gravações de tela são bem-vindas.",
   "Show Rotten Tomatoes score on cards": "Mostrar nota do Rotten Tomatoes nos cards",
   "Fresh tomatoes for 60% and up, splat for anything under.":
     "Tomate fresco para 60% ou mais, tomate podre para qualquer coisa abaixo disso.",
@@ -622,7 +621,7 @@ const settings: Record<string, string> = {
   "Reveal the show or movie artwork.": "Revelar a arte da série ou filme.",
   Legal: "Legal",
   "Made with": "Feito com",
-  "by Harbor contributors": "pelos colaboradores do Harbor",
+  "by Harbor contributors": "pelos colaboradores do Pier",
   "Know more": "Saiba mais",
   "A special thank you to the team at Stremio-Addons. Please consider supporting them.":
     "Um agradecimento especial à equipe do Stremio-Addons. Considere apoiá-los.",
@@ -1176,8 +1175,7 @@ const settings: Record<string, string> = {
   "For users who want to deploy themselves or already have a wrangler workflow.":
     "Para usuários que querem fazer o próprio deploy ou já têm um fluxo com wrangler.",
   "Install wrangler and authenticate:": "Instale o wrangler e autentique-se:",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Salve o código-fonte do worker. Copie {code1} do repositório do Harbor para um novo diretório como {code2}.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Salve o código-fonte do worker. Copie {code1} do repositório do Pier para um novo diretório como {code2}.",
   "Save this {code} next to it:": "Salve este {code} ao lado dele:",
   "Deploy:": "Implantar:",
   "Note the URL Cloudflare returns. It looks like {code}.":
@@ -1291,11 +1289,9 @@ const settings: Record<string, string> = {
   "Step zoom in to crop baked-in black bars (Zoom mode).":
     "Aumentar o zoom para cortar as barras pretas embutidas (modo Zoom).",
   Screenshot: "Captura de tela",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "Salvar o quadro atual (somente vídeo, sem legendas) como PNG em Pictures/Harbor.",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "Salvar o quadro atual (somente vídeo, sem legendas) como PNG em Pictures/Pier.",
   "Record GIF": "Gravar GIF",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "Iniciar ou parar a gravação de um GIF do vídeo (sem legendas). Salva em Imagens/Harbor.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "Iniciar ou parar a gravação de um GIF do vídeo (sem legendas). Salva em Imagens/Pier.",
   "Seek back": "Retroceder",
   "Jump back by the Back seek step set under Behavior.":
     "Volta pelo intervalo de retrocesso definido em Comportamento.",
@@ -1897,8 +1893,7 @@ const settings: Record<string, string> = {
   "Repair now": "Reparar agora",
   "Web build": "Build web",
   "Where your data lives": "Onde seus dados ficam",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "Tudo o que você salva aqui fica neste navegador. Seu login do Stremio, chaves de API, progresso de exibição, cache do seletor, dicas dispensadas. Os servidores do Harbor nunca veem nada disso. Limpar os dados do navegador apaga tudo.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "Tudo o que você salva aqui fica neste navegador. Seu login do Stremio, chaves de API, progresso de exibição, cache do seletor, dicas dispensadas. Os servidores do Pier nunca veem nada disso. Limpar os dados do navegador apaga tudo.",
   "The web build can't run mpv, the trickplay generator, the local bandwidth probe, or your own Cloudflare relay. If you want HDR passthrough, TrueHD or DTS-HD audio, and smoother seeking, grab the desktop app.":
     "A versão web não roda o mpv, o gerador de trickplay, o medidor de banda local nem seu próprio relay Cloudflare. Se você quer passthrough de HDR, áudio TrueHD ou DTS-HD e uma busca mais suave, baixe o app desktop.",
   "Get Pier for desktop": "Obtenha o Pier para computador",
@@ -1915,8 +1910,7 @@ const settings: Record<string, string> = {
   "Relay version {version}. Update available.":
     "Versão do relay {version}. Atualização disponível.",
   "Relay is current (v{version}).": "O relay está atualizado (v{version}).",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "O relay público do Harbor atualiza automaticamente; nada a fazer.",
+  "The public relay updates automatically; nothing to do.": "O relay público da comunidade atualiza automaticamente; nada a fazer.",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Reimplante para aplicar as últimas correções do Watch Together. O aviso no app desaparece assim que a nova versão estiver ativa.",
   "Running the latest Watch Together protocol.":
@@ -1940,9 +1934,8 @@ const settings: Record<string, string> = {
   "Enter an existing relay URL:": "Insira uma URL de relay existente:",
   "Only enter URLs for relays you operate or trust. A relay only carries Watch Together sync messages (play, pause, seek). Nothing else passes through it.":
     "Insira apenas URLs de relays que você opera ou confia. Um relay só transporta mensagens de sincronização do Watch Together (play, pause, avançar). Nada mais passa por ele.",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "Atingiu sua cota diária? Use o relay público do Harbor ou hospede o seu próprio.",
-  "Use Harbor's public relay": "Usar o relay público do Harbor",
+  "Hit your daily quota? Use the public relay, or host your own.": "Atingiu sua cota diária? Use o relay público da comunidade ou hospede o seu próprio.",
+  "Use the public relay": "Usar o relay público da comunidade",
   "Documentation: run your own relay": "Documentação: execute seu próprio relay",
   "Install failed": "Falha na instalação",
   "Installed via {label}": "Instalado via {label}",
@@ -2126,8 +2119,7 @@ const settings: Record<string, string> = {
     "Aguarde o envio terminar. A URL do relay é gravada em",
   "in Pier settings.": "nas configurações do Pier.",
   "Save the worker source. Copy": "Salvar o código-fonte do worker. Copiar",
-  "from the Harbor repo into a new directory as":
-    "do repositório do Harbor para um novo diretório como",
+  "from the Pier repo into a new directory as": "do repositório do Pier para um novo diretório como",
   "Save this": "Salvar isso",
   "next to it:": "ao lado dele:",
   "Note the URL Cloudflare returns. It looks like":

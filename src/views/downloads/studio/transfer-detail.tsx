@@ -3,8 +3,9 @@ import { ChevronLeft, Ellipsis, FolderOpen, Pause, Play, RotateCcw } from "lucid
 import { Poster, usePosterChain } from "@/components/poster";
 import { Button, EmptyState, IconButton, staggerStyle } from "@/components/studio";
 import { useContextMenu } from "@/lib/context-menu";
-import { downloadCapabilities, useDownloads } from "@/lib/download/downloads-store";
+import { downloadCapabilities, SHOW_FILE_LABEL, useDownloads } from "@/lib/download/downloads-store";
 import { useT, useUiLanguage } from "@/lib/i18n";
+import { isSavedUrl } from "@/lib/server/saved";
 import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
 import { useDownloadItemActions } from "../download-actions";
@@ -195,7 +196,9 @@ function Detail({
           {d.streamLabel && <DetailRow label={t("Source")}>{d.streamLabel}</DetailRow>}
           <DetailRow label={t("Save to")}>
             <span className="flex flex-wrap items-center gap-2">
-              <span className="min-w-0 break-all text-ink-muted">{d.path}</span>
+              <span className="min-w-0 break-all text-ink-muted">
+                {isSavedUrl(d.path) ? t("On the server") : d.path}
+              </span>
               {caps?.reveal && (
                 <Button
                   variant="ghost"
@@ -203,7 +206,7 @@ function Detail({
                   icon={<FolderOpen size={14} aria-hidden />}
                   onClick={() => run("reveal")}
                 >
-                  {t("Show in folder")}
+                  {t(SHOW_FILE_LABEL)}
                 </Button>
               )}
             </span>

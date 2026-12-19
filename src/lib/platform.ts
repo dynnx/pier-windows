@@ -45,6 +45,23 @@ export function isWindowsDesktop(): boolean {
   return osClass() === "windows";
 }
 
+const CTRL_OR_CMD = /(Ctrl|Strg)(?:\s*\/\s*|\s*[^\s\d]{1,8}?\s*)(?:Cmd|⌘)/g;
+
+/**
+ * Some texts name a Mac and a PC together ("Ctrl/Cmd + Z", "On macOS they become dots."). This
+ * keeps only what is true on Windows, in any language, so no text needs a copy per system.
+ */
+export function textForPc(text: string): string {
+  if (!isWindowsDesktop()) return text;
+  return keepPcWords(text);
+}
+
+export function keepPcWords(text: string): string {
+  const sentences = text.split(/(?<=[.!?]\s)|(?<=[。！？।])/);
+  const kept = sentences.filter((sentence) => !/macOS/.test(sentence));
+  return (kept.length ? kept.join("") : text).replace(CTRL_OR_CMD, "$1");
+}
+
 export function isAndroid(): boolean {
   return osClass() === "android";
 }

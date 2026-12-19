@@ -1,15 +1,64 @@
+import { useEffect, useState } from "react";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
-import { isMacDesktop } from "@/lib/platform";
+import { isMacDesktop, isWindowsDesktop } from "@/lib/platform";
 import { harborServer } from "@/lib/server/info";
+import { macEars, removeSpeechModel, speechModelSize } from "@/lib/subling/native";
 import { Section, ToggleRow } from "../shared";
 import { LanguagesPicker } from "../streaming-panel";
 import { DualSubtitleSection } from "./dual-subtitle-section";
 import { LocalSubtitlesSection } from "./local-subtitles-section";
 
+/** On Windows this is up to the processor, and to how the app was built. */
+function useListens(): boolean {
+  const [listens, setListens] = useState(isMacDesktop);
+  useEffect(() => {
+    if (isWindowsDesktop()) void macEars.check("en").then((check) => setListens(!!check.ok));
+  }, []);
+  return listens && !harborServer();
+}
+
+/** Windows only: a Mac's speech files belong to macOS. The next time they are needed, Pier asks
+ * to download them again. */
+function DeleteSpeechFiles() {
+  const t = useT();
+  const [bytes, setBytes] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<"busy" | "failed" | null>(null);
+  useEffect(() => void speechModelSize().then(setBytes), []);
+  if (!bytes) return null;
+  const remove = async () => {
+    setBusy(true);
+    const result = await removeSpeechModel();
+    setError(result === "removed" ? null : result);
+    setBytes(await speechModelSize());
+    setBusy(false);
+  };
+  return (
+    <div className="flex flex-col items-start gap-1 ps-4">
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => void remove()}
+        className="text-[15.5px] text-ink underline-offset-4 hover:underline disabled:opacity-60"
+      >
+        {t("Delete the speech files ({size} MB)", { size: Math.max(1, Math.round(bytes / 1e6)) })}
+      </button>
+      {error && (
+        <p role="alert" className="text-[13px] text-danger">
+          {error === "busy"
+            ? t("Subtitles are being made right now. Stop them first, then delete the files.")
+            : t("The speech files couldn't be deleted.")}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function SubtitlesLanguageTab() {
   const { settings, update } = useSettings();
   const t = useT();
+  const listens = useListens();
   return (
     <>
       <Section
@@ -43,16 +92,23 @@ export function SubtitlesLanguageTab() {
           value={settings.sublingKeysFirst}
           onChange={(sublingKeysFirst) => update({ sublingKeysFirst })}
         />
-        {isMacDesktop() && !harborServer() && (
+        {listens && (
           <ToggleRow
             label={t("Offer subtitles made from the sound")}
-            sub={t(
-              "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. It needs macOS 26, and the sound never leaves this Mac.",
-            )}
+            sub={
+              isWindowsDesktop()
+                ? t(
+                    "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.",
+                  )
+                : t(
+                    "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. It needs macOS 26, and the sound never leaves this Mac.",
+                  )
+            }
             value={settings.sublingOfferMade}
             onChange={(sublingOfferMade) => update({ sublingOfferMade })}
           />
         )}
+        {listens && isWindowsDesktop() && <DeleteSpeechFiles />}
       </Section>
       <LocalSubtitlesSection
         folder={settings.localSubtitleFolder}

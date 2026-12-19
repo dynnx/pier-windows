@@ -184,8 +184,7 @@ const surfaces3: Record<string, string> = {
   "Theme is missing a name.": "Dem Design fehlt ein Name.",
   "This file isn't a Pier theme.": "Diese Datei ist kein gültiges Pier-Design.",
   "This file isn't a readable theme.": "Diese Datei ist kein lesbares Theme.",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "Dieser Link führt zu einer externen Website, die Pier weder kontrolliert noch für vertrauenswürdig erklärt. Prüfe die Adresse dreimal, bevor du fortfährst, und gib dein Harbor-Passwort ausschließlich bei Pier ein.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "Dieser Link führt zu einer externen Website, die Pier weder kontrolliert noch für vertrauenswürdig erklärt. Prüfe die Adresse dreimal, bevor du fortfährst, und gib dein Pier-Passwort ausschließlich bei Pier ein.",
   "This theme file is missing a name.": "Dieser Theme-Datei fehlt ein Name.",
   "This theme file is missing its colors.": "In dieser Theme-Datei fehlen die Farben.",
   "This theme is missing a color ({color}).": "Diesem Theme fehlt eine Farbe ({color}).",

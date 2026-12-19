@@ -1,9 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readThroughPlan, markMangaReadThrough } from "../src/lib/manga/read-through";
+import {
+  hasCarriedChapter,
+  markMangaReadThrough,
+  readThroughPlan,
+  settleCarriedPlace,
+} from "../src/lib/manga/read-through";
 import {
   listMangaProgress,
   listReadMangaChapters,
+  placeMangaProgress,
   recordMangaChaptersRead,
   recordMangaProgress,
   subscribeMangaProgress,
@@ -91,6 +97,47 @@ test("bulk read history is persisted once and advances resume without regressing
     assert.equal(listReadMangaChapters("test", manga.id).length, 301);
   } finally {
     unsubscribe();
+    if (prior) Object.defineProperty(globalThis, "localStorage", prior);
+    else Reflect.deleteProperty(globalThis, "localStorage");
+  }
+});
+
+test("a place that came by number marks what was read and puts the next chapter up", () => {
+  const prior = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const values = new Map<string, string>();
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true,
+    value: {
+      get length() {
+        return values.size;
+      },
+      key: (i: number) => [...values.keys()][i] ?? null,
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => void values.set(key, value),
+      removeItem: (key: string) => void values.delete(key),
+    },
+  });
+  try {
+    const place = {
+      ...manga,
+      chapterId: "",
+      chapterNumber: "12.5",
+      page: 0,
+      totalPages: 0,
+      updatedAt: 1_700_000_000_000,
+      completed: true,
+    };
+    placeMangaProgress("imported", [place]);
+    assert.equal(hasCarriedChapter({ ...place, chapterNumber: "12" }, list), true);
+    assert.equal(settleCarriedPlace("imported", place, list, list, label), true);
+    const [entry] = listMangaProgress("imported");
+    // There is no 12.5 here, so 12 was the last one read.
+    assert.equal(entry.chapterId, "a::13");
+    assert.equal(entry.updatedAt, 1_700_000_000_000);
+    assert.equal(listReadMangaChapters("imported", manga.id).length, 12);
+    // Settled once, it is a place like any other.
+    assert.equal(settleCarriedPlace("imported", entry, list, list, label), false);
+  } finally {
     if (prior) Object.defineProperty(globalThis, "localStorage", prior);
     else Reflect.deleteProperty(globalThis, "localStorage");
   }

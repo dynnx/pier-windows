@@ -43,7 +43,8 @@ test("Whisper model has explicit download, status, remove and integrity verifica
     assert.match(panel, new RegExp(`"${name}"`));
   }
   assert.match(rust, /MODEL_WRITE_LOCK/);
-  assert.match(rust, /MODEL_SHA256/);
+  assert.match(rust, /digest\.finalize\(\)\) != model\.sha256/);
+  assert.match(rust, /sha256: "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21"/);
   assert.match(rust, /speech model failed integrity verification/);
   assert.match(rust, /std::fs::rename\(&part, &dest\)/);
   assert.match(rust, /asr_model_path\(app\)/);

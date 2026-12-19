@@ -1,8 +1,7 @@
 const catalog05: Record<string, string> = {
   "History Buff": "역사 애호가",
   Hit: "누르기:",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "일일 할당량을 모두 사용했나요? Harbor 공개 릴레이를 사용하거나 직접 호스팅하세요.",
+  "Hit your daily quota? Use the public relay, or host your own.": "일일 할당량을 모두 사용했나요? 커뮤니티 공개 릴레이를 사용하거나 직접 호스팅하세요.",
   Hits: "안타",
   "Hitting Play jumps straight into playback with the best stream Pier finds.":
     "재생을 누르면 Pier가 찾은 최적의 스트림으로 바로 재생합니다.",
@@ -453,7 +452,7 @@ const catalog05: Record<string, string> = {
   "Jina API key (optional)": "Jina API 키(선택 사항)",
   "Jina Reader": "Jina Reader",
   Join: "참여",
-  "Join Harbor": "Harbor 가입",
+  "Join the community": "커뮤니티 가입",
   "Join group": "그룹 참여",
   "Join the same network your TV is on, not the guest one.":
     "게스트 네트워크가 아닌 TV와 동일한 네트워크에 연결하세요.",
@@ -633,8 +632,7 @@ const catalog05: Record<string, string> = {
   "Leave Big Picture": "빅 픽처 종료",
   "Leave Big Picture and open settings": "Big Picture를 종료하고 설정 열기",
   "Leave a comment. No links.": "댓글을 남겨 주세요. 링크는 입력할 수 없습니다.",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "비워 두면 Harbor의 커뮤니티 서버를 사용합니다. 자체 서버를 사용하려면 URL을 입력하세요. 아래의 비공개 모드를 켜면 어느 쪽이든 모든 통신이 차단됩니다.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "비워 두면 커뮤니티 서버를 사용합니다. 자체 서버를 사용하려면 URL을 입력하세요. 아래의 비공개 모드를 켜면 어느 쪽이든 모든 통신이 차단됩니다.",
   "Leave empty to use your RPDB key above. Or paste":
     "위의 RPDB 키를 사용하려면 비워 두세요. 또는 다음을 붙여넣으세요",
   "Leave everything below it alone. Scroll down, click {b1}, then {b2}. Copy the long string it shows you (you only see it once) and bring it back here.":
@@ -647,8 +645,7 @@ const catalog05: Record<string, string> = {
     "현재 시청 중인 에피소드는 선명하게 유지하고 이후 에피소드만 흐리게 표시합니다.",
   "Leave the show?": "프로그램에서 나갈까요?",
   "Leave the video": "영상에서 나가기",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "Harbor 자체 커뮤니티 서버를 사용하려면 비워 두고, 직접 운영하는 서버를 사용하려면 주소를 입력하세요.",
+  "Leave this blank to use the shared community server, or enter the address of a server you run yourself.": "커뮤니티 서버를 사용하려면 비워 두고, 직접 운영하는 서버를 사용하려면 주소를 입력하세요.",
   "Leave what you're watching?": "시청을 종료할까요?",
   Left: "왼쪽",
   "Left edge": "왼쪽 가장자리",
@@ -724,7 +721,7 @@ const catalog05: Record<string, string> = {
   "Link copied": "링크 복사됨",
   "Linked as {username}": "{username}(으)로 연결됨",
   "Linked to a real Stremio account.": "실제 Stremio 계정에 연결되었습니다.",
-  "Linked to your Harbor account.": "Harbor 계정에 연결되었습니다.",
+  "Linked to your community account.": "커뮤니티 계정에 연결되었습니다.",
   "Links are not allowed in comments": "댓글에는 링크를 사용할 수 없습니다",
   "Links open in a new tab automatically.": "링크는 자동으로 새 탭에서 열립니다.",
   "Liquid Glass": "리퀴드 글래스",

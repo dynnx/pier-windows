@@ -43,8 +43,8 @@ const studioPlayer: Record<string, string> = {
     "Translations, word look-ups and cards while you watch",
   "{n}% downloaded": "{n}% downloaded",
   "Step for {name}": "Step for {name}",
-  "Shaders don't work on the server. Use Pier on your Mac for them.":
-    "Shaders don't work on the server. Use Pier on your Mac for them.",
+  "Shaders don't work on the server. Use them in the Pier app.":
+    "Shaders don't work on the server. Use them in the Pier app.",
   "Shaders need the libmpv engine. Change it under Engine.":
     "Shaders need the libmpv engine. Change it under Engine.",
 };

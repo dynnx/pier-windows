@@ -23,6 +23,7 @@ import { meta as fetchMeta, type Meta } from "@/lib/cinemeta";
 import { ResultPoster } from "./result-poster";
 import { useView, type PlayerSrc } from "@/lib/view";
 import { useT } from "@/lib/i18n";
+import { serverCan } from "@/lib/server/info";
 
 import { releaseYear } from "@/lib/release-info";
 const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -150,7 +151,7 @@ export function MagnetCard({ raw, onClose }: { raw: string; onClose: () => void 
       return;
     }
 
-    if (!isTauri) {
+    if (!isTauri && !serverCan("torrents")) {
       setMode("error");
       setError(t("Direct torrent play needs the Pier desktop app."));
       return;

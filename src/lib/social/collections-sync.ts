@@ -128,17 +128,17 @@ export async function fetchUserCollections(
 export async function readOwnedCollectionMirror(token: string): Promise<Collection[]> {
   const handle = currentAuthor()?.handle?.trim();
   if (!handle || !token || authToken() !== token)
-    throw new Error("The Harbor account could not be verified.");
+    throw new Error("The community account could not be verified.");
   const response = await safeFetch(`${BASE}/u/${encodeURIComponent(handle)}`, {
     headers: { authorization: `Bearer ${token}` },
   });
-  if (!response.ok) throw new Error("The Harbor account collections could not be read.");
+  if (!response.ok) throw new Error("The community account collections could not be read.");
   const data: unknown = await response.json();
   if (
     authToken() !== token ||
     currentAuthor()?.handle?.trim().toLowerCase() !== handle.toLowerCase()
   )
-    throw new Error("The Harbor account changed while reading its collections.");
+    throw new Error("The community account changed while reading its collections.");
   if (
     !data ||
     typeof data !== "object" ||
@@ -259,7 +259,7 @@ export async function publishCollectionSnapshot(
   clear = false,
 ): Promise<Collection[]> {
   if (!token || authToken() !== token)
-    throw new Error("The Harbor account changed. Reopen the collection action.");
+    throw new Error("The community account changed. Reopen the collection action.");
   const submitted = trimForPublish(collections);
   const body: Record<string, unknown> = { collections: submitted };
   if (clear) body.clearCollections = true;

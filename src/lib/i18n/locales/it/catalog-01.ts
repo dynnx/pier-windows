@@ -154,7 +154,7 @@ const catalog01: Record<string, string> = {
   "A / Cross": "A / Croce",
   "A Cloudflare Worker on your own account that hosts your Watch Together rooms.":
     "Un Cloudflare Worker sul tuo account che ospita le tue stanze Guarda insieme.",
-  "A Harbor account": "Un account Harbor",
+  "A community account": "Un account della community",
   "A Live TV program is about to start": "Un programma TV in diretta sta per iniziare",
   "A TOP 10 corner ribbon on the Top 10 rail posters. The watchlist marker auto-moves to the opposite corner so nothing overlaps.":
     "Un nastro TOP 10 nell'angolo delle locandine della sezione Top 10. L'indicatore della Lista si sposta automaticamente nell'angolo opposto per evitare sovrapposizioni.",
@@ -712,8 +712,7 @@ const catalog01: Record<string, string> = {
     "Hai già un account TMDB? Accedi e salta i passaggi successivi. Altrimenti premi Registrati e inserisci nome utente, password ed email.",
   "Already on the closest match for this release":
     "Sei già sulla corrispondenza più vicina per questa versione",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.": "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.",
   "Also known as": "Conosciuto anche come",
   "Also won": "Ha vinto anche",
   Alternate: "Alternativo",

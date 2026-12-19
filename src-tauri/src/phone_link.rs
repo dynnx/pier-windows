@@ -21,7 +21,11 @@ const SERVICE_TYPE: &str = "_harbor-link._tcp.local.";
 const REQUEST_EVENT: &str = "harbor-link://request";
 const MAX_BODY: usize = 128 * 1024;
 /// Keeping choices in sync takes more room than a command.
-const LARGE_BODY_PATHS: [&str; 2] = ["/remote/v1/sync", "/remote/v1/vault"];
+const LARGE_BODY_PATHS: [&str; 3] = [
+    "/remote/v1/sync",
+    "/remote/v1/vault",
+    "/remote/v1/manga/sync",
+];
 const MAX_LARGE_BODY: usize = 512 * 1024;
 const MAX_CONNECTIONS: usize = 24;
 /// Installing extensions takes longest; the phone waits three minutes for it.
@@ -151,12 +155,34 @@ fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(|held| held.into_inner())
 }
 
-/// Listens on the port a paired phone remembers, or on a free one.
-async fn open_door(
-    ask: Ask,
-    preferred: u16,
-    closing: CancellationToken,
-) -> std::io::Result<(Door, u16)> {
+/// On Windows `::` takes only IPv6 unless the socket is told otherwise before it is bound.
+#[cfg(any(windows, test))]
+fn bind_both_kinds(port: u16) -> std::io::Result<tokio::net::TcpListener> {
+    use socket2::{Domain, Protocol, Socket, Type};
+    let socket = Socket::new(Domain::IPV6, Type::STREAM, Some(Protocol::TCP))?;
+    socket.set_only_v6(false)?;
+    socket.set_nonblocking(true)?;
+    socket.bind(&SocketAddr::from((Ipv6Addr::UNSPECIFIED, port)).into())?;
+    socket.listen(1024)?;
+    tokio::net::TcpListener::from_std(socket.into())
+}
+
+#[cfg(windows)]
+async fn listen(preferred: u16) -> std::io::Result<tokio::net::TcpListener> {
+    for port in [preferred, 0] {
+        if let Ok(listener) = bind_both_kinds(port) {
+            return Ok(listener);
+        }
+        // A PC with IPv6 turned off has only the other kind.
+        if let Ok(listener) = tokio::net::TcpListener::bind((Ipv4Addr::UNSPECIFIED, port)).await {
+            return Ok(listener);
+        }
+    }
+    tokio::net::TcpListener::bind((Ipv4Addr::UNSPECIFIED, 0)).await
+}
+
+#[cfg(not(windows))]
+async fn listen(preferred: u16) -> std::io::Result<tokio::net::TcpListener> {
     // `::` takes both kinds of address; a Mac with IPv6 off has only the other.
     let places = [preferred, 0].into_iter().flat_map(|port| {
         [
@@ -164,7 +190,16 @@ async fn open_door(
             SocketAddr::from((Ipv4Addr::UNSPECIFIED, port)),
         ]
     });
-    let listener = tokio::net::TcpListener::bind(&places.collect::<Vec<_>>()[..]).await?;
+    tokio::net::TcpListener::bind(&places.collect::<Vec<_>>()[..]).await
+}
+
+/// Listens on the port a paired phone remembers, or on a free one.
+async fn open_door(
+    ask: Ask,
+    preferred: u16,
+    closing: CancellationToken,
+) -> std::io::Result<(Door, u16)> {
+    let listener = listen(preferred).await?;
     let port = listener.local_addr()?.port();
     let door = Door {
         ask,
@@ -214,12 +249,16 @@ fn computer_name() -> String {
 
 fn advertise(id: &str, name: &str, port: u16) -> Result<(ServiceDaemon, String), String> {
     let daemon = ServiceDaemon::new().map_err(|e| e.to_string())?;
-    let props = HashMap::from([
+    #[cfg_attr(not(windows), allow(unused_mut))]
+    let mut props = HashMap::from([
         ("id".to_string(), id.to_string()),
         ("name".to_string(), name.to_string()),
         ("api".to_string(), "1".to_string()),
+        // Phones in use take any other word for an Apple TV.
         ("kind".to_string(), "mac".to_string()),
     ]);
+    #[cfg(windows)]
+    props.insert("os".to_string(), "windows".to_string());
     let host = format!("{}-link.local.", crate::harbor_lan::sanitize_host(name));
     let label: String = format!("Harbor {name}").chars().take(40).collect();
     let info = ServiceInfo::new(SERVICE_TYPE, &label, &host, (), port, props)
@@ -427,6 +466,21 @@ mod tests {
         let (door, port) = open_door(ask, 0, closing.clone()).await.unwrap();
         *lock(&slot) = Some(door);
         (format!("http://127.0.0.1:{port}/remote/v1"), closing)
+    }
+
+    #[tokio::test]
+    async fn one_socket_takes_both_kinds_of_address() {
+        let listener = bind_both_kinds(0).unwrap();
+        let port = listener.local_addr().unwrap().port();
+        for host in ["127.0.0.1", "[::1]"] {
+            let address = format!("{host}:{port}");
+            let (_phone, (_, from)) = tokio::try_join!(
+                tokio::net::TcpStream::connect(address.as_str()),
+                listener.accept()
+            )
+            .unwrap();
+            assert!(is_local(from.ip()));
+        }
     }
 
     #[tokio::test]

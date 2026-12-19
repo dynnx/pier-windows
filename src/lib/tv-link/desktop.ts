@@ -1,4 +1,4 @@
-import { setMangaReadIntent } from "@/lib/manga/read-intent";
+import { carryChapter } from "@/lib/manga/carried-chapter";
 import { linkedIds, placesFor } from "@/lib/manga/reading-links";
 import type { MangaListing } from "@/lib/manga/directory";
 import { listMangaProgress } from "@/lib/manga-progress";
@@ -26,16 +26,20 @@ export const desktopControl: Omit<LinkControl, "type"> = {
   done: () => void dispatchRemoteCommand({ action: "submitText" }),
 };
 
-/** Opens a title on the Manga page, at the place it was left when there is one. */
+/**
+ * Opens a title on the Manga page, and the reader at the place it was left as soon as a source
+ * there has that chapter. `onMissing` is called when none of them does.
+ */
 export function openListing(
   listing: MangaListing,
   profile: string,
   openManga: (id: string) => void,
+  onMissing?: () => void,
 ): boolean {
   const place = placesFor(listing, listMangaProgress(profile))[0];
-  if (place) setMangaReadIntent(place);
-  const id = place?.id ?? linkedIds(listing.key)[0];
+  const id = place?.id ?? linkedIds(listing.key)[0] ?? (listing.id > 0 ? `al::${listing.id}` : null);
   if (!id) return false;
+  if (place) carryChapter({ mangaId: id, place, onMissing });
   openManga(id);
   return true;
 }

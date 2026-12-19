@@ -152,7 +152,7 @@ const fr: Record<string, string> = {
   ...gameHub,
   ...floatingPlayer,
   ...gameAntiCheat,
-  "Translations": "Traductions",
+  Translations: "Traductions",
   "Translating…": "Traduction en cours…",
   "Showing {lang}": "Affichage : {lang}",
   "Show all": "Tout afficher",
@@ -497,6 +497,7 @@ const fr: Record<string, string> = {
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
+  ...mangaImport,
   ...bpSettingsLook,
   ...menuPosition,
   ...studioShell,
@@ -509,6 +510,7 @@ const fr: Record<string, string> = {
   ...appleMusic,
   ...studioLivetv,
   ...studioPlayer,
+  ...serverPlayer,
   ...studioReader,
   ...studioNotify,
   ...studioDownloads,
@@ -516,9 +518,13 @@ const fr: Record<string, string> = {
   ...studioPlugins,
   ...addonsPage,
   ...catchUp,
+  ...homeTiles,
   ...studioSettings,
   ...studioHarborExtras,
   ...studioGames,
+  ...worksWith,
+  ...community,
+  ...youtubePlayer,
 };
 
 export default fr;
@@ -540,6 +546,7 @@ import studioMusic from "./fr/studio-music";
 import appleMusic from "./fr/apple-music";
 import studioLivetv from "./fr/studio-livetv";
 import studioPlayer from "./fr/studio-player";
+import serverPlayer from "./fr/server-player";
 import studioReader from "./fr/studio-reader";
 import studioNotify from "./fr/studio-notify";
 import studioDownloads from "./fr/studio-downloads";
@@ -547,10 +554,15 @@ import studioAssistant from "./fr/studio-assistant";
 import studioPlugins from "./fr/studio-plugins";
 import addonsPage from "./fr/addons-page";
 import catchUp from "./fr/catch-up";
+import homeTiles from "./fr/home-tiles";
 import studioSettings from "./fr/studio-settings";
 import studioHarborExtras from "./fr/studio-harbor-extras";
 import studioGames from "./fr/studio-games";
 import googleTvStudio from "./fr/google-tv-studio";
 import googleTvAddons from "./fr/google-tv-addons";
 import togetherSimple from "./fr/together-simple";
+import mangaImport from "./fr/manga-import";
 import bpSettingsLook from "./fr/bp-settings-look";
+import worksWith from "./fr/works-with";
+import community from "./fr/community";
+import youtubePlayer from "./fr/youtube-player";

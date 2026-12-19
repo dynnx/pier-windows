@@ -3,7 +3,7 @@ import { useState } from "react";
 import { CoverImg } from "@/components/cover-img";
 import { useT } from "@/lib/i18n";
 import { coverage, readableChapters, type SourceRow } from "@/lib/manga/source-match";
-import { listMangaSources, sourceIconUrl } from "@/lib/manga/sources";
+import { knownMangaSources, sourceIconUrl } from "@/lib/manga/sources";
 import { ALL_SOURCES } from "@/lib/manga/title-sources";
 import { sourceFailureLine } from "../source-words";
 
@@ -37,7 +37,7 @@ export function SourcePicker({
   onRetry: (id: string) => void;
 }) {
   const t = useT();
-  const sources = listMangaSources();
+  const sources = knownMangaSources();
   const sorted = rows
     .filter((row) => row.state.kind !== "failed")
     .sort((a, b) => RANK[a.state.kind] - RANK[b.state.kind]);

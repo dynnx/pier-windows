@@ -36,7 +36,7 @@ function LinkList({ links }: { links: GameLink[] }) {
                 if (!isTauri()) return;
                 event.preventDefault();
                 setError(false);
-                void import("@tauri-apps/plugin-opener")
+                void import("@/lib/open-link")
                   .then(({ openUrl }) => openUrl(link.url))
                   .catch(() => setError(true));
               }}

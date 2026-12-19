@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { harborServer } from "../server/info";
 import { MAX_SLOTS } from "./bridge";
 
 export type MultiviewQuality = "best" | "balanced" | "saver";
@@ -12,7 +13,8 @@ const QUALITY_KEY = "harbor.multiview.quality";
 
 export function readMultiviewQuality(): MultiviewQuality {
   const value = typeof localStorage !== "undefined" ? localStorage.getItem(QUALITY_KEY) : null;
-  return value === "balanced" || value === "saver" ? value : "best";
+  if (value === "best" || value === "balanced" || value === "saver") return value;
+  return harborServer() ? "balanced" : "best";
 }
 
 export function saveMultiviewQuality(value: MultiviewQuality): void {
@@ -22,6 +24,9 @@ export function saveMultiviewQuality(value: MultiviewQuality): void {
     /* ignore */
   }
 }
+
+/** In a browser every channel goes through the owner's server, which may be a small one. */
+export const maxTiles = (): number => (harborServer() ? 4 : MAX_SLOTS);
 
 export type Layout = "1" | "2" | "2v" | "3" | "2x2" | "2x3" | "3x3";
 
@@ -87,15 +92,10 @@ function readNum(key: string, fallback: number, clamp: (n: number) => number): n
 
 function initialLayout(): Layout {
   const v = typeof localStorage !== "undefined" ? localStorage.getItem(LAYOUT_KEY) : null;
-  return v === "1" ||
-    v === "2" ||
-    v === "2v" ||
-    v === "3" ||
-    v === "2x2" ||
-    v === "2x3" ||
-    v === "3x3"
-    ? v
-    : "2x2";
+  const known = v === "1" || v === "2" || v === "2v" || v === "3" || v === "2x3" || v === "3x3";
+  if (known && layoutSlotCount(v) <= maxTiles()) return v;
+  const narrow = harborServer() !== null && window.innerWidth < window.innerHeight;
+  return narrow && v === null ? "2v" : "2x2";
 }
 
 export function layoutSlotCount(l: Layout): number {
@@ -112,7 +112,7 @@ let queued: SlotChannel[] = [];
 /** Picked from a channel menu or a game. They take free tiles the next time Multiview opens. */
 export function queueForMultiview(channel: SlotChannel): number {
   if (!queued.some((one) => one.url === channel.url))
-    queued = [...queued, channel].slice(-MAX_SLOTS);
+    queued = [...queued, channel].slice(-maxTiles());
   return queued.length;
 }
 
@@ -122,7 +122,7 @@ export function lastMultiviewChannels(): (SlotChannel | null)[] {
     const saved: unknown = JSON.parse(localStorage.getItem(LAST_KEY) ?? "[]");
     if (!Array.isArray(saved)) return [];
     return saved
-      .slice(0, MAX_SLOTS)
+      .slice(0, maxTiles())
       .map((one) => (typeof one?.url === "string" && typeof one?.name === "string" ? one : null));
   } catch {
     return [];
@@ -181,7 +181,7 @@ export function useMultiviewStore() {
       const next = cur.slice();
       for (const channel of waiting) {
         const free = next.findIndex((one) => !one);
-        if (free < 0) break;
+        if (free < 0 || free >= maxTiles()) break;
         next[free] = channel;
       }
       persist(LAST_KEY)(JSON.stringify(next));

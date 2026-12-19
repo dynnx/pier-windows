@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { LANGUAGES } from "../src/lib/i18n/languages";
 import { needsAppleMusicSetup } from "../src/lib/music/apple-music";
 import { musicProviderSearch, musicRecoveryKey, musicSourceName } from "../src/lib/music/recovery";
 import { shouldResolvePreferredSource } from "../src/lib/music/source-version";
@@ -28,6 +29,20 @@ test("an Apple Music song stays in Music instead of moving to the preferred serv
     shouldResolvePreferredSource({ ...track, connectorId: "deezer" }, "youtube", false, false),
     true,
   );
+});
+
+test("every language has the same texts for iTunes on Windows, and each replaces a Mac one", async () => {
+  const en = await import("../src/lib/i18n/locales/en/apple-music");
+  const keys = Object.keys(en.onWindows).sort();
+  for (const { code } of LANGUAGES) {
+    const locale = await import(`../src/lib/i18n/locales/${code}/apple-music.ts`);
+    assert.deepEqual(Object.keys(locale.onWindows).sort(), keys, code);
+    for (const key of keys) {
+      assert.ok(locale.default[key], `${code} ${key}`);
+      assert.notEqual(locale.default[key], locale.onWindows[key], `${code} ${key}`);
+      assert.ok(!/macOS|Mac\b/.test(locale.onWindows[key]), `${code} ${key}`);
+    }
+  }
 });
 
 test("only failures that would stop every song count as setup", () => {

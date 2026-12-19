@@ -307,8 +307,7 @@ const coverage: Record<string, string> = {
   "6-digit code": "6-cyfrowy kod",
   "Addons ({n})": "Dodatki ({n})",
   "All selected": "Wybrano wszystkie",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.": "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.",
   "Apply and reload": "Zastosuj i wczytaj ponownie",
   "Changing the metadata language reloads Pier so the new language takes effect. Apply when you're done with the options above.":
     "Zmiana języka metadanych powoduje ponowne wczytanie Pier, aby nowy język zaczął obowiązywać. Po skonfigurowaniu powyższych opcji wybierz Zastosuj.",
@@ -347,7 +346,7 @@ const coverage: Record<string, string> = {
   "Latest chapters": "Najnowsze rozdziały",
   "Link Discord": "Połącz z Discordem",
   "Linked as {username}": "Połączono jako {username}",
-  "Linked to your Harbor account.": "Połączono z twoim kontem Harbor.",
+  "Linked to your community account.": "Połączono z twoim kontem społeczności.",
   "Loads a backup file and restores exactly what it contains, without touching the rest of your setup. Your Stremio sign-in on this device stays as is.":
     "Wczytuje plik kopii zapasowej i przywraca dokładnie jego zawartość, nie zmieniając pozostałej konfiguracji. Logowanie do Stremio na tym urządzeniu pozostaje bez zmian.",
   "Monochrome (White)": "Monochromatyczne (białe)",
@@ -833,8 +832,7 @@ const coverage: Record<string, string> = {
     "Wszystkie pozostałe źródła przez własny serwer (Suwayomi)",
   "Expand {title} image": "Powiększ obraz {title}",
   "Getting manga sources into Pier": "Dodawanie źródeł mangi do Pier",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Pier ma również eksperymentalne środowisko uruchomieniowe wtyczek. Jeśli chcesz napisać wtyczkę źródła, zobacz {path} w repozytorium Harbor. Instaluj wtyczki tylko z zaufanych repozytoriów.",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "Pier ma również eksperymentalne środowisko uruchomieniowe wtyczek. Jeśli chcesz napisać wtyczkę źródła, zobacz {path} w repozytorium Pier. Instaluj wtyczki tylko z zaufanych repozytoriów.",
   "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
     "Pier nie zawiera mang ani mechanizmów pozyskiwania treści. Jest czytnikiem. To Ty dodajesz źródła, a ich zawartość należy do podmiotów, które nimi zarządzają, nie do Pier. Źródła można dodać na dwa sposoby.",
   "Import failed": "Import nie powiódł się",
@@ -877,8 +875,7 @@ const coverage: Record<string, string> = {
   heard: "usłyszane",
   of: "z",
   orig: "oryg.",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "Natychmiast otwiera własny profil Harbor zalogowanego użytkownika po wczytaniu jego identyfikatora. Zwraca true po rozpoczęciu nawigacji, a w przeciwnym razie false.",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "Natychmiast otwiera własny profil społeczności zalogowanego użytkownika po wczytaniu jego identyfikatora. Zwraca true po rozpoczęciu nawigacji, a w przeciwnym razie false.",
   "AI search failed.": "Wyszukiwanie AI nie powiodło się.",
   "Add a debrid provider in Settings first.":
     "Najpierw dodaj dostawcę usługi debrid w Ustawieniach.",

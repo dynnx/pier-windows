@@ -43,7 +43,7 @@ import {
 import { anilistMangaAuthed } from "@/lib/manga/tracking-anilist";
 import { malMangaAuthed } from "@/lib/manga/tracking-mal";
 import type { MangaTracker } from "@/lib/manga/sync";
-import { activeMangaSourceId, listMangaSources } from "@/lib/manga/sources";
+import { activeMangaSourceId, isComicTitle, knownMangaSources } from "@/lib/manga/sources";
 import { useProfiles } from "@/lib/profiles";
 import {
   effectiveBinding,
@@ -61,7 +61,7 @@ import {
   type TitleLayout,
 } from "@/lib/manga/reading-prefs";
 import { afterChapterFinished, sweepReadDownloads } from "@/lib/manga/save-ahead";
-import { chosenLayout, titleKeyOf, usualDirection } from "@/lib/manga/title-layout";
+import { chosenLayout, comicLayout, titleKeyOf, usualDirection } from "@/lib/manga/title-layout";
 import { useNightReading } from "@/lib/manga/use-night-reading";
 import {
   toggleWindowFullscreen,
@@ -104,6 +104,7 @@ import { ReaderNav } from "./manga-reader/reader-nav";
 import { BookmarksPanel, BookmarkPagePicker } from "./manga-reader/reader-bookmarks";
 import { ReaderMatchPicker } from "./manga-reader/reader-match-picker";
 import { useReaderProgress } from "./manga-reader/hooks/use-reader-progress";
+import { useReaderTrackpad } from "@/lib/use-reader-trackpad";
 import { useReaderPaging } from "./manga-reader/hooks/use-reader-paging";
 import { readerKeyAction, readerScrollTarget } from "./manga-reader/reader-keyboard";
 import { detectWebtoon, knownPageAspect } from "./manga-reader/reader-utils";
@@ -307,6 +308,7 @@ export function MangaReader({
   const atLastChapter = orderPos === -1 || orderPos === readingOrder.length - 1;
   // Choices per title are for manga. Other books opened here keep one layout for all.
   const perTitle = prefsKey === PREFS_KEY && !disableMangaPersistence;
+  const comic = useMemo(() => perTitle && isComicTitle(manga.id), [perTitle, manga.id]);
   const shared = useMangaReadingPrefs();
   const layoutKey = useMemo(() => (perTitle ? titleKeyOf(manga.id) : ""), [perTitle, manga.id]);
   const country = useMemo(
@@ -330,7 +332,9 @@ export function MangaReader({
       : prefs.mode
     : picked.mode
       ? readerModeOf(picked.mode)
-      : prefs.autoLayout
+      : comic
+        ? readerModeOf(comicLayout(titleModeOf(prefs.mode)))
+        : prefs.autoLayout
         ? readerModeOf(
             chosenLayout({
               country,
@@ -342,8 +346,8 @@ export function MangaReader({
           ? "long"
           : prefs.mode;
   useEffect(() => {
-    if (perTitle && autoLong && !privateReading) noteStrip(layoutKey);
-  }, [perTitle, autoLong, privateReading, layoutKey]);
+    if (perTitle && autoLong && !comic && !privateReading) noteStrip(layoutKey);
+  }, [perTitle, autoLong, comic, privateReading, layoutKey]);
   const effModeRef = useRef(effMode);
   effModeRef.current = effMode;
   const double = effMode === "double";
@@ -352,7 +356,9 @@ export function MangaReader({
   const paged = effMode === "paged" || double || book;
   const rtl = picked.direction
     ? picked.direction === "rtl"
-    : perTitle
+    : comic
+      ? false
+      : perTitle
       ? usualDirection(country, prefs.rtl)
       : prefs.rtl;
   const autoNext = prefs.autoNextChapter;
@@ -423,10 +429,12 @@ export function MangaReader({
     else patchPrefs({ rtl: right });
   };
 
-  const zoomBy = (delta: number) =>
+  const zoomBy = (delta: number) => zoomTo((zoom) => zoom + delta);
+  const zoomTo = (change: (zoom: number) => number) =>
     setPrefs((p) => {
       const lo = effModeRef.current === "book" ? 1 : 0.5;
-      const z = Math.max(lo, Math.min(3, Math.round((p.zoom + delta) * 100) / 100));
+      const z = Math.max(lo, Math.min(3, Math.round(change(p.zoom) * 100) / 100));
+      if (z === p.zoom) return p;
       const next = { ...p, zoom: z, privateReading: getPrivateReading(prefsKey) };
       try {
         localStorage.setItem(prefsKey, JSON.stringify(next));
@@ -859,6 +867,30 @@ export function MangaReader({
     if (autoNext) onChangeIndex(nextIndex);
     else setCurrentPage(total);
   };
+  const turnPage = (dir: "next" | "prev", repeat = false) => {
+    if (!book) {
+      if (dir === "next") nextPage();
+      else prevPage();
+    } else if (complete) {
+      if (dir === "prev") setCurrentPage(lastStart);
+      else if (nextIndex != null) onChangeIndex(nextIndex);
+    } else if (repeat) return;
+    else if (bookAtEnd && dir === "next") advanceFromBookEnd();
+    else bookTurn(dir);
+  };
+  const overlayOpen = settingsOpen || bookmarksOpen || pickBookmark || matchQueue.length > 0;
+  useReaderTrackpad(scrollRef, {
+    enabled: !loading && !failed && !pagesHidden && !overlayOpen && total > 0,
+    // Strips already scroll both ways with two fingers.
+    onTurn: paged
+      ? (fingers) => {
+          stopAutoScroll();
+          turnPage((fingers === "left") !== rtl ? "next" : "prev");
+        }
+      : null,
+    size: prefs.zoom,
+    onSize: (zoom) => zoomTo(() => zoom),
+  });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -931,16 +963,7 @@ export function MangaReader({
           );
         } else if (nav.kind === "turn") {
           keyScroll.current = null;
-          if (book) {
-            if (complete) {
-              if (nav.dir === "next") {
-                if (nextIndex != null) onChangeIndex(nextIndex);
-              } else setCurrentPage(lastStart);
-            } else if (bookAtEnd && nav.dir === "next") {
-              if (!e.repeat) advanceFromBookEnd();
-            } else if (!e.repeat) bookTurn(nav.dir);
-          } else if (nav.dir === "next") nextPage();
-          else prevPage();
+          turnPage(nav.dir, e.repeat);
         }
         return;
       } else {
@@ -954,7 +977,7 @@ export function MangaReader({
           }
         } else if (action === "mangaMatch") {
           e.preventDefault();
-          if (manga.title && !privateRef.current) enqueueMatchWith(connectedTrackers());
+          if (manga.title && !privateRef.current) enqueueMatchWith(connectedTrackers(manga.id));
         }
       }
     };
@@ -975,7 +998,7 @@ export function MangaReader({
   }, [manga.title]);
 
   useEffect(() => {
-    if (!privateReading) enqueueMatch(connectedTrackers());
+    if (!privateReading) enqueueMatch(connectedTrackers(manga.id));
   }, [manga.id, enqueueMatch, privateReading]);
 
   const pStyle = pageStyle(prefs.fit, prefs.zoom);
@@ -1409,7 +1432,7 @@ export function MangaReader({
   };
 
   const remoteChapters = useMemo(() => {
-    const known = listMangaSources();
+    const known = knownMangaSources();
     const nameOf = (id: string) => {
       const src = known.find((s) => s.provider === id || s.id === id);
       return src?.name ?? id;
@@ -2469,8 +2492,9 @@ function chapterLabel(c: MangaChapter): string {
   return c.title || t("Oneshot");
 }
 
-function connectedTrackers(): MangaTracker[] {
+function connectedTrackers(mangaId: string): MangaTracker[] {
   const out: MangaTracker[] = [];
+  if (isComicTitle(mangaId)) return out;
   if (anilistMangaAuthed()) out.push("anilist");
   if (malMangaAuthed()) out.push("mal");
   return out;

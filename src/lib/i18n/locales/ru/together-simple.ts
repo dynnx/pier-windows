@@ -17,7 +17,7 @@ const togetherSimple: Record<string, string> = {
     "Комнаты работают без всякой настройки. Свой ретранслятор нужен, только если ваша сеть их блокирует или у друга старая версия Pier.",
   "Use my own relay": "Использовать мой ретранслятор",
   "Set up a relay": "Настроить ретранслятор",
-  "Invite Harbor friends": "Пригласить друзей из Harbor",
+  "Invite friends": "Пригласить друзей из сообщества",
   "Room options": "Параметры комнаты",
   "Send a friend the code or the link.": "Отправьте другу код или ссылку.",
   "Room open": "Комната открыта",

@@ -7,6 +7,9 @@ import {
 } from "react";
 import { HOLD_SPEED_DELAY_MS, holdSpeedRate } from "@/lib/player/hold-speed";
 
+/** Not the id of a real pointer, so a mouse that lets go never ends a finger's hold. */
+const TOUCH_HOLD = -1;
+
 /**
  * Press-and-hold on the video surface for a second playback rate.
  *
@@ -22,6 +25,8 @@ export type HoldSpeed = {
   onPointerUp: (event: ReactPointerEvent<HTMLElement>) => void;
   onPointerCancel: (event: ReactPointerEvent<HTMLElement>) => void;
   onLostPointerCapture: (event: ReactPointerEvent<HTMLElement>) => void;
+  /** A finger that stays on the video. `cancel` ends it. */
+  begin: () => void;
   /** Drop a press in progress, e.g. when the same gesture starts a window drag. */
   cancel: () => void;
   /** True only for the click that ends a hold, then cleared. */
@@ -74,6 +79,16 @@ export function useHoldSpeed(params: {
   }, []);
 
   const cancel = useCallback(() => release(false), [release]);
+
+  const begin = useCallback(() => {
+    const h = hold.current;
+    if (!latest.current.enabled || h.pointerId != null || !latest.current.canEngage()) return;
+    h.pointerId = TOUCH_HOLD;
+    h.baseRate = latest.current.getRate();
+    h.engaged = true;
+    setActive(true);
+    latest.current.setRate(holdSpeedRate(h.baseRate, latest.current.rate));
+  }, []);
 
   const consumeClick = useCallback(() => {
     if (!suppressClickRef.current) return false;
@@ -182,6 +197,7 @@ export function useHoldSpeed(params: {
     onPointerUp,
     onPointerCancel,
     onLostPointerCapture,
+    begin,
     cancel,
     consumeClick,
   };

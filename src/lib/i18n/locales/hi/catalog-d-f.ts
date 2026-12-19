@@ -271,7 +271,7 @@ const catalogDF: Record<string, string> = {
   "Don't ask me again": "मुझसे फिर न पूछें",
   "Don't have an account?": "अकाउंट नहीं है?",
   "Don't have an account? Create one →": "अकाउंट नहीं है? बनाएँ →",
-  "Donating to Harbor": "Harbor को दान देना",
+  "Donating to Pier": "Pier को दान देना",
   Done: "हो गया",
   "Done editing": "संपादन पूरा करें",
   "Done.": "हो गया।",
@@ -679,8 +679,7 @@ const catalogDF: Record<string, string> = {
   "Everything here is already in your account.": "यहाँ मौजूद सब कुछ आपके अकाउंट में पहले से है।",
   "Everything here took effect straight away, and it is saved on this device.":
     "यहाँ किए गए सभी बदलाव तुरंत लागू हो गए हैं और इस डिवाइस पर सेव हैं।",
-  "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
-    "इस पेज की हर चीज़ आपके Harbor अकाउंट में सेव की जाती है। अगली बार चेक-इन करने पर आपका TV इसे पढ़ लेता है, इसलिए आप यहीं से सब कुछ सेट अप कर सकते हैं और रिमोट को छूने की ज़रूरत नहीं पड़ेगी।",
+  "Everything on this page is written to your community account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.": "इस पेज की हर चीज़ आपके कम्युनिटी अकाउंट में सेव की जाती है। अगली बार चेक-इन करने पर आपका TV इसे पढ़ लेता है, इसलिए आप यहीं से सब कुछ सेट अप कर सकते हैं और रिमोट को छूने की ज़रूरत नहीं पड़ेगी।",
   "Everything on this page of {genre} is hidden by your anime filter.":
     "आपके ऐनिमे फ़िल्टर के कारण {genre} के इस पेज की सारी सामग्री छिपी हुई है।",
   "Everything originally in {name}: movies and series across every genre, era, and hidden gems.":
@@ -690,8 +689,7 @@ const catalogDF: Record<string, string> = {
   "Everything releasing this month from TMDB": "TMDB के अनुसार इस महीने रिलीज़ होने वाली हर चीज़",
   "Everything you pick is saved into one file. Restoring it later only touches what is in the file. Your Stremio sign-in is always left out.":
     "आप जो कुछ चुनते हैं, वह एक फ़ाइल में सेव हो जाता है। बाद में उसे रीस्टोर करने पर सिर्फ़ फ़ाइल में शामिल चीज़ें ही बदली जाती हैं। आपके Stremio साइन-इन की जानकारी कभी शामिल नहीं होती।",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "आप यहाँ जो कुछ सेव करते हैं, वह इसी ब्राउज़र में रहता है। इसमें आपका Stremio लॉगिन, API कुंजियाँ, देखने की प्रगति, पिकर कैश और बंद की गई टिप्स शामिल हैं। Harbor के सर्वर इनमें से कुछ भी कभी नहीं देखते। ब्राउज़र डेटा साफ़ करने पर यह सब मिट जाता है।",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "आप यहाँ जो कुछ सेव करते हैं, वह इसी ब्राउज़र में रहता है। इसमें आपका Stremio लॉगिन, API कुंजियाँ, देखने की प्रगति, पिकर कैश और बंद की गई टिप्स शामिल हैं। Pier के सर्वर इनमें से कुछ भी कभी नहीं देखते। ब्राउज़र डेटा साफ़ करने पर यह सब मिट जाता है।",
   "Everything your addons offer, shown as posters. Scroll, search, or filter to what you want.":
     "आपके ऐडऑन जो कुछ भी पेश करते हैं, वह पोस्टर के रूप में दिखाया जाता है। जो चाहिए, उस तक पहुँचने के लिए स्क्रॉल करें, खोजें या फ़िल्टर करें।",
   Excellence: "उत्कृष्टता",
@@ -1103,7 +1101,7 @@ const catalogDF: Record<string, string> = {
   "Frequent Collaborators": "अक्सर सहयोग करने वाले",
   "Fresh from the community": "कम्युनिटी की नई पेशकश",
   "Fresh from the studio": "स्टूडियो से ताज़ा",
-  "Fresh looks shared by the Harbor community": "Harbor समुदाय द्वारा साझा किए गए नए रूप",
+  "Fresh looks shared by the community": "समुदाय द्वारा साझा किए गए नए रूप",
   "Fresh on TV": "टीवी पर नया",
   "Fresh tomato for 60%+, splat for under.": "60%+ के लिए ताज़ा टमाटर, उससे कम के लिए छींटा।",
   "Fresh tomatoes for 60% and up, splat for anything under.":
@@ -1199,7 +1197,7 @@ const catalogDF: Record<string, string> = {
     "ऊँची रेट लिमिट के लिए; मुफ़्त अनाम टियर के लिए खाली छोड़ें।",
   "for {count} more episodes": "{count} और एपिसोड के लिए",
   "found by": "इसके द्वारा खोजा गया",
-  "from the Harbor repo into a new directory as": "Harbor रेपो से एक नई डायरेक्टरी में इस रूप में",
+  "from the Pier repo into a new directory as": "Pier रेपो से एक नई डायरेक्टरी में इस रूप में",
   "from {source}": "{source} से",
   "Cached source resolution and direct download links.":
     "कैश किए गए स्रोतों का समाधान और सीधे डाउनलोड लिंक।",

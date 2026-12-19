@@ -379,8 +379,7 @@ const music: Record<string, string> = {
     "Pier hosts no music. It is open source code, written by contributors around the world, that opens publicly available pages on the services you choose to turn on. Nothing is stored, uploaded or served by Pier or by the people who work on it.",
   "music.consent.terms":
     "YouTube, SoundCloud and Spotify are independent services with their own terms of service. Turning one on here means you agree to follow that service's terms, and to stop using it if you no longer accept them. Pier is not affiliated with, endorsed by or connected to any of these services.",
-  "music.consent.responsibility":
-    "You are responsible for how you use these sources and for following the law where you live. Harbor's contributors accept no responsibility or liability for what you choose to play, download or share.",
+  "music.consent.responsibility": "You are responsible for how you use these sources and for following the law where you live. Pier's contributors accept no responsibility or liability for what you choose to play, download or share.",
   "music.consent.rights":
     "Respect the people who made this music. Do not use Pier to redistribute, sell or publish work you do not hold the rights to. If you are a rights holder with a concern, raise it with the service hosting the content.",
   "music.consent.readTerms": "Read the {service} terms",

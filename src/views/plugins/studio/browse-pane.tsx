@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Check, Languages, Package, Trash2 } from "lucide-react";
+import { Check, Languages, Trash2 } from "lucide-react";
 import { AddonLogo } from "@/components/addon-logo";
 import {
   Button,
@@ -10,12 +10,16 @@ import {
   Select,
   staggerStyle,
 } from "@/components/studio";
+import type { CommunityKind } from "@/lib/addons-store/community-lists";
 import { useT, useUiLanguage } from "@/lib/i18n";
 import type { EntryView, KindAdapter, PluginKind, RepoView } from "@/lib/plugins";
 import { filterPluginList, listLanguages } from "@/lib/plugins/list-filter";
+import { CommunityBrowser } from "@/views/addons/community/community-browser";
 import { languageNames } from "@/views/settings/plugins-panel/bits";
 import { entryKindLabel, kindLabel } from "@/views/settings/plugins-panel/copy";
 import { KIND_ORDER, PANEL, Spinner, useRunner, type RepoItem } from "./shared";
+
+const PLUGIN_KINDS: CommunityKind[] = ["video", "anime", "manga", "comics", "books"];
 
 type Row = { entry: EntryView; repo: RepoView; adapter: KindAdapter; key: string };
 type Show = "all" | "new" | "installed";
@@ -91,19 +95,13 @@ export function BrowsePane({
 
   if (repos.length === 0) {
     return (
-      <EmptyState
-        className="studio-anim-fade-up py-20"
-        icon={<Package size={22} strokeWidth={1.8} />}
-        title={t("No repositories yet")}
-        description={t(
-          "Add a repository to see the plugins it offers. Nothing installs until you pick one.",
-        )}
-        action={
-          <Button variant="primary" onClick={onAddRepository}>
-            {t("Add a repository")}
-          </Button>
-        }
-      />
+      <div className="flex flex-col gap-6">
+        <CommunityBrowser place="plugins" kinds={PLUGIN_KINDS} />
+        <div className="flex flex-wrap items-center gap-3 text-[15px] text-ink-muted">
+          {t("If you have a link to one, add it here.")}
+          <Button onClick={onAddRepository}>{t("Add a repository")}</Button>
+        </div>
+      </div>
     );
   }
 
@@ -118,7 +116,15 @@ export function BrowsePane({
 
   return (
     <div className="flex flex-col gap-4">
+      {!repoFilter && (
+        <CommunityBrowser place="plugins" kinds={PLUGIN_KINDS} className="mb-4" />
+      )}
       <div className="flex flex-wrap items-center gap-2">
+        {!repoFilter && (
+          <h2 className="me-auto text-[20px] font-semibold leading-7 text-ink">
+            {t("Your repositories")}
+          </h2>
+        )}
         <SearchField
           value={query}
           onChange={(v) => {

@@ -37,8 +37,7 @@ const social: Record<string, string> = {
   "Keep chat history open": "Sohbet geçmişini açık tut",
   "Shows earlier messages over the video": "Önceki mesajları videonun üzerinde gösterir",
   Guided: "Yönlendirmeli",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Harbor'ın herkese açık aktarıcısına en son protokol henüz dağıtılmadı.",
+  "The public relay has not rolled out the latest protocol yet.": "Topluluğun herkese açık aktarıcısına en son protokol henüz dağıtılmadı.",
   "Hide streams": "Yayınları gizle",
   IMDb: "IMDb",
   "Increase progress": "İlerlemeyi artır",
@@ -86,8 +85,7 @@ const social: Record<string, string> = {
   "Prompts guests to choose instead of auto-matching":
     "Otomatik eşleştirme yerine konuklardan seçim yapmalarını ister",
   "Ready to save": "Kaydetmeye hazır",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "En son Birlikte İzle düzeltmelerini almak için yeniden dağıtın. Harbor'ın herkese açık aktarıcısı kendiliğinden güncellenir.",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.": "En son Birlikte İzle düzeltmelerini almak için yeniden dağıtın. Topluluğun herkese açık aktarıcısı kendiliğinden güncellenir.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "Aktarıcı güncel değil. Kendi barındırdığınız aktarıcı eski bir sürüm çalıştırıyor.",
   "Remove from AniList": "AniList'ten kaldır",

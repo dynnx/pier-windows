@@ -46,8 +46,7 @@ const catalog: Record<string, string> = {
   "Frequent Collaborators": "Kolaborator yang Sering Bekerja Sama",
   "Fresh from the community": "Terbaru dari komunitas",
   "Fresh from the studio": "Terbaru dari studio",
-  "Fresh looks shared by the Harbor community":
-    "Tampilan baru yang dibagikan oleh komunitas Harbor",
+  "Fresh looks shared by the community": "Tampilan baru yang dibagikan oleh komunitas",
   "Fresh on TV": "Terbaru di TV",
   "Fresh tomato for 60%+, splat for under.":
     "Tomat segar untuk 60%+, tomat hancur untuk di bawahnya.",
@@ -326,15 +325,15 @@ const catalog: Record<string, string> = {
   "Pier Relay docs": "Dokumentasi Pier Relay",
   "Pier Shipyard did not finish updating Pier. Nothing was changed.":
     "Pier Shipyard tidak berhasil menyelesaikan pembaruan Pier. Tidak ada yang diubah.",
-  "Harbor Staff": "Staf Harbor",
+  "Staff": "Staf komunitas",
   "Pier Voyages": "Pelayaran Pier",
   "Pier accepted that but returned no session. Try again.":
     "Pier menerima permintaan tersebut, tetapi tidak mengembalikan sesi. Coba lagi.",
-  "Harbor account": "Akun Harbor",
-  "Harbor account linked as {name}": "Akun Harbor ditautkan sebagai {name}",
-  "Harbor account signed in": "Berhasil masuk ke akun Harbor",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Pier juga memiliki runtime plugin eksperimental. Jika ingin membuat plugin sumber, lihat {path} di repositori Harbor. Hanya instal plugin dari repositori yang Anda percayai.",
+  "Community account": "Akun komunitas",
+  "Pier account": "Akun Pier",
+  "Community account linked as {name}": "Akun komunitas ditautkan sebagai {name}",
+  "Community account signed in": "Berhasil masuk ke akun komunitas",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "Pier juga memiliki runtime plugin eksperimental. Jika ingin membuat plugin sumber, lihat {path} di repositori Pier. Hanya instal plugin dari repositori yang Anda percayai.",
   "Pier asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "Pier meminta judul dan deskripsi dalam bahasa ini dari addon Anda. Menu TV tetap berbahasa Inggris.",
   "Pier blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
@@ -478,8 +477,7 @@ const catalog: Record<string, string> = {
     "Pier menyediakan mesinnya, bukan situsnya. Anda menulis konfigurasi JSON singkat yang menjelaskan situs dengan pemilih CSS, lalu Pier membaca situs menggunakannya. Tidak ada yang disertakan: arahkan hanya ke situs yang berhak Anda baca.",
   "Pier shows your AniList lists on the Anime page and keeps your progress in sync.":
     "Pier menampilkan daftar AniList Anda di halaman Anime dan menjaga progres Anda tetap tersinkron.",
-  "Harbor signed you up but returned no session. Try signing in instead.":
-    "Harbor berhasil mendaftarkan Anda, tetapi tidak mengembalikan sesi. Coba masuk saja.",
+  "Pier signed you up but returned no session. Try signing in instead.": "Pier berhasil mendaftarkan Anda, tetapi tidak mengembalikan sesi. Coba masuk saja.",
   "Pier sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
     "Pier menentukan besar muatan awal untuk setiap judul dan menambahnya setelah pemutaran stabil. Tepat untuk hampir semua orang.",
   "Pier snippet": "Cuplikan Pier",
@@ -533,20 +531,18 @@ const catalog: Record<string, string> = {
     "Penginstal dalam aplikasi Pier menganimasikan pemasangan manifes dan membuat Anda tetap dalam konteks. Apa pun yang diinstal Pier juga disinkronkan ke akun Stremio Anda, sehingga aplikasi resmi tetap menjadi perpustakaan utama. Nonaktifkan opsi ini agar Stremio menjadi satu-satunya penangan tautan stremio://; Pier tetap menginstal apa pun yang Anda picu dari dalam aplikasi (Konfigurasikan & instal, tempel, seret dan lepas).",
   "Pier's native player chrome.": "Kontrol pemutar native Pier.",
   "Pier's own bar": "Bilah Pier sendiri",
-  "Harbor's own community server": "Server komunitas Harbor sendiri",
+  "Shared community server": "Server komunitas bersama",
   "Pier's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
     "Menu dan label Pier sendiri. Bahasa subtitle akan tersedia nanti, dan keduanya dapat Anda ubah di Pengaturan.",
   "Pier's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "Pemutar Pier menerapkan interpolasi secara langsung, tersemat seperti pemutaran biasa, dan memulai SVP Manager di tray untuk pelisensian. Mulai ulang pemutaran untuk menerapkannya. Jika video menjadi hitam atau tidak dapat dimulai, nonaktifkan opsi ini.",
-  "Harbor's public relay": "Relay publik Harbor",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Relay publik Harbor belum menerapkan protokol terbaru.",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "Relay publik Harbor diperbarui secara otomatis; Anda tidak perlu melakukan apa pun.",
+  "The public relay": "Relay publik komunitas",
+  "The public relay has not rolled out the latest protocol yet.": "Relay publik komunitas belum menerapkan protokol terbaru.",
+  "The public relay updates automatically; nothing to do.": "Relay publik komunitas diperbarui secara otomatis; Anda tidak perlu melakukan apa pun.",
   "Pier's streaming server only runs in the desktop app.":
     "Server streaming Pier hanya berjalan di aplikasi desktop.",
   "Pier's temporary viewer requires HTTPS.": "Penampil sementara Pier memerlukan HTTPS.",
-  "Harbor, from a public domain frame": "Harbor, dari frame domain publik",
+  "From a public domain frame": "Dari frame domain publik",
   "Pier apps on your network": "Pier di jaringan Anda",
   "Hard Boiled": "Hard Boiled",
   "Hard outline": "Garis luar tegas",
@@ -600,7 +596,7 @@ const catalog: Record<string, string> = {
   Help: "Bantuan",
   "Help & feedback": "Bantuan & masukan",
   "Help & support": "Bantuan & dukungan",
-  "Help translate Harbor": "Bantu menerjemahkan Harbor",
+  "Help translate Pier": "Bantu menerjemahkan Pier",
   "Here for the late-night sci-fi": "Datang demi fiksi ilmiah larut malam",
   Hero: "Sorotan utama",
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails.":
@@ -724,8 +720,7 @@ const catalog: Record<string, string> = {
   History: "Sejarah",
   "History Buff": "Penggemar Sejarah",
   Hit: "Populer",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "Kuota harian habis? Gunakan relay publik Harbor, atau host sendiri.",
+  "Hit your daily quota? Use the public relay, or host your own.": "Kuota harian habis? Gunakan relay publik komunitas, atau host sendiri.",
   Hits: "Film Populer",
   "Hitting Play jumps straight into playback with the best stream Pier finds.":
     "Menekan Putar akan langsung memulai pemutaran dengan stream terbaik yang ditemukan Pier.",

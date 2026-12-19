@@ -2,15 +2,22 @@ import { useEffect, type RefObject } from "react";
 import { CastHarbors } from "@/components/player/cast-harbors";
 import { CastMenu } from "@/components/player/cast-menu";
 import { CastServerScreens } from "@/components/player/cast-server-screens";
-import { CastSystemPickers } from "@/components/player/cast-system";
-import { castMenuNote, castNetworkScan, harborsNote, type CastEnv } from "@/lib/cast/system-cast";
-import { isAndroid, isMacDesktop, isWeb } from "@/lib/platform";
+import { AirPlaySwitch, CastSystemPickers } from "@/components/player/cast-system";
+import {
+  airPlayProblem,
+  castMenuNote,
+  castNetworkScan,
+  harborsNote,
+  needsAirPlayPlayer,
+  type CastEnv,
+} from "@/lib/cast/system-cast";
+import { isAndroid, isMacDesktop, isWindowsDesktop, isWeb } from "@/lib/platform";
 import { linkAvailable } from "@/lib/tv-link/port";
 import type { PlayerBridge, TrackInfo } from "@/lib/player/bridge";
 import { getPlaybackPosition } from "@/lib/player/playback-clock";
 import { useT } from "@/lib/i18n";
 import { harborServer } from "@/lib/server/info";
-import type { PlayerSrc } from "@/lib/view";
+import { usePlayerNavigation, type PlayerSrc } from "@/lib/view";
 import { CastErrorModal } from "./cast-error-modal";
 import { CastSessionBar, SpeakerAudioBar } from "./cast-session-bar";
 import { CastingOverlay } from "./casting-overlay";
@@ -41,15 +48,22 @@ export function CastLayer({
   onSentToHarbor: () => void;
 }) {
   const t = useT();
+  const { replacePlayerSrc } = usePlayerNavigation();
   useEffect(() => {
     if (!chromeVisible && cast.audioRouting && cast.castMenuOpen) cast.closeCastMenu();
   }, [chromeVisible, cast.audioRouting, cast.castMenuOpen, cast.closeCastMenu]);
   const videoCast = cast.castDevice && !cast.audioRouting ? cast.castDevice : null;
   const server = harborServer() !== null;
-  const env: CastEnv = { web: isWeb(), android: isAndroid(), macos: isMacDesktop(), server };
+  const env: CastEnv = {
+    web: isWeb(),
+    android: isAndroid(),
+    macos: isMacDesktop(),
+    windows: isWindowsDesktop(),
+    server,
+  };
   const mediaElement = () => bridgeRef.current?.mediaElement?.() ?? null;
   const notes = cast.castMenuOpen
-    ? [castMenuNote(env, mediaElement() !== null), harborsNote(env, linkAvailable())]
+    ? [castMenuNote(env), harborsNote(env, linkAvailable())]
     : [];
   return (
     <>
@@ -65,7 +79,25 @@ export function CastLayer({
             ? (state) => <CastServerScreens {...state} />
             : undefined
         }
-        system={<CastSystemPickers video={mediaElement} onPicked={cast.closeCastMenu} />}
+        system={
+          env.macos && needsAirPlayPlayer(src, mediaElement() !== null) ? (
+            <AirPlaySwitch
+              problem={airPlayProblem(src)}
+              onSwitch={() =>
+                replacePlayerSrc({
+                  ...src,
+                  forAirPlay: true,
+                  startFromZero: undefined,
+                  startPositionMs: Math.round(getPlaybackPosition() * 1000),
+                })
+              }
+            />
+          ) : env.macos && src.forAirPlay && mediaElement() === null ? (
+            <AirPlaySwitch problem="AirPlay can't play this kind of file. Pick an MP4 source, a TV from this list, or use Screen Mirroring in Control Center." />
+          ) : (
+            <CastSystemPickers video={mediaElement} onPicked={cast.closeCastMenu} />
+          )
+        }
         hasActiveSub={hasActiveSub}
         burnSubsOnTv={cast.burnSubsOnTv}
         setBurnSubsOnTv={cast.setBurnSubsOnTv}

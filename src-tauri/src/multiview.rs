@@ -9,7 +9,7 @@ use tokio::sync::{Mutex, Semaphore};
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
-pub const MAX_SLOTS: u32 = 4;
+pub const MAX_SLOTS: u32 = 9;
 #[cfg(any(windows, test))]
 const IPC_QUEUE_CAPACITY: usize = 64;
 #[cfg(any(windows, test))]

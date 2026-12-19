@@ -357,8 +357,7 @@ const music: Record<string, string> = {
     "Pier không lưu trữ nhạc. Đây là mã nguồn mở do những người đóng góp trên khắp thế giới viết, chỉ mở các trang công khai của những dịch vụ bạn chọn bật. Pier và những người đóng góp không lưu trữ, tải lên hay phân phối bất kỳ nội dung nào.",
   "music.consent.terms":
     "YouTube, SoundCloud và Spotify là các dịch vụ độc lập với điều khoản dịch vụ riêng. Bật một dịch vụ ở đây nghĩa là bạn đồng ý tuân thủ điều khoản của dịch vụ đó và ngừng sử dụng nếu không còn chấp nhận. Pier không liên kết, không được chứng thực và không có quan hệ với các dịch vụ này.",
-  "music.consent.responsibility":
-    "Bạn chịu trách nhiệm về cách sử dụng các nguồn này và việc tuân thủ luật pháp nơi bạn sống. Những người đóng góp cho Harbor không chịu trách nhiệm về những gì bạn phát, tải xuống hay chia sẻ.",
+  "music.consent.responsibility": "Bạn chịu trách nhiệm về cách sử dụng các nguồn này và việc tuân thủ luật pháp nơi bạn sống. Những người đóng góp cho Pier không chịu trách nhiệm về những gì bạn phát, tải xuống hay chia sẻ.",
   "music.consent.rights":
     "Hãy tôn trọng những người đã làm ra âm nhạc này. Đừng dùng Pier để phân phối lại, bán hay xuất bản tác phẩm mà bạn không nắm giữ quyền. Nếu bạn là chủ sở hữu quyền, hãy liên hệ dịch vụ đang lưu trữ nội dung.",
   "music.consent.readTerms": "Đọc điều khoản của {service}",

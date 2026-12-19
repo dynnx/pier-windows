@@ -31,10 +31,9 @@ export function useStudioTop(): StudioTopStyle | null {
 
 export type StudioMenuStyle = "classic" | "floating";
 
-/** The owner asked for the old menu on Harbor Server and the panel on the Mac (2026-12-18). */
+/** The classic menu until somebody picks the floating panel, on every system (2026-12-19). */
 export function studioMenuStyle(saved: StudioMenuStyle | null | undefined): StudioMenuStyle {
-  if (saved === "classic" || saved === "floating") return saved;
-  return harborServer() ? "classic" : "floating";
+  return saved === "floating" ? "floating" : "classic";
 }
 
 const PHONE = "(max-width: 640px)";

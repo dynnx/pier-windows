@@ -26,12 +26,12 @@ export function MobileNotice() {
         </p>
       </div>
       <a
-        href="https://github.com/HarborCommunity/Harbor"
+        href="https://github.com/dynnx/pier-mac"
         target="_blank"
         rel="noreferrer"
         onClick={(event) => {
           event.preventDefault();
-          openUrl("https://github.com/HarborCommunity/Harbor");
+          openUrl("https://github.com/dynnx/pier-mac");
         }}
         className="flex h-11 items-center justify-center rounded-full bg-elevated px-6 text-[14px] font-semibold text-ink ring-1 ring-edge-soft transition-colors hover:bg-raised"
       >

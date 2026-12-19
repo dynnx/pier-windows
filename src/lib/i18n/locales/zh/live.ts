@@ -166,8 +166,7 @@ const live: Record<string, string> = {
     "无法连接 MyAnimeList。请检查网络连接并重新打开 Big Picture 模式。",
   "Couldn't save the playlist. Free up storage space in Settings and try again.":
     "无法保存播放列表。请在“设置”中释放存储空间，然后重试。",
-  "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
-    "此页面上的所有设置都会写入你的 Harbor 账号。电视端会在下次同步时读取这些设置，因此你可以在这里完成全部设置，无需操作遥控器。",
+  "Everything on this page is written to your community account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.": "此页面上的所有设置都会写入你的社区账号。电视端会在下次同步时读取这些设置，因此你可以在这里完成全部设置，无需操作遥控器。",
   "Favorite {channel}": "收藏 {channel}",
   "Pier couldn't reach MyAnimeList or AniList. Check the connection and reopen Big Picture.":
     "Pier 无法连接 MyAnimeList 或 AniList。请检查网络连接并重新打开大屏模式。",

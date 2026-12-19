@@ -72,6 +72,7 @@ export function withNews(
   news: SyncItems,
   now: number,
   sealed = false,
+  max = MAX_ITEMS,
 ): CloudFile | null {
   const items: Record<string, unknown> = { ...file.items };
   for (const [key, item] of Object.entries(news)) items[key] = item;
@@ -81,12 +82,12 @@ export function withNews(
       delete items[key];
   }
   const keys = Object.keys(items);
-  if (keys.length > MAX_ITEMS) {
+  if (keys.length > max) {
     const at = momentsOf({ rest: {}, items });
     const weight = (key: string): number => (removedAt(items[key]) === null ? 1 : 0);
     for (const key of keys
       .sort((a, b) => weight(a) - weight(b) || (at[a] ?? 0) - (at[b] ?? 0) || (a < b ? -1 : 1))
-      .slice(0, keys.length - MAX_ITEMS))
+      .slice(0, keys.length - max))
       delete items[key];
   }
   return canonical(items as Json) === canonical(file.items as Json)

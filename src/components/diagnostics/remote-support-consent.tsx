@@ -33,7 +33,7 @@ function StaffCard({ staff }: { staff: DiagnosticsRequestSummary["staff"] }) {
           </span>
         </div>
         <span className="truncate text-[12px] text-ink-subtle">
-          @{staff.handle} · {t("Verified Harbor Staff")}
+          @{staff.handle} · {t("Verified staff")}
         </span>
       </div>
     </div>

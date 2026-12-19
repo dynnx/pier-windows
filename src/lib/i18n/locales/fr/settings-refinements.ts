@@ -213,17 +213,15 @@ const settingsRefinements: Record<string, string> = {
     "Impossible d’enregistrer {name}. Réessayez avec un dossier accessible en écriture.",
   "Couldn't copy the address. Select it above and copy it manually.":
     "Impossible de copier l’adresse. Sélectionnez-la ci-dessus et copiez-la manuellement.",
-  "Couldn't reach Harbor. Check your connection and try again.":
-    "Impossible de joindre Harbor. Vérifiez votre connexion et réessayez.",
+  "Couldn't reach Pier. Check your connection and try again.": "Impossible de joindre Pier. Vérifiez votre connexion et réessayez.",
   "Covers everything. The taskbar is hidden.":
     "Couvre tout l’écran. La barre des tâches est masquée.",
   "Create a stream filter": "Créer un filtre de flux",
-  "Create a theme or share one you've made with the Harbor community.":
-    "Créez un thème ou partagez l’un des vôtres avec la communauté Harbor.",
+  "Create a theme or share one you've made with the community.": "Créez un thème ou partagez l’un des vôtres avec la communauté.",
   "Create my account": "Créer mon compte",
   "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
     "Créez un profil pour chaque personne utilisant Pier, avec son apparence, ses réglages et son PIN.",
-  "Create your Harbor account": "Créer votre compte Harbor",
+  "Create your community account": "Créer votre compte communautaire",
   "Create your first filter with the stream quality you prefer.":
     "Créez votre premier filtre avec la qualité de flux souhaitée.",
   "Custom color": "Couleur personnalisée",
@@ -251,8 +249,7 @@ const settingsRefinements: Record<string, string> = {
   "Email address or Discord handle": "Adresse e-mail ou identifiant Discord",
   "Enable P2P streaming to run the local engine self-test.":
     "Activez le streaming P2P pour lancer l’autotest du moteur local.",
-  "Enter a full http:// or https:// address, or leave blank to use Harbor's server.":
-    "Saisissez une adresse complète http:// ou https://, ou laissez vide pour utiliser le serveur Harbor.",
+  "Enter a full http:// or https:// address, or leave blank to use the shared server.": "Saisissez une adresse complète http:// ou https://, ou laissez vide pour utiliser le serveur de la communauté.",
   "Enter a size of 0 or more.": "Saisissez une taille supérieure ou égale à 0.",
   "Enter a whole number of 0 or more.": "Saisissez un entier supérieur ou égal à 0.",
   "Enter all 4 digits to save this PIN.": "Saisissez les 4 chiffres pour enregistrer ce PIN.",
@@ -310,14 +307,10 @@ const settingsRefinements: Record<string, string> = {
     "Pier recherche les sous-titres dans cet ordre. Placez votre langue préférée en premier.",
   "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
     "Pier sur vos autres appareils : application web, télécommande sur téléphone et télécommande du lecteur de manga.",
-  "Harbor profile showing watch statistics":
-    "Profil Harbor affichant les statistiques de visionnage",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor utilise son propre serveur communautaire. Vous pouvez le configurer pour utiliser un serveur que vous gérez vous-même.",
+  "Pier uses a shared community server. You can point it at a server you run yourself.": "Pier utilise un serveur communautaire partagé. Vous pouvez lui indiquer un serveur que vous gérez vous-même.",
   "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "Le moteur pair-à-pair intégré de Pier, son autotest et les serveurs de streaming que vous configurez.",
-  "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "La licence de Harbor, les projets sur lesquels il repose, ainsi que les personnes et services qui le rendent possible.",
+  "Pier's licence, the projects it is built on, and the people and services that make it possible.": "La licence de Pier, les projets sur lesquels il repose, ainsi que les personnes et services qui le rendent possible.",
   "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "Le serveur distant Pier ne répond pas sur le port {WEB_PORT}. Vérifiez que le serveur sur ordinateur fonctionne, ou désactivez puis réactivez ce réglage pour le redémarrer.",
   "Pier, with a few classics.": "Pier, avec quelques classiques.",
@@ -434,7 +427,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "Sources des notifications",
   "On your local network": "Sur votre réseau local",
   "On-screen controls": "Commandes à l’écran",
-  "Open Harbor account": "Ouvrir le compte Harbor",
+  "Open community account": "Ouvrir le compte communautaire",
   "Open Stremio settings": "Ouvrir les paramètres Stremio",
   "Open on YouTube": "Ouvrir sur YouTube",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -545,8 +538,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up a destination": "Configurer une destination",
   "Set up rating providers": "Configurer les fournisseurs de notes",
   "Set up song identification": "Configurer l’identification musicale",
-  "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "Configurez votre TV ici. Tout est enregistré dans votre compte Harbor puis récupéré par Big Picture sur la TV, sans devoir saisir du texte avec une télécommande.",
+  "Set up your television from here. Everything on this page is written to your community account and picked up by Big Picture on the TV, so you never have to type on a remote.": "Configurez votre TV ici. Tout est enregistré dans votre compte communautaire puis récupéré par Big Picture sur la TV, sans devoir saisir du texte avec une télécommande.",
   "Sets the age level for the kids space.": "Définit la tranche d’âge de l’espace enfants.",
   "Setting up SVP…": "Configuration de SVP…",
   "Share your style": "Partagez votre style",
@@ -635,8 +627,7 @@ const settingsRefinements: Record<string, string> = {
   "Testing remote streaming server": "Test du serveur de streaming distant",
   "Text is enlarged in this preview so you can judge the style.":
     "Le texte est agrandi dans cet aperçu pour mieux juger le style.",
-  "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "Ce compte Stremio est déjà associé à un autre compte Harbor. Dissociez-le de cet autre compte d’abord.",
+  "That Stremio account is already linked to a different community account. Unlink it there first.": "Ce compte Stremio est déjà associé à un autre compte communautaire. Dissociez-le de cet autre compte d’abord.",
   "That Stremio sign-in did not go through. Try again.":
     "La connexion à Stremio n’a pas abouti. Réessayez.",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
@@ -872,8 +863,7 @@ const settingsRefinements: Record<string, string> = {
   "Clip length": "Durée de l’extrait",
   "How many seconds Save video clip keeps, counting back from where you are.":
     "Nombre de secondes conservées par Enregistrer l’extrait vidéo, en remontant depuis la position actuelle.",
-  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Enregistre les dernières secondes de la vidéo, selon la durée de l’extrait, en extrait avec le son, avec ou sans sous-titres. Enregistré dans Pictures/Harbor.",
+  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "Enregistre les dernières secondes de la vidéo, selon la durée de l’extrait, en extrait avec le son, avec ou sans sous-titres. Enregistré dans Pictures/Pier.",
   "Cycle subtitles backward": "Parcourir les sous-titres à rebours",
   "Cycle through subtitle tracks in reverse order.":
     "Parcourt les pistes de sous-titres dans l’ordre inverse.",
@@ -966,7 +956,7 @@ const settingsRefinements: Record<string, string> = {
   GIFs: "GIF",
   "Video clips": "Clips vidéo",
   "Player captures": "Captures du lecteur",
-  "Pictures/Harbor": "Images/Harbor",
+  "Pictures/Pier": "Images/Pier",
   "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.":
     "Enregistre l’image actuelle (vidéo seule, sans sous-titres) en PNG dans le dossier des captures d’écran.",
   "Start or stop recording a GIF of the video (no subtitles). Saves to the GIFs folder.":
@@ -986,6 +976,15 @@ const settingsRefinements: Record<string, string> = {
   "Open the layout editor over the video, without leaving playback.":
     "Ouvre l’éditeur de disposition par-dessus la vidéo, sans quitter la lecture.",
   Example: "Exemple",
+  "Ask who's watching when Pier opens": "Demander qui regarde à l'ouverture de Pier",
+  "Use on all my devices": "Utiliser sur tous mes appareils",
+  "Use everywhere": "Utiliser partout",
+  "Done. Your other devices change the next time they sync.":
+    "C'est fait. Vos autres appareils changeront à leur prochaine synchronisation.",
+  "Turns the question off on every device in your Pier account.":
+    "Désactive la question sur tous les appareils de votre compte Pier.",
+  "Turns the question on for every device in your Pier account.":
+    "Active la question sur tous les appareils de votre compte Pier.",
 };
 
 export default settingsRefinements;

@@ -47,9 +47,8 @@ test("starting playback reuses the prewarmed magnet add", () => {
   assert.match(resolve, /prewarmed\s*\?\s*await prewarmed/);
 });
 
-test("the consent prompt ignores StrictMode cleanup before remounting", () => {
-  assert.match(p2pModal, /const mountGeneration = useRef\(0\)/);
-  assert.match(p2pModal, /mountGeneration\.current === generation/);
+test("nothing connects to a torrent while the question is still open", () => {
+  assert.doesNotMatch(p2pModal, /prewarm/i);
 });
 
 test("magnet adds record their origin for diagnostics", () => {
@@ -184,8 +183,8 @@ test("existing torrent preparation is reused without repeating magnet discovery"
   assert.match(dhtBoot, /pub\(crate\) fn info_hash_from_magnet/);
 });
 
-test("P2P season packs use one atomic torrent before concurrent debrid fallback", () => {
-  assert.match(seasonDownload, /if \(stream\.infoHash && localTorrentAllowed\(\)\)/);
+test("season packs use one atomic torrent without debrid, and debrid first with it", () => {
+  assert.match(seasonDownload, /if \(stream\.infoHash && debrids\.length === 0 && localTorrentAllowed\(\)\)/);
   assert.match(seasonDownload, /downloadPackViaEngine/);
   assert.match(seasonDownload, /const limit = limiter\(MAX_CONCURRENT\)/);
   assert.doesNotMatch(seasonDownload, /p2pSetupFailed/);
@@ -267,7 +266,7 @@ test("raw torrent downloads use the same P2P classification as the picker", () =
   );
   assert.match(
     pickHandler,
-    /const effectiveForceP2p =\s*forceP2p \|\| \(intent === "download" && shouldPreferP2pDownload\(stream\)\)/,
+    /const effectiveForceP2p =\s*forceP2p \|\| \(intent === "download" && shouldPreferP2pDownload\(stream, debrids\)\)/,
   );
   assert.match(seasonDownload, /downloadPackViaEngine/);
   assert.match(seasonDownload, /resolveStream\([\s\S]*?true,\s*false,\s*\{ season:/);
@@ -294,7 +293,7 @@ test("completed P2P downloads are reused by exact torrent identity", () => {
     seasonDownload,
     /resolveStream\([\s\S]*?true,\s*false,[\s\S]*?selectionContextForMetaType\([\s\S]*?\)\.catch/,
   );
-  assert.match(castResolve, /undefined,\s*true,\s*false,\s*selection,?\s*\)/);
+  assert.match(castResolve, /undefined,\s*undefined,\s*false,\s*selection,?\s*\)/);
 });
 
 test("full-file P2P downloading starts only after the player owns the torrent", () => {

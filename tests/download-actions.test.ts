@@ -98,7 +98,11 @@ function harness(initial: DownloadItem[] = []) {
     },
     react: { useSyncExternalStore: () => [] },
     "./completed-torrent-match": { pickCompletedTorrentDownload },
-    "./filename": { buildDefaultFilename: () => "fixture.mkv", sanitizeName: (s: string) => s },
+    "./filename": {
+      avoidReservedName: (s: string) => s,
+      buildDefaultFilename: () => "fixture.mkv",
+      sanitizeName: (s: string) => s,
+    },
     "./video-download": {
       startDownload: (id: string) => {
         const writer = { ...deferred(), aborted: false };
@@ -112,6 +116,14 @@ function harness(initial: DownloadItem[] = []) {
       },
     },
     "@/lib/platform": { isWindowsDesktop: () => true },
+    "@/lib/server/saved": {
+      savesOnServer: () => false,
+      isSavedUrl: () => false,
+      savedItems: () => [],
+      subscribeSaved: () => () => {},
+    },
+    "@/lib/server/streams": { streamNeeds: () => undefined },
+    "./saved-download": {},
     "@/lib/torrent/local-engine": {
       localEngineStreamRef: () => null,
       pauseTorrentUsage: () => {},
@@ -446,4 +458,16 @@ test("a download that completes during cancellation is not reported as canceled"
   assert.equal(h.store.downloadById(id)?.status, "done");
   assert.deepEqual(result.succeeded, []);
   assert.equal(result.failed[0]?.id, id);
+});
+
+test("a finished EPUB can be read, a printed book and a film cannot", () => {
+  const h = harness([
+    item("epub", { kind: "ebook", format: "epub" }),
+    item("print", { kind: "ebook", format: "pdf" }),
+    item("film"),
+  ]);
+  assert.equal(h.store.downloadCapabilities("epub")?.read, true);
+  assert.equal(h.store.downloadCapabilities("epub")?.play, false);
+  assert.equal(h.store.downloadCapabilities("print")?.read, false);
+  assert.equal(h.store.downloadCapabilities("film")?.read, false);
 });

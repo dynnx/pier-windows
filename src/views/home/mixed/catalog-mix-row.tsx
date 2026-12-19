@@ -16,6 +16,7 @@ import {
 } from "@/views/big-picture/bp-anime-dates";
 import { bpHeroArt } from "@/views/big-picture/bp-art";
 import { bpRowMix, CHRISTMAS_ROW } from "@/views/big-picture/bp-home-mix";
+import type { HomeRow } from "../home-types";
 import { DayCard } from "./day-card";
 import { NoNames, useMixSizes } from "./home-look";
 import { MixRankCard } from "./rank-card";
@@ -46,17 +47,21 @@ function useSameMetas(metas: Meta[]): Meta[] {
 /** The shape a catalog row of Home has under the Studio look. */
 export function CatalogMixRow({
   rowKey,
+  shape,
   metas: listed,
   ranked,
   row,
 }: {
   rowKey: string;
+  shape?: HomeRow["shape"];
   metas: Meta[];
   ranked: boolean;
   row: MixRowProps;
 }) {
   const metas = useSameMetas(listed);
   if (ranked) return <RankRow metas={metas} row={row} />;
+  if (shape === "posters") return <PosterRow metas={metas} row={row} />;
+  if (shape === "wide") return <WideRow metas={metas} row={row} />;
   if (rowKey === CHRISTMAS_ROW) return <FeastRow metas={metas} row={row} />;
   const mix = bpRowMix(rowKey);
   if (mix === "episodes") return <EpisodesRow metas={metas} row={row} />;
@@ -74,6 +79,18 @@ function PosterRow({ metas, row }: Props) {
     <Row {...posters} {...row}>
       {metas.map((meta, i) => (
         <PickCard key={`${meta.id}-${i}`} meta={meta} />
+      ))}
+    </Row>
+  );
+}
+
+/** Every title as a wide picture with its logo. */
+function WideRow({ metas, row }: Props) {
+  const { wide } = useMixSizes();
+  return (
+    <Row {...row} min={wide} shape="landscape">
+      {metas.map((meta, i) => (
+        <LogoCard key={`${meta.id}-${i}`} meta={meta} />
       ))}
     </Row>
   );

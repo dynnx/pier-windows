@@ -29,7 +29,7 @@ const catalog: Record<string, string> = {
   "Superstar!": "Superstar!",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
     "Dukung ElfHosted atau Stremio, atau berdonasi ke badan amal mana pun di bawah, dan lencana akan muncul di profil Anda.",
-  "Support Harbor": "Dukung Harbor",
+  "Support Pier": "Dukung Pier",
   "Support Stremio": "Dukung Stremio",
   Supporting: "Mendukung",
   Sure: "Tentu",
@@ -594,8 +594,7 @@ const catalog: Record<string, string> = {
     "Dialog yang terbaca dalam subtitle ini tidak cukup untuk mengukur waktunya.",
   "There wasn't enough matching dialogue to make a safe correction.":
     "Dialog yang cocok tidak cukup untuk melakukan koreksi dengan aman.",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "Avatar ini adalah karya asli Harbor. Paket yang diimpor hanya disimpan di perangkat ini: Anda memilih isinya dan bertanggung jawab atas konten tersebut.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "Avatar ini adalah karya asli Pier. Paket yang diimpor hanya disimpan di perangkat ini: Anda memilih isinya dan bertanggung jawab atas konten tersebut.",
   "These badges are drawn on posters as you browse. RPDB, in the keys above, is a separate option that bakes scores into the poster image itself.":
     "Lencana ini ditampilkan pada poster saat Anda menjelajah. RPDB, pada bagian kunci di atas, adalah opsi terpisah yang menyematkan skor langsung ke gambar poster.",
   "These cards run down your public profile. Set the order they appear in, and hide any you would rather keep to yourself.":
@@ -705,8 +704,7 @@ const catalog: Record<string, string> = {
     "Tata letak ini hanya menampilkan ikon, jadi label tidak ditampilkan.",
   "This layout shows icons only, so renaming is off here. Reorder and hide still apply.":
     "Tata letak ini hanya menampilkan ikon, jadi penggantian nama dinonaktifkan di sini. Pengurutan ulang dan penyembunyian tetap berlaku.",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "Tautan ini menuju situs eksternal yang tidak dikendalikan atau dijamin oleh Pier. Periksa alamatnya tiga kali sebelum melanjutkan, dan jangan pernah memasukkan kata sandi Harbor Anda di tempat selain Pier.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "Tautan ini menuju situs eksternal yang tidak dikendalikan atau dijamin oleh Pier. Periksa alamatnya tiga kali sebelum melanjutkan, dan jangan pernah memasukkan kata sandi Pier Anda di tempat selain Pier.",
   "This list is empty, or its items couldn't be matched.":
     "Daftar ini kosong, atau itemnya tidak dapat dicocokkan.",
   "This list is full ({max} items)": "Daftar ini penuh ({max} item)",

@@ -44,7 +44,7 @@ const sweep: Record<string, string> = {
   "10 seconds": "10 ثوانٍ",
   "8-0-4-1. Half the passes, kinder to weaker cards.":
     "8-0-4-1. نصف عدد التمريرات، وألطف مع البطاقات الضعيفة.",
-  "A Harbor account": "حساب Harbor",
+  "A community account": "حساب المجتمع",
   "A blend of the sources above by percentile. Degrades gracefully when one is missing.":
     "مزيج من المصادر أعلاه حسب الشريحة المئوية. يعمل بسلاسة عند غياب أحدها.",
   "A classic neural edge-directed luma doubler. Very high quality, heavy on the GPU. More neurons means sharper and slower.":
@@ -123,8 +123,7 @@ const sweep: Record<string, string> = {
   "All times": "كل الأوقات",
   "All video": "كل الفيديو",
   "All-time bests": "الأفضل على الإطلاق",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.": "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.",
   "Always re-encode when casting": "أعد الترميز دائمًا عند البث",
   "Always stream P2P": "البث عبر P2P دائمًا",
   Amber: "كهرماني",
@@ -279,7 +278,7 @@ const sweep: Record<string, string> = {
   "Change server": "تغيير الخادم",
   "Change source, current source {name}": "تغيير المصدر، المصدر الحالي {name}",
   "Change the look": "تغيير المظهر",
-  "Changes not saved to your Harbor account yet": "لم تُحفظ التغييرات في حساب Harbor بعد",
+  "Changes not saved to your community account yet": "لم تُحفظ التغييرات في حساب المجتمع بعد",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Pier, not something you did.":
     "ستُحفظ التغييرات أدناه على هذا الكمبيوتر، لكنها لن تصل إلى التلفزيون. هذا خلل في Pier وليس خطأً منك.",
   Chapters: "الفصول",
@@ -367,15 +366,14 @@ const sweep: Record<string, string> = {
   "Couldn't post right now, try again": "تعذّر النشر الآن، حاول مجددًا",
   "Couldn't reach AniList. Check the connection and reopen Big Picture.":
     "تعذّر الوصول إلى AniList. تحقّق من الاتصال وأعد فتح Big Picture.",
-  "Couldn't reach Harbor. Showing this device only.":
-    "تعذّر الوصول إلى Harbor. يتم عرض هذا الجهاز فقط.",
+  "Couldn't reach Pier. Showing this device only.": "تعذّر الوصول إلى Pier. يتم عرض هذا الجهاز فقط.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
     "تعذّر الوصول إلى MyAnimeList. تحقّق من الاتصال وأعد فتح Big Picture.",
   "Couldn't reach TMDB for {genre} titles.": "تعذّر جلب عناوين {genre} من TMDB.",
   "Couldn't reach {name}. Try refreshing.": "تعذّر الوصول إلى {name}. حاول التحديث.",
   "Couldn't save the playlist. Free up storage space in Settings and try again.":
     "تعذّر حفظ قائمة التشغيل. حرّر مساحة تخزين في الإعدادات وحاول مجددًا.",
-  "Create a Harbor account": "إنشاء حساب Harbor",
+  "Create a community account": "إنشاء حساب المجتمع",
   "Create your account": "أنشئ حسابك",
   Creators: "المبدعون",
   "Critics + audiences": "النقاد + الجمهور",
@@ -515,8 +513,7 @@ const sweep: Record<string, string> = {
   Everything: "كل شيء",
   "Everything here took effect straight away, and it is saved on this device.":
     "طُبِّق كل شيء هنا فورًا، وهو محفوظ على هذا الجهاز.",
-  "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
-    "يُحفظ كل ما في هذه الصفحة في حساب Harbor الخاص بك. ويقرأه التلفاز عند تحققه التالي، فتضبط كل شيء من هنا دون لمس جهاز التحكم.",
+  "Everything on this page is written to your community account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.": "يُحفظ كل ما في هذه الصفحة في حساب المجتمع الخاص بك. ويقرأه التلفاز عند تحققه التالي، فتضبط كل شيء من هنا دون لمس جهاز التحكم.",
   "Everything on this page of {genre} is hidden by your anime filter.":
     "كل ما في صفحة {genre} هذه مخفي بسبب مرشّح الأنمي لديك.",
   "Everything you pick is saved into one file. Restoring it later only touches what is in the file. Your Stremio sign-in is always left out.":
@@ -587,7 +584,7 @@ const sweep: Record<string, string> = {
     "مجاني، دقيقتان. يفتح «الرائج» و«في السينما» و«الأعلى تقييمًا» وصفوف كل الخدمات.",
   "French cinema": "السينما الفرنسية",
   "Fresh from the studio": "جديد من الاستوديو",
-  "Fresh looks shared by the Harbor community": "مظاهر جديدة يشاركها مجتمع Harbor",
+  "Fresh looks shared by the community": "مظاهر جديدة يشاركها المجتمع",
   "From Japan": "من اليابان",
   "From Korea": "من كوريا",
   "From a hosted link, your own images, or a .zip.": "من رابط مستضاف، أو صورك الخاصة، أو ملف .zip.",
@@ -632,8 +629,8 @@ const sweep: Record<string, string> = {
   "Pier Rank": "تصنيف Pier",
   "Pier accepted that but returned no session. Try again.":
     "قَبِل Pier ذلك لكنه لم يُعِد جلسة. حاول مرة أخرى.",
-  "Harbor account linked as {name}": "تم ربط حساب Harbor باسم {name}",
-  "Harbor account signed in": "تم تسجيل الدخول إلى حساب Harbor",
+  "Community account linked as {name}": "تم ربط حساب المجتمع باسم {name}",
+  "Community account signed in": "تم تسجيل الدخول إلى حساب المجتمع",
   "Pier asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "يطلب Pier من إضافاتك العناوين والأوصاف بهذه اللغة. تبقى قوائم التلفزيون بالإنجليزية.",
   "Pier cannot find this TV's network address, so the phone hand-off is unavailable here.":
@@ -661,8 +658,7 @@ const sweep: Record<string, string> = {
   "Pier pick": "اختيار Pier",
   "Pier reads the speech in the audio, then slides the subtitle track until the two line up.":
     "يقرأ Pier الكلام في الصوت ثم يزيح مسار الترجمة حتى يتطابق الاثنان.",
-  "Harbor signed you up but returned no session. Try signing in instead.":
-    "أنشأ Harbor حسابك لكنه لم يُرجع جلسة. جرّب تسجيل الدخول بدلًا من ذلك.",
+  "Pier signed you up but returned no session. Try signing in instead.": "أنشأ Pier حسابك لكنه لم يُرجع جلسة. جرّب تسجيل الدخول بدلًا من ذلك.",
   "Pier speaks this everywhere. You can change it later in Settings.":
     "سيستخدم Pier هذه اللغة في كل مكان. يمكنك تغييرها لاحقًا من الإعدادات.",
   "Pier tried {n} sources for {title} and none of them played. Usually that means a debrid key has expired, no stream addon is installed yet, or nothing has this title cached.":
@@ -672,8 +668,8 @@ const sweep: Record<string, string> = {
   "Pier's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
     "تحويل HDR إلى SDR المدمج في Pier مُفعّل. عطّله من ضبط الفيديو لاستخدام هذا بدلًا منه. تشغيل الاثنين معًا يعالج الصورة مرتين.",
   "Pier's own bar": "شريط Pier الخاص",
-  "Harbor's own community server": "خادم مجتمع Harbor الخاص",
-  "Harbor's public relay": "مُرحّل Harbor العام",
+  "Shared community server": "خادم مجتمعي مشترك",
+  "The public relay": "مُرحّل المجتمع العام",
   "Pier apps on your network": "أجهزة Pier على شبكتك",
   "Hard outline": "حدّ حاد",
   "Hardware acceleration (hwdec)": "تسريع عتادي (hwdec)",
@@ -683,7 +679,7 @@ const sweep: Record<string, string> = {
   Heartstrings: "مؤثّر",
   Heavy: "ثقيل",
   "Help & support": "المساعدة والدعم",
-  "Help translate Harbor": "ساعد في ترجمة Harbor",
+  "Help translate Pier": "ساعد في ترجمة Pier",
   "Hero trailer preview": "معاينة المقطع الدعائي للبانر",
   "Hero trailers": "المقاطع الدعائية للبانر",
   "Hidden gems": "جواهر مخفية",
@@ -807,8 +803,7 @@ const sweep: Record<string, string> = {
   "Leave Big Picture and open settings": "مغادرة Big Picture وفتح الإعدادات",
   "Leave setup": "مغادرة الإعداد",
   "Leave setup?": "مغادرة الإعداد؟",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "اتركه فارغًا لاستخدام خادم مجتمع Harbor، أو أدخل عنوان خادم تشغّله بنفسك.",
+  "Leave this blank to use the shared community server, or enter the address of a server you run yourself.": "اتركه فارغًا لاستخدام خادم المجتمع، أو أدخل عنوان خادم تشغّله بنفسك.",
   "Let the TV keep its own theme": "ترك التلفزيون بسمته الخاصة",
   Letterboxd: "Letterboxd",
   "Letterboxd connection": "الاتصال بـ Letterboxd",
@@ -822,7 +817,7 @@ const sweep: Record<string, string> = {
   "Link Discord": "ربط Discord",
   "Link a title": "ربط عنوان",
   "Linked as {username}": "مرتبط باسم {username}",
-  "Linked to your Harbor account.": "مرتبط بحسابك في Harbor.",
+  "Linked to your community account.": "مرتبط بحسابك في المجتمع.",
   "Listening for Pier apps": "البحث عن أجهزة Pier",
   Lists: "القوائم",
   "Live TV source": "مصدر البث المباشر",
@@ -934,7 +929,7 @@ const sweep: Record<string, string> = {
   News: "الأخبار",
   Next: "التالي",
   "Next episode prompt & auto-play": "تنبيه الحلقة التالية والتشغيل التلقائي",
-  "No Harbor account yet": "لا يوجد حساب Harbor بعد",
+  "No community account yet": "لا يوجد حساب المجتمع بعد",
   "No Label": "بدون تسمية",
   "No channels here": "لا توجد قنوات هنا",
   "No entries on your AniList lists yet.": "لا توجد عناصر في قوائم AniList لديك بعد.",
@@ -1260,8 +1255,7 @@ const sweep: Record<string, string> = {
   "Saturn Award": "جائزة ساتورن",
   "Saturn Awards": "جوائز ساتورن",
   "Save it anyway": "احفظه على أي حال",
-  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "يحفظ آخر 30 ثانية كمقطع فيديو مع الصوت، مع الترجمة أو بدونها. يُحفظ في Pictures/Harbor.",
+  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "يحفظ آخر 30 ثانية كمقطع فيديو مع الصوت، مع الترجمة أو بدونها. يُحفظ في Pictures/Pier.",
   "Save video clip": "حفظ مقطع الفيديو",
   "Save your recovery code": "احفظ رمز الاسترداد",
   "Saved on that device. You can close this page, or use this phone as a remote.":
@@ -1367,8 +1361,7 @@ const sweep: Record<string, string> = {
   "Sign in with Discord": "تسجيل الدخول عبر Discord",
   "Sign in with a server, username and password": "تسجيل الدخول بخادم واسم مستخدم وكلمة مرور",
   "Signed in. Your library is on the TV.": "تم تسجيل الدخول. مكتبتك على التلفزيون.",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
-    "جارٍ تسجيل الدخول إلى حساب Harbor. ستظهر ملفاتك الشخصية بعد لحظات.",
+  "Signing in to your community account. Your profiles will appear in a moment.": "جارٍ تسجيل الدخول إلى حساب المجتمع. ستظهر ملفاتك الشخصية بعد لحظات.",
   "Signing the TV in to Stremio, Trakt, AniList and the metadata keys. Scan the code with your phone from the TV itself.":
     "جارٍ تسجيل دخول التلفزيون إلى Stremio وTrakt وAniList ومفاتيح البيانات الوصفية. امسح الرمز بهاتفك من التلفزيون نفسه.",
   "Silence notifications": "كتم الإشعارات",
@@ -1789,8 +1782,7 @@ const sweep: Record<string, string> = {
   Yesterday: "أمس",
   "You are aboard.": "أنت على متن السفينة.",
   "You are done.": "انتهيت.",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "لم تسجّل الدخول إلى حساب Harbor، لذا لا يمكن لأي شيء هنا الوصول إلى التلفزيون.",
+  "You are not signed in to a community account, so nothing here can reach the TV.": "لم تسجّل الدخول إلى حساب المجتمع، لذا لا يمكن لأي شيء هنا الوصول إلى التلفزيون.",
   "You are set up": "اكتمل الإعداد",
   "You have no lists yet.": "ليس لديك أي قوائم بعد.",
   "You have not made a collection yet.": "لم تنشئ مجموعة بعد.",
@@ -1800,9 +1792,8 @@ const sweep: Record<string, string> = {
   "Your Continue Watching, your watchlist and your addons.":
     "قائمة متابعة المشاهدة وقائمة المشاهدة والإضافات الخاصة بك.",
   "Your Pier account": "حسابك في Pier",
-  "Your Harbor account": "حسابك في Harbor",
-  "Your Harbor account is signed in on the TV.":
-    "تم تسجيل الدخول إلى حسابك في Harbor على التلفزيون.",
+  "Your community account": "حسابك في المجتمع",
+  "Your community account is signed in on the TV.": "تم تسجيل الدخول إلى حسابك في المجتمع على التلفزيون.",
   "Your Simkl plan-to-watch list has no episodes airing this month. Switch to All upcoming to browse everything.":
     "لا تحتوي قائمة «أخطط لمشاهدته» في Simkl على حلقات تُعرض هذا الشهر. بدّل إلى «كل القادم» لتصفح كل شيء.",
   "Your Stremio password": "كلمة مرور Stremio الخاصة بك",

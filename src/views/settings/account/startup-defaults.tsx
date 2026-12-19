@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
 import { Dropdown } from "@/components/dropdown";
-import { Clock, UserCheck } from "../icons";
+import { Clock, Monitor, UserCheck } from "../icons";
 import { useProfiles } from "@/lib/profiles";
 import { PickerBackground } from "./picker-background";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
+import { useCloudState } from "@/lib/cloud/use-github-account";
+import { askEverywhere } from "@/lib/cloud/ask-everywhere";
+import { syncWithGitHubNow } from "@/views/big-picture/phone/sync-host";
+import { askWhoInterval, setAskWhoInterval } from "@/lib/settings/ask-who";
 import { ROW_DESC, Segmented } from "../shared";
-import { SettingGroup, SettingRow } from "../kit";
+import { ModalButton, SettingGroup, SettingRow } from "../kit";
 import { isNuvioProviderActive } from "@/lib/active-profile-id";
 import { loadNuvioState } from "@/lib/nuvio/nuvio-client";
 
@@ -25,6 +29,8 @@ export function StartupDefaults() {
   const isNuvio = settings.accountProvider === "nuvio" || isNuvioProviderActive();
   const [nuvioState, setNuvioState] = useState(() => loadNuvioState());
   const { profiles: stremioProfiles } = useProfiles();
+  const signedIn = useCloudState().user !== null;
+  const [told, setTold] = useState(false);
 
   useEffect(() => {
     if (!isNuvio) return;
@@ -42,7 +48,7 @@ export function StartupDefaults() {
   const activeProfileCount = isNuvio ? nuvioState.profiles.length : stremioProfiles.length;
   if (activeProfileCount <= 1) return null;
 
-  const interval = settings.profilePromptInterval ?? "launch";
+  const interval = askWhoInterval(settings);
   const defaultId = isNuvio
     ? String(settings.nuvioDefaultProfileId ?? settings.defaultProfileId ?? "")
     : String(settings.defaultProfileId ?? "");
@@ -86,7 +92,7 @@ export function StartupDefaults() {
         <SettingRow
           wide
           icon={<Clock size={18} strokeWidth={2} />}
-          label={t("Who's watching")}
+          label={t("Ask who's watching when Pier opens")}
           desc={t(
             "Choose when Pier asks you to pick a profile. Timed prompts appear when you return to Pier.",
           )}
@@ -94,9 +100,36 @@ export function StartupDefaults() {
           <Segmented<Interval>
             value={interval}
             options={INTERVALS.map((o) => ({ ...o, label: t(o.label) }))}
-            onChange={(v) => update({ profilePromptInterval: v })}
+            onChange={(v) => {
+              setTold(false);
+              setAskWhoInterval(update, v);
+            }}
           />
         </SettingRow>
+        {signedIn && (
+          <SettingRow
+            icon={<Monitor size={18} strokeWidth={2} />}
+            label={t("Use on all my devices")}
+            desc={
+              told
+                ? t("Done. Your other devices change the next time they sync.")
+                : interval === "never"
+                  ? t("Turns the question off on every device in your Pier account.")
+                  : t("Turns the question on for every device in your Pier account.")
+            }
+          >
+            <ModalButton
+              ghost
+              onClick={() => {
+                askEverywhere(interval !== "never");
+                setTold(true);
+                void syncWithGitHubNow();
+              }}
+            >
+              {t("Use everywhere")}
+            </ModalButton>
+          </SettingRow>
+        )}
         <SettingRow
           icon={<UserCheck size={18} strokeWidth={2} />}
           label={t("Start as")}

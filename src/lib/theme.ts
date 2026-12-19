@@ -14,7 +14,6 @@ import stremioPreview from "@/assets/theme-previews/stremio.png";
 import velvetPreview from "@/assets/theme-previews/velvet.png";
 import { getCustomThemes } from "./custom-themes";
 import { t } from "./i18n";
-import { harborServer } from "./server/info";
 import { MIDNIGHT_PRESET } from "@/themes/midnight/midnight-preset";
 import { STUDIO_PRESET } from "@/themes/studio/studio-preset";
 import { STUDIO_VARIANTS } from "@/themes/studio-variants/studio-variants";
@@ -2032,13 +2031,11 @@ export function topBarStyleOf(theme: { topBarStyle?: unknown }): TopBarStyle {
 }
 
 /**
- * Where Studio's menu sits. Until the owner picks a side it is the top in the app, and the left on
- * Pier Server and under Aero, which has a dock of its own. The default is never written down.
+ * Where Studio's menu sits. It is the left until somebody picks the top; only Pier for Google TV
+ * starts with the top. The default is never written down.
  */
 export function studioMenuPosition(theme: ThemeSettings): MenuPosition {
-  if (theme.menuPosition) return theme.menuPosition;
-  const preset: string = theme.preset;
-  return harborServer() || preset === "studio-aero" ? "left" : "top";
+  return theme.menuPosition ?? "left";
 }
 
 /** The bar Studio draws at the top, or null when its menu is at the left or is another layout. */

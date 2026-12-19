@@ -6,6 +6,8 @@
   const kind = document.currentScript.dataset.kind;
   const host = g.parent !== g && g.parent.__sublingHost;
   g.__SL_CTX = { kind, platform: "mac", manifest: g.__slManifest };
+  // Pier Server: this runs in a browser, which may have speech recognition and a microphone.
+  g.__slBrowser = !!(g.parent !== g && g.parent.__HARBOR_SERVER__);
   if (!host) return;
   g.__slHandlers = {
     sl: { postMessage: (body) => host.request(kind, g, body) },

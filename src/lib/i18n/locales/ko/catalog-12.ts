@@ -34,8 +34,7 @@ const catalog12: Record<string, string> = {
     '애드온이 "{q}"에 응답했지만 여기서 열 수 있는 결과가 없습니다.',
   "Your avatar, banner, and how the whole profile is styled.":
     "아바타와 배너, 프로필 전체의 스타일입니다.",
-  "Your avatar, name, and handle across Harbor.":
-    "Harbor 전반에 표시되는 아바타, 이름 및 핸들입니다.",
+  "Your avatar, name, and handle across Pier.": "Pier 전반에 표시되는 아바타, 이름 및 핸들입니다.",
   "Your award pack": "내 어워드 팩",
   "Your badge pack": "내 배지 팩",
   "Your browser's storage is full. Remove custom icons or delete profiles to free up space, then try again.":
@@ -63,9 +62,8 @@ const catalog12: Record<string, string> = {
     "친구가 아직 아무것도 공유하지 않았습니다. 활동 공유는 기본적으로 꺼져 있습니다.",
   "Your groups": "내 그룹",
   "Your handle": "내 핸들",
-  "Your handle across Harbor, and your verified status.":
-    "Harbor 전체에서 사용하는 핸들과 인증 상태입니다.",
-  "Your handle across Harbor.": "Harbor 전체에서 사용할 핸들입니다.",
+  "Your handle across Pier, and your verified status.": "Pier 전체에서 사용하는 핸들과 인증 상태입니다.",
+  "Your handle across Pier.": "Pier 전체에서 사용할 핸들입니다.",
   "Your handle, your themes, your settings. Signed in once, waiting on the next machine you open.":
     "내 핸들, 테마, 설정입니다. 한 번 로그인하면 다음에 여는 기기에서도 사용할 수 있습니다.",
   "Your icons, in everyone's library": "내 아이콘을 모두의 라이브러리에",
@@ -188,7 +186,7 @@ const catalog12: Record<string, string> = {
   "bot token": "봇 토큰",
   "box above.": "입력란에 붙여 넣으세요.",
   "by @{handle}": "@{handle} 님이 만듦",
-  "by Harbor contributors": "Harbor 기여자 참여",
+  "by Harbor contributors": "Pier 기여자 참여",
   "by {authors}": "{authors} 지음",
   "by {author}": "{author} 저",
   "by {name}": "{name} 제작",
@@ -251,8 +249,7 @@ const catalog12: Record<string, string> = {
     "더 높은 요청 한도를 사용하려면 입력하세요. 무료 익명 요금제를 사용하려면 비워 두세요.",
   "for {count} more episodes": "에피소드 {count}개 더",
   "found by": "제공:",
-  "from the Harbor repo into a new directory as":
-    "을 새 디렉터리에 복사하고 이름을 다음과 같이 지정하세요:",
+  "from the Pier repo into a new directory as": "을 새 디렉터리에 복사하고 이름을 다음과 같이 지정하세요:",
   "from {source}": "{source} 제공",
   "grabs lazy-loaded images.": "지연 로드된 이미지를 가져옵니다.",
   "grid view": "그리드 보기",
@@ -683,7 +680,7 @@ const catalog12: Record<string, string> = {
   "{name} is available": "{name} 사용 가능",
   "{name} is taken": "{name} 사용 중",
   "{name} left the video": "{name} 님이 영상에서 나갔습니다",
-  "{name} on Harbor": "Harbor의 {name}",
+  "{name} on Pier": "Pier의 {name}",
   "{name} reached {count} five-star ratings": "{name}의 별점 5점 평가가 {count}개를 달성했습니다",
   "{name} started watching": "{name} 님이 시청을 시작했습니다",
   "{name} wants you here": "{name}님이 회원님을 여기로 초대했습니다",

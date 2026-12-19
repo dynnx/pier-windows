@@ -263,7 +263,7 @@ export function ErrorView() {
               {t("Could not send: {message}", { message: report.message })}
             </span>
           ) : (
-            t("Sends the context above straight to the Harbor team. No keys or library data.")
+            t("Sends the context above straight to the team. No keys or library data.")
           )}
         </p>
       </div>

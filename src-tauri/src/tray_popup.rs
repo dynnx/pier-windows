@@ -1151,7 +1151,7 @@ mod tests {
             theme_id: "cool-grey".into(),
             themes: vec![ThemeEntry {
                 id: "cool-grey".into(),
-                name: "Harbor default".into(),
+                name: "Pier default".into(),
             }],
             tokens: TOKEN_KEYS
                 .iter()

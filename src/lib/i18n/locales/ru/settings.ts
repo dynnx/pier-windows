@@ -2,11 +2,11 @@ const settings: Record<string, string> = {
   "Smooth scrolling": "Плавная прокрутка",
   "Eases mouse-wheel scrolling instead of jumping line by line. Turn off if you prefer an instant response or notice any lag.":
     "Плавная прокрутка колёсиком мыши вместо рывков по строкам. Отключите, если предпочитаете мгновенный отклик или заметили задержки.",
-  "Sign in to Harbor": "Вход в Harbor",
-  "Create Harbor account": "Создать аккаунт Harbor",
+  "Sign in to the community": "Вход в сообщество",
+  "Create community account": "Создать аккаунт сообщества",
   "Claim your handle": "Занять свой ник",
   "Reset password (recovery key)": "Сброс пароля (ключ восстановления)",
-  "Sign out of Harbor account": "Выйти из аккаунта Harbor",
+  "Sign out of the community account": "Выйти из аккаунта сообщества",
   "Verified status": "Статус верификации",
   "Settings for this profile (shared or independent)":
     "Настройки этого профиля (общие или отдельные)",
@@ -549,8 +549,7 @@ const settings: Record<string, string> = {
   "Push upcoming releases to Discord or Telegram. Pick which calendars feed the notifications.":
     "Отправляйте ближайшие релизы в Discord или Telegram. Выберите, из каких календарей брать уведомления.",
   "Report a bug": "Сообщить об ошибке",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Отправьте отчёт об ошибке прямо команде Harbor. Скриншоты и записи экрана приветствуются.",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "Отправьте отчёт об ошибке прямо команде сообщества. Скриншоты и записи экрана приветствуются.",
   "Show Rotten Tomatoes score on cards": "Показывать оценку Rotten Tomatoes на карточках",
   "Fresh tomatoes for 60% and up, splat for anything under.":
     "Свежий помидор при 60% и выше, клякса для всего, что ниже.",
@@ -619,7 +618,7 @@ const settings: Record<string, string> = {
   "Reveal the show or movie artwork.": "Показывать обложку сериала или фильма.",
   Legal: "Правовая информация",
   "Made with": "Сделано с",
-  "by Harbor contributors": "участниками Harbor",
+  "by Harbor contributors": "участниками Pier",
   "Know more": "Подробнее",
   "A special thank you to the team at Stremio-Addons. Please consider supporting them.":
     "Отдельная благодарность команде Stremio-Addons. Поддержите их, если можете.",
@@ -1171,8 +1170,7 @@ const settings: Record<string, string> = {
   "For users who want to deploy themselves or already have a wrangler workflow.":
     "Для тех, кто хочет развернуть всё сам или уже работает с wrangler.",
   "Install wrangler and authenticate:": "Установите wrangler и войдите:",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Сохраните исходник воркера. Скопируйте {code1} из репозитория Harbor в новую папку под именем {code2}.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Сохраните исходник воркера. Скопируйте {code1} из репозитория Pier в новую папку под именем {code2}.",
   "Save this {code} next to it:": "Сохраните рядом этот {code}:",
   "Deploy:": "Разверните:",
   "Note the URL Cloudflare returns. It looks like {code}.":
@@ -1288,11 +1286,9 @@ const settings: Record<string, string> = {
   "Step zoom in to crop baked-in black bars (Zoom mode).":
     "Пошагово увеличить, чтобы обрезать вшитые чёрные полосы (режим «Увеличение»).",
   Screenshot: "Скриншот",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "Сохранить текущий кадр (только видео, без субтитров) в PNG в Pictures/Harbor.",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "Сохранить текущий кадр (только видео, без субтитров) в PNG в Pictures/Pier.",
   "Record GIF": "Записать GIF",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "Начать или остановить запись GIF из видео (без субтитров). Сохраняется в Pictures/Harbor.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "Начать или остановить запись GIF из видео (без субтитров). Сохраняется в Pictures/Pier.",
   "Seek back": "Перемотка назад",
   "Jump back by the Back seek step set under Behavior.":
     "Перемотать назад на шаг, заданный в разделе «Поведение».",
@@ -1895,8 +1891,7 @@ const settings: Record<string, string> = {
   "Repair now": "Восстановить",
   "Web build": "Веб-версия",
   "Where your data lives": "Где хранятся ваши данные",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "Всё, что вы сохраняете здесь, остаётся в этом браузере: вход в Stremio, ключи API, прогресс просмотра, кэш подбора потоков, скрытые подсказки. Серверы Harbor не видят ничего из этого. Очистка данных браузера всё удалит.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "Всё, что вы сохраняете здесь, остаётся в этом браузере: вход в Stremio, ключи API, прогресс просмотра, кэш подбора потоков, скрытые подсказки. Серверы Pier не видят ничего из этого. Очистка данных браузера всё удалит.",
   "The web build can't run mpv, the trickplay generator, the local bandwidth probe, or your own Cloudflare relay. If you want HDR passthrough, TrueHD or DTS-HD audio, and smoother seeking, grab the desktop app.":
     "Веб-версия не может запускать mpv, генератор миниатюр перемотки, локальный замер скорости и ваш собственный ретранслятор Cloudflare. Если нужны прямая передача HDR, звук TrueHD или DTS-HD и более плавная перемотка, установите настольное приложение.",
   "Get Pier for desktop": "Скачать Pier для компьютера",
@@ -1913,8 +1908,7 @@ const settings: Record<string, string> = {
   "Relay version {version}. Update available.":
     "Версия ретранслятора {version}. Доступно обновление.",
   "Relay is current (v{version}).": "Ретранслятор актуален (v{version}).",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "Публичный ретранслятор Harbor обновляется автоматически, ничего делать не нужно.",
+  "The public relay updates automatically; nothing to do.": "Публичный ретранслятор сообщества обновляется автоматически, ничего делать не нужно.",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Разверните заново, чтобы получить свежие исправления совместного просмотра. Баннер в приложении исчезнет, когда новая версия заработает.",
   "Running the latest Watch Together protocol.":
@@ -1938,9 +1932,8 @@ const settings: Record<string, string> = {
   "Enter an existing relay URL:": "Введите URL существующего ретранслятора:",
   "Only enter URLs for relays you operate or trust. A relay only carries Watch Together sync messages (play, pause, seek). Nothing else passes through it.":
     "Указывайте URL только тех ретрансляторов, которыми вы управляете или которым доверяете. Через ретранслятор идут только сообщения синхронизации совместного просмотра (воспроизведение, пауза, перемотка). Больше ничего.",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "Исчерпали дневную квоту? Используйте публичный ретранслятор Harbor или разместите свой.",
-  "Use Harbor's public relay": "Использовать публичный ретранслятор Harbor",
+  "Hit your daily quota? Use the public relay, or host your own.": "Исчерпали дневную квоту? Используйте публичный ретранслятор сообщества или разместите свой.",
+  "Use the public relay": "Использовать публичный ретранслятор сообщества",
   "Documentation: run your own relay": "Документация: свой ретранслятор",
   "Install failed": "Не удалось установить",
   "Installed via {label}": "Установлено через {label}",
@@ -2144,7 +2137,7 @@ const settings: Record<string, string> = {
     "Дождитесь окончания выгрузки. URL релея записывается в",
   "in Pier settings.": "в настройках Pier.",
   "Save the worker source. Copy": "Сохраните исходник воркера. Скопируйте",
-  "from the Harbor repo into a new directory as": "из репозитория Harbor в новый каталог как",
+  "from the Pier repo into a new directory as": "из репозитория Pier в новый каталог как",
   "Save this": "Сохраните этот",
   "next to it:": "рядом с ним:",
   "Note the URL Cloudflare returns. It looks like":

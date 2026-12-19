@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react
 import { Bell, BellRing, Plus } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { ensureDesktopNotifyPermission } from "@/lib/calendar";
+import { alertsLimit } from "@/lib/page-notices";
 import {
   fetchLiveChannels,
   OFFICIAL_TWITCH_CHANNELS,
@@ -70,7 +71,10 @@ export function LiveAlertsPanel({ onWatch }: { onWatch: (stream: EsportsStream) 
       <div className="ea-board-heading">
         <div>
           <h3>{t("Live alerts")}</h3>
-          <p>{t("A notification when a Twitch channel goes live, while Pier is open.")}</p>
+          <p>
+            {alertsLimit() ??
+              t("A notification when a Twitch channel goes live, while Pier is open.")}
+          </p>
         </div>
         <form className="ea-filters" onSubmit={add}>
           <label>

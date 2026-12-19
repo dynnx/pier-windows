@@ -2,6 +2,8 @@ import { useSyncExternalStore } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { musicPlaybackSourceAllowed, musicSourceAllowed } from "./source-consent";
 import { appDataDir, audioDir, join } from "@tauri-apps/api/path";
+import { avoidReservedName } from "@/lib/download/filename";
+import { isWindowsDesktop } from "@/lib/platform";
 import { exists, mkdir, remove } from "@tauri-apps/plugin-fs";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import { startDownload, type DownloadHandle } from "@/lib/download/video-download";
@@ -45,7 +47,7 @@ export function audioContainer(mimeType: string | undefined, url: string): strin
 
 function safePart(value: string): string {
   return value
-    .replace(/[\\/:*?"<>|]/g, " ")
+    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, " ")
     .replace(/\s+/g, " ")
     .trim()
     .replace(/[. ]+$/, "");
@@ -54,8 +56,8 @@ function safePart(value: string): string {
 export function musicFileName(track: MusicTrack, extension: string): string {
   const artist = safePart(track.artist ?? "");
   const title = safePart(track.title ?? "") || "Track";
-  const base = (artist ? `${artist} - ${title}` : title).slice(0, 120).trim() || "Track";
-  return `${base}.${extension}`;
+  const base = (artist ? `${artist} - ${title}` : title).slice(0, 120).replace(/[. ]+$/, "");
+  return avoidReservedName(`${base || "Track"}.${extension}`);
 }
 
 export function musicDownloadDir(): string {
@@ -71,7 +73,8 @@ export async function musicDownloadFolder(): Promise<string> {
   const chosen = musicDownloadDir();
   if (chosen) return chosen;
   try {
-    return await join(await audioDir(), "Harbor");
+    // The official Harbor keeps its songs in the Harbor folder there, on the same PC.
+    return await join(await audioDir(), isWindowsDesktop() ? "Pier" : "Harbor");
   } catch {
     return join(await appDataDir(), "music-downloads");
   }

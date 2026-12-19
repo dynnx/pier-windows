@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import type { PlayEpisode } from "@/lib/view";
 import { buildStreamIdsWithIdentity } from "@/lib/streams/anime-identity";
+import { withListedVideoId } from "@/lib/streams/stream-ids";
 
 export function useStreamIds(
   meta: Meta,
-  episode: PlayEpisode | undefined,
+  wanted: PlayEpisode | undefined,
   imdbId: string | null,
 ): string[] | null {
+  const episode = withListedVideoId(meta, wanted);
   const [streamIds, setStreamIds] = useState<string[] | null>(null);
   useEffect(() => {
     let cancelled = false;

@@ -43,6 +43,7 @@ import { SeasonExplorer } from "./season-explorer";
 import { useSeasonExplorerView } from "./use-season-explorer";
 import { effectiveTmdbLanguage } from "@/lib/providers/tmdb/tmdb-client";
 import { seasonPill } from "@/lib/season-name";
+import { EpisodeDownloadsMenu } from "./episode-downloads-menu";
 import { EpisodeLayoutToggle } from "./episode-layout-toggle";
 import { isUpcomingDate } from "./helpers";
 import { EpisodeRatingBadge } from "./episode-rating-badge";
@@ -219,6 +220,14 @@ export function CinemetaEpisodes({
   );
 
   const activeEps = grouped.find((g) => g.seasonNumber === active)?.episodes ?? [];
+  const downloadEpisodes = activeEps
+    .filter((ep) => !isUpcomingDate(ep.released ?? ep.firstAired))
+    .map((ep, i) => ({
+      season: ep.season ?? 0,
+      episode: ep.episode ?? ep.number ?? i + 1,
+      name: ep.name || ep.title || undefined,
+      videoId: ep.id || undefined,
+    }));
 
   const watchedAt = (season: number, number: number): boolean => {
     const st = manualWatchedState(meta.id, season, number);
@@ -446,6 +455,7 @@ export function CinemetaEpisodes({
               />
             </SeasonStepper>
           )}
+          <EpisodeDownloadsMenu meta={meta} episodes={downloadEpisodes} />
           <EpisodeLayoutToggle
             value={settings.episodeLayout}
             onChange={(v) => update({ episodeLayout: v })}

@@ -34,6 +34,7 @@ fn subling_app_storage() -> Option<PathBuf> {
     )
 }
 
+/// Subling has an app of its own only for the Mac.
 #[cfg(not(target_os = "macos"))]
 fn subling_app_storage() -> Option<PathBuf> {
     None
@@ -251,7 +252,90 @@ fn hypotheses(text: &str) -> Vec<(String, f64)> {
     })
 }
 
-#[cfg(not(target_os = "macos"))]
+/// Windows gives the languages from the likeliest on, without saying how likely each is.
+#[cfg(any(windows, test))]
+fn ranked(names: Vec<String>, length: usize) -> Vec<(String, f64)> {
+    let first = match (names.len(), length) {
+        (1, _) => 0.9,
+        (_, 20..) => 0.7,
+        // Several for a few words: a guess.
+        _ => 0.5,
+    };
+    names
+        .into_iter()
+        .take(3)
+        .enumerate()
+        .map(|(i, name)| {
+            let mut parts = name.split('-');
+            let base = parts.next().unwrap_or_default().to_ascii_lowercase();
+            let traditional = parts.any(|p| ["Hant", "TW", "HK", "MO"].contains(&p));
+            let name = match base.as_str() {
+                "zh" if traditional => "zh-Hant".into(),
+                "zh" => "zh-Hans".into(),
+                _ => base,
+            };
+            (name, if i == 0 { first } else { (1.0 - first) / (i + 1) as f64 })
+        })
+        .collect()
+}
+
+/// chrome.i18n.detectLanguage, answered by Windows' own language detection.
+#[cfg(windows)]
+fn hypotheses(text: &str) -> Vec<(String, f64)> {
+    use windows::Win32::Globalization::{
+        MappingFreePropertyBag, MappingFreeServices, MappingGetServices, MappingRecognizeText,
+        ELS_GUID_LANGUAGE_DETECTION, MAPPING_ENUM_OPTIONS, MAPPING_PROPERTY_BAG,
+        MAPPING_SERVICE_INFO,
+    };
+    let wide: Vec<u16> = text.encode_utf16().collect();
+    if wide.is_empty() {
+        return Vec::new();
+    }
+    let mut names = Vec::new();
+    // SAFETY: the documented calls in their documented order. Each struct has its size set, the text
+    // outlives the property bag, and both are freed once the names were copied out.
+    unsafe {
+        let mut guid = ELS_GUID_LANGUAGE_DETECTION;
+        let options = MAPPING_ENUM_OPTIONS {
+            Size: std::mem::size_of::<MAPPING_ENUM_OPTIONS>(),
+            pGuid: &mut guid,
+            ..Default::default()
+        };
+        let mut services: *mut MAPPING_SERVICE_INFO = std::ptr::null_mut();
+        let mut count = 0;
+        if MappingGetServices(Some(&options), &mut services, &mut count).is_err()
+            || services.is_null()
+        {
+            return Vec::new();
+        }
+        let mut bag = MAPPING_PROPERTY_BAG {
+            Size: std::mem::size_of::<MAPPING_PROPERTY_BAG>(),
+            ..Default::default()
+        };
+        if count > 0 && MappingRecognizeText(services, &wide, 0, None, &mut bag).is_ok() {
+            if bag.dwRangesCount > 0 && !bag.prgResultRanges.is_null() {
+                let range = &*bag.prgResultRanges;
+                if !range.pData.is_null() {
+                    // Names that each end in a zero, with an empty one after the last.
+                    let data = std::slice::from_raw_parts(
+                        range.pData.cast::<u16>(),
+                        range.dwDataSize as usize / 2,
+                    );
+                    names = data
+                        .split(|c| *c == 0)
+                        .take_while(|name| !name.is_empty())
+                        .map(String::from_utf16_lossy)
+                        .collect();
+                }
+            }
+            let _ = MappingFreePropertyBag(&bag);
+        }
+        let _ = MappingFreeServices(services);
+    }
+    ranked(names, text.chars().count())
+}
+
+#[cfg(not(any(target_os = "macos", windows)))]
 fn hypotheses(_text: &str) -> Vec<(String, f64)> {
     Vec::new()
 }
@@ -281,14 +365,28 @@ pub async fn subling_detect_language(text: String) -> LanguageGuess {
 
 // ---------------------------------------------------------------- pictures and sound for cards
 
+/// The file behind a path or a file:// address. On Windows those read file:///C:/My%20Films/a.mkv.
+fn file_path(source: &str) -> String {
+    let local = source.get(..7).is_some_and(|s| s.eq_ignore_ascii_case("file://"));
+    if !local {
+        return source.to_string();
+    }
+    let plain = &source[7..];
+    if Path::new(plain).is_file() {
+        return plain.to_string();
+    }
+    let decoded = url::Url::parse(source).ok().and_then(|url| url.to_file_path().ok());
+    decoded.map_or_else(|| plain.to_string(), |path| path.to_string_lossy().into_owned())
+}
+
 pub(crate) fn input_args(
     source: &str,
     headers: &Option<HashMap<String, String>>,
 ) -> Result<Vec<String>, String> {
     let remote = source.starts_with("http://") || source.starts_with("https://");
-    let path = source.strip_prefix("file://").unwrap_or(source);
+    let path = file_path(source);
     // ffmpeg has protocols that read other files ("concat:", "subfile:"): only addresses and real files.
-    if !remote && !Path::new(path).is_file() {
+    if !remote && !Path::new(&path).is_file() {
         return Err("Nothing is playing.".into());
     }
     let mut args = Vec::new();
@@ -303,7 +401,7 @@ pub(crate) fn input_args(
         }
         args.extend(["-rw_timeout".to_string(), "15000000".to_string()]);
     }
-    args.extend(["-i".to_string(), path.to_string()]);
+    args.extend(["-i".to_string(), path]);
     Ok(args)
 }
 
@@ -465,7 +563,34 @@ mod tests {
         assert_eq!(args.last().unwrap(), "https://example.com/a.mkv");
     }
 
-    #[cfg(target_os = "macos")]
+    #[test]
+    fn file_addresses_lead_to_their_file() {
+        let file = scratch("a film").join("été 1.mkv");
+        std::fs::write(&file, "x").unwrap();
+        let address = url::Url::from_file_path(&file).unwrap().to_string();
+        assert!(address.contains("%20"));
+        let wanted = file.to_string_lossy();
+        assert_eq!(input_args(&address, &None).unwrap(), ["-i", &*wanted]);
+        assert_eq!(input_args(&wanted, &None).unwrap(), ["-i", &*wanted]);
+        #[cfg(not(windows))]
+        assert_eq!(input_args(&format!("file://{wanted}"), &None).unwrap(), ["-i", &*wanted]);
+        assert!(input_args("file:///nowhere/a.mkv", &None).is_err());
+    }
+
+    #[test]
+    fn ranked_languages_get_a_likelihood() {
+        let names = |list: &[&str]| list.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        assert_eq!(ranked(names(&["fr"]), 10), [("fr".to_string(), 0.9)]);
+        let several = ranked(names(&["zh-Hant", "ja", "ko", "vi"]), 40);
+        assert_eq!(several.len(), 3);
+        assert_eq!(several[0], ("zh-Hant".to_string(), 0.7));
+        assert!(several[1].1 > several[2].1);
+        assert!(ranked(names(&["es", "pt"]), 9)[0].1 < 0.6);
+        assert_eq!(ranked(names(&["sr-Latn-RS"]), 30)[0].0, "sr");
+        assert!(ranked(vec![], 30).is_empty());
+    }
+
+    #[cfg(any(target_os = "macos", windows))]
     #[test]
     fn recognizes_a_language() {
         let mut found = hypotheses("Bonjour, je voudrais un café et un croissant, s'il vous plaît.");

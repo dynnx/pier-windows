@@ -536,14 +536,11 @@ const catalog: Record<string, string> = {
     "Simpan frame yang lebih tajam, bukan thumbnail ringan. Tampilannya lebih tajam di kartu, tetapi memerlukan lebih banyak ruang, sehingga lebih sedikit yang disimpan sebelum yang terlama dihapus.",
   "Save status": "Simpan status",
   "Save sync": "Simpan sinkronisasi",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "Simpan frame saat ini (video saja, tanpa subtitle) sebagai PNG ke Pictures/Harbor.",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "Simpan frame saat ini (video saja, tanpa subtitle) sebagai PNG ke Pictures/Pier.",
   "Save the last 30 seconds": "Simpan 30 detik terakhir",
-  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Simpan 30 detik terakhir sebagai klip video dengan audio, dengan pilihan subtitle aktif atau nonaktif. Disimpan ke Pictures/Harbor.",
+  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "Simpan 30 detik terakhir sebagai klip video dengan audio, dengan pilihan subtitle aktif atau nonaktif. Disimpan ke Pictures/Pier.",
   "Save the worker source. Copy": "Simpan sumber worker. Salin",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Simpan sumber worker. Salin {code1} dari repo Harbor ke direktori baru sebagai {code2}.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Simpan sumber worker. Salin {code1} dari repo Pier ke direktori baru sebagai {code2}.",
   "Save theme": "Simpan tema",
   "Save this": "Simpan ini",
   "Save this look": "Simpan tampilan ini",
@@ -848,8 +845,7 @@ const catalog: Record<string, string> = {
     "Uji mandiri dinonaktifkan saat streaming jarak jauh ketat aktif. Tindakan ini mengunduh file uji kecil melalui peer-to-peer di komputer ini.",
   Send: "Kirim",
   "Send a bug report": "Kirim laporan bug",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Kirim laporan bug langsung ke tim Harbor. Tangkapan layar dan rekaman layar dipersilakan.",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "Kirim laporan bug langsung ke tim komunitas. Tangkapan layar dan rekaman layar dipersilakan.",
   "Send audio to specific speakers, headphones or a receiver. System default follows Windows.":
     "Kirim audio ke speaker, headphone, atau receiver tertentu. Default sistem mengikuti Windows.",
   "Send code": "Kirim kode",
@@ -872,8 +868,7 @@ const catalog: Record<string, string> = {
   "Sending…": "Mengirim…",
   "Sends only the chapter you open to DeepSeek. Volumes, chapters, and metadata stay unchanged.":
     "Hanya mengirim bab yang Anda buka ke DeepSeek. Volume, bab, dan metadata tetap tidak berubah.",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "Mengirim konteks di atas langsung ke tim Harbor. Tanpa kunci atau data perpustakaan.",
+  "Sends the context above straight to the team. No keys or library data.": "Mengirim konteks di atas langsung ke tim komunitas. Tanpa kunci atau data perpustakaan.",
   Sent: "Terkirim",
   "Sent {n} to Trakt": "{n} dikirim ke Trakt",
   "Sent. Check your channel.": "Terkirim. Periksa kanal Anda.",
@@ -927,7 +922,7 @@ const catalog: Record<string, string> = {
   "Session ID or v4 access token": "ID sesi atau token akses v4",
   "Set PIN": "Atur PIN",
   "Set a 4-digit PIN": "Atur PIN 4 digit",
-  "Set a Harbor profile picture first": "Atur foto profil Harbor terlebih dahulu",
+  "Set a profile picture first": "Atur foto profil komunitas terlebih dahulu",
   "Set a PIN": "Atur PIN",
   "Set a PIN for {name}": "Atur PIN untuk {name}",
   "Set a course": "Tentukan arah",

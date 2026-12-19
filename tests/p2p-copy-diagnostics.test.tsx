@@ -56,6 +56,7 @@ function fixture() {
       torrentEnginePolicyError: false,
     }) },
     "@/lib/i18n": { useT: () => (text: string) => text },
+    "@/lib/server/info": { harborServer: () => null },
     "@/lib/torrent/stremio-stream": {
       directTorrentEnabled: () => true,
       localTorrentAllowed: () => true,

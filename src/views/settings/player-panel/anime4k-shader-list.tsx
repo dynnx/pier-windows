@@ -116,7 +116,7 @@ export function Anime4kShaderList() {
         demo={{
           before: "/shader-demos/anime4k/before.webp",
           after: "/shader-demos/anime4k/after.webp",
-          credit: t("Harbor, from a public domain frame"),
+          credit: t("From a public domain frame"),
         }}
       />
 

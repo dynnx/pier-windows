@@ -618,7 +618,8 @@ export function CastSettingsPanel(props: CastSettingsPanelProps) {
 
   // A running cast reports what it really does (receiver limits, a swapped stream); the preview
   // only describes the player's own source.
-  const summary = props.summary ?? props.preview?.summary ?? null;
+  const planned = props.summary ?? props.preview?.summary ?? null;
+  const summary = planned && props.stats?.onProcessor ? { ...planned, hardware: null } : planned;
   const plan = describePlan(summary, t);
   const hardware =
     props.preview?.hardware ??
@@ -674,7 +675,7 @@ export function CastSettingsPanel(props: CastSettingsPanelProps) {
                 </>
               ) : null}
               <dt className="text-ink-muted">{t("Hardware")}</dt>
-              <dd>{hardware ?? t("Processor only")}</dd>
+              <dd>{(props.stats?.onProcessor ? null : hardware) ?? t("Processor only")}</dd>
             </dl>
           </Section>
         ) : (

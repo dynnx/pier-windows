@@ -143,7 +143,7 @@ impl MusicConnector for AppleMusicConnector {
         if !self.state.connected() {
             return Err(bridge::NOT_CONNECTED.to_string());
         }
-        let library = self.state.current().await;
+        let library = self.state.current(app).await;
         self.record(&library);
         let library = library?;
         self.state
@@ -225,7 +225,7 @@ impl MusicConnector for AppleMusicConnector {
             &["search", "browse", "play"],
         );
         if status == "unavailable" {
-            connection.detail = Some(bridge::MISSING.to_string());
+            connection.detail = Some(bridge::missing().to_string());
         }
         connection
     }

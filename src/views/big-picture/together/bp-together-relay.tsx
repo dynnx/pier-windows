@@ -67,18 +67,18 @@ export function BpTogetherRelay({
     <TogetherPage
       title={t("Watch together")}
       body={t(
-        "Rooms run on a small relay. Use Harbor's public one, or the relay you deployed from Pier on your computer.",
+        "Rooms run on a small relay. Use the public one, or the relay you deployed from Pier on your computer.",
       )}
       aside={<HowItWorks />}
     >
       <div data-bp-row data-bp-rail-row={0} style={{ paddingInline: 0, marginInline: 0 }}>
         <TogetherTile
           icon={<Globe size={26} strokeWidth={1.9} className="shrink-0" />}
-          title={t("Use Harbor's public relay")}
+          title={t("Use the public relay")}
           note={
             checking === HARBOR_PUBLIC_RELAY
               ? t("Checking…")
-              : t("Run by Harbor for everyone. It passes on play, pause and chat, never video.")
+              : t("Shared by everyone. It passes on play, pause and chat, never video.")
           }
           value={isPublicRelay(current) ? t("In use") : undefined}
           autofocus

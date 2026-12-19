@@ -68,7 +68,8 @@ import { linkDevices, updateLinkDevice } from "@/lib/tv-link/devices";
 import { playlistKeys, preparePlaylistKeys } from "@/lib/tv-link/playlist-key";
 import { isNuvioProviderActive } from "@/lib/active-profile-id";
 import { settingsLine } from "@/lib/cloud/settings-lines";
-import { homeLine, readHomeCarry, saveHomeCarry } from "@/lib/cloud/home-layout";
+import { homeLines } from "@/lib/cloud/home-extra";
+import { readHomeCarry, saveHomeCarry } from "@/lib/cloud/home-layout";
 import { look, readBook, syncAnswer, type Json, type SyncBook } from "@/lib/tv-link/sync";
 import { syncLines, type SyncStores } from "@/lib/tv-link/sync-lines";
 import { extensionLine } from "@/lib/tv-link/extension-lines";
@@ -293,7 +294,7 @@ function createLinkSync(live: Live) {
   const addons = createAddonPlacer(live, () => changed());
   const extensions = createExtensionStore(live.pid, () => changed());
   // How Home is arranged, the same on every Harbor; addon rows ride along, so it travels sealed.
-  const homeRows = homeLine({
+  const homeRows = homeLines({
     settings: live.settings,
     update: live.update,
     addons: () => (isNuvioProviderActive() ? null : loadInstalled()),
@@ -332,7 +333,7 @@ function createLinkSync(live: Live) {
       writePlaylists(readPlaylists().filter((list) => list.id !== id));
       purgePlaylistState(id, live.removeFavorites);
     },
-  }).concat(homeRows, extensionLine(extensions));
+  }).concat(...homeRows, extensionLine(extensions));
   const vault = new LinkVault();
 
   // Nothing is written down for a profile until a phone keeps in sync with it.

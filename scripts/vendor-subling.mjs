@@ -87,6 +87,18 @@ patch("mac/mpv-glue.js", [
   ],
 ]);
 
+// The browser version has the microphone and speech recognition on https and localhost.
+patch("content/player.js", [
+  [
+    "      if (globalThis.__SL_CTX) return null;\n",
+    "      // Pier in a browser has the browser's own, where the page may use the microphone.\n      if (globalThis.__SL_CTX && !(globalThis.__slBrowser && globalThis.isSecureContext)) return null;\n",
+  ],
+  [
+    "this.shadowStatus(rec ? 'Your turn: say it the same way' : 'Your turn: say it aloud', !!rec);",
+    "this.shadowStatus(rec ? 'Your turn: say it the same way' : globalThis.__slBrowser && !globalThis.isSecureContext ? 'Your turn: say it aloud. Recording you needs https or localhost.' : 'Your turn: say it aloud', !!rec);",
+  ],
+]);
+
 const app = JSON.parse(readFileSync(join(out, "mac/app.json"), "utf8"));
 const { manifest } = JSON.parse(readFileSync(join(out, "ios/app.json"), "utf8"));
 writeFileSync(

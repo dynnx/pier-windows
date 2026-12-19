@@ -6,7 +6,11 @@ import { Poster, usePosterChain } from "@/components/poster";
 import { useSettings } from "@/lib/settings";
 import { useContextMenu } from "@/lib/context-menu";
 import { useT } from "@/lib/i18n";
-import { downloadCapabilities, type DownloadItem } from "@/lib/download/downloads-store";
+import {
+  downloadCapabilities,
+  SHOW_FILE_LABEL,
+  type DownloadItem,
+} from "@/lib/download/downloads-store";
 import { fmtBytes, fmtEta, fmtSpeed } from "./downloads-format";
 import { useDownloadItemActions } from "./download-actions";
 import { DownloadSelectionCheck } from "./selection-check";
@@ -175,6 +179,11 @@ export function DownloadRow({
                         <Play size={16} strokeWidth={2.2} fill="currentColor" />
                       </RowBtn>
                     )}
+                    {caps?.read && (
+                      <RowBtn label={t("Read now")} onClick={() => run("read")} disabled={pending}>
+                        <BookOpen size={16} strokeWidth={2} />
+                      </RowBtn>
+                    )}
                     {isEBook && d.format === "pdf" ? (
                       <span
                         className="flex h-9 w-9 items-center justify-center text-ink-subtle"
@@ -184,15 +193,11 @@ export function DownloadRow({
                       </span>
                     ) : (
                       <RowBtn
-                        label={t("Show in folder")}
+                        label={t(SHOW_FILE_LABEL)}
                         onClick={() => run("reveal")}
                         disabled={pending || !caps?.reveal}
                       >
-                        {isEBook ? (
-                          <BookOpen size={16} strokeWidth={2} />
-                        ) : (
-                          <FolderOpen size={16} strokeWidth={2} />
-                        )}
+                        <FolderOpen size={16} strokeWidth={2} />
                       </RowBtn>
                     )}
                   </>

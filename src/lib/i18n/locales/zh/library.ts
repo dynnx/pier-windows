@@ -652,13 +652,12 @@ const library: Record<string, string> = {
   "Installed and detected. Pier found the native svpflow plugins and VapourSynth script library.":
     "已安装且已检测到。Pier 已找到原生 svpflow 插件和 VapourSynth 脚本库。",
   "Nothing was saved.": "未保存任何内容。",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "请先登录你的 Harbor 账号。导入的评分会保存到你的个人资料中。",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "请先登录你的社区账号。导入的评分会保存到你的个人资料中。",
   "{n} ratings were saved before you stopped.": "你停止前已保存 {n} 条评分。",
   "Account & sync": "账号与同步",
   "Blur Trakt comments by default": "默认模糊 Trakt 评论",
   "Bring in your Stremio library": "导入你的 Stremio 媒体库",
-  "Changes not saved to your Harbor account yet": "更改尚未保存到你的 Harbor 账户",
+  "Changes not saved to your community account yet": "更改尚未保存到你的社区账户",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Pier, not something you did.":
     "你在下方所做的更改会保存在这台电脑上，但不会同步到电视。这是 Pier 的故障，并非你的操作有误。",
   "Clears the saved URL so you can point Pier at another relay.":
@@ -848,7 +847,7 @@ const library: Record<string, string> = {
   "Download interrupted": "下载中断",
   "No saved profiles yet.": "还没有已保存的配置方案。",
   "I've saved my recovery code somewhere safe.": "我已将恢复代码妥善保存在安全的位置。",
-  "Re-sync from your Harbor profile picture": "从你的 Harbor 头像重新同步",
+  "Re-sync from your profile picture": "从你的社区头像重新同步",
   "Your icons, in everyone's library": "让你的图标进入每个人的图标库",
   "Appears in the community library once approved.": "获批后会显示在社区资源库中。",
   "Thanks for sharing. It'll appear in the library once it's approved. You can manage it any time from your uploads.":
@@ -861,8 +860,7 @@ const library: Record<string, string> = {
   "Download {file}": "下载 {file}",
   "The settings page has a list down the left. Click API near the bottom.":
     "设置页面左侧有一个列表。点击接近底部的 API 选项。",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "将上述上下文直接发送给 Harbor 团队，不含任何密钥或媒体库数据。",
+  "Sends the context above straight to the team. No keys or library data.": "将上述上下文直接发送给社区团队，不含任何密钥或媒体库数据。",
   "Saved to your library.": "已保存到你的媒体库。",
   "In My List": "已在我的列表中",
   "Add to My List": "添加到我的列表",

@@ -16,6 +16,7 @@ import {
   type OwnServerKind,
 } from "@/lib/own-servers/store";
 import { BpAddonActions } from "../addons/bp-addon-dialogs";
+import { BpCommunityRoom } from "../addons/bp-community";
 import { BpActionRow } from "../bp-action-row";
 import { BpConfirm } from "../bp-confirm";
 import { useBpT } from "../bp-i18n";
@@ -53,6 +54,7 @@ export function BpBookSources({
   const [acting, setActing] = useState<EBookSource | null>(null);
   const [removing, setRemoving] = useState<EBookSource | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [community, setCommunity] = useState(false);
   const root = bpRootElement();
   const address = (source: EBookSource) =>
     isOwnServerSource(source.kind) ? shownAddress(source.location) : source.location;
@@ -67,7 +69,7 @@ export function BpBookSources({
           t("Read books from your own server, or add a list of book websites as an extension.")
         }
         status={message}
-        hidden={!!form}
+        hidden={!!form || community}
         returnKey={returnKey}
         onBack={onBack}
       >
@@ -97,6 +99,16 @@ export function BpBookSources({
         {!fromExtensions && (
           <BpActionRow
             index={rows++}
+            restoreKey="book-community"
+            name={t("Community add-ons")}
+            note={t("Made by other people, not by Pier.")}
+            action={t("Open")}
+            onPress={() => setCommunity(true)}
+          />
+        )}
+        {!fromExtensions && (
+          <BpActionRow
+            index={rows++}
             restoreKey="book-extensions"
             name={t("Extensions")}
             note={t("Book lists made for LNReader work here. Add one by link.")}
@@ -105,6 +117,14 @@ export function BpBookSources({
           />
         )}
       </BpRoom>
+      {community && (
+        <BpCommunityRoom
+          place="tv-books"
+          kinds={["books"]}
+          returnKey="book-community"
+          onBack={() => setCommunity(false)}
+        />
+      )}
       {form && (
         <BpServerForm
           kind={form.kind}

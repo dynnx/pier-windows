@@ -389,7 +389,7 @@ export class SublingPlayerLink implements PlayerPort {
         Number(await bridge.readProp?.("demuxer-start-time").catch(() => null)) || 0,
       connections: () =>
         xtreamConnections(this.media().url, AbortSignal.timeout(4000)).catch(() => null),
-      mayDownload: (wanted) => mayDownloadSpeech(wanted, asked),
+      mayDownload: (wanted, megabytes) => mayDownloadSpeech(wanted, asked, megabytes),
     };
     const session = new MadeSession(macEars, player, madeTexts, tell);
     this.made = session;

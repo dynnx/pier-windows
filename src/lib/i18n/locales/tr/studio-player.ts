@@ -43,8 +43,8 @@ const studioPlayer: Record<string, string> = {
     "İzlerken çeviriler, kelime arama ve kartlar",
   "{n}% downloaded": "%{n} indirildi",
   "Step for {name}": "{name} adımı",
-  "Shaders don't work on the server. Use Pier on your Mac for them.":
-    "Gölgelendiriciler sunucuda çalışmaz. Mac'inizdeki Pier'i kullanın.",
+  "Shaders don't work on the server. Use them in the Pier app.":
+    "Gölgelendiriciler sunucuda çalışmaz. Onları Pier uygulamasında kullanın.",
   "Shaders need the libmpv engine. Change it under Engine.":
     "Gölgelendiriciler libmpv motorunu gerektirir. Motor bölümünden değiştirin.",
 };

@@ -1,7 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { getUiLanguage } from "@/lib/i18n";
 import { pushBigPicture } from "@/lib/big-picture";
+import { FREE_COMICS_ABOUT, FREE_COMICS_NAME } from "@/lib/manga/comics/free-comics";
+import {
+  freeComicsOn,
+  HOLDS,
+  setFreeComicsOn,
+  setHolds,
+  subscribeHolds,
+  type Holds,
+} from "@/lib/manga/comics/holds";
+import { readingSide } from "@/lib/manga/comics/use-comics";
 import { languageName } from "@/lib/manga/model";
 import { SAVE_AHEAD, saveAheadLabel } from "@/lib/manga/reading-prefs";
 import { isAndroidTv } from "@/lib/platform";
@@ -11,6 +21,7 @@ import {
   isOwnServerKind,
   removeMangaSource,
   saveOwnMangaSource,
+  sourceHolds,
   type MangaSource,
 } from "@/lib/manga/sources";
 import {
@@ -24,6 +35,7 @@ import type { SeanimeManifest } from "@/lib/manga/seanime/manifest";
 import { useProfiles } from "@/lib/profiles";
 import { useSettings } from "@/lib/settings";
 import { BpAddonActions } from "../addons/bp-addon-dialogs";
+import { BpCommunityRoom } from "../addons/bp-community";
 import { BpActionRow } from "../bp-action-row";
 import { BpConfirm } from "../bp-confirm";
 import { useBpT } from "../bp-i18n";
@@ -43,6 +55,8 @@ const OWN: { kind: OwnServerKind; name: string; note: string }[] = [
   { kind: "kavita", name: "Kavita", note: "Comics and manga from your own Kavita server." },
   { kind: "opds", name: "OPDS feed", note: "Comics from any server with an OPDS address." },
 ];
+
+const HOLDS_LABEL: Record<Holds, string> = { manga: "Manga", comics: "Comics", both: "Both" };
 
 function reason(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -78,6 +92,8 @@ export function BpMangaSources() {
   const [removing, setRemoving] = useState<MangaSource | null>(null);
   const [form, setForm] = useState<{ kind: OwnServerKind; edit?: OwnServer } | null>(null);
   const [acting, setActing] = useState<MangaSource | null>(null);
+  const [community, setCommunity] = useState(false);
+  const freeComics = useSyncExternalStore(subscribeHolds, freeComicsOn);
   const alive = useRef(true);
 
   useEffect(() => {
@@ -178,9 +194,9 @@ export function BpMangaSources() {
 
   const page = (
     <div
-      inert={!!form || undefined}
+      inert={!!form || community || undefined}
       className={`flex flex-col pt-[var(--bp-page-top)] ${
-        form ? "invisible absolute inset-0" : "relative h-full"
+        form || community ? "invisible absolute inset-0" : "relative h-full"
       }`}
     >
       <div
@@ -214,6 +230,15 @@ export function BpMangaSources() {
             </>
           )}
 
+          <BpActionRow
+            index={row()}
+            restoreKey="manga-community"
+            name={t("Community add-ons")}
+            note={t("Made by other people, not by Pier.")}
+            action={t("Open")}
+            onPress={() => setCommunity(true)}
+          />
+
           {sources.length > 0 && (
             <>
               <h2 className={HEADING}>{t("Your sources")}</h2>
@@ -226,18 +251,29 @@ export function BpMangaSources() {
                     restoreKey={`manga-source:${source.id}`}
                     name={source.name}
                     note={describe(source)}
-                    action={update ? t("Update") : ownServer(source.id) ? t("Manage") : t("Remove")}
+                    action={update ? t("Update") : t("Manage")}
                     busy={busy !== null}
                     onPress={() => {
                       if (update) void run(source.id, () => install(update));
-                      else if (ownServer(source.id)) setActing(source);
-                      else setRemoving(source);
+                      else setActing(source);
                     }}
                   />
                 );
               })}
             </>
           )}
+
+          <>
+            <h2 className={HEADING}>{t("Comics")}</h2>
+            <BpSetRow
+              index={row()}
+              restoreKey="manga-free-comics"
+              name={t(FREE_COMICS_NAME)}
+              note={t(FREE_COMICS_ABOUT)}
+              on={freeComics}
+              onPress={() => setFreeComicsOn(!freeComics)}
+            />
+          </>
 
           <>
             <div data-bp-rail-row={row()} className={GROUP}>
@@ -405,6 +441,15 @@ export function BpMangaSources() {
   return (
     <>
       {page}
+      {community && (
+        <BpCommunityRoom
+          place="tv-manga"
+          kinds={["manga", "comics"]}
+          start={readingSide()}
+          returnKey="manga-community"
+          onBack={() => setCommunity(false)}
+        />
+      )}
       {form && (
         <BpServerForm
           kind={form.kind}
@@ -424,16 +469,30 @@ export function BpMangaSources() {
         createPortal(
           <BpAddonActions
             title={acting.name}
-            note={shownAddress(acting.baseUrl)}
+            note={describe(acting)}
             actions={[
               {
-                key: "edit",
-                label: t("Edit"),
-                run: () => {
-                  const edit = ownServer(acting.id);
-                  if (edit) setForm({ kind: edit.kind, edit });
-                },
+                key: "holds",
+                label: `${t("Holds")}: ${t(HOLDS_LABEL[sourceHolds(acting)])}`,
+                stay: true,
+                run: () =>
+                  setHolds(
+                    acting.id,
+                    HOLDS[(HOLDS.indexOf(sourceHolds(acting)) + 1) % HOLDS.length],
+                  ),
               },
+              ...(ownServer(acting.id)
+                ? [
+                    {
+                      key: "edit",
+                      label: t("Edit"),
+                      run: () => {
+                        const edit = ownServer(acting.id);
+                        if (edit) setForm({ kind: edit.kind, edit });
+                      },
+                    },
+                  ]
+                : []),
               { key: "remove", label: t("Remove"), run: () => setRemoving(acting) },
             ]}
             onClose={() => setActing(null)}

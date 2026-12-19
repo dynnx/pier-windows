@@ -1,6 +1,6 @@
 import { Search } from "@/components/icons/search-icon";
 import { useEffect, useRef, type ReactNode } from "react";
-import { close, minimize, toggleMaximize, useMaximized } from "@/lib/window";
+import { close, minimize, toggleMaximize, useMaximized, windowButton } from "@/lib/window";
 import { osClass } from "@/lib/platform";
 import { useSearch } from "@/lib/search-context";
 import { useT } from "@/lib/i18n";
@@ -89,7 +89,7 @@ function WinControls({
       </WinBtn>
       <WinBtn
         label={maxed ? t("chrome.restore") : t("chrome.maximize")}
-        onClick={preview ? undefined : () => void toggleMaximize()}
+        onClick={preview ? undefined : toggleMaximize}
         win={win}
         native={native}
         glyph={maxed ? "" : ""}
@@ -158,6 +158,7 @@ function WinBtn({
         type="button"
         aria-label={label}
         onClick={onClick}
+        data-window-button={windowButton(onClick)}
         className={`flex h-full ${native ? "w-[46px]" : "w-[52px]"} items-center justify-center text-ink-muted transition-colors duration-100 ${
           danger ? "hover:bg-[#e5484d] hover:text-white" : "hover:bg-ink/10 hover:text-ink"
         }`}
@@ -206,7 +207,7 @@ export function MacDots({ preview = false }: { preview?: boolean } = {}) {
       <MacDot
         color="#28c840"
         label={maxed ? t("chrome.restore") : t("chrome.maximize")}
-        onClick={preview ? undefined : () => void toggleMaximize()}
+        onClick={preview ? undefined : toggleMaximize}
       >
         <path d="M2.6 2.6H5.8L2.6 5.8Z" fill="#0b3d0b" />
         <path d="M7.4 7.4H4.2L7.4 4.2Z" fill="#0b3d0b" />

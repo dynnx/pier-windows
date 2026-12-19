@@ -11,7 +11,7 @@ import {
   unreadOf,
 } from "@/lib/manga/new-chapters";
 import { linkedListings } from "@/lib/manga/reading-links";
-import { ensureMangaSources, hasAnyMangaSource } from "@/lib/manga/sources";
+import { ensureMangaSources, knownMangaSources } from "@/lib/manga/sources";
 import { useMangaFavorites } from "@/lib/manga-favorites";
 import { listMangaProgress, readMangaChapterSet } from "@/lib/manga-progress";
 import { isOffline } from "@/lib/offline-mode";
@@ -54,7 +54,7 @@ export function MangaUpdatesRunner() {
           linkedListings(),
           Date.now(),
         );
-        if (stopped || titles.length === 0 || !hasAnyMangaSource()) return;
+        if (stopped || titles.length === 0 || knownMangaSources().length === 0) return;
         const found = await checkNewChapters({
           pid,
           titles,

@@ -5,7 +5,7 @@ import type { Meta } from "@/lib/cinemeta";
 import { MAX_ITEMS, sharedLists, type ListItem, type ListStore } from "@/lib/custom-lists";
 import { relativeTime } from "@/lib/dates";
 import { useT } from "@/lib/i18n";
-import { hasAnyMangaSource } from "@/lib/manga/sources";
+import { hasAnyMangaSource, isComicTitle } from "@/lib/manga/sources";
 import { resolveMangaOpen } from "@/lib/manga/open-resolve";
 import { useView, useViewActions } from "@/lib/view";
 import { useIsStudio } from "@/chrome/studio/use-studio";
@@ -75,7 +75,7 @@ export function ListDetail({
     if (!list) return;
     if (mangaBusy.current.has(it.id)) return;
     const name = it.name.trim();
-    if (!name || !hasAnyMangaSource()) {
+    if (!name || !hasAnyMangaSource() || isComicTitle(it.id)) {
       openManga(it.id);
       return;
     }

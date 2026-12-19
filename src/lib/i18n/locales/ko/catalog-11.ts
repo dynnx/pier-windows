@@ -316,7 +316,7 @@ const catalog11: Record<string, string> = {
   "Use Cinemeta for title metadata": "제목 메타데이터에 Cinemeta 사용",
   "Use Cinemeta instead": "대신 Cinemeta 사용",
   "Use Pier's built-in engine (beta)": "Pier 내장 엔진 사용(베타)",
-  "Use Harbor's public relay": "Harbor 공개 릴레이 사용",
+  "Use the public relay": "커뮤니티 공개 릴레이 사용",
   "Use MyAnimeList avatar": "MyAnimeList 아바타 사용",
   "Use Simkl avatar": "Simkl 아바타 사용",
   "Use Trakt avatar": "Trakt 아바타 사용",
@@ -417,7 +417,7 @@ const catalog11: Record<string, string> = {
   "Venice Film Festival": "베니스 영화제",
   Venue: "경기장",
   Verified: "인증됨",
-  "Verified Harbor Staff": "인증된 Harbor 직원",
+  "Verified staff": "인증된 커뮤니티 직원",
   "Verified status": "인증 상태",
   Verify: "인증",
   "Verify & connect": "확인 후 연결",
@@ -893,8 +893,7 @@ const catalog11: Record<string, string> = {
   "You are done.": "모두 완료되었습니다.",
   "You are not a member yet. Accept to join and take part.":
     "아직 멤버가 아닙니다. 수락하여 가입하고 참여하세요.",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "Harbor 계정에 로그인하지 않아 여기의 항목을 TV로 보낼 수 없습니다.",
+  "You are not signed in to a community account, so nothing here can reach the TV.": "커뮤니티 계정에 로그인하지 않아 여기의 항목을 TV로 보낼 수 없습니다.",
   "You are rating too fast, try again in a moment":
     "평가를 너무 빠르게 하고 있습니다. 잠시 후 다시 시도하세요",
   "You are set up": "설정이 완료되었습니다.",
@@ -984,10 +983,9 @@ const catalog11: Record<string, string> = {
   "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Pier. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
     "HTML과 CSS는 샌드박스 프레임 안에서 렌더링되며 Pier의 나머지 영역과 완전히 분리됩니다. 작은 독립형 페이지처럼 작성하세요. 글꼴과 페이지 배경은 위에서 별도로 설정하며 전체 프로필에 적용됩니다.",
   "Your Pier account": "내 Pier 계정",
-  "Your Harbor account": "내 Harbor 계정",
-  "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "Harbor 계정은 Stremio 로그인과 별개입니다. 무료로 만들거나 설정에서 로그인하세요.",
-  "Your Harbor account is signed in on the TV.": "TV에서 Harbor 계정에 로그인되어 있습니다.",
+  "Your community account": "내 커뮤니티 계정",
+  "Your community account is separate from your Stremio sign in. Create one free or sign in from Settings.": "커뮤니티 계정은 Stremio 로그인과 별개입니다. 무료로 만들거나 설정에서 로그인하세요.",
+  "Your community account is signed in on the TV.": "TV에서 커뮤니티 계정에 로그인되어 있습니다.",
   "Your IP or device is blocked. Some providers geo restrict or limit how many devices can connect at once.":
     "IP 또는 기기가 차단되었습니다. 일부 제공업체는 지역을 제한하거나 동시 접속 기기 수를 제한합니다.",
   "Your Letterboxd password": "Letterboxd 비밀번호",

@@ -107,7 +107,7 @@ const settingsFill: Record<string, string> = {
     "Verteidigt Privatsphäre, freie Meinungsäußerung und das offene Internet, vor Gericht und im Code.",
   "Display the local time when the current video is expected to end.":
     "Die Ortszeit anzeigen, zu der das aktuelle Video voraussichtlich endet.",
-  "Donating to Harbor": "An Harbor spenden",
+  "Donating to Pier": "An Pier spenden",
   "Download the desktop app to use shaders.":
     "Lade die Desktop-App herunter, um Shader zu verwenden.",
   "Downloaded from community": "Aus der Community heruntergeladen",
@@ -230,8 +230,7 @@ const settingsFill: Record<string, string> = {
     "Hält das Gedächtnis des Internets lebendig. Pier wäre ohne es ärmer.",
   "Keeps watching through playback and gently re-nudges the timing if the subtitle slips out of sync partway through.":
     "Bleibt während der Wiedergabe aktiv und passt die Synchronisierung behutsam erneut an, falls die Untertitel zwischendurch asynchron werden.",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Leer lassen, um den Harbor-Community-Server zu verwenden. Gib stattdessen eine URL ein, um deinen eigenen Server zu nutzen. Der private Modus unten verhindert in beiden Fällen jeglichen Kontakt.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "Leer lassen, um den Community-Server zu verwenden. Gib stattdessen eine URL ein, um deinen eigenen Server zu nutzen. Der private Modus unten verhindert in beiden Fällen jeglichen Kontakt.",
   "Let structural tiers auto-apply": "Strukturebenen automatisch anwenden lassen",
   "Liquid Glass": "Liquid Glass",
   "Liquid glass": "Liquid Glass",
@@ -351,10 +350,8 @@ const settingsFill: Record<string, string> = {
   Setup: "Einrichtung",
   "Setup QR code": "Einrichtungs-QR-Code",
   "Short seek (Shift + arrows)": "Kurzer Zeitsprung (Shift + Pfeiltasten)",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "Kurz gesagt: Tu es nicht. Harbor nimmt weder Spenden an noch erhält es einen Anteil an irgendetwas auf dieser Seite.",
-  "Short version: don't. Harbor takes no donations.":
-    "Kurz gesagt: Tu es nicht. Harbor nimmt keine Spenden an.",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "Kurz gesagt: Tu es nicht. Pier nimmt weder Spenden an noch erhält es einen Anteil an irgendetwas auf dieser Seite.",
+  "Short version: don't. Pier takes no donations.": "Kurz gesagt: Tu es nicht. Pier nimmt keine Spenden an.",
   "Show a second subtitle in another language at the same time. Handy when you are learning a language: keep the one you are learning as your main subtitle, and put your own language here.":
     "Zeige gleichzeitig einen zweiten Untertitel in einer anderen Sprache an. Praktisch beim Sprachenlernen: Verwende die Lernsprache als Hauptuntertitel und wähle hier deine eigene Sprache aus.",
   "Show estimated finish time": "Geschätzte Endzeit anzeigen",
@@ -375,15 +372,14 @@ const settingsFill: Record<string, string> = {
   "Storage overview": "Speicherübersicht",
   "Stream picker cache": "Cache der Stream-Auswahl",
   "Stream priority": "Stream-Priorität",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Stremio-Unterstützer erhalten ein besonderes Abzeichen in ihrem Harbor-Profil.",
+  "Stremio Supporters get a special badge on their profile.": "Stremio-Unterstützer erhalten ein besonderes Abzeichen in ihrem Community-Profil.",
   Subsource: "Subsource",
   "Subtitle addons": "Untertitel-Add-ons",
   "Subtitle auto-sync": "Untertitel automatisch synchronisieren",
   "Subtitle sources": "Untertitelquellen",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
     "Unterstütze ElfHosted oder Stremio oder spende an eine der unten aufgeführten Wohltätigkeitsorganisationen, und das Abzeichen erscheint auf deinem Profil.",
-  "Support Harbor": "Harbor unterstützen",
+  "Support Pier": "Pier unterstützen",
   "Support Stremio": "Stremio unterstützen",
   "Sure?": "Sicher?",
   "Sync, themes and friends": "Synchronisierung, Designs und Freunde",
@@ -454,8 +450,7 @@ const settingsFill: Record<string, string> = {
   "X-Ray reads the cast and their photos from TMDB. Without a TMDB key there is no cast to match against. Add your free key under Library & metadata.":
     "X-Ray lädt die Besetzung und deren Fotos von TMDB. Ohne TMDB-Schlüssel gibt es keine Besetzung für den Abgleich. Füge deinen kostenlosen Schlüssel unter „Mediathek & Metadaten“ hinzu.",
   "Your Stremio library": "Deine Stremio-Mediathek",
-  "Your avatar, name, and handle across Harbor.":
-    "Dein Avatar, dein Name und dein Benutzername in ganz Harbor.",
+  "Your avatar, name, and handle across Pier.": "Dein Avatar, dein Name und dein Benutzername in ganz Pier.",
   "Your own private {name}, bundled with Debridge": "Dein privates {name}, zusammen mit Debridge",
   "cancel anytime": "jederzeit kündbar",
   "https://sync.harborcommunity.site": "https://sync.harborcommunity.site",

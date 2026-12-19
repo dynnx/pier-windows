@@ -28,6 +28,7 @@ import {
   createAndListFiles,
   directTorrentEnabled,
   engineP2pEligible,
+  mayGoDirect,
   isHostedTorrentServerUrl,
   isVideoFileName,
   localTorrentAllowed,
@@ -47,6 +48,9 @@ import {
   type SelectionContext,
 } from "./selection";
 import { isSeriesHint, pickEpisodeFile, type EpisodeHint } from "./episode-file";
+import { isAndroid, isWeb } from "@/lib/platform";
+import { youtubeFrameId, youtubeFrameUrl, youtubeFrameWorks } from "@/lib/player/youtube-frame";
+import { borrowedLinkWorks, isBorrowedYoutubeLink } from "./youtube";
 
 export type AttemptStage = "select" | "provider" | "link" | "validate";
 export type AttemptDiagnostic = {
@@ -249,6 +253,40 @@ async function probeIsWebPage(
   }
 }
 
+async function openYoutube(
+  stream: ScoredStream | ParsedStream,
+  videoId: string,
+  signal: AbortSignal,
+  context: Pick<Extract<ResolveResult, { ok: false }>, "tried" | "selection" | "diagnostics">,
+): Promise<ResolveResult> {
+  let data: DirectLink | null = null;
+  // The computer apps carry a lookup that gives the whole video to Pier's own player.
+  if (!isAndroid() && !isWeb()) {
+    try {
+      const { audio_url, ...found } = await invoke<DirectLink & { audio_url?: string }>(
+        "resolve_youtube_stream",
+        { videoId },
+      );
+      data = { ...found, ...(audio_url ? { audioUrl: audio_url } : {}) };
+    } catch {
+      data = null;
+    }
+  }
+  if (signal.aborted) return { ok: false, code: "aborted", ...context };
+  // Everywhere else YouTube's own embedded player shows it, under Pier's controls.
+  if (!data && youtubeFrameWorks()) data = { url: youtubeFrameUrl(videoId) };
+  if (!data) return { ok: false, code: "youtube-only", ...context };
+  return {
+    ok: true,
+    data: {
+      ...data,
+      notWebReady: !youtubeFrameId(data.url),
+      subtitles: streamSubtitles(stream),
+    },
+    via: "youtube",
+  };
+}
+
 export async function resolveStream(
   stream: ParsedStream | ScoredStream,
   debrids: DebridStore[],
@@ -256,7 +294,7 @@ export async function resolveStream(
   userCommitted = false,
   forceP2p = false,
   hint?: EpisodeHint,
-  allowP2pFallback = true,
+  allowP2pFallback = mayGoDirect(debrids),
   allowCompletedDownload = true,
   selection?: SelectionContext,
 ): Promise<ResolveResult> {
@@ -325,7 +363,21 @@ export async function resolveStream(
     }
   }
 
-  if (stream.url && stream.url !== "#") {
+  // A link an add-on got from YouTube is tied to the add-on's own address and runs out, so when it
+  // is refused Pier looks the video up itself.
+  if (stream.url && stream.ytId && isBorrowedYoutubeLink(stream.url)) {
+    const headers = stream.behaviorHints?.proxyHeaders?.request ?? stream.behaviorHints?.headers;
+    if (!(await borrowedLinkWorks(stream.url, headers, signal))) {
+      if (signal.aborted) return { ok: false, code: "aborted", tried, selection, diagnostics };
+      return openYoutube(stream, stream.ytId, signal, { tried, selection, diagnostics });
+    }
+    if (signal.aborted) return { ok: false, code: "aborted", tried, selection, diagnostics };
+  }
+
+  // "Download it on debrid" links only play a notice, so a debrid account in Pier is asked itself.
+  const debridHoldsIt =
+    debrids.length > 0 && !!stream.infoHash && !!stream.url && hasUncachedMarker(stream);
+  if (stream.url && stream.url !== "#" && !debridHoldsIt) {
     const headers = stream.behaviorHints?.proxyHeaders?.request ?? stream.behaviorHints?.headers;
     const filename = stream.behaviorHints?.filename ?? stream.behaviorHints?.fileName;
     // A manual source selection is already an explicit playback commitment.
@@ -371,19 +423,7 @@ export async function resolveStream(
   }
   if (stream.ytId) {
     if (signal.aborted) return { ok: false, code: "aborted", tried, selection, diagnostics };
-    try {
-      const data = await invoke<DirectLink>("resolve_youtube_stream", { videoId: stream.ytId });
-      if (signal.aborted) return { ok: false, code: "aborted", tried, selection, diagnostics };
-      return { ok: true, data: { ...data, subtitles: streamSubtitles(stream) }, via: "youtube" };
-    } catch {
-      return {
-        ok: false,
-        code: signal.aborted ? "aborted" : "youtube-only",
-        tried,
-        selection,
-        diagnostics,
-      };
-    }
+    return openYoutube(stream, stream.ytId, signal, { tried, selection, diagnostics });
   }
   if (stream.nzbUrl) {
     return { ok: false, code: "nzb-needs-external-player", tried: [] };
@@ -418,19 +458,6 @@ export async function resolveStream(
   const cachedMap = stream.cached ?? {};
   const libMap = (stream as { inLibrary?: Record<string, boolean> }).inLibrary ?? {};
   const anyCached = sorted.some((d) => cachedMap[d.slug] === true || libMap[d.slug] === true);
-  if (
-    allowP2pFallback &&
-    userCommitted &&
-    !anyCached &&
-    hasUncachedMarker(stream) &&
-    engineP2pEligible(stream)
-  ) {
-    const engine = await tryTorrentEngine(stream, signal, hint, selection);
-    if (engine.ok) return { ok: true, data: engine.data, via: "p2p" };
-    if (signal.aborted) return { ok: false, code: "aborted", tried, selection, diagnostics };
-    lastEngineOutcome = engine;
-    recordEngine(engine);
-  }
   const magnet = magnetFromHash(stream.infoHash);
   const fileName = stream.behaviorHints?.filename ?? stream.behaviorHints?.fileName;
   for (const d of sorted) {
@@ -508,8 +535,11 @@ export async function resolveStream(
   };
 }
 
-export function shouldPreferP2pDownload(stream: ParsedStream | ScoredStream): boolean {
-  return isP2pStream(stream) && engineP2pEligible(stream);
+export function shouldPreferP2pDownload(
+  stream: ParsedStream | ScoredStream,
+  debrids: readonly DebridStore[],
+): boolean {
+  return debrids.length === 0 && isP2pStream(stream) && engineP2pEligible(stream);
 }
 
 function validateLink(link: DirectLink, expectedSize: number | null): LinkValidation {
@@ -674,7 +704,7 @@ async function tryLocalEngine(
     typeof stream.fileIdx === "number" && stream.fileIdx >= 0 ? stream.fileIdx : undefined;
   // A hover/focus/consent prewarm may already be adding this exact magnet. Reuse
   // that add instead of starting a second concurrent metadata resolution.
-  const prewarmed = prewarmP2pStream(stream);
+  const prewarmed = prewarmP2pStream(stream, { agreed: true });
   const added = prewarmed
     ? await prewarmed
     : await torrentEngineAdd(

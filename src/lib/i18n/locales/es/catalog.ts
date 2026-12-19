@@ -1004,13 +1004,13 @@ const catalog: Record<string, string> = {
   "Pier Relay docs": "Documentación de Pier Relay",
   "Pier Relay Documentation": "Documentación de Pier Relay",
   "Pier snippet": "Fragmento de Pier",
-  "Harbor Staff": "Equipo de Harbor",
+  "Staff": "Equipo de la comunidad",
   "Pier test message ({service}). If you can read this, your webhook is wired up.":
     "Mensaje de prueba de Pier ({service}). Si puedes leer esto, tu webhook está configurado.",
   "Pier theme": "Tema de Pier",
   "Pier uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Pier will pick it up automatically.":
     "Pier usa ffmpeg para convertir las fuentes a formatos compatibles con las TV. Se instala una sola vez y Pier lo detectará automáticamente.",
-  "Harbor, from a public domain frame": "Harbor, de un fotograma de dominio público",
+  "From a public domain frame": "De un fotograma de dominio público",
   "Pier's temporary viewer requires HTTPS.": "El visor temporal de Pier requiere HTTPS.",
   "Harvey Award Winners": "Ganadores del Premio Harvey",
   "Harvey Winner": "Ganador del Harvey",
@@ -1609,8 +1609,7 @@ const catalog: Record<string, string> = {
   "Rate {count} stars": "Calificar con {count} estrellas",
   "Rate this pack": "Calificar este paquete",
   "Rate this theme": "Calificar este tema",
-  "Re-sync from your Harbor profile picture":
-    "Volver a sincronizar desde tu foto de perfil de Harbor",
+  "Re-sync from your profile picture": "Volver a sincronizar desde tu foto de perfil de la comunidad",
   "Re-test": "Volver a probar",
   "Reach HTTP sources with harbor.http(url, opts), binary gRPC sources with harbor.grpc(url, protobufBytes, opts), and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
     "Accede a fuentes HTTP con harbor.http(url, opts), a fuentes gRPC binarias con harbor.grpc(url, protobufBytes, opts) y analiza HTML con harbor.parseHtml(html). No hay fetch, DOM ni almacenamiento en el entorno aislado.",
@@ -1820,14 +1819,13 @@ const catalog: Record<string, string> = {
   "Sending to {provider}": "Enviando a {provider}",
   "Sends only the chapter you open to DeepSeek. Volumes, chapters, and metadata stay unchanged.":
     "Solo envía a DeepSeek el capítulo que abras. Los volúmenes, capítulos y metadatos permanecen sin cambios.",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "Envía el contexto anterior directamente al equipo de Harbor. No incluye claves ni datos de la biblioteca.",
+  "Sends the context above straight to the team. No keys or library data.": "Envía el contexto anterior directamente al equipo de la comunidad. No incluye claves ni datos de la biblioteca.",
   "Sent. Thanks for the help!": "Enviado. ¡Gracias por tu ayuda!",
   "Series · {n}": "Series · {n}",
   service: "servicio",
   services: "servicios",
   "Services on the TV": "Servicios en la TV",
-  "Set a Harbor profile picture first": "Primero establece una foto de perfil de Harbor",
+  "Set a profile picture first": "Primero establece una foto de perfil de la comunidad",
   "Set as a backdrop": "Establecer como fondo",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
     "Se establecen en <html>. Úsalos para limitar los estilos a una opción específica de diseño, tarjeta o botón.",
@@ -1890,8 +1888,7 @@ const catalog: Record<string, string> = {
   "Show them anyway": "Mostrarlos de todos modos",
   "Show translation": "Mostrar traducción",
   "Show up to 6 of your lists on your profile": "Mostrar hasta 6 de tus listas en tu perfil",
-  "Show your Harbor profile picture on the community":
-    "Mostrar tu foto de perfil de Harbor en la comunidad",
+  "Show your profile picture on the community": "Mostrar tu foto de perfil de la comunidad en la comunidad",
   "Showing {shown} of {total}. Refine the search to see more.":
     "Mostrando {shown} de {total}. Refina la búsqueda para ver más.",
   shown: "mostrado",
@@ -2095,8 +2092,7 @@ const catalog: Record<string, string> = {
     "Este diseño solo muestra iconos, por lo que no se ven las etiquetas.",
   "This layout shows icons only, so renaming is off here. Reorder and hide still apply.":
     "Este diseño solo muestra iconos, así que aquí no se pueden cambiar los nombres. Aun así, puedes reordenar y ocultar.",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "Este enlace lleva a un sitio externo que Pier no controla ni respalda. Verifica tres veces la dirección antes de continuar y nunca ingreses tu contraseña de Harbor fuera de Pier.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "Este enlace lleva a un sitio externo que Pier no controla ni respalda. Verifica tres veces la dirección antes de continuar y nunca ingreses tu contraseña de Pier fuera de Pier.",
   "This PC": "Esta PC",
   "This playlist hasn't been loaded yet, or it has no channels.":
     "Esta lista de reproducción aún no se ha cargado o no tiene canales.",
@@ -2231,7 +2227,7 @@ const catalog: Record<string, string> = {
   "Uses up to 150 MB": "Usa hasta 150 MB",
   VA: "VA",
   "Venice Film Festival": "Festival de Cine de Venecia",
-  "Verified Harbor Staff": "Personal verificado de Harbor",
+  "Verified staff": "Personal verificado de la comunidad",
   "Verify and witness the signing": "Verificar y presenciar la firma",
   Versions: "Versiones",
   "Versions ({count})": "Versiones ({count})",

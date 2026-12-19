@@ -209,13 +209,14 @@ const catalogGI: Record<string, string> = {
   "Pier Relay docs": "Pier Relay दस्तावेज़",
   "Pier Shipyard did not finish updating Pier. Nothing was changed.":
     "Pier Shipyard Pier का अपडेट पूरा नहीं कर पाया। कुछ भी नहीं बदला गया।",
-  "Harbor Staff": "Harbor स्टाफ़",
+  "Staff": "कम्युनिटी स्टाफ़",
   "Pier Voyages": "Pier की यात्राएँ",
   "Pier accepted that but returned no session. Try again.":
     "Pier ने इसे स्वीकार किया, लेकिन कोई सेशन नहीं लौटाया। फिर से कोशिश करें।",
-  "Harbor account": "Harbor अकाउंट",
-  "Harbor account linked as {name}": "Harbor अकाउंट {name} के रूप में लिंक किया गया",
-  "Harbor account signed in": "Harbor अकाउंट में साइन इन किया हुआ है",
+  "Community account": "कम्युनिटी अकाउंट",
+  "Pier account": "Pier अकाउंट",
+  "Community account linked as {name}": "कम्युनिटी अकाउंट {name} के रूप में लिंक किया गया",
+  "Community account signed in": "कम्युनिटी अकाउंट में साइन इन किया हुआ है",
   "Pier asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "Pier आपके ऐडऑन से इसी भाषा में शीर्षक और विवरण माँगता है। TV मेन्यू अंग्रेज़ी में ही रहते हैं।",
   "Pier blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
@@ -353,8 +354,7 @@ const catalogGI: Record<string, string> = {
     "Pier इंजन उपलब्ध कराता है, साइटें नहीं। आप एक छोटा JSON कॉन्फ़िग लिखते हैं, जो CSS सेलेक्टर के ज़रिए किसी साइट का विवरण देता है, और Pier उनकी मदद से साइट को पढ़ता है। इसमें कुछ भी बंडल नहीं है: इसे केवल उन्हीं साइटों की ओर इंगित करें जिन्हें पढ़ने का आपको अधिकार है।",
   "Pier shows your AniList lists on the Anime page and keeps your progress in sync.":
     "Pier एनीमे पेज पर आपकी AniList सूचियाँ दिखाता है और आपकी प्रगति सिंक रखता है।",
-  "Harbor signed you up but returned no session. Try signing in instead.":
-    "Harbor ने आपका साइन अप कर दिया, लेकिन कोई सेशन नहीं मिला। इसके बजाय साइन इन करके देखें।",
+  "Pier signed you up but returned no session. Try signing in instead.": "Pier ने आपका साइन अप कर दिया, लेकिन कोई सेशन नहीं मिला। इसके बजाय साइन इन करके देखें।",
   "Pier sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
     "Pier हर शीर्षक के लिए शुरुआती बढ़त खुद तय करता है और प्लेबैक स्थिर होने पर उसे बढ़ा देता है। लगभग सभी के लिए यही सही है।",
   "Pier snippet": "Pier स्निपेट",
@@ -408,20 +408,18 @@ const catalogGI: Record<string, string> = {
     "Pier का इन-ऐप इंस्टॉलर मैनिफ़ेस्ट इंस्टॉल होने का एनिमेशन दिखाता है और आपको वहीं बनाए रखता है। Pier जो कुछ भी इंस्टॉल करता है, वह आपके Stremio अकाउंट से भी सिंक होता है, इसलिए आधिकारिक ऐप ही आपकी मुख्य लाइब्रेरी बना रहता है। इसे बंद करने पर stremio:// लिंक केवल Stremio में खुलेंगे; ऐप के अंदर से शुरू की गई कोई भी चीज़ Pier फिर भी इंस्टॉल करेगा (कॉन्फ़िगर & इंस्टॉल करें, पेस्ट, ड्रैग-एंड-ड्रॉप)।",
   "Pier's native player chrome.": "Pier के अपने प्लेयर कंट्रोल।",
   "Pier's own bar": "Pier की अपनी पट्टी",
-  "Harbor's own community server": "Harbor का अपना कम्युनिटी सर्वर",
+  "Shared community server": "साझा कम्युनिटी सर्वर",
   "Pier's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
     "Pier के अपने मेन्यू और लेबल। सबटाइटल की भाषाएँ बाद में सेट की जाती हैं और आप दोनों को सेटिंग्स में बदल सकते हैं।",
   "Pier's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "Pier का प्लेयर इंटरपोलेशन खुद लागू करता है और इसे सामान्य प्लेबैक की तरह एम्बेड रखता है। लाइसेंसिंग के लिए यह ट्रे में SVP Manager भी शुरू करता है। इसे लागू करने के लिए प्लेबैक फिर से शुरू करें। अगर वीडियो काला हो जाए या शुरू न हो, तो इसे बंद कर दें।",
-  "Harbor's public relay": "Harbor का सार्वजनिक रिले",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Harbor के सार्वजनिक रिले पर नवीनतम प्रोटोकॉल अभी लागू नहीं हुआ है।",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "Harbor का सार्वजनिक रिले अपने आप अपडेट होता है; आपको कुछ करने की ज़रूरत नहीं है।",
+  "The public relay": "कम्युनिटी का सार्वजनिक रिले",
+  "The public relay has not rolled out the latest protocol yet.": "कम्युनिटी के सार्वजनिक रिले पर नवीनतम प्रोटोकॉल अभी लागू नहीं हुआ है।",
+  "The public relay updates automatically; nothing to do.": "कम्युनिटी का सार्वजनिक रिले अपने आप अपडेट होता है; आपको कुछ करने की ज़रूरत नहीं है।",
   "Pier's streaming server only runs in the desktop app.":
     "Pier का स्ट्रीमिंग सर्वर केवल डेस्कटॉप ऐप में चलता है।",
   "Pier's temporary viewer requires HTTPS.": "Pier के अस्थायी व्यूअर के लिए HTTPS आवश्यक है।",
-  "Harbor, from a public domain frame": "Harbor, सार्वजनिक डोमेन के एक फ़्रेम से",
+  "From a public domain frame": "सार्वजनिक डोमेन के एक फ़्रेम से",
   "Pier apps on your network": "आपके नेटवर्क पर मौजूद Pier इंस्टेंस",
   "Hard Boiled": "सख़्तमिज़ाज",
   "Hard outline": "ठोस आउटलाइन",
@@ -474,7 +472,7 @@ const catalogGI: Record<string, string> = {
   Help: "मदद",
   "Help & feedback": "सहायता & फ़ीडबैक",
   "Help & support": "मदद और सहायता",
-  "Help translate Harbor": "Harbor का अनुवाद करने में मदद करें",
+  "Help translate Pier": "Pier का अनुवाद करने में मदद करें",
   "Here for the late-night sci-fi": "देर रात की साइंस फ़िक्शन के लिए यहाँ हूँ",
   Hero: "हीरो",
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails.":
@@ -598,8 +596,7 @@ const catalogGI: Record<string, string> = {
   History: "इतिहास",
   "History Buff": "इतिहास प्रेमी",
   Hit: "हिट",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "आपका आज का कोटा पूरा हो गया? Harbor का सार्वजनिक रिले इस्तेमाल करें या अपना रिले खुद होस्ट करें।",
+  "Hit your daily quota? Use the public relay, or host your own.": "आपका आज का कोटा पूरा हो गया? कम्युनिटी का सार्वजनिक रिले इस्तेमाल करें या अपना रिले खुद होस्ट करें।",
   Hits: "हिट शीर्षक",
   "Hitting Play jumps straight into playback with the best stream Pier finds.":
     "प्ले दबाते ही Pier द्वारा खोजी गई सबसे अच्छी स्ट्रीम सीधे चलने लगती है।",

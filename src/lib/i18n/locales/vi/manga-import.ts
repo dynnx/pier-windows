@@ -1,0 +1,26 @@
+const mangaImport: Record<string, string> = {
+  "Import from another app": "Nhập từ ứng dụng khác",
+  "Choose backup": "Chọn bản sao lưu",
+  "Brings over the manga you follow and the chapter you reached in each.": "Mang sang những manga bạn theo dõi và chương bạn đã đọc tới ở từng bộ.",
+  "Works with Mihon, Tachiyomi and the apps based on them, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi and Tachimanga.": "Dùng được với Mihon, Tachiyomi và các ứng dụng dựa trên chúng, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi và Tachimanga.",
+  "Make a backup in the other app, then choose that file here. What is already in your library stays as it is.": "Tạo bản sao lưu trong ứng dụng kia rồi chọn tệp đó ở đây. Những gì đã có trong thư viện vẫn giữ nguyên.",
+  "Finding your manga: {done} of {total}": "Đang tìm manga của bạn: {done} / {total}",
+  "Reading the backup": "Đang đọc bản sao lưu",
+  "A big library takes a few minutes. Keep Pier open.": "Thư viện lớn mất vài phút. Hãy để Pier mở.",
+  "Added to your library": "Đã thêm vào thư viện",
+  "Already in your library": "Đã có trong thư viện",
+  "Reading places brought over": "Vị trí đọc đã mang sang",
+  "Kotatsu only saves how far you are in percent, so each chapter is a close guess.": "Kotatsu chỉ lưu tiến độ theo phần trăm, nên số chương là ước đoán gần đúng.",
+  "Categories are not brought over.": "Danh mục không được mang sang.",
+  "Not found. You can still search for these.": "Không tìm thấy. Bạn vẫn có thể tự tìm.",
+  "Adult titles and novels, which Pier does not list with manga.": "Truyện người lớn và tiểu thuyết, Pier không hiển thị cùng manga.",
+  "Pier does not know this file. Choose a backup made by one of the apps above.": "Pier không nhận ra tệp này. Hãy chọn bản sao lưu từ một trong các ứng dụng ở trên.",
+  "This backup is damaged. Make a new one and try again.": "Bản sao lưu này bị hỏng. Hãy tạo bản mới rồi thử lại.",
+  "This backup has a password. Make one without a password and try again.": "Bản sao lưu này có mật khẩu. Hãy tạo bản không có mật khẩu rồi thử lại.",
+  "This file is too big to be a library backup.": "Tệp này quá lớn để là bản sao lưu thư viện.",
+  "There is no manga in this backup.": "Không có manga nào trong bản sao lưu này.",
+  "The import did not finish, so nothing was added. Check your connection and try again.": "Việc nhập chưa xong nên không có gì được thêm. Kiểm tra kết nối rồi thử lại.",
+  "Your library is saved. Add a manga source to start reading.": "Thư viện của bạn đã được lưu. Thêm nguồn manga để bắt đầu đọc.",
+};
+
+export default mangaImport;

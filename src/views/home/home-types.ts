@@ -17,6 +17,8 @@ export type HomeRow = {
   kind?: "sports" | "manga" | "episodes" | "upcoming";
   /** Numbered from the start, like a Top 10. */
   rank?: boolean;
+  /** The shape of its cards, when the user chose one for it. */
+  shape?: "posters" | "wide";
 };
 
 export type RowSpec = {

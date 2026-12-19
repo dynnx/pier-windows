@@ -87,7 +87,7 @@ test("early debrid preparation is explicit, bounded, verified, and memory-only",
 });
 
 test("committed debrid playback bypasses the local proxy unless request headers require it", () => {
-  assert.match(picker, /intent !== "download" && \(hasProxyHeaders \|\| r\.data\.transcode\)/);
+  assert.match(picker, /intent !== "download" && \(hasProxyHeaders \|\| (?:r\.data\.audioUrl \|\| )?r\.data\.transcode\)/);
   assert.doesNotMatch(picker, /remoteDebridPlayback|prebufferBytes/);
   assert.match(proxyClient, /args\.prebufferBytes = opts\.prebufferBytes/);
   assert.match(resolve, /if \(!userCommitted && !stream\.infoHash/);

@@ -443,7 +443,7 @@ const catalog09: Record<string, string> = {
   "Use Cinemeta for title metadata": "Usa Cinemeta per i metadati dei titoli",
   "Use Cinemeta instead": "Usa invece Cinemeta",
   "Use Pier's built-in engine (beta)": "Usa il motore integrato di Pier (beta)",
-  "Use Harbor's public relay": "Usa il relay pubblico di Harbor",
+  "Use the public relay": "Usa il relay pubblico della community",
   "Use MyAnimeList avatar": "Usa l'avatar di MyAnimeList",
   "Use Simkl avatar": "Usa l'avatar di Simkl",
   "Use Trakt avatar": "Usa l'avatar di Trakt",
@@ -1015,8 +1015,7 @@ const catalog09: Record<string, string> = {
   "You are done.": "Hai finito.",
   "You are not a member yet. Accept to join and take part.":
     "Non sei ancora membro. Accetta per unirti e partecipare.",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "Non hai effettuato l'accesso a un account Harbor, quindi nulla da qui può raggiungere la TV.",
+  "You are not signed in to a community account, so nothing here can reach the TV.": "Non hai effettuato l'accesso a un account della community, quindi nulla da qui può raggiungere la TV.",
   "You are rating too fast, try again in a moment":
     "Stai assegnando valutazioni troppo velocemente. Riprova tra poco.",
   "You are set up": "È tutto configurato",
@@ -1123,11 +1122,9 @@ const catalog09: Record<string, string> = {
   "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Pier. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
     "Il tuo HTML e CSS vengono visualizzati in un frame in modalità sandbox, completamente isolato dal resto di Pier. Scrivili come una piccola pagina autonoma. Il carattere e lo sfondo della pagina si impostano separatamente con i controlli qui sopra e si applicano all'intero profilo.",
   "Your Pier account": "Il tuo account Pier",
-  "Your Harbor account": "Il tuo account Harbor",
-  "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "Il tuo account Harbor è separato dall'accesso a Stremio. Creane uno gratis o accedi dalle Impostazioni.",
-  "Your Harbor account is signed in on the TV.":
-    "Hai effettuato l'accesso al tuo account Harbor sulla TV.",
+  "Your community account": "Il tuo account della community",
+  "Your community account is separate from your Stremio sign in. Create one free or sign in from Settings.": "Il tuo account della community è separato dall'accesso a Stremio. Creane uno gratis o accedi dalle Impostazioni.",
+  "Your community account is signed in on the TV.": "Hai effettuato l'accesso al tuo account della community sulla TV.",
   "Your IP or device is blocked. Some providers geo restrict or limit how many devices can connect at once.":
     "Il tuo IP o dispositivo è bloccato. Alcuni provider applicano restrizioni geografiche o limitano il numero di dispositivi collegabili contemporaneamente.",
   "Your Letterboxd password": "La tua password di Letterboxd",
@@ -1172,8 +1169,7 @@ const catalog09: Record<string, string> = {
     "I tuoi Add-on hanno restituito risultati per «{q}», ma nessuno può essere aperto qui.",
   "Your avatar, banner, and how the whole profile is styled.":
     "Il tuo avatar, il banner e lo stile dell'intero profilo.",
-  "Your avatar, name, and handle across Harbor.":
-    "Il tuo avatar, il tuo nome e il tuo handle su Harbor.",
+  "Your avatar, name, and handle across Pier.": "Il tuo avatar, il tuo nome e il tuo handle su Pier.",
   "Your award pack": "Il tuo pacchetto di premi",
   "Your badge pack": "Il tuo pacchetto di distintivi",
   "Your bank locked the account": "La banca ha bloccato il conto",
@@ -1205,9 +1201,8 @@ const catalog09: Record<string, string> = {
     "I tuoi amici non hanno ancora condiviso nulla. La condivisione delle attività è disattivata per impostazione predefinita.",
   "Your groups": "I tuoi gruppi",
   "Your handle": "Il tuo handle",
-  "Your handle across Harbor, and your verified status.":
-    "Il tuo handle su Harbor e il tuo stato di verifica.",
-  "Your handle across Harbor.": "Il tuo handle su Harbor.",
+  "Your handle across Pier, and your verified status.": "Il tuo handle su Pier e il tuo stato di verifica.",
+  "Your handle across Pier.": "Il tuo handle su Pier.",
   "Your handle, your themes, your settings. Signed in once, waiting on the next machine you open.":
     "Il tuo handle, i tuoi temi, le tue impostazioni. Accedi una volta e ritrova tutto sul prossimo dispositivo che usi.",
   "Your holiday plans": "I tuoi programmi per le ferie",

@@ -309,7 +309,7 @@ const coverage: Record<string, string> = {
   "Casting comes with the mpv backend": "投屏功能仅适用于 mpv 后端",
   "Title info": "标题信息",
   Sync: "同步",
-  "Create Harbor account": "创建 Harbor 账户",
+  "Create community account": "创建社区账户",
   "with a WebSocket upgrade: opens a Watch Together room. State is held in a Durable Object, no persistence beyond the active session.":
     "通过 WebSocket 升级打开“一起看”房间。状态保存在 Durable Object 中，仅在活动会话期间保留。",
   "Could not load this playlist": "无法加载此播放列表",
@@ -322,7 +322,7 @@ const coverage: Record<string, string> = {
   "Play movie": "播放电影",
   "Your copy runs {guest}, host's runs {host}. Sync may drift.":
     "你的版本时长为 {guest}，房主的版本时长为 {host}。同步可能会逐渐偏移。",
-  "Sign out of Harbor account": "退出 Harbor 账户",
+  "Sign out of the community account": "退出社区账户",
   "Use community corrections": "使用社区修正",
   "Loading playlist...": "正在加载播放列表…",
   "Removes the Anime tab and any Trending/Popular/Upcoming/New anime rows from Home.":
@@ -335,8 +335,7 @@ const coverage: Record<string, string> = {
   "Movie's too new. Subtitles haven't been published yet.": "电影太新，字幕尚未发布。",
   "Next and Previous follow your queue": "“下一项”和“上一项”将按你的队列顺序跳转",
   "Settings for this profile (shared or independent)": "此个人资料的设置（共享或独立）",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "留空则使用 Harbor 自有的社区服务器。也可输入 URL，改用你自己的服务器。无论选择哪种方式，下方的隐私模式都会阻止一切连接。",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "留空则使用社区服务器。也可输入 URL，改用你自己的服务器。无论选择哪种方式，下方的隐私模式都会阻止一切连接。",
   "Channel categories": "频道分类",
   "Blur episode artwork, titles, and descriptions for episodes you have not watched yet, on both shows and anime. Hover an episode to peek.":
     "在剧集和动漫中，模糊尚未观看剧集的剧照、标题和简介。将鼠标悬停在某一集上可预览。",
@@ -632,8 +631,7 @@ const coverage: Record<string, string> = {
     "其他所有来源均通过你自己的服务器（Suwayomi）",
   "Expand {title} image": "放大 {title} 图片",
   "Getting manga sources into Pier": "将漫画来源添加到 Pier",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Pier 还提供实验性插件运行时。如果你想编写来源插件，请查看 Harbor 仓库中的 {path}。请仅安装来自可信仓库的插件。",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "Pier 还提供实验性插件运行时。如果你想编写来源插件，请查看 Pier 仓库中的 {path}。请仅安装来自可信仓库的插件。",
   "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
     "Pier 不附带任何漫画或抓取器，它只是阅读器。你需要自行提供来源；这些来源包含的内容归运行来源的人员所有，与 Pier 无关。添加来源有两种方式。",
   "Import failed": "导入失败",
@@ -680,8 +678,7 @@ const coverage: Record<string, string> = {
   heard: "听到位置",
   of: "/",
   orig: "原始位置",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "当前登录用户的账号名加载完成后，立即打开其 Harbor 个人资料。开始导航时返回 true，否则返回 false。",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "当前登录用户的账号名加载完成后，立即打开其社区个人资料。开始导航时返回 true，否则返回 false。",
   "AI search failed.": "AI 搜索失败。",
   "Add a debrid provider in Settings first.": "请先在“设置”中添加 Debrid 提供商。",
   "Cancelled.": "已取消。",

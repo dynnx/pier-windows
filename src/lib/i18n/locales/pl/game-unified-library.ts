@@ -93,7 +93,7 @@ export default {
   "games.unified.playtime.most": "Najdłuższy zarejestrowany czas",
   "games.unified.playtime.steam": "{time} na Steam",
   "games.unified.playtime.zeroSteam": "Brak czasu gry zarejestrowanego na Steam",
-  "games.unified.playtime.zeroHarbor": "Brak czasu gry zarejestrowanego w Harbor",
+  "games.unified.playtime.zeroHarbor": "Brak czasu gry zarejestrowanego w Pier",
   "games.unified.playtime.unknownHint":
     "Czas gry konta Steam jest niedostępny lub to źródło go nie udostępnia.",
   "games.unified.playtime.note":

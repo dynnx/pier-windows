@@ -96,6 +96,18 @@ export function bpSearchCells(
         node: <BpMangaCell manga={m} onOpen={() => openManga(m.id, m, h.onCommit)} />,
       }));
 
+    case "comics":
+      return section.comics.map((m) => ({
+        key: `comics:${m.id}`,
+        node: (
+          <BpMangaCell
+            manga={m}
+            source={m.sourceName}
+            onOpen={() => openManga(m.id, m, h.onCommit)}
+          />
+        ),
+      }));
+
     case "livetv":
       return section.channels.map((hit) => ({
         key: `iptv:${hit.playlistId}:${hit.channelId}`,

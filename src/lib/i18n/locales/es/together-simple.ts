@@ -18,7 +18,7 @@ const togetherSimple: Record<string, string> = {
     "Las salas funcionan sin configurar nada. Un retransmisor propio solo ayuda si tu red las bloquea o si un amigo tiene un Pier más antiguo.",
   "Use my own relay": "Usar mi propio retransmisor",
   "Set up a relay": "Configurar un retransmisor",
-  "Invite Harbor friends": "Invitar a amigos de Harbor",
+  "Invite friends": "Invitar a amigos de la comunidad",
   "Room options": "Opciones de la sala",
   "Send a friend the code or the link.": "Envía a un amigo el código o el enlace.",
   "Room open": "Sala abierta",

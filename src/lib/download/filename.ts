@@ -3,9 +3,16 @@ import type { PlayEpisode } from "@/lib/view";
 
 const ILLEGAL = /[<>:"/\\|?*\x00-\x1F]/g;
 const TRAILING = /[. ]+$/g;
+const RESERVED = /^(?:con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³])(?=\s*(?:\.|$))/i;
+
+/** Windows keeps these names for devices, with or without an extension ("Con.mkv"). */
+export function avoidReservedName(name: string): string {
+  return name.replace(RESERVED, "$&_");
+}
 
 export function sanitizeName(name: string): string {
-  return name.replace(ILLEGAL, "").replace(TRAILING, "").trim().slice(0, 180);
+  // Cutting can leave a dot or space at the end again, which Windows drops from the name on disk.
+  return name.replace(ILLEGAL, "").trim().slice(0, 180).replace(TRAILING, "");
 }
 
 export function extensionFromUrl(url: string): string {
@@ -31,7 +38,7 @@ export function buildDefaultFilename(
   streamLabel?: string | null,
 ): string {
   const ext = extensionFromUrl(url);
-  const title = sanitizeName(meta.name || "video");
+  const title = sanitizeName(meta.name || "video") || "video";
   const tag = qualityTag(streamLabel);
   if (episode) {
     const s = String(episode.season).padStart(2, "0");
@@ -41,7 +48,7 @@ export function buildDefaultFilename(
   if (meta.releaseInfo) {
     return `${title} (${sanitizeName(meta.releaseInfo)})${tag}.${ext}`;
   }
-  return `${title}${tag}.${ext}`;
+  return avoidReservedName(`${title}${tag}.${ext}`);
 }
 
 function qualityTag(streamLabel?: string | null): string {

@@ -1,7 +1,11 @@
 import { invoke } from "@tauri-apps/api/core";
+import { serverCan } from "@/lib/server/info";
 import { stopFullDownload } from "./full-download";
+import { parseServerTorrentUrl, serverTorrents } from "./server-engine";
 
 const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+/** Pier in a browser: the torrents run on the server, which also cleans up after itself. */
+const onServer = () => serverCan("torrents");
 const PENDING_DELETE_KEY = "harbor-internal.torrent.pending-delete.v1";
 // Prewarm-only torrents, so a hover/focus/consent prewarm that never became
 // playback can be removed (with its cache files) on the next app start.
@@ -77,6 +81,7 @@ export async function torrentEngineSetEnabled(enabled: boolean): Promise<EngineS
 }
 
 export async function torrentEngineStatus(): Promise<EngineStatus | null> {
+  if (onServer()) return serverTorrents.status();
   if (!isTauri) return null;
   try {
     return await invoke<EngineStatus>("torrent_engine_status");
@@ -98,6 +103,13 @@ export async function torrentEngineAdd(
   /** Who asked for this add; appears in engine diagnostics. */
   origin?: string,
 ): Promise<AddResult | null> {
+  if (onServer()) {
+    lastAddError = null;
+    return serverTorrents.add(magnet, trackers, fileIdx).catch((error: Error) => {
+      lastAddError = error.message;
+      return null;
+    });
+  }
   if (!isTauri) return null;
   try {
     lastAddError = null;
@@ -120,6 +132,11 @@ export async function torrentEngineAdd(
 }
 
 export async function torrentEngineSelect(infoHash: string, fileIdx: number): Promise<boolean> {
+  if (onServer())
+    return serverTorrents.select(infoHash, fileIdx).catch((error: Error) => {
+      lastAddError = error.message;
+      return false;
+    });
   if (!isTauri) return false;
   try {
     await invoke("torrent_engine_select", { infoHash, fileIdx });
@@ -143,6 +160,7 @@ export async function torrentEngineStats(
   infoHash: string,
   fileIdx: number | null,
 ): Promise<TorrentEngineStats | null> {
+  if (onServer()) return serverTorrents.stats(infoHash, fileIdx).catch(() => null);
   if (!isTauri) return null;
   try {
     return await invoke<TorrentEngineStats>("torrent_engine_stats", { infoHash, fileIdx });
@@ -152,6 +170,7 @@ export async function torrentEngineStats(
 }
 
 export async function torrentEngineList(): Promise<TorrentListItem[]> {
+  if (onServer()) return serverTorrents.list().catch(() => []);
   if (!isTauri) return [];
   try {
     return await invoke<TorrentListItem[]>("torrent_engine_list");
@@ -161,6 +180,7 @@ export async function torrentEngineList(): Promise<TorrentListItem[]> {
 }
 
 export async function torrentEnginePause(infoHash: string): Promise<void> {
+  if (onServer()) return serverTorrents.change("pause", infoHash).catch(() => {});
   if (!isTauri) return;
   await invoke("torrent_engine_pause", { infoHash }).catch((e) =>
     console.warn("[engine] pause failed", e),
@@ -168,6 +188,7 @@ export async function torrentEnginePause(infoHash: string): Promise<void> {
 }
 
 export async function torrentEngineResume(infoHash: string): Promise<void> {
+  if (onServer()) return serverTorrents.change("resume", infoHash).catch(() => {});
   if (!isTauri) return;
   await invoke("torrent_engine_resume", { infoHash }).catch((e) =>
     console.warn("[engine] resume failed", e),
@@ -184,6 +205,7 @@ async function tryTorrentEngineRemove(infoHash: string, deleteFiles: boolean): P
   stopFullDownload(key);
   if (!isTauri) {
     clearPendingDelete(key);
+    if (onServer()) await serverTorrents.change("remove", key).catch(() => {});
     return true;
   }
   try {
@@ -297,6 +319,8 @@ function unregisterPrewarmTorrent(infoHash: string): void {
 
 export function localEngineStreamRef(url: string | null | undefined): LocalEngineStreamRef | null {
   if (!url) return null;
+  const onServerRef = parseServerTorrentUrl(url);
+  if (onServerRef) return onServerRef;
   try {
     const parsed = new URL(url);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;

@@ -146,7 +146,7 @@ const catalog: Record<string, string> = {
   "Jina API key (optional)": "Kunci API Jina (opsional)",
   "Jina Reader": "Jina Reader",
   Join: "Bergabung",
-  "Join Harbor": "Bergabung dengan Harbor",
+  "Join the community": "Bergabung dengan komunitas",
   "Join group": "Bergabung dengan grup",
   "Join the same network your TV is on, not the guest one.":
     "Sambungkan ke jaringan yang sama dengan TV Anda, bukan jaringan tamu.",
@@ -336,8 +336,7 @@ const catalog: Record<string, string> = {
   "Leave Big Picture": "Keluar dari Big Picture",
   "Leave Big Picture and open settings": "Keluar dari Big Picture dan buka Pengaturan",
   "Leave a comment. No links.": "Tulis komentar. Tanpa tautan.",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Kosongkan untuk menggunakan server komunitas Harbor. Masukkan URL untuk menggunakan server Anda sendiri. Mode privat di bawah akan menghentikan semua koneksi dalam kedua kasus.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "Kosongkan untuk menggunakan server komunitas. Masukkan URL untuk menggunakan server Anda sendiri. Mode privat di bawah akan menghentikan semua koneksi dalam kedua kasus.",
   "Leave empty to use your RPDB key above. Or paste":
     "Kosongkan untuk menggunakan kunci RPDB Anda di atas. Atau tempel",
   "Leave everything below it alone. Scroll down, click {b1}, then {b2}. Copy the long string it shows you (you only see it once) and bring it back here.":
@@ -350,8 +349,7 @@ const catalog: Record<string, string> = {
     "Biarkan episode yang sedang Anda tonton tetap jelas dan buramkan hanya episode setelahnya.",
   "Leave the show?": "Keluar dari acara?",
   "Leave the video": "Keluar dari video",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "Kosongkan untuk menggunakan server komunitas Harbor, atau masukkan alamat server yang Anda jalankan sendiri.",
+  "Leave this blank to use the shared community server, or enter the address of a server you run yourself.": "Kosongkan untuk menggunakan server komunitas, atau masukkan alamat server yang Anda jalankan sendiri.",
   "Leave what you're watching?": "Berhenti menonton?",
   "Leave without saving?": "Keluar tanpa menyimpan?",
   Left: "Kiri",
@@ -431,7 +429,7 @@ const catalog: Record<string, string> = {
   "Link copied": "Tautan disalin",
   "Linked as {username}": "Ditautkan sebagai {username}",
   "Linked to a real Stremio account.": "Ditautkan ke akun Stremio asli.",
-  "Linked to your Harbor account.": "Ditautkan ke akun Harbor Anda.",
+  "Linked to your community account.": "Ditautkan ke akun komunitas Anda.",
   "Links are not allowed in comments": "Tautan tidak diizinkan dalam komentar",
   "Links open in a new tab automatically.": "Tautan otomatis dibuka di tab baru.",
   "Liquid Glass": "Kaca Cair",

@@ -8,6 +8,7 @@ import {
   useTweaks,
 } from "@/views/settings/mpv-panel/dials";
 import { useT } from "@/lib/i18n";
+import { pictureDialWorks } from "@/lib/player/picture-bar";
 import { useMenuSide } from "../menu-side";
 import { Tooltip } from "./tooltip";
 import { withHotkey } from "./hotkey-label";
@@ -140,29 +141,33 @@ export function AspectMenu({
                 step={1}
                 def={0}
               />
-              <TweakSlider
-                compact
-                tweaks={tweaks}
-                setTweak={setTweak}
-                mpvKey="gamma"
-                label={t("Gamma")}
-                min={-50}
-                max={50}
-                step={1}
-                def={0}
-              />
-              <TweakSlider
-                compact
-                tweaks={tweaks}
-                setTweak={setTweak}
-                mpvKey="sharpen"
-                label={t("Sharpen")}
-                min={0}
-                max={2}
-                step={0.05}
-                def={0}
-                fmt={(v) => v.toFixed(2)}
-              />
+              {pictureDialWorks("gamma") && (
+                <TweakSlider
+                  compact
+                  tweaks={tweaks}
+                  setTweak={setTweak}
+                  mpvKey="gamma"
+                  label={t("Gamma")}
+                  min={-50}
+                  max={50}
+                  step={1}
+                  def={0}
+                />
+              )}
+              {pictureDialWorks("sharpen") && (
+                <TweakSlider
+                  compact
+                  tweaks={tweaks}
+                  setTweak={setTweak}
+                  mpvKey="sharpen"
+                  label={t("Sharpen")}
+                  min={0}
+                  max={2}
+                  step={0.05}
+                  def={0}
+                  fmt={(v) => v.toFixed(2)}
+                />
+              )}
             </div>
           </div>
           <div className="border-t border-edge-soft/60 p-2">

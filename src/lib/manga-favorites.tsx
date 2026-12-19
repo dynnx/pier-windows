@@ -5,7 +5,7 @@ import { syncDurableStore } from "./durable-store";
 import { setMangaInLibrary } from "./manga/api";
 import { dedupeMangaFavorites } from "./manga/favorites-cleanup";
 import { notifyMangaLibraryChanged } from "./manga/library-events";
-import { activeMangaSourceId, listMangaSources } from "./manga/sources";
+import { activeMangaSourceId, knownMangaSources } from "./manga/sources";
 import { MangaFavoritesContext as Ctx } from "./manga-favorites-context";
 
 export type MangaFavEntry = {
@@ -23,7 +23,7 @@ const librarySync = new Map<string, Promise<void>>();
 
 function syncLibrary(id: string, inLibrary: boolean, sourceId = activeMangaSourceId()): void {
   const owner = id.includes("::") ? id.slice(0, id.indexOf("::")) : sourceId;
-  const source = listMangaSources().find((item) => item.id === owner);
+  const source = knownMangaSources().find((item) => item.id === owner);
   if (!source || source.kind !== "suwayomi") return;
   const pending = librarySync.get(id) ?? Promise.resolve();
   const next = pending
@@ -96,7 +96,7 @@ function loadItems(pid: string): { items: Map<string, MangaFavEntry>; cleaned: b
   const items = readMap(keyFor(pid));
   const entries = [...items.values()];
   if (entries.length < 2) return { items, cleaned: false };
-  const live = new Set(listMangaSources().map((source) => source.id));
+  const live = new Set(knownMangaSources().map((source) => source.id));
   const deduped = dedupeMangaFavorites(entries, live);
   if (deduped.length === entries.length) return { items, cleaned: false };
   return { items: new Map(deduped.map((entry) => [entry.id, entry])), cleaned: true };
@@ -137,6 +137,8 @@ export type MangaFavoritesStore = {
     oldId: string,
     next: { id: string; title?: string; altTitle?: string; cover?: string; sourceId?: string },
   ) => void;
+  /** Many at once, dates as given: from another device, or another app's library. */
+  change: (add: MangaFavEntry[], drop?: string[]) => boolean;
   count: number;
 };
 
@@ -237,6 +239,21 @@ export function MangaFavoritesProvider({ children }: { children: ReactNode }) {
         setStored({ pid, items: next });
         // Keep the server library pointing at the live id so it stays openable.
         if (id !== oldId) syncLibrary(id, true, sourceId);
+      },
+      change: (add, drop = []) => {
+        if (current.current.pid !== pid) return false;
+        const next = new Map(current.current.items);
+        const dropped = drop.flatMap((id) => next.get(id) ?? []);
+        for (const entry of dropped) next.delete(entry.id);
+        const added = add.filter((entry) => !next.has(entry.id));
+        for (const entry of added) next.set(entry.id, entry);
+        if (dropped.length + added.length === 0) return true;
+        if (!writeMap(keyFor(pid), next).ok) return false;
+        for (const entry of dropped) syncLibrary(entry.id, false, entry.sourceId ?? "");
+        for (const entry of added) syncLibrary(entry.id, true, entry.sourceId ?? "");
+        current.current = { pid, items: next };
+        setStored({ pid, items: next });
+        return true;
       },
       count: items.size,
     }),

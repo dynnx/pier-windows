@@ -207,7 +207,7 @@ function LinkOutJourneyInterstitial({
           </h1>
           <p id="link-out-description" className="mt-2 text-[14px] leading-relaxed text-ink-muted">
             {t(
-              "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.",
+              "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.",
             )}
           </p>
           <div className="mt-6 flex flex-col gap-1 rounded-lg border border-edge-soft bg-surface p-4 text-start">

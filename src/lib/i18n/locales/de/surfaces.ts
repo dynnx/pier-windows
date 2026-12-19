@@ -261,12 +261,12 @@ const surfaces: Record<string, string> = {
   "HTML and CSS are each capped at 16,384 characters.":
     "HTML und CSS sind jeweils auf 16.384 Zeichen begrenzt.",
   "Pier Reader": "Pier Reader",
-  "Harbor Staff": "Harbor-Team",
+  "Staff": "Community-Team",
   "Pier eBook": "Pier-E-Book",
   "Pier never hosts your books.": "Pier speichert deine Bücher nie auf eigenen Servern.",
   "Pier snippet": "Pier-Codeausschnitt",
   "Pier theme": "Pier-Design",
-  "Harbor, from a public domain frame": "Harbor, aus einem gemeinfreien Einzelbild",
+  "From a public domain frame": "Aus einem gemeinfreien Einzelbild",
   "Help & feedback": "Hilfe & Feedback",
   "Here for the late-night sci-fi": "Für Science-Fiction bis spät in die Nacht",
   "Hidden from visitors": "Für Besucher ausgeblendet",
@@ -523,8 +523,7 @@ const surfaces: Record<string, string> = {
   "Rate this pack": "Dieses Paket bewerten",
   "Rate this theme": "Dieses Design bewerten",
   "Rate {count} stars": "Mit {count} Sternen bewerten",
-  "Re-sync from your Harbor profile picture":
-    "Erneut anhand deines Harbor-Profilbilds synchronisieren",
+  "Re-sync from your profile picture": "Erneut anhand deines Community-Profilbilds synchronisieren",
   "Read chapter with Edge TTS": "Kapitel mit Edge TTS vorlesen",
   "Read eBook files you already have": "Bereits vorhandene eBook-Dateien lesen",
   "Read from": "Lesen ab",
@@ -625,7 +624,7 @@ const surfaces: Record<string, string> = {
   "Send this title to your Pier app": "Diesen Titel an deine Pier-App senden",
   "Sends only the chapter you open to DeepSeek. Volumes, chapters, and metadata stay unchanged.":
     "Sendet nur das geöffnete Kapitel an DeepSeek. Bände, Kapitel und Metadaten bleiben unverändert.",
-  "Set a Harbor profile picture first": "Lege zuerst ein Harbor-Profilbild fest",
+  "Set a profile picture first": "Lege zuerst ein Community-Profilbild fest",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
     "Wird auf <html> gesetzt. Verwende sie, um Stile auf eine bestimmte Layout-, Karten- oder Schaltflächenauswahl zu beschränken.",
   "Set on the root. Override any to swap typography.":
@@ -659,8 +658,7 @@ const surfaces: Record<string, string> = {
   "Show them anyway": "Trotzdem anzeigen",
   "Show translation": "Übersetzung anzeigen",
   "Show up to 6 of your lists on your profile": "Bis zu 6 deiner Listen in deinem Profil anzeigen",
-  "Show your Harbor profile picture on the community":
-    "Dein Harbor-Profilbild in der Community anzeigen",
+  "Show your profile picture on the community": "Dein Community-Profilbild in der Community anzeigen",
   "Shows as a bubble on your profile": "Wird als Blase in deinem Profil angezeigt",
   "Shows in the browser tab; defaults to your avatar":
     "Wird im Browser-Tab angezeigt; standardmäßig wird dein Avatar verwendet",

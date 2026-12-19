@@ -81,7 +81,7 @@ const miscA: Record<string, string> = {
   "90s": "90'lar",
   "@{handle} will be removed from your friends. You can add them again later.":
     "@{handle} arkadaşlarınızdan kaldırılacak. Daha sonra tekrar ekleyebilirsiniz.",
-  "A Harbor account": "Bir Harbor hesabı",
+  "A community account": "Bir topluluk hesabı",
   'A bill is set up via "direct debit". The biller can:':
     'Bir fatura için "otomatik ödeme talimatı" verilmiş. Faturayı düzenleyen taraf şunu yapabilir:',
   "A blend of the sources above by percentile. Degrades gracefully when one is missing.":
@@ -334,8 +334,7 @@ const miscA: Record<string, string> = {
   Allowed: "İzin verilenler",
   "Already have a TMDB login? Sign in and skip ahead. Otherwise press Register and fill in a username, password and email.":
     "Zaten bir TMDB hesabınız var mı? Oturum açıp sonraki adımlara geçin. Yoksa Kaydol'a basıp kullanıcı adı, parola ve e-posta adresi girin.",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.": "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.",
   Alternate: "Alternatif",
   "Always re-encode when casting": "Yayınlarken her zaman yeniden kodla",
   "Always show the report button": "Bildir düğmesini her zaman göster",
@@ -688,8 +687,7 @@ const miscA: Record<string, string> = {
   "Change source, current source {name}": "Kaynağı değiştir, mevcut kaynak: {name}",
   "Change the look": "Görünümü değiştirin",
   "Change your handle?": "Kullanıcı adını değiştirmek istiyor musun?",
-  "Changes not saved to your Harbor account yet":
-    "Değişiklikler henüz Harbor hesabınıza kaydedilmedi",
+  "Changes not saved to your community account yet": "Değişiklikler henüz topluluk hesabınıza kaydedilmedi",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Pier, not something you did.":
     "Aşağıda yaptığınız değişiklikler bu bilgisayara kaydedilecek ancak TV'nize ulaşmayacak. Bu, sizin yaptığınız bir şeyden değil Pier'deki bir hatadan kaynaklanıyor.",
   "Change…": "Değiştir…",
@@ -967,8 +965,7 @@ const miscA: Record<string, string> = {
   "Couldn't post right now, try again": "Şu anda yayınlanamadı, tekrar deneyin",
   "Couldn't reach AniList. Check the connection and reopen Big Picture.":
     "AniList'e ulaşılamadı. Bağlantıyı kontrol edip Big Picture'ı yeniden açın.",
-  "Couldn't reach Harbor. Showing this device only.":
-    "Harbor'a ulaşılamadı. Yalnızca bu cihaz gösteriliyor.",
+  "Couldn't reach Pier. Showing this device only.": "Pier'e ulaşılamadı. Yalnızca bu cihaz gösteriliyor.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
     "MyAnimeList'e ulaşılamadı. Bağlantıyı kontrol edip Big Picture'ı yeniden açın.",
   "Couldn't reach TMDB for {genre} titles.": "{genre} türündeki yapımlar için TMDB'ye ulaşılamadı.",
@@ -989,7 +986,7 @@ const miscA: Record<string, string> = {
     "Oynatma listesi kaydedilemedi. Ayarlar'dan depolama alanı açıp tekrar deneyin.",
   Couple: "Çift",
   "Cover for damage when you leave": "Kiracılık süresince oluşan hasarları karşılamak",
-  "Create a Harbor account": "Harbor hesabı oluşturun",
+  "Create a community account": "Topluluk hesabı oluşturun",
   "Create a folder by movie or series name": "Film veya dizi adına göre klasör oluştur",
   "Create a free account to publish. No email required.":
     "Yayınlamak için ücretsiz hesap oluşturun. E-posta gerekmez.",
@@ -1298,8 +1295,7 @@ const miscA: Record<string, string> = {
   Everything: "Her şey",
   "Everything here took effect straight away, and it is saved on this device.":
     "Buradaki her şey anında uygulandı ve bu cihaza kaydedildi.",
-  "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
-    "Bu sayfadaki her şey Harbor hesabınıza kaydedilir. TV'niz bir sonraki bağlantısında bunları alır. Böylece tüm kurulumu buradan yapabilir, kumandaya hiç dokunmayabilirsiniz.",
+  "Everything on this page is written to your community account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.": "Bu sayfadaki her şey topluluk hesabınıza kaydedilir. TV'niz bir sonraki bağlantısında bunları alır. Böylece tüm kurulumu buradan yapabilir, kumandaya hiç dokunmayabilirsiniz.",
   "Everything on this page of {genre} is hidden by your anime filter.":
     "{genre} sayfasındaki her şey anime filtreniz tarafından gizleniyor.",
   "Everything you pick is saved into one file. Restoring it later only touches what is in the file. Your Stremio sign-in is always left out.":
@@ -1476,7 +1472,7 @@ const miscA: Record<string, string> = {
   "Frequent Collaborators": "Sık Çalıştığı İsimler",
   "Fresh from the community": "Topluluktan yeniler",
   "Fresh from the studio": "Stüdyodan yeni çıkanlar",
-  "Fresh looks shared by the Harbor community": "Harbor topluluğunun paylaştığı yeni görünümler",
+  "Fresh looks shared by the community": "Topluluğunun paylaştığı yeni görünümler",
   Fri: "Cum",
   'Friend asks you to "co-sign" a loan. You agree to:':
     'Arkadaşınız bir krediye "kefil" olmanızı istiyor. Şunu kabul etmiş olursunuz:',
@@ -1583,11 +1579,11 @@ const miscA: Record<string, string> = {
   "Pier Rank scores a whole career, not a single hit. Four things move a rank: how good the work is on average, how much of it earned wide acclaim, the major awards it won, and how often the person carried the work as a lead. Each pillar is weighted, added up, then adjusted for the breadth and recency of the body of work. Every number that feeds a score is shown on the card, so you can always see why.":
     "Pier Rank tek bir başarıyı değil, tüm kariyeri puanlar. Sıralamayı dört unsur belirler: çalışmaların ortalama kalitesi, ne kadarının geniş çapta beğeni topladığı, kazanılan önemli ödüller ve kişinin çalışmalarda ne sıklıkla başrolü üstlendiği. Her ölçüt ağırlıklandırılıp toplanır, ardından çalışmaların çeşitliliğine ve güncelliğine göre ayarlanır. Puana etki eden her sayı kartta gösterilir, böylece nedenini her zaman görebilirsiniz.",
   "Pier Reader": "Pier Reader",
-  "Harbor Staff": "Harbor Ekibi",
+  "Staff": "Topluluk Ekibi",
   "Pier accepted that but returned no session. Try again.":
     "Pier bunu kabul etti ancak oturum döndürmedi. Tekrar deneyin.",
-  "Harbor account linked as {name}": "Harbor hesabı {name} olarak bağlandı",
-  "Harbor account signed in": "Harbor hesabında oturum açıldı",
+  "Community account linked as {name}": "Topluluk hesabı {name} olarak bağlandı",
+  "Community account signed in": "Topluluk hesabında oturum açıldı",
   "Pier asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "Pier, eklentilerinizden başlık ve açıklamaları bu dilde ister. TV menüleri İngilizce kalır.",
   "Pier cannot find this TV's network address, so the phone hand-off is unavailable here.":
@@ -1633,8 +1629,7 @@ const miscA: Record<string, string> = {
   "Pier reading room": "Pier okuma salonu",
   "Pier reads the speech in the audio, then slides the subtitle track until the two line up.":
     "Pier sesteki konuşmayı algılar, ardından ikisi eşleşene kadar altyazı parçasını kaydırır.",
-  "Harbor signed you up but returned no session. Try signing in instead.":
-    "Harbor kaydınızı oluşturdu ancak oturum bilgisi döndürmedi. Bunun yerine oturum açmayı deneyin.",
+  "Pier signed you up but returned no session. Try signing in instead.": "Pier kaydınızı oluşturdu ancak oturum bilgisi döndürmedi. Bunun yerine oturum açmayı deneyin.",
   "Pier snippet": "Pier kod parçacığı",
   "Pier speaks this everywhere. You can change it later in Settings.":
     "Pier her yerde bu dili kullanır. Bunu daha sonra Ayarlar'dan değiştirebilirsiniz.",
@@ -1650,11 +1645,11 @@ const miscA: Record<string, string> = {
   "Pier's built-in HDR to SDR conversion is on. Turn it off in Video tuning to use this instead. Running both double-processes the picture.":
     "Pier'in yerleşik HDR'den SDR'ye dönüştürme özelliği açık. Bunun yerine bunu kullanmak için Video ayarları bölümünden özelliği kapatın. İkisini birlikte çalıştırmak görüntünün iki kez işlenmesine neden olur.",
   "Pier's own bar": "Pier'in kendi çubuğu",
-  "Harbor's own community server": "Harbor'ın kendi topluluk sunucusu",
+  "Shared community server": "Paylaşılan topluluk sunucusu",
   "Pier's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
     "Pier'in kendi menüleri ve etiketleri. Altyazı dillerini daha sonra seçebilirsiniz; ikisini de Ayarlar'dan değiştirebilirsiniz.",
-  "Harbor's public relay": "Harbor'ın herkese açık aktarıcısı",
-  "Harbor, from a public domain frame": "Kamu malı bir kareden alınan Harbor",
+  "The public relay": "Topluluğun herkese açık aktarıcısı",
+  "From a public domain frame": "Kamu malı bir kareden alındı",
   "Pier apps on your network": "Ağınızdaki Pier'ler",
   "Hard outline": "Keskin kontur",
   "Hardware acceleration (hwdec)": "Donanım hızlandırma (hwdec)",

@@ -1566,6 +1566,8 @@ test("a row that is pointed at or focused long enough is warmed up, and let go w
     failedStreams: new Set([failed]),
   });
   Object.assign(window, { __TAURI_INTERNALS__: {} });
+  const saved = localStorage.getItem("harbor.settings.shared");
+  localStorage.setItem("harbor.settings.shared", JSON.stringify({ p2pAutoConsent: true }));
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
   try {
     await pointer("enter", rows()[0]);
@@ -1591,6 +1593,8 @@ test("a row that is pointed at or focused long enough is warmed up, and let go w
     assert.equal(added.length, 2, "only the row that kept the focus");
     assert.ok(added[1].includes(streams[3].infoHash!));
   } finally {
+    if (saved == null) localStorage.removeItem("harbor.settings.shared");
+    else localStorage.setItem("harbor.settings.shared", saved);
     Reflect.deleteProperty(window, "__TAURI_INTERNALS__");
     prewarm.__resetPrewarmForTest();
     await view.unmount();

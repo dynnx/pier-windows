@@ -1,3 +1,4 @@
+import { EmojiFlag } from "@/components/flag";
 import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { useT, useUiLanguage } from "@/lib/i18n";
@@ -37,7 +38,9 @@ export function CalendarEventDetails({ game }: { game: SportsGame }) {
     <>
       <section className="sh-calendar-event">
         <h3>
-          <span aria-hidden="true">{countryFlag(event.country)}</span>
+          <span aria-hidden="true">
+            <EmojiFlag flag={countryFlag(event.country)} />
+          </span>
           {event.name}
         </h3>
         <dl>
@@ -78,7 +81,9 @@ export function CalendarEventDetails({ game }: { game: SportsGame }) {
                 }}
               >
                 <time dateTime={item.start}>{calendarDates(item, locale)}</time>
-                <span aria-hidden="true">{countryFlag(item.country)}</span>
+                <span aria-hidden="true">
+                  <EmojiFlag flag={countryFlag(item.country)} />
+                </span>
                 <span>
                   <strong>{item.name}</strong>
                   <small>{[item.city, item.races].filter(Boolean).join(" · ")}</small>

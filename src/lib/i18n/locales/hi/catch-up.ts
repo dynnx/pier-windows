@@ -1,5 +1,13 @@
 // Words from many screens that had no translation yet, caught up on 2026-12-18.
 const catchUp: Record<string, string> = {
+  "Close Harbor and reopen Pier to bring over your profiles and sign-ins.":
+    "अपनी प्रोफ़ाइल और साइन-इन लाने के लिए Harbor बंद करें और Pier फिर से खोलें।",
+  "Close Harbor and reopen Pier to bring over the rest of your sign-ins and settings.":
+    "अपने बाकी साइन-इन और सेटिंग्स लाने के लिए Harbor बंद करें और Pier फिर से खोलें।",
+  "If it does not show up, allow Pier on private networks in Windows Firewall.":
+    "अगर यह न दिखे, तो Windows Firewall में निजी नेटवर्क पर Pier को अनुमति दें।",
+  "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.":
+    "इस PC पर कोई दूसरा ऐप पोर्ट {WEB_PORT} का उपयोग कर रहा है, इसलिए Pier को दूसरे डिवाइस से नहीं खोला जा सकता। उस ऐप को बंद करें, फिर दोबारा जाँचें।",
   "open Pier": "Pier खोलने",
   "Pier is locked": "Pier लॉक है",
   Unlock: "अनलॉक करें",
@@ -53,6 +61,10 @@ const catchUp: Record<string, string> = {
   "Lock Pier": "Pier लॉक करें",
   "Asks for Touch ID, your password or your profile's PIN when Pier opens.":
     "Pier खुलने पर Touch ID, आपका पासवर्ड या आपकी प्रोफ़ाइल का PIN माँगता है।",
+  "Asks for Windows Hello or your profile's PIN when Pier opens.":
+    "Pier खुलने पर Windows Hello या आपकी प्रोफ़ाइल का PIN माँगता है।",
+  "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.":
+    "विंडो और टास्कबार का आइकन तुरंत बदल जाता है। शॉर्टकट और पिन किए गए आइकन पहले जैसे ही रहते हैं।",
   "Asks for your profile's PIN when Pier opens.": "Pier खुलने पर आपकी प्रोफ़ाइल का PIN माँगता है।",
   "Give your profile a PIN first.": "पहले अपनी प्रोफ़ाइल के लिए PIN सेट करें।",
   "Live TV watch history": "लाइव TV देखने का इतिहास",
@@ -141,8 +153,7 @@ const catchUp: Record<string, string> = {
     "इसे स्कैन करें, या github.com/login/device खोलें, और कोड डालें।",
   "Address of GitHub's sign-in page": "GitHub के साइन-इन पेज का पता",
   "Waiting for GitHub": "GitHub का इंतज़ार है",
-  "Pier goes on by itself once GitHub has said yes.":
-    "GitHub की मंज़ूरी मिलते ही Pier अपने आप आगे बढ़ेगा।",
+  "Pier goes on by itself once GitHub has said yes.": "GitHub की मंज़ूरी मिलते ही Pier अपने आप आगे बढ़ेगा।",
   "Signing in works in the Pier app, not on this web page.":
     "साइन इन Pier ऐप में काम करता है, इस वेब पेज पर नहीं।",
   "Shows a code to enter on your phone.": "आपके फ़ोन पर डालने के लिए एक कोड दिखाता है।",
@@ -154,7 +165,7 @@ const catchUp: Record<string, string> = {
     "{n} स्रोत छिपाए गए: नकली, बेमेल या आपकी सीमाओं से बाहर",
   "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.":
     "ब्राउज़र में Pier टोरेंट अपने आप नहीं खोल सकता। सेटिंग्स में TorBox या कोई दूसरी debrid सेवा जोड़ें, या कोई दूसरा स्रोत चुनें।",
-  "Harbor community": "Harbor समुदाय",
+  "Community": "समुदाय",
   "Enter this code at github.com/login/device": "यह कोड github.com/login/device पर डालें",
   "Copy code and open GitHub": "कोड कॉपी करें और GitHub खोलें",
   "Copied. Paste it on GitHub; Pier goes on by itself.":
@@ -163,13 +174,28 @@ const catchUp: Record<string, string> = {
     "हर डिवाइस पर एक बार साइन इन करें, और आपकी प्रोफ़ाइलें, सेटिंग्स, थीम, टीमें और सूचियाँ सभी पर एक जैसी रहेंगी।",
   "Everything is kept in a secret gist of your own GitHub account.":
     "सब कुछ आपके अपने GitHub खाते के एक गुप्त gist में रखा जाता है।",
-  "The original Harbor's own sign-in, only for public profiles and shared themes.":
-    "मूल Harbor का अपना साइन-इन, केवल सार्वजनिक प्रोफ़ाइलों और साझा थीम के लिए।",
+  "Only for public profiles and shared themes. This sign-in is run by harborcommunity.site and is separate from your Pier account.": "सिर्फ़ सार्वजनिक प्रोफ़ाइल और साझा थीम के लिए। यह साइन-इन harborcommunity.site चलाता है और आपके Pier अकाउंट से अलग है।",
   "Some recordings could not be moved to the Trash.": "कुछ रिकॉर्डिंग ट्रैश में नहीं ले जाई जा सकीं।",
   "Move {n} to the Trash": "{n} को ट्रैश में ले जाएँ",
   "Move to the Trash": "ट्रैश में ले जाएँ",
-  "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.":
-    'रिले वैकल्पिक है: "साथ में देखें" इसके बिना भी चलता है। "साथ में सुनें" को रिले चाहिए, और आपके पास न हो तो वह Harbor का रिले इस्तेमाल करता है।',
+  "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.": "रिले वैकल्पिक है: \"साथ में देखें\" इसके बिना भी चलता है। \"साथ में सुनें\" को रिले चाहिए, और आपके पास न हो तो वह कम्युनिटी का रिले इस्तेमाल करता है।",
+  "Some recordings could not be moved to the Recycle Bin.":
+    "कुछ रिकॉर्डिंग रीसायकल बिन में नहीं ले जाई जा सकीं।",
+  "Move {n} to the Recycle Bin": "{n} को रीसायकल बिन में ले जाएँ",
+  "Move to the Recycle Bin": "रीसायकल बिन में ले जाएँ",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here: Windows has no AirPlay. Use a Chromecast, Roku or DLNA TV, or Pier on the Apple TV.":
+    "कोड माँगने वाले Apple TV और AirPlay 2 टीवी यहाँ नहीं दिखते: Windows में AirPlay नहीं है। Chromecast, Roku या DLNA टीवी, या Apple TV पर Pier इस्तेमाल करें।",
+  "This PC can't make subtitles from the sound.": "यह PC आवाज़ से सबटाइटल नहीं बना सकता।",
+  "This PC can't turn {language} speech into text.":
+    "यह PC {language} में बोली गई बात को टेक्स्ट में नहीं बदल सकता।",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "आवाज़ से सबटाइटल लिखने के लिए Pier को Whisper की स्पीच फ़ाइलें चाहिए। यह सभी भाषाओं के लिए लगभग {size} MB का एक ही डाउनलोड है। आवाज़ इसी PC पर टेक्स्ट में बदली जाती है और कहीं और नहीं जाती। अभी डाउनलोड करें?",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "जब किसी वीडियो में सबटाइटल न हों, तो Subling पूछता है कि क्या उन्हें बोली गई बातों से लिखा जाए। आप इसे Subling के सबटाइटल मेन्यू में कभी भी खुद शुरू कर सकते हैं। आवाज़ इस PC से कभी बाहर नहीं जाती।",
+  "Delete the speech files ({size} MB)": "स्पीच फ़ाइलें हटाएँ ({size} MB)",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "अभी सबटाइटल बनाए जा रहे हैं। पहले उन्हें रोकें, फिर फ़ाइलें हटाएँ।",
+  "The speech files couldn't be deleted.": "स्पीच फ़ाइलें हटाई नहीं जा सकीं।",
 };
 
 export default catchUp;

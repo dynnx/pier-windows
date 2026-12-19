@@ -12,6 +12,7 @@ import {
   Image as ImageIcon,
   LayoutTemplate,
   Maximize,
+  PanelTop,
   Play,
   Volume2,
 } from "../icons";
@@ -38,6 +39,9 @@ export function HomeTab() {
   const isNuvio = settings.accountProvider === "nuvio";
   const studio = useIsStudio();
   const newEpisodesHidden = isRowHidden(settings.homeRows, "new-episodes");
+  // The Classic style has no banner, and on a Home made of tiles it is one of the tiles.
+  const ownBanner = settings.homeMode !== "classic" && !settings.homeRows.tilesOn;
+  const bannerOff = ownBanner && isRowHidden(settings.homeRows, "hero");
   return (
     <>
       <Section
@@ -45,6 +49,15 @@ export function HomeTab() {
         subtitle={t("Make the featured banner on Home bigger and sharper.")}
       >
         <SettingGroup>
+          {ownBanner && (
+            <ToggleRow
+              label={t("Top banner")}
+              sub={t("The big banner with featured titles at the top of Home.")}
+              value={!bannerOff}
+              onChange={() => update({ homeRows: toggleRowHidden(settings.homeRows, "hero") })}
+              leading={<PanelTop size={18} strokeWidth={2} />}
+            />
+          )}
           <SettingRow
             wide
             icon={<LayoutTemplate size={18} strokeWidth={2} />}
@@ -291,7 +304,7 @@ export function HomeTab() {
             sub={
               isNuvio
                 ? t("Your own Nuvio account progress. The primary source for almost everyone.")
-                : t("Your own Harbor account progress. The primary source for almost everyone.")
+                : t("Your own community account progress. The primary source for almost everyone.")
             }
             value={settings.cwSources.library}
             onChange={(v) => update({ cwSources: { ...settings.cwSources, library: v } })}
@@ -629,6 +642,15 @@ function ClearSnapshotsButton() {
 function OwnRowToggles() {
   const { settings, update } = useSettings();
   const t = useT();
+  // A Home made of tiles shows what its tiles say, so these switches would do nothing there.
+  if (settings.homeRows.tilesOn && settings.homeMode !== "classic") {
+    return (
+      <SettingRow
+        label={t("Your Home")}
+        desc={t("Your Home is made of your own tiles. Press Customize home to change them.")}
+      />
+    );
+  }
   const rows = [
     { key: "home-manga", label: t("Continue Reading"), sub: t("studioHome.readingCaption") },
     { key: "new-episodes", label: t("New Releases"), sub: t("studioHome.newEpisodesCaption") },

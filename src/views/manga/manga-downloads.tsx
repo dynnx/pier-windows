@@ -19,6 +19,8 @@ import {
 import { useT } from "@/lib/i18n";
 import type { MangaChapter } from "@/lib/manga/model";
 import { savedChapters as readerChapters } from "@/lib/saved-titles";
+import { savesOnServer } from "@/lib/server/saved";
+import { ServerSpace } from "@/views/downloads/server-space";
 import {
   cancelMangaDownload,
   defaultMangaDownloadDir,
@@ -83,10 +85,12 @@ function DownloadGroupSection({
           </span>
         </button>
         <div className="flex shrink-0 items-center gap-1.5">
-          <DownloadUpscaleChoice
-            label={t("Pre-upscale all chapters")}
-            targets={savedChapterTargets(group)}
-          />
+          {!savesOnServer() && (
+            <DownloadUpscaleChoice
+              label={t("Pre-upscale all chapters")}
+              targets={savedChapterTargets(group)}
+            />
+          )}
           {(batchDownloading || batchPaused) && (
             <button
               type="button"
@@ -196,11 +200,13 @@ function DownloadGroupSection({
                   </>
                 ) : (
                   <>
-                    <DownloadUpscaleChoice
-                      label={t("Pre-upscale")}
-                      targets={savedChapterTargets(group, c.chapterId)}
-                      compact
-                    />
+                    {!savesOnServer() && (
+                      <DownloadUpscaleChoice
+                        label={t("Pre-upscale")}
+                        targets={savedChapterTargets(group, c.chapterId)}
+                        compact
+                      />
+                    )}
                     <button
                       type="button"
                       onClick={() =>
@@ -378,11 +384,12 @@ export function MangaDownloadsView({
         </div>
       </div>
 
-      <LocationCard />
+      {savesOnServer() ? <ServerSpace /> : <LocationCard />}
       <MangaSaveAheadOptions />
-      <MangaUpscaleQueuePanel />
+      {!savesOnServer() && <MangaUpscaleQueuePanel />}
       <div
         role="group"
+        hidden={savesOnServer()}
         aria-label={t("Downloads")}
         className="flex w-fit items-center gap-1 rounded-xl border border-edge-soft bg-surface/40 p-1"
       >

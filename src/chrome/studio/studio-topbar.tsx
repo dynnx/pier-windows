@@ -11,7 +11,7 @@ import { useBigPicture } from "@/lib/big-picture";
 import { findHotkeyMatch, shouldHandleGlobalKeyboardEvent } from "@/lib/hotkeys";
 import { useT } from "@/lib/i18n";
 import { usePlaylists } from "@/lib/iptv/playlists-store";
-import { osClass } from "@/lib/platform";
+import { isWindowsDesktop, osClass } from "@/lib/platform";
 import { useSearchActions } from "@/lib/search-context";
 import { useSettings } from "@/lib/settings";
 import { useWindowFullscreen } from "@/lib/use-window-fullscreen";
@@ -60,6 +60,16 @@ export function StudioTopbar({ connecting = false }: { connecting?: boolean }) {
       delete root.dataset.macDots;
     };
   }, [showDots]);
+  // Windows' title bar is there all the time, so the pages start below it.
+  const barAbove = hybridBar && isWindowsDesktop();
+  useLayoutEffect(() => {
+    if (!barAbove) return;
+    const root = document.documentElement;
+    root.dataset.titleBar = "";
+    return () => {
+      delete root.dataset.titleBar;
+    };
+  }, [barAbove]);
   useTopStripDrag(customChrome && !hybridBar && !fullscreen);
   const showWinControls = customChrome && !settings.hybridTitleBar && !mac;
   const searchHotkey = !connecting && !inSettings && topKind !== "picker";
@@ -211,7 +221,7 @@ export function StudioTopbar({ connecting = false }: { connecting?: boolean }) {
                 </Control>
                 <Control
                   label={maxed ? t("chrome.restore") : t("chrome.maximize")}
-                  onClick={() => void toggleMaximize()}
+                  onClick={toggleMaximize}
                 >
                   <WindowControlGlyph kind="maximize" maximized={maxed} />
                 </Control>

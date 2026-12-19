@@ -1,0 +1,253 @@
+{
+  "mihon.tachibk": {
+    "app": "Mihon",
+    "titles": [
+      {
+        "title": "One Piece",
+        "altTitles": [
+          "ワンピース"
+        ],
+        "chapter": 10.1,
+        "readAt": 1750000000000,
+        "addedAt": 1700000000000,
+        "categories": [
+          "Reading",
+          "Best"
+        ],
+        "saved": true,
+        "cover": "https://example.org/op.jpg",
+        "al": 30013,
+        "mal": 13
+      },
+      {
+        "title": "Packed and tracked further",
+        "altTitles": [],
+        "chapter": 42,
+        "readAt": 0,
+        "addedAt": 0,
+        "categories": [
+          "Reading",
+          "Best"
+        ],
+        "saved": true,
+        "al": 105398
+      },
+      {
+        "title": "Only read",
+        "altTitles": [],
+        "chapter": 2.5,
+        "readAt": 0,
+        "addedAt": 0,
+        "categories": [],
+        "saved": false
+      },
+      {
+        "title": "Never opened",
+        "altTitles": [],
+        "chapter": null,
+        "readAt": 0,
+        "addedAt": 0,
+        "categories": [],
+        "saved": true
+      }
+    ]
+  },
+  "mihon-plain.tachibk": {
+    "app": "Mihon",
+    "titles": [
+      {
+        "title": "One Piece",
+        "altTitles": [
+          "ワンピース"
+        ],
+        "chapter": 10.1,
+        "readAt": 1750000000000,
+        "addedAt": 1700000000000,
+        "categories": [
+          "Reading",
+          "Best"
+        ],
+        "saved": true,
+        "cover": "https://example.org/op.jpg",
+        "al": 30013,
+        "mal": 13
+      },
+      {
+        "title": "Packed and tracked further",
+        "altTitles": [],
+        "chapter": 42,
+        "readAt": 0,
+        "addedAt": 0,
+        "categories": [
+          "Reading",
+          "Best"
+        ],
+        "saved": true,
+        "al": 105398
+      },
+      {
+        "title": "Only read",
+        "altTitles": [],
+        "chapter": 2.5,
+        "readAt": 0,
+        "addedAt": 0,
+        "categories": [],
+        "saved": false
+      },
+      {
+        "title": "Never opened",
+        "altTitles": [],
+        "chapter": null,
+        "readAt": 0,
+        "addedAt": 0,
+        "categories": [],
+        "saved": true
+      }
+    ]
+  },
+  "aidoku.aib": {
+    "app": "Aidoku",
+    "titles": [
+      {
+        "title": "One Piece",
+        "altTitles": [],
+        "chapter": 10.1,
+        "readAt": 1750000000000,
+        "addedAt": 1700000000000,
+        "categories": [
+          "Reading"
+        ],
+        "saved": true,
+        "cover": "https://example.org/op.jpg",
+        "al": 30013,
+        "mal": 13
+      },
+      {
+        "title": "Same id, other source — naïve",
+        "altTitles": [],
+        "chapter": null,
+        "readAt": 0,
+        "addedAt": 1700000000000,
+        "categories": [],
+        "saved": true
+      }
+    ]
+  },
+  "aidoku-old.json": {
+    "app": "Aidoku",
+    "titles": [
+      {
+        "title": "One Piece",
+        "altTitles": [],
+        "chapter": 10.1,
+        "readAt": 1750000000000,
+        "addedAt": 1700000000000,
+        "categories": [
+          "Reading"
+        ],
+        "saved": true,
+        "cover": "https://example.org/op.jpg",
+        "al": 30013,
+        "mal": 13
+      },
+      {
+        "title": "Same id, other source — naïve",
+        "altTitles": [],
+        "chapter": null,
+        "readAt": 0,
+        "addedAt": 1700000000000,
+        "categories": [],
+        "saved": true
+      }
+    ]
+  },
+  "kotatsu.bk.zip": {
+    "app": "Kotatsu",
+    "titles": [
+      {
+        "title": "One Piece",
+        "altTitles": [
+          "ワンピース"
+        ],
+        "chapter": 12,
+        "readAt": 1750000000000,
+        "addedAt": 1700000000000,
+        "categories": [
+          "Reading",
+          "Best"
+        ],
+        "saved": true,
+        "cover": "https://example.org/op.jpg",
+        "al": 30013,
+        "mal": 13
+      },
+      {
+        "title": "Only read",
+        "altTitles": [],
+        "chapter": null,
+        "readAt": 1750000000000,
+        "addedAt": 0,
+        "categories": [],
+        "saved": false
+      }
+    ]
+  },
+  "paperback.pas4": {
+    "app": "Paperback",
+    "titles": [
+      {
+        "title": "One Piece",
+        "altTitles": [
+          "ワンピース"
+        ],
+        "chapter": 10.1,
+        "readAt": 1750000000000,
+        "addedAt": 1700000000000,
+        "categories": [
+          "Reading"
+        ],
+        "saved": true,
+        "cover": "https://example.org/op.jpg"
+      }
+    ]
+  },
+  "mangayomi.backup": {
+    "app": "Mangayomi",
+    "titles": [
+      {
+        "title": "One Piece",
+        "altTitles": [],
+        "chapter": 10.1,
+        "readAt": 1750000000000,
+        "addedAt": 1700000000000,
+        "categories": [
+          "Reading"
+        ],
+        "saved": true,
+        "cover": "https://example.org/op.jpg",
+        "al": 30013
+      }
+    ]
+  },
+  "mangayomi-locked.backup": {
+    "problem": "locked"
+  },
+  "tachimanga.tmb": {
+    "app": "Tachimanga",
+    "titles": [
+      {
+        "title": "One Piece",
+        "altTitles": [],
+        "chapter": 10.1,
+        "readAt": 1750000000000,
+        "addedAt": 1700000000000,
+        "categories": [
+          "Reading"
+        ],
+        "saved": true,
+        "cover": "https://example.org/op.jpg",
+        "al": 30013
+      }
+    ]
+  }
+}

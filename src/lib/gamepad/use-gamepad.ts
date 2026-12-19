@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import { isWindowsDesktop } from "@/lib/platform";
 import { makeSafeTauriUnlisten } from "@/lib/tauri-unlisten";
 import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
@@ -250,6 +252,20 @@ export function useGamepad(): void {
       else unlisten = safe;
     });
 
+    let windowFocused = false;
+    let unlistenFocus: (() => void) | undefined;
+    if (isWindowsDesktop()) {
+      void getCurrentWindow()
+        .onFocusChanged(({ payload }) => {
+          windowFocused = payload;
+        })
+        .then((raw) => {
+          const safe = makeSafeTauriUnlisten(raw);
+          if (cancelled) safe();
+          else unlistenFocus = safe;
+        });
+    }
+
     const stopWebSource = startWebGamepadSource({
       onButton: (button, isPressed) => {
         setLiveButton(button, isPressed);
@@ -263,7 +279,8 @@ export function useGamepad(): void {
         webPads = pads;
         publishMerged();
       },
-      inputAllowed: () => backgroundInputRef.current || document.hasFocus(),
+      // While mpv plays, the page can lose the keyboard focus although Pier's window has it.
+      inputAllowed: () => backgroundInputRef.current || windowFocused || document.hasFocus(),
     });
 
     return () => {
@@ -274,6 +291,7 @@ export function useGamepad(): void {
       webPads = [];
       resetLiveGamepad();
       unlisten?.();
+      unlistenFocus?.();
       void invoke("gamepad_set_enabled", { enabled: false }).catch(() => {});
     };
   }, [enabled]);

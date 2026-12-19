@@ -112,8 +112,7 @@ const appFill: Record<string, string> = {
     "船はまもなく出航します。Pierでご視聴いただきありがとうございました。そろそろ大人の言うことを聞く時間です。",
   "Use your Pier color": "Pierカラーを使う",
   "{n} in your library": "ライブラリ内: {n}件",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "これらのアバターはHarborオリジナルです。インポートしたパックはこのデバイスにのみ保存されます。収録内容はご自身で選び、そのコンテンツについて責任を負うものとします。",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "これらのアバターはPierオリジナルです。インポートしたパックはこのデバイスにのみ保存されます。収録内容はご自身で選び、そのコンテンツについて責任を負うものとします。",
   "Import images": "画像をインポート",
   "Pick one or many images. They collect in an Uploads set in your library. PNG, JPG, WebP, and GIF all work.":
     "1枚または複数の画像を選択してください。ライブラリの「アップロード」セットに追加されます。PNG、JPG、WebP、GIFに対応しています。",
@@ -568,9 +567,9 @@ const appFill: Record<string, string> = {
   "Season {n} has started": "シーズン{n}が始まりました",
   "S{s} E{e} is out now": "S{s} E{e}が配信されました",
   "{n} new episodes are out": "新しいエピソードが{n}話配信されました",
-  "Harbor account": "Harborアカウント",
-  "Your handle across Harbor, and your verified status.":
-    "Harborで使用するユーザー名と認証ステータスです。",
+  "Community account": "コミュニティアカウント",
+  "Pier account": "Pierアカウント",
+  "Your handle across Pier, and your verified status.": "Pierで使用するユーザー名と認証ステータスです。",
   Titles: "作品",
   "No titles found in this collection.": "このコレクションに作品はありません。",
   ID: "ID",

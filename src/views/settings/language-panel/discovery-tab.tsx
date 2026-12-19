@@ -47,7 +47,7 @@ export function DiscoveryLanguageTab() {
         />
       </Section>
 
-      <Section title={t("Help translate Harbor")}>
+      <Section title={t("Help translate Pier")}>
         <SettingRow
           wide
           label={t("Fill the gaps")}
@@ -58,7 +58,7 @@ export function DiscoveryLanguageTab() {
           <span className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              onClick={() => openUrl("https://github.com/HarborCommunity/Harbor")}
+              onClick={() => openUrl("https://github.com/dynnx/pier-mac")}
               className={ROW_ACTION}
             >
               <GitHubIcon size={18} />

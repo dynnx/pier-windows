@@ -5,7 +5,9 @@ import { Button, Dialog, SettingsGroup, SettingsRow, Toggle } from "@/components
 import { setDeleteReplaced, useReplacements } from "@/lib/auto-download/replacements";
 import { useT } from "@/lib/i18n";
 import { setOfflineByChoice, useOfflineByChoice } from "@/lib/offline-mode";
+import { savesOnServer } from "@/lib/server/saved";
 import { useSettings } from "@/lib/settings";
+import { ServerSpace } from "../server-space";
 import { CheckReleasesCard } from "./rules-tab";
 
 /** Where downloads go and how they behave: the header's "Download settings". */
@@ -51,6 +53,10 @@ export function DownloadSettingsDialog({ onClose }: { onClose: () => void }) {
     >
       <div className="flex flex-col gap-5 pt-1">
         <SettingsGroup>
+          {savesOnServer() ? (
+            <SettingsRow title={t("On the server")} description={<ServerSpace />} />
+          ) : (
+            <>
           <SettingsRow
             title={t("Download location")}
             description={<span className="break-all">{current || t("System default")}</span>}
@@ -78,6 +84,8 @@ export function DownloadSettingsDialog({ onClose }: { onClose: () => void }) {
               />
             }
           />
+            </>
+          )}
           <SettingsRow
             title={t("Offline mode")}
             description={t("Home and Manga show only what is saved on this device.")}

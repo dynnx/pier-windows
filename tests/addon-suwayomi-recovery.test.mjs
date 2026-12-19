@@ -55,6 +55,7 @@ function addonsHarness(response) {
         prefetchRequest: (_key, signal, _prefetch, run) => run(signal),
       },
       "./identity": { streamKey },
+      "./youtube": { tidyYoutubeRows: (rows) => rows },
       "./addon-priority": {
         declaresStream: (addon) =>
           (addon.manifest?.resources ?? []).some((resource) =>

@@ -1,5 +1,13 @@
 // Words from many screens that had no translation yet, caught up on 2026-12-18.
 const catchUp: Record<string, string> = {
+  "Close Harbor and reopen Pier to bring over your profiles and sign-ins.":
+    "Feche o Harbor e abra o Pier novamente para trazer seus perfis e logins.",
+  "Close Harbor and reopen Pier to bring over the rest of your sign-ins and settings.":
+    "Feche o Harbor e abra o Pier novamente para trazer o restante dos seus logins e configurações.",
+  "If it does not show up, allow Pier on private networks in Windows Firewall.":
+    "Se não aparecer, permita o Pier em redes privadas no Firewall do Windows.",
+  "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.":
+    "Outro aplicativo neste PC usa a porta {WEB_PORT}, então o Pier não pode ser aberto em outros dispositivos. Feche-o e verifique novamente.",
   "open Pier": "abrir o Pier",
   "Pier is locked": "O Pier está bloqueado",
   Unlock: "Desbloquear",
@@ -53,6 +61,10 @@ const catchUp: Record<string, string> = {
   "Lock Pier": "Bloquear o Pier",
   "Asks for Touch ID, your password or your profile's PIN when Pier opens.":
     "Pede o Touch ID, sua senha ou o PIN do seu perfil ao abrir o Pier.",
+  "Asks for Windows Hello or your profile's PIN when Pier opens.":
+    "Pede o Windows Hello ou o PIN do seu perfil ao abrir o Pier.",
+  "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.":
+    "O ícone da janela e da barra de tarefas muda na hora. Os atalhos e os ícones fixados mantêm o ícone de sempre.",
   "Asks for your profile's PIN when Pier opens.": "Pede o PIN do seu perfil ao abrir o Pier.",
   "Give your profile a PIN first.": "Defina primeiro um PIN para o seu perfil.",
   "Live TV watch history": "Histórico da TV ao vivo",
@@ -156,7 +168,7 @@ const catchUp: Record<string, string> = {
     "{n} fontes ocultas por serem falsas, não corresponderem ou estarem fora dos seus limites",
   "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.":
     "No navegador, o Pier não consegue abrir torrents sozinho. Adicione o TorBox ou outro serviço debrid em Configurações, ou escolha outra fonte.",
-  "Harbor community": "Comunidade do Harbor",
+  "Community": "Comunidade",
   "Enter this code at github.com/login/device": "Digite este código em github.com/login/device",
   "Copy code and open GitHub": "Copiar o código e abrir o GitHub",
   "Copied. Paste it on GitHub; Pier goes on by itself.":
@@ -165,14 +177,30 @@ const catchUp: Record<string, string> = {
     "Entre uma vez em cada dispositivo e seus perfis, configurações, temas, times e listas ficam iguais em todos.",
   "Everything is kept in a secret gist of your own GitHub account.":
     "Tudo fica guardado em um gist secreto da sua própria conta do GitHub.",
-  "The original Harbor's own sign-in, only for public profiles and shared themes.":
-    "O login do Harbor original, só para perfis públicos e temas compartilhados.",
+  "Only for public profiles and shared themes. This sign-in is run by harborcommunity.site and is separate from your Pier account.": "Apenas para perfis públicos e temas compartilhados. Este login é operado por harborcommunity.site e é separado da sua conta Pier.",
   "Some recordings could not be moved to the Trash.":
     "Não foi possível mover algumas gravações para a Lixeira.",
   "Move {n} to the Trash": "Mover {n} para a Lixeira",
   "Move to the Trash": "Mover para a Lixeira",
-  "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.":
-    "O relay é opcional: Assistir juntos funciona sem ele. Ouvir juntos precisa de um e usa o do Harbor se você não tiver nenhum.",
+  "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.": "O relay é opcional: Assistir juntos funciona sem ele. Ouvir juntos precisa de um e usa o da comunidade se você não tiver nenhum.",
+  "Some recordings could not be moved to the Recycle Bin.":
+    "Não foi possível mover algumas gravações para a Lixeira.",
+  "Move {n} to the Recycle Bin": "Mover {n} para a Lixeira",
+  "Move to the Recycle Bin": "Mover para a Lixeira",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here: Windows has no AirPlay. Use a Chromecast, Roku or DLNA TV, or Pier on the Apple TV.":
+    "Apple TVs e TVs AirPlay 2 que pedem um código não aparecem aqui: o Windows não tem AirPlay. Use uma TV Chromecast, Roku ou DLNA, ou o Pier na Apple TV.",
+  "This PC can't make subtitles from the sound.":
+    "Este PC não consegue criar legendas a partir do som.",
+  "This PC can't turn {language} speech into text.":
+    "Este PC não consegue transformar em texto a fala em {language}.",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "Para escrever legendas a partir do som, o Pier precisa dos arquivos de fala do Whisper. É um único download de cerca de {size} MB para todos os idiomas. O som é transformado em texto neste PC e não vai para nenhum outro lugar. Baixar agora?",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "Quando um vídeo não tem legendas, o Subling pergunta se deve escrevê-las a partir do que é dito. Você sempre pode iniciar isso no menu de legendas do Subling. O som nunca sai deste PC.",
+  "Delete the speech files ({size} MB)": "Excluir os arquivos de fala ({size} MB)",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "Legendas estão sendo criadas agora. Pare primeiro e depois exclua os arquivos.",
+  "The speech files couldn't be deleted.": "Não foi possível excluir os arquivos de fala.",
 };
 
 export default catchUp;

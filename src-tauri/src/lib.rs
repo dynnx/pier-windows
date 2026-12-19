@@ -51,8 +51,12 @@ mod subling_made;
 mod unlock;
 #[cfg(target_os = "macos")]
 mod bundle_name;
-#[cfg(target_os = "macos")]
+#[cfg(any(windows, target_os = "macos"))]
 mod official_import;
+#[cfg_attr(not(windows), allow(dead_code))]
+mod web_link;
+#[cfg(any(windows, test))]
+mod win_identity;
 mod stream_proxy;
 mod streams;
 mod stremio_auth;
@@ -101,6 +105,8 @@ mod discord_rp;
 mod display_fit;
 #[cfg(windows)]
 mod window_placement;
+#[cfg(windows)]
+mod snap_button;
 #[cfg(desktop)]
 mod ytdlp_update;
 #[cfg(all(desktop, feature = "music"))]
@@ -224,8 +230,15 @@ pub(crate) fn release_stremio_scheme(app: &tauri::AppHandle) {
         return;
     }
     use std::io::Write;
-    use tauri_plugin_deep_link::DeepLinkExt;
-    let msg = match app.deep_link().unregister("stremio") {
+    // The plugin's own way removes the key whoever it belongs to, for every user of the PC.
+    #[cfg(windows)]
+    let released = win_identity::release_stremio_links(app);
+    #[cfg(not(windows))]
+    let released = {
+        use tauri_plugin_deep_link::DeepLinkExt;
+        app.deep_link().unregister("stremio")
+    };
+    let msg = match released {
         Ok(()) => "[harbor::deeplink] released stremio:// on shutdown".to_string(),
         Err(e) => format!("[harbor::deeplink] could not release stremio://: {}", e),
     };
@@ -236,6 +249,8 @@ pub(crate) fn release_stremio_scheme(app: &tauri::AppHandle) {
 pub(crate) fn shutdown_services(app: &tauri::AppHandle) {
     // The user asked to quit; a teardown step that runs past the deadline is not a crash.
     crash_report::mark_clean_exit();
+    #[cfg(windows)]
+    display_rate::display_restore_rate();
     shutdown_stage(1);
     release_stremio_scheme(app);
     shutdown_stage(2);
@@ -374,13 +389,25 @@ async fn deeplink_set_stremio(app: tauri::AppHandle, enabled: bool) -> Result<()
     if cfg!(feature = "context-review") {
         return Ok(());
     }
-    use tauri_plugin_deep_link::DeepLinkExt;
-    if enabled {
-        app.deep_link()
-            .register("stremio")
-            .map_err(|e| format!("register stremio: {}", e))?;
-    } else {
-        let _ = app.deep_link().unregister("stremio");
+    #[cfg(windows)]
+    {
+        if enabled {
+            win_identity::claim_stremio_links(&app)
+                .map_err(|e| format!("register stremio: {}", e))?;
+        } else {
+            win_identity::release_stremio_links(&app)?;
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        use tauri_plugin_deep_link::DeepLinkExt;
+        if enabled {
+            app.deep_link()
+                .register("stremio")
+                .map_err(|e| format!("register stremio: {}", e))?;
+        } else {
+            let _ = app.deep_link().unregister("stremio");
+        }
     }
     Ok(())
 }
@@ -582,6 +609,28 @@ fn make_main_transparent(app: &tauri::AppHandle) {
         return;
     };
     make_webview_transparent(&window);
+    if !cfg!(debug_assertions) {
+        drop_browser_shortcuts(&window);
+    }
+}
+
+/// F5 and Ctrl+R would reload the whole app, Ctrl+P print it and Ctrl+F open Edge's find bar. The
+/// page still gets every key, and copy, paste and undo keep working.
+#[cfg(windows)]
+fn drop_browser_shortcuts(window: &tauri::WebviewWindow) {
+    let _ = window.with_webview(|webview| unsafe {
+        use webview2_com::Microsoft::Web::WebView2::Win32::ICoreWebView2Settings3;
+        use windows::core::Interface;
+        let dropped = webview
+            .controller()
+            .CoreWebView2()
+            .and_then(|core| core.Settings())
+            .and_then(|settings| settings.cast::<ICoreWebView2Settings3>())
+            .and_then(|settings| settings.SetAreBrowserAcceleratorKeysEnabled(false));
+        if let Err(error) = dropped {
+            eprintln!("[harbor::keys] browser shortcuts stay on: {error}");
+        }
+    });
 }
 
 #[cfg(windows)]
@@ -1059,7 +1108,7 @@ pub fn run() {
     context_review::prepare(context.config()).expect("unsafe context review configuration");
     #[cfg(target_os = "macos")]
     bundle_name::run(&context.config().identifier);
-    #[cfg(target_os = "macos")]
+    #[cfg(any(windows, target_os = "macos"))]
     official_import::run(&context.config().identifier);
     if !cfg!(feature = "context-review") {
         let args: Vec<String> = std::env::args().skip(1).collect();
@@ -1074,7 +1123,12 @@ pub fn run() {
     #[cfg(target_os = "linux")]
     mpv_render_linux::configure_linux_graphics();
     #[cfg(windows)]
-    win_graphics::configure_windows_graphics();
+    {
+        win_identity::configure(&context.config().identifier);
+        win_graphics::configure_windows_graphics(&context.config().identifier);
+    }
+    #[cfg(all(windows, feature = "check"))]
+    check_door::prepare();
     let _ = rustls::crypto::ring::default_provider().install_default();
     if !cfg!(feature = "context-review") {
         trailer::sweep_cache();
@@ -1236,9 +1290,9 @@ pub fn run() {
             }
             #[cfg(windows)]
             if !cfg!(feature = "context-review") {
-                use tauri_plugin_deep_link::DeepLinkExt;
-                if let Err(e) = app.deep_link().register_all() {
-                    eprintln!("[harbor::deep-link] register_all failed: {:?}", e);
+                // stremio:// follows its setting, through deeplink_set_stremio.
+                if let Err(e) = win_identity::claim_harbor_links(app.handle()) {
+                    eprintln!("[harbor::deep-link] harbor:// not registered: {e}");
                 }
             }
             #[cfg(target_os = "linux")]
@@ -1292,6 +1346,8 @@ pub fn run() {
             media_controls::ensure_started_on_setup(&app.handle());
             #[cfg(target_os = "windows")]
             taskbar::init(&app.handle());
+            #[cfg(target_os = "windows")]
+            display_rate::recover(app.handle());
             {
                 let handle = app.handle().clone();
                 std::thread::spawn(move || discord_rp::run_loop(handle));
@@ -1907,6 +1963,14 @@ pub fn run() {
             set_maximize_clamp,
             #[cfg(windows)]
             window_placement::window_geometry_pause,
+            #[cfg(windows)]
+            snap_button::snap_button_place,
+            #[cfg(windows)]
+            official_import::on_windows::official_import_status,
+            #[cfg(windows)]
+            official_import::on_windows::official_import_report,
+            #[cfg(windows)]
+            official_import::on_windows::official_import_told,
             monitors::list_monitors,
             monitors::move_main_to_monitor,
             crash_report::take_startup_crash_report,
@@ -2012,6 +2076,8 @@ pub fn run() {
             #[cfg(all(target_os = "macos", feature = "check"))]
             media_controls::check_now_playing,
             subling_made::subling_made_check,
+            subling_made::subling_made_model_size,
+            subling_made::subling_made_model_remove,
             subling_made::subling_made_start,
             subling_made::subling_made_allow,
             subling_made::subling_made_stop,
@@ -2146,6 +2212,10 @@ pub fn run() {
             music::music_engine_seek,
             #[cfg(feature = "music")]
             music::music_deck_loop,
+            #[cfg(feature = "music")]
+            music::apple_music::music_apple_app_state,
+            #[cfg(feature = "music")]
+            music::apple_music::music_apple_app_control,
             #[cfg(feature = "music")]
             music::music_deck_scratch,
             #[cfg(feature = "music")]
@@ -2356,6 +2426,7 @@ pub fn run() {
             fullscreen::window_fullscreen_enter,
             fullscreen::window_fullscreen_exit,
             browser::browser_open,
+            web_link::open_web_link,
             browser::browser_close,
             #[cfg(feature = "music")]
             ytmusic::ytmusic_open,

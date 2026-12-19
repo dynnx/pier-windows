@@ -10,6 +10,7 @@ import {
   type SyncItems,
   type SyncLine,
 } from "@/lib/tv-link/sync";
+import type { MangaShelf } from "@/lib/tv-link/manga";
 import {
   incoming,
   momentsOf,
@@ -19,8 +20,10 @@ import {
   writeFile,
   type CloudFile,
 } from "./document";
+import { LIBRARY_MAX, mergeLibrary } from "./library";
 import { ROSTER_FILE, type GitHub, type GistFile } from "./github";
 import { CloudSeal, readEnvelope, SEAL_CHECK_FILE, sealedFileName } from "./seal";
+import { askRound } from "./ask-everywhere";
 import { syncRoster } from "./roster";
 import { loadRosterBook, saveRosterBook } from "./roster-shelf";
 
@@ -34,6 +37,8 @@ export type CloudProfileHost = {
   save: (book: SyncBook) => void;
   /** Keys, sign-ins, PINs and addons. Absent where there are none. */
   sealed?: SealedHost;
+  /** The manga followed and how far each was read. Too many titles for the book of choices. */
+  library?: () => MangaShelf | null;
 };
 
 /** The sealed half, the same book a paired iPhone gets its keys from. */
@@ -66,6 +71,8 @@ export type RoundOptions = {
   /** False once this round no longer matters, such as after signing out. */
   wanted: () => boolean;
   seal?: SealOptions | null;
+  /** Another device said whether all of them ask who's watching. */
+  onAskWho?: (on: boolean) => void;
 };
 
 const ART = "theme.art|";
@@ -112,19 +119,21 @@ function addUp(
   const now = options.now();
   const read = (name: string) => parseFile(files.get(name)?.text);
   const out: Record<string, string> = {};
-  const put = (name: string, file: ReturnType<typeof parseFile>, news: SyncItems): void => {
-    const next = withNews(file, news, now);
+  const put = (name: string, file: CloudFile, news: SyncItems, max?: number): void => {
+    const next = withNews(file, news, now, false, max);
     if (next) out[name] = writeFile(next);
   };
 
   const rosterFile = read(ROSTER_FILE);
   const people = loadRosterBook();
-  const roster = syncRoster(people, readLocalRoster(), incoming(rosterFile, now), {
+  const listed = incoming(rosterFile, now);
+  const ask = askRound(listed);
+  const roster = syncRoster(people, readLocalRoster(), listed, {
     now,
     activeId: options.activeId(),
     newId: options.newId,
   });
-  put(ROSTER_FILE, rosterFile, roster.news);
+  put(ROSTER_FILE, rosterFile, { ...roster.news, ...ask.news });
 
   const { profile } = options;
   const syncId = profile?.steady() ? people.ids[profile.pid()] : undefined;
@@ -133,6 +142,8 @@ function addUp(
   if (profile && syncId && !removed) {
     const choices = { name: `profile.${syncId}.json`, file: read(`profile.${syncId}.json`) };
     const art = { name: `art.${syncId}.json`, file: read(`art.${syncId}.json`) };
+    const follows = { name: `manga.${syncId}.json`, file: read(`manga.${syncId}.json`) };
+    const places = { name: `manga-read.${syncId}.json`, file: read(`manga-read.${syncId}.json`) };
     given = () => {
       const theirs = {
         ...keep(incoming(choices.file, now), (key) => !key.startsWith(ART)),
@@ -152,12 +163,18 @@ function addUp(
         art.file,
         keep(news, (key) => key.startsWith(ART)),
       );
+      const shelf = profile.library?.();
+      if (!shelf) return;
+      const manga = mergeLibrary(shelf, { f: follows.file, r: places.file }, now);
+      put(follows.name, follows.file, manga.f, LIBRARY_MAX);
+      put(places.name, places.file, manga.r, LIBRARY_MAX);
     };
   }
 
   // Only now that every file could be read does anything change on this device.
   if (roster.changed) saveRosterBook(people);
   if (roster.apply) applyRoster(roster.apply);
+  if (ask.follow && options.onAskWho) options.onAskWho(ask.follow());
   given?.();
   return { files: out, whole: given !== null, syncId: given && syncId ? syncId : null };
 }

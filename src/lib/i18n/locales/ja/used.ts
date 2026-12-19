@@ -171,8 +171,7 @@ const used: Record<string, string> = {
   "Show card": "カードを表示",
   "Shows a small green dot on the player's subtitle button while a subtitle track is active. Turn it off if you would rather keep the controls clean.":
     "字幕トラックが有効な間、プレイヤーの字幕ボタンに小さな緑の点を表示します。操作ボタンをすっきりさせたい場合はオフにしてください。",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "まずHarborアカウントにログインしてください。インポートした評価はプロフィールに保存されます。",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "まずコミュニティアカウントにログインしてください。インポートした評価はプロフィールに保存されます。",
   "Skip ad": "広告をスキップ",
   "Skipped, not rated or not supported": "スキップ済み、未評価、または非対応",
   Sort: "並べ替え",
@@ -216,7 +215,7 @@ const used: Record<string, string> = {
   "You were mentioned": "メンションされました",
   "Your Lists": "あなたのリスト",
   "Your MAL Lists": "あなたのMALリスト",
-  "Your handle across Harbor.": "Harbor全体で使用するユーザー名です。",
+  "Your handle across Pier.": "Pier全体で使用するユーザー名です。",
   "and {count} more": "ほか{count}件",
   "and {n} more": "ほか{n}件",
   "avg rating {r} across {n} titles": "{n}作品の平均評価 {r}",

@@ -1,9 +1,10 @@
 const catalog06: Record<string, string> = {
   "Pier accepted that but returned no session. Try again.":
     "Pier zaakceptował żądanie, ale nie zwrócił sesji. Spróbuj ponownie.",
-  "Harbor account": "Konto Harbor",
-  "Harbor account linked as {name}": "Połączono konto Harbor jako {name}",
-  "Harbor account signed in": "Zalogowano się na konto Harbor",
+  "Community account": "Konto społeczności",
+  "Pier account": "Konto Pier",
+  "Community account linked as {name}": "Połączono konto społeczności jako {name}",
+  "Community account signed in": "Zalogowano się na konto społeczności",
   "Pier asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "Pier prosi dodatki o tytuły i opisy w tym języku. Menu telewizora pozostają w języku angielskim.",
   "Pier blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
@@ -145,8 +146,7 @@ const catalog06: Record<string, string> = {
     "Pier dostarcza mechanizm, nie witryny. Tworzysz krótki plik konfiguracyjny JSON opisujący witrynę za pomocą selektorów CSS, a Pier używa ich do odczytywania witryny. Nic nie jest dołączone, wskazuj wyłącznie witryny, do których masz prawo dostępu.",
   "Pier shows your AniList lists on the Anime page and keeps your progress in sync.":
     "Pier wyświetla Twoje listy AniList na stronie Anime i synchronizuje postęp.",
-  "Harbor signed you up but returned no session. Try signing in instead.":
-    "Harbor utworzył konto, ale nie zwrócił sesji. Zamiast tego spróbuj się zalogować.",
+  "Pier signed you up but returned no session. Try signing in instead.": "Pier utworzył konto, ale nie zwrócił sesji. Zamiast tego spróbuj się zalogować.",
   "Pier sizes the head start for each title and grows it once playback settles. Right for almost everyone.":
     "Pier sam dobiera zapas danych do każdego tytułu i zwiększa go, gdy odtwarzanie się ustabilizuje. Odpowiednie dla niemal każdego.",
   "Pier snippet": "Fragment kodu Pier",
@@ -198,21 +198,19 @@ const catalog06: Record<string, string> = {
     "Instalator w aplikacji Pier pokazuje animację instalacji manifestu i nie odrywa Cię od bieżącego widoku. Wszystko, co zainstaluje Pier, jest też synchronizowane z Twoim kontem Stremio, dzięki czemu oficjalna aplikacja pozostaje nadrzędnym źródłem biblioteki. Wyłącz tę opcję, a Stremio stanie się jedyną aplikacją obsługującą łącza stremio://. Pier nadal będzie instalować wszystko, co uruchomisz z poziomu aplikacji (Skonfiguruj i zainstaluj, wklejanie, przeciąganie i upuszczanie).",
   "Pier's native player chrome.": "Natywny interfejs odtwarzacza Pier.",
   "Pier's own bar": "Własny pasek Pier",
-  "Harbor's own community server": "Własny serwer społeczności Harbor",
+  "Shared community server": "Wspólny serwer społeczności",
   "Pier's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
     "Własne menu i etykiety Pier. Języki napisów pojawią się później, a oba ustawienia można zmienić w Ustawieniach.",
   "Pier's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "Odtwarzacz Pier sam stosuje interpolację bezpośrednio podczas zwykłego odtwarzania i uruchamia SVP Manager w zasobniku systemowym ze względu na licencjonowanie. Uruchom odtwarzanie ponownie, aby zastosować zmianę. Jeśli obraz stanie się czarny lub odtwarzanie się nie rozpocznie, wyłącz tę opcję.",
-  "Harbor's public relay": "Publiczny przekaźnik Harbor",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Publiczny przekaźnik Harbor nie obsługuje jeszcze najnowszego protokołu.",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "Publiczny przekaźnik Harbor aktualizuje się automatycznie, nie musisz nic robić.",
+  "The public relay": "Publiczny przekaźnik społeczności",
+  "The public relay has not rolled out the latest protocol yet.": "Publiczny przekaźnik społeczności nie obsługuje jeszcze najnowszego protokołu.",
+  "The public relay updates automatically; nothing to do.": "Publiczny przekaźnik społeczności aktualizuje się automatycznie, nie musisz nic robić.",
   "Pier's streaming server only runs in the desktop app.":
     "Serwer strumieniowania Pier działa tylko w aplikacji komputerowej.",
   "Pier's temporary viewer requires HTTPS.":
     "Tymczasowa przeglądarka Pier wymaga protokołu HTTPS.",
-  "Harbor, from a public domain frame": "Harbor, z kadru należącego do domeny publicznej",
+  "From a public domain frame": "Z kadru należącego do domeny publicznej",
   "Pier apps on your network": "Instancje Pier w twojej sieci",
   "Hard Boiled": "Kryminały w stylu hard-boiled",
   "Hard outline": "Wyraźny kontur",
@@ -252,7 +250,7 @@ const catalog06: Record<string, string> = {
   "Hello World": "Hello World",
   "Help & feedback": "Pomoc i opinie",
   "Help & support": "Pomoc i wsparcie",
-  "Help translate Harbor": "Pomóż tłumaczyć Harbor",
+  "Help translate Pier": "Pomóż tłumaczyć Pier",
   "Here for the late-night sci-fi": "Jestem tu dla nocnego science fiction",
   Hero: "Bohater",
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails.":
@@ -370,8 +368,7 @@ const catalog06: Record<string, string> = {
   "Historical Drama": "Dramat historyczny",
   "History Buff": "Dla miłośników historii",
   Hit: "Kliknij",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "Wyczerpano dzienny limit? Użyj publicznego przekaźnika Harbor albo uruchom własny.",
+  "Hit your daily quota? Use the public relay, or host your own.": "Wyczerpano dzienny limit? Użyj publicznego przekaźnika społeczności albo uruchom własny.",
   Hits: "Odbicia",
   "Hitting Play jumps straight into playback with the best stream Pier finds.":
     "Naciśnięcie przycisku Odtwórz natychmiast rozpoczyna odtwarzanie najlepszego strumienia znalezionego przez Pier.",

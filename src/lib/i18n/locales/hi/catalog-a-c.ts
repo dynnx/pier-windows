@@ -3,7 +3,7 @@ const catalogAC: Record<string, string> = {
   "A 16:9 shot of your theme looks best": "आपकी थीम का 16:9 शॉट सबसे अच्छा दिखता है",
   "A Cloudflare Worker on your own account that hosts your Watch Together rooms.":
     "आपके अपने अकाउंट पर एक Cloudflare Worker, जो आपके Watch Together रूम होस्ट करता है।",
-  "A Harbor account": "एक Harbor अकाउंट",
+  "A community account": "एक कम्युनिटी अकाउंट",
   "A Live TV program is about to start": "एक लाइव TV प्रोग्राम शुरू होने वाला है",
   "A Short Tonight: {genre} Under 90": "आज रात कुछ छोटा: {genre}, 90 मिनट से कम",
   "A TOP 10 corner ribbon on the Top 10 rail posters. The watchlist marker auto-moves to the opposite corner so nothing overlaps.":
@@ -579,8 +579,7 @@ const catalogAC: Record<string, string> = {
     "TMDB लॉगिन पहले से है? साइन इन करके आगे बढ़ें. नहीं तो रजिस्टर दबाएँ और उपयोगकर्ता नाम, पासवर्ड और ईमेल भरें.",
   "Already on the closest match for this release": "आप इस रिलीज़ के सबसे करीबी मिलान पर पहले से हैं",
   "Also Nominated": "अन्य नामांकन",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.": "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.",
   "Also known as": "इस नाम से भी जाना जाता है",
   "Also won": "यह भी जीता",
   Alternate: "वैकल्पिक",
@@ -1381,7 +1380,7 @@ const catalogAC: Record<string, string> = {
   "Change the look": "दिखावट बदलें",
   "Change the order addons are tried in": "ऐडऑन आज़माने का क्रम बदलें",
   "Change your handle?": "अपना हैंडल बदलें?",
-  "Changes not saved to your Harbor account yet": "बदलाव अभी आपके Harbor अकाउंट में सेव नहीं हुए हैं",
+  "Changes not saved to your community account yet": "बदलाव अभी आपके कम्युनिटी अकाउंट में सेव नहीं हुए हैं",
   "Changes you make below will be saved on this computer, but they will not reach your TV. This is a fault in Pier, not something you did.":
     "आप नीचे जो बदलाव करेंगे, वे इस कंप्यूटर पर सेव होंगे, लेकिन आपके TV तक नहीं पहुँचेंगे। यह Pier की गड़बड़ी है, आपकी नहीं।",
   "Change…": "बदलें…",
@@ -2088,9 +2087,8 @@ const catalogAC: Record<string, string> = {
   "Couldn't reach AniList. Check the connection and reopen Big Picture.":
     "AniList से संपर्क नहीं हो सका। कनेक्शन जाँचें और Big Picture फिर से खोलें।",
   "Couldn't reach AniList. Try refreshing.": "AniList से संपर्क नहीं हो सका। रीफ़्रेश करके देखें।",
-  "Couldn't reach Harbor, check your connection": "Harbor से संपर्क नहीं हो सका, अपना कनेक्शन जाँचें",
-  "Couldn't reach Harbor. Showing this device only.":
-    "Harbor से संपर्क नहीं हो सका। केवल यह डिवाइस दिखाई जा रहा है।",
+  "Couldn't reach Pier, check your connection": "Pier से संपर्क नहीं हो सका, अपना कनेक्शन जाँचें",
+  "Couldn't reach Pier. Showing this device only.": "Pier से संपर्क नहीं हो सका। केवल यह डिवाइस दिखाई जा रहा है।",
   "Couldn't reach Letterboxd. Try refreshing.": "Letterboxd से संपर्क नहीं हो सका। रीफ़्रेश करके देखें।",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
     "MyAnimeList से संपर्क नहीं हो सका। कनेक्शन जाँचें और Big Picture फिर से खोलें।",
@@ -2156,9 +2154,9 @@ const catalogAC: Record<string, string> = {
   Crash: "क्रैश",
   Create: "बनाएँ",
   "Create Custom Token": "कस्टम टोकन बनाएँ",
-  "Create Harbor account": "Harbor अकाउंट बनाएँ",
+  "Create community account": "कम्युनिटी अकाउंट बनाएँ",
   "Create Token": "टोकन बनाएँ",
-  "Create a Harbor account": "Harbor अकाउंट बनाएँ",
+  "Create a community account": "कम्युनिटी अकाउंट बनाएँ",
   "Create a custom filter": "कस्टम फ़िल्टर बनाएँ",
   "Create a folder by movie or series name": "फ़िल्म या सीरीज़ के नाम से फ़ोल्डर बनाएँ",
   "Create a free account to publish. No email required.":
@@ -2336,7 +2334,7 @@ const catalogAC: Record<string, string> = {
   "bot token": "बॉट टोकन",
   "box above.": "ऊपर वाला बॉक्स।",
   "by @{handle}": "@{handle} द्वारा",
-  "by Harbor contributors": "Harbor के योगदानकर्ताओं द्वारा",
+  "by Harbor contributors": "Pier के योगदानकर्ताओं द्वारा",
   "by {authors}": "{authors} द्वारा",
   "by {author}": "{author} द्वारा",
   "by {name}": "{name} द्वारा",

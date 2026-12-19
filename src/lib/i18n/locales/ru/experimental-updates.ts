@@ -35,11 +35,9 @@ export default {
   Beta: "Бета",
   Stable: "Стабильный",
   "Test upcoming changes": "Тестируйте будущие изменения",
-  "Available to Harbor accounts with a Tester, Moderator, Admin, or Dev badge.":
-    "Доступно аккаунтам Harbor со значком Tester, Moderator, Admin или Dev.",
+  "Available to community accounts with a Tester, Moderator, Admin, or Dev badge.": "Доступно аккаунтам сообщества со значком Tester, Moderator, Admin или Dev.",
   "Return to a regular build": "Вернуться к обычной сборке",
-  "Experimental access requires a Harbor account with a Tester, Moderator, Admin, or Dev badge.":
-    "Для доступа к экспериментальным сборкам нужен аккаунт Harbor со значком Tester, Moderator, Admin или Dev.",
+  "Experimental access requires a community account with a Tester, Moderator, Admin, or Dev badge.": "Для доступа к экспериментальным сборкам нужен аккаунт сообщества со значком Tester, Moderator, Admin или Dev.",
   "Public test builds for anyone who wants to try upcoming fixes. No invitation or special account is needed.":
     "Публичные тестовые сборки для всех, кто хочет попробовать будущие исправления. Приглашение или специальный аккаунт не нужны.",
   "These builds may crash or change your settings. Back up Pier before installing. Downloads and installation still require your approval.":
@@ -77,8 +75,7 @@ export default {
     "Экспериментальная сборка изменилась во время проверки. Проверьте ещё раз перед загрузкой.",
   "Couldn't check experimental builds. Check your connection and try again.":
     "Не удалось проверить экспериментальные сборки. Проверьте подключение и повторите попытку.",
-  "Couldn't verify your Harbor account access. Check your connection and try again.":
-    "Не удалось проверить доступ аккаунта Harbor. Проверьте подключение и повторите попытку.",
+  "Couldn't verify your community account access. Check your connection and try again.": "Не удалось проверить доступ аккаунта сообщества. Проверьте подключение и повторите попытку.",
   "Pier Shipyard did not finish updating Pier. Check for updates to try again.":
     "Установщик Pier не завершил обновление. Проверьте обновления, чтобы повторить попытку.",
 };

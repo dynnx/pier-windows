@@ -1,5 +1,13 @@
 // Words from many screens that had no translation yet, caught up on 2026-12-18.
 const catchUp: Record<string, string> = {
+  "Close Harbor and reopen Pier to bring over your profiles and sign-ins.":
+    "Tutup Harbor lalu buka lagi Pier untuk membawa profil dan login Anda.",
+  "Close Harbor and reopen Pier to bring over the rest of your sign-ins and settings.":
+    "Tutup Harbor lalu buka lagi Pier untuk membawa sisa login dan pengaturan Anda.",
+  "If it does not show up, allow Pier on private networks in Windows Firewall.":
+    "Jika tidak muncul, izinkan Pier di jaringan privat pada Windows Firewall.",
+  "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.":
+    "Aplikasi lain di PC ini memakai port {WEB_PORT}, jadi Pier tidak bisa dibuka dari perangkat lain. Tutup aplikasi itu, lalu periksa lagi.",
   "open Pier": "membuka Pier",
   "Pier is locked": "Pier terkunci",
   Unlock: "Buka kunci",
@@ -53,6 +61,10 @@ const catchUp: Record<string, string> = {
   "Lock Pier": "Kunci Pier",
   "Asks for Touch ID, your password or your profile's PIN when Pier opens.":
     "Meminta Touch ID, kata sandi, atau PIN profil Anda saat Pier dibuka.",
+  "Asks for Windows Hello or your profile's PIN when Pier opens.":
+    "Meminta Windows Hello atau PIN profilmu saat Pier dibuka.",
+  "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.":
+    "Ikon jendela dan bilah tugas langsung berubah. Pintasan dan ikon yang disematkan tetap memakai ikon biasa.",
   "Asks for your profile's PIN when Pier opens.": "Meminta PIN profil Anda saat Pier dibuka.",
   "Give your profile a PIN first.": "Beri profil Anda PIN terlebih dahulu.",
   "Live TV watch history": "Riwayat tontonan TV Langsung",
@@ -157,7 +169,7 @@ const catchUp: Record<string, string> = {
     "{n} sumber disembunyikan karena palsu, tidak cocok, atau di luar batas Anda",
   "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.":
     "Pier di browser tidak dapat membuka torrent sendiri. Tambahkan TorBox atau layanan debrid lain di Pengaturan, atau pilih sumber lain.",
-  "Harbor community": "Komunitas Harbor",
+  "Community": "Komunitas",
   "Enter this code at github.com/login/device": "Masukkan kode ini di github.com/login/device",
   "Copy code and open GitHub": "Salin kode dan buka GitHub",
   "Copied. Paste it on GitHub; Pier goes on by itself.":
@@ -166,14 +178,29 @@ const catchUp: Record<string, string> = {
     "Masuk sekali di setiap perangkat, dan profil, pengaturan, tema, tim, serta daftar Anda tetap sama di semuanya.",
   "Everything is kept in a secret gist of your own GitHub account.":
     "Semuanya disimpan dalam gist rahasia di akun GitHub Anda sendiri.",
-  "The original Harbor's own sign-in, only for public profiles and shared themes.":
-    "Login milik Harbor asli, hanya untuk profil publik dan tema yang dibagikan.",
+  "Only for public profiles and shared themes. This sign-in is run by harborcommunity.site and is separate from your Pier account.": "Hanya untuk profil publik dan tema yang dibagikan. Login ini dikelola oleh harborcommunity.site dan terpisah dari akun Pier Anda.",
   "Some recordings could not be moved to the Trash.":
     "Beberapa rekaman tidak dapat dipindahkan ke Sampah.",
   "Move {n} to the Trash": "Pindahkan {n} ke Sampah",
   "Move to the Trash": "Pindahkan ke Sampah",
-  "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.":
-    "Relay bersifat opsional: Tonton Bersama berfungsi tanpa relay. Dengarkan bersama memerlukannya, dan memakai milik Harbor jika Anda tidak punya.",
+  "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.": "Relay bersifat opsional: Tonton Bersama berfungsi tanpa relay. Dengarkan bersama memerlukannya, dan memakai milik komunitas jika Anda tidak punya.",
+  "Some recordings could not be moved to the Recycle Bin.":
+    "Beberapa rekaman tidak dapat dipindahkan ke Keranjang Sampah.",
+  "Move {n} to the Recycle Bin": "Pindahkan {n} ke Keranjang Sampah",
+  "Move to the Recycle Bin": "Pindahkan ke Keranjang Sampah",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here: Windows has no AirPlay. Use a Chromecast, Roku or DLNA TV, or Pier on the Apple TV.":
+    "Apple TV dan TV AirPlay 2 yang meminta kode tidak tercantum di sini: Windows tidak punya AirPlay. Gunakan TV Chromecast, Roku, atau DLNA, atau Pier di Apple TV.",
+  "This PC can't make subtitles from the sound.": "PC ini tidak dapat membuat subtitel dari suara.",
+  "This PC can't turn {language} speech into text.":
+    "PC ini tidak dapat mengubah ucapan {language} menjadi teks.",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "Untuk menulis subtitel dari suara, Pier memerlukan file ucapan Whisper. Itu satu unduhan sekitar {size} MB untuk semua bahasa. Suara diubah menjadi teks di PC ini dan tidak dikirim ke mana pun. Unduh sekarang?",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "Jika video tidak punya subtitel, Subling bertanya apakah perlu menulisnya dari yang diucapkan. Anda selalu bisa memulainya sendiri di menu subtitel Subling. Suara tidak pernah keluar dari PC ini.",
+  "Delete the speech files ({size} MB)": "Hapus file ucapan ({size} MB)",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "Subtitel sedang dibuat. Hentikan dulu, lalu hapus filenya.",
+  "The speech files couldn't be deleted.": "File ucapan tidak dapat dihapus.",
 };
 
 export default catchUp;

@@ -1,5 +1,13 @@
 // Words from many screens that had no translation yet, caught up on 2026-12-18.
 const catchUp: Record<string, string> = {
+  "Close Harbor and reopen Pier to bring over your profiles and sign-ins.":
+    "Profillerini ve oturumlarını aktarmak için Harbor'ı kapatıp Pier'ı yeniden aç.",
+  "Close Harbor and reopen Pier to bring over the rest of your sign-ins and settings.":
+    "Kalan oturumlarını ve ayarlarını aktarmak için Harbor'ı kapatıp Pier'ı yeniden aç.",
+  "If it does not show up, allow Pier on private networks in Windows Firewall.":
+    "Görünmezse Windows Güvenlik Duvarı'nda özel ağlar için Pier'a izin verin.",
+  "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.":
+    "Bu PC'deki başka bir uygulama {WEB_PORT} bağlantı noktasını kullanıyor, bu yüzden Pier diğer cihazlardan açılamaz. O uygulamayı kapatıp yeniden kontrol edin.",
   "open Pier": "Pier'i açmak",
   "Pier is locked": "Pier kilitli",
   Unlock: "Kilidi aç",
@@ -53,6 +61,10 @@ const catchUp: Record<string, string> = {
   "Lock Pier": "Pier'i kilitle",
   "Asks for Touch ID, your password or your profile's PIN when Pier opens.":
     "Pier açılırken Touch ID, parolanız veya profilinizin PIN'i istenir.",
+  "Asks for Windows Hello or your profile's PIN when Pier opens.":
+    "Pier açılırken Windows Hello veya profilinin PIN'ini ister.",
+  "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.":
+    "Pencere ve görev çubuğu simgesi hemen değişir. Kısayollar ve sabitlenmiş simgeler her zamanki simgeyi korur.",
   "Asks for your profile's PIN when Pier opens.": "Pier açılırken profilinizin PIN'i istenir.",
   "Give your profile a PIN first.": "Önce profilinize bir PIN verin.",
   "Live TV watch history": "Canlı TV izleme geçmişi",
@@ -157,7 +169,7 @@ const catchUp: Record<string, string> = {
     "{n} kaynak sahte, eşleşmeyen veya sınırlarınızın dışında olduğu için gizlendi",
   "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.":
     "Tarayıcıdaki Pier torrentleri kendi başına açamaz. Ayarlar'dan TorBox veya başka bir debrid hizmeti ekleyin ya da başka bir kaynak seçin.",
-  "Harbor community": "Harbor topluluğu",
+  "Community": "Topluluğu",
   "Enter this code at github.com/login/device": "Bu kodu github.com/login/device adresinde girin",
   "Copy code and open GitHub": "Kodu kopyala ve GitHub'ı aç",
   "Copied. Paste it on GitHub; Pier goes on by itself.":
@@ -166,13 +178,28 @@ const catchUp: Record<string, string> = {
     "Her cihazda bir kez oturum açın; profilleriniz, ayarlarınız, temalarınız, takımlarınız ve listeleriniz hepsinde aynı kalsın.",
   "Everything is kept in a secret gist of your own GitHub account.":
     "Her şey kendi GitHub hesabınızdaki gizli bir gist'te tutulur.",
-  "The original Harbor's own sign-in, only for public profiles and shared themes.":
-    "Özgün Harbor'ın kendi oturumu; yalnızca herkese açık profiller ve paylaşılan temalar için.",
+  "Only for public profiles and shared themes. This sign-in is run by harborcommunity.site and is separate from your Pier account.": "Yalnızca herkese açık profiller ve paylaşılan temalar içindir. Bu oturum harborcommunity.site tarafından işletilir ve Pier hesabınızdan ayrıdır.",
   "Some recordings could not be moved to the Trash.": "Bazı kayıtlar Çöp Sepeti'ne taşınamadı.",
   "Move {n} to the Trash": "{n} kaydı Çöp Sepeti'ne taşı",
   "Move to the Trash": "Çöp Sepeti'ne taşı",
-  "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.":
-    "Aktarıcı isteğe bağlıdır: Birlikte İzle aktarıcı olmadan çalışır. Birlikte dinle için gerekir; sizde yoksa Harbor'ınki kullanılır.",
+  "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.": "Aktarıcı isteğe bağlıdır: Birlikte İzle aktarıcı olmadan çalışır. Birlikte dinle için gerekir; sizde yoksa topluluğunki kullanılır.",
+  "Some recordings could not be moved to the Recycle Bin.":
+    "Bazı kayıtlar Geri Dönüşüm Kutusu'na taşınamadı.",
+  "Move {n} to the Recycle Bin": "{n} kaydı Geri Dönüşüm Kutusu'na taşı",
+  "Move to the Recycle Bin": "Geri Dönüşüm Kutusu'na taşı",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here: Windows has no AirPlay. Use a Chromecast, Roku or DLNA TV, or Pier on the Apple TV.":
+    "Kod isteyen Apple TV'ler ve AirPlay 2 televizyonlar burada görünmez: Windows'ta AirPlay yok. Chromecast, Roku veya DLNA televizyon ya da Apple TV'de Pier kullanın.",
+  "This PC can't make subtitles from the sound.": "Bu bilgisayar sesten altyazı oluşturamıyor.",
+  "This PC can't turn {language} speech into text.":
+    "Bu bilgisayar {language} konuşmayı metne dönüştüremiyor.",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "Pier'ın sesten altyazı yazması için Whisper konuşma dosyaları gerekiyor. Bu, tüm diller için yaklaşık {size} MB'lık tek bir indirmedir. Ses bu bilgisayarda metne dönüştürülür ve başka hiçbir yere gitmez. Şimdi indirilsin mi?",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "Bir videonun altyazısı yoksa Subling, konuşulanlardan altyazı yazılsın mı diye sorar. Bunu Subling'in altyazı menüsünden her zaman kendin başlatabilirsin. Ses bu bilgisayardan asla çıkmaz.",
+  "Delete the speech files ({size} MB)": "Konuşma dosyalarını sil ({size} MB)",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "Şu anda altyazı oluşturuluyor. Önce durdur, sonra dosyaları sil.",
+  "The speech files couldn't be deleted.": "Konuşma dosyaları silinemedi.",
 };
 
 export default catchUp;

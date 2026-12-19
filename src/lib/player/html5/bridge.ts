@@ -38,8 +38,19 @@ import { isWeb } from "@/lib/platform";
 import { browserCastCaps } from "@/lib/cast/system-cast";
 import { createServerVideo, isServerVideo, readsEmbedded } from "@/lib/server/video";
 import { mapErrorCode } from "./error-map";
+import { t } from "@/lib/i18n";
 import { noteSubtitleOrigin } from "@/lib/subtitles/subtitle-memory";
 import { mountCustomPip } from "./pip";
+import { drawsCaptionTracks, mirrorCaption, PIP_NO_CAPTIONS_EVENT } from "./pip-captions";
+import {
+  PLAIN,
+  isPictureDial,
+  pictureFilter,
+  placeSvgFilter,
+  ratioOf,
+  shapeTransform,
+  svgFiltersWork,
+} from "./picture";
 import { finishPlaybackTrace, markPlaybackTrace } from "@/lib/perf/playback-trace";
 import { isPlayerInteractionLocked } from "@/lib/player/interaction-lock";
 import { waitsForClick } from "@/lib/server/click-to-start";
@@ -89,6 +100,33 @@ export function createHtml5Bridge(): PlayerBridge {
   let autoplayUnmuteTimer: ReturnType<typeof setTimeout> | null = null;
   const mainSubtitleSelection = new SubtitleSelectionCoordinator();
   const secondarySubtitleSelection = new SubtitleSelectionCoordinator();
+
+  let picture = PLAIN;
+  let aspect: number | null = null;
+  let zoom = 0;
+  let boxWatcher: ResizeObserver | null = null;
+
+  const drawPicture = () => {
+    if (!video) return;
+    placeSvgFilter(video.ownerDocument, picture);
+    video.style.filter = pictureFilter(picture, svgFiltersWork());
+  };
+  const drawShape = () => {
+    if (!video) return;
+    const { videoWidth: width, videoHeight: height, clientWidth, clientHeight } = video;
+    const box = { width: clientWidth, height: clientHeight };
+    video.style.transform = shapeTransform(box, { width, height }, aspect, zoom);
+  };
+
+  const closePip = async () => {
+    if (pipWindow) {
+      try {
+        pipWindow.close();
+      } catch {}
+      pipCleanup?.();
+    }
+    if (document.pictureInPictureElement) await document.exitPictureInPicture().catch(() => {});
+  };
 
   const emit = () => {
     const next: PlayerSnapshot = { ...snap };
@@ -295,6 +333,10 @@ export function createHtml5Bridge(): PlayerBridge {
     cueTickerRaf = null;
     tickCues();
     cueTickerRaf = window.requestAnimationFrame(cueTickLoop);
+  };
+  // A hidden tab draws no frames, while its small window goes on.
+  const tickHidden = () => {
+    if (document.hidden) tickCues();
   };
 
   const startCueTicker = () => {
@@ -774,6 +816,17 @@ export function createHtml5Bridge(): PlayerBridge {
       h.appendChild(v);
       video = v;
       bind();
+      v.addEventListener("timeupdate", tickHidden);
+      v.addEventListener("loadedmetadata", drawShape);
+      v.addEventListener("resize", drawShape);
+      if (!isExoVideo(v)) {
+        boxWatcher = new ResizeObserver(drawShape);
+        boxWatcher.observe(v);
+        mirrorCaption(v, (listen) => {
+          listeners.add(listen);
+          return () => listeners.delete(listen);
+        });
+      }
     },
     mediaElement() {
       return video && !isExoVideo(video) ? video : null;
@@ -801,6 +854,8 @@ export function createHtml5Bridge(): PlayerBridge {
         } catch {}
       }
       if (video && host?.contains(video)) host.removeChild(video);
+      boxWatcher?.disconnect();
+      boxWatcher = null;
       video = null;
       host = null;
     },
@@ -851,7 +906,7 @@ export function createHtml5Bridge(): PlayerBridge {
       // a television, which plays everything through ExoPlayer, never does.
       const needsLibrary = !isExoVideo(video);
       const loadRevision = mediaRevision;
-      const Hls = needsLibrary && isHls ? (await import("hls.js")).default : null;
+      const Hls = needsLibrary && isHls && !src.systemHls ? (await import("hls.js")).default : null;
       const mpegts = needsLibrary && isTs ? (await import("mpegts.js")).default : null;
       if (!video || loadRevision !== mediaRevision) return;
       if (isExoVideo(video)) {
@@ -1164,12 +1219,22 @@ export function createHtml5Bridge(): PlayerBridge {
     setPanscan(value) {
       if (video) video.style.objectFit = value > 0 ? "cover" : "contain";
     },
-    setVideoZoom() {},
-    setAspectOverride() {},
+    setVideoZoom(log2) {
+      zoom = log2;
+      drawShape();
+    },
+    setAspectOverride(ratio) {
+      aspect = ratioOf(ratio);
+      drawShape();
+    },
     setStretch(on) {
       if (video && on) video.style.objectFit = "fill";
     },
-    setVideoEq() {},
+    setVideoEq(name, value) {
+      if (!isPictureDial(name) || picture[name] === value) return;
+      picture = { ...picture, [name]: value };
+      drawPicture();
+    },
     setAnime4kShaders() {},
     async addSubtitle(url, lang, title, select, metadata, origin = "manual"): Promise<boolean> {
       return await addSubtitleInternal(url, lang, title, select, metadata, origin);
@@ -1231,7 +1296,10 @@ export function createHtml5Bridge(): PlayerBridge {
     },
     async requestPiP() {
       if (!video || !host) return;
-      if (pipWindow) return;
+      if (pipWindow || document.pictureInPictureElement === video) {
+        await closePip();
+        return;
+      }
       bindMediaSession();
       const dpip = (
         window as Window & {
@@ -1256,11 +1324,21 @@ export function createHtml5Bridge(): PlayerBridge {
             w,
             video!,
             host!,
-            () => emit(),
+            (listen) => {
+              listeners.add(listen);
+              return () => listeners.delete(listen);
+            },
             () => snap,
           );
           pipWindow = w;
+          drawPicture();
+          const note = document.createElement("p");
+          note.textContent = t("Playing in the small window");
+          note.className =
+            "absolute inset-0 m-auto h-fit text-center text-[15px] font-medium text-ink-muted";
+          host!.append(note);
           pipCleanup = () => {
+            note.remove();
             if (!host || !video) {
               pipWindow = null;
               pipCleanup = null;
@@ -1271,6 +1349,7 @@ export function createHtml5Bridge(): PlayerBridge {
             const wasMuted = video.muted;
             const vol = video.volume;
             if (!host.contains(video)) host.appendChild(video);
+            drawPicture();
             video.muted = wasMuted;
             video.volume = vol;
             if (Math.abs(video.currentTime - time) > 0.5) {
@@ -1308,23 +1387,14 @@ export function createHtml5Bridge(): PlayerBridge {
       if (typeof v.requestPictureInPicture === "function") {
         try {
           await v.requestPictureInPicture();
+          const subtitled = activeSubId != null || secondarySubId != null;
+          if (subtitled && !drawsCaptionTracks()) window.dispatchEvent(new Event(PIP_NO_CAPTIONS_EVENT));
         } catch (e) {
           console.warn("[html5] native PiP failed", e);
         }
       }
     },
-    async exitPiP() {
-      if (pipWindow) {
-        try {
-          pipWindow.close();
-        } catch {}
-        if (pipCleanup) pipCleanup();
-      }
-      const d = document as Document & { exitPictureInPicture?: () => Promise<void> };
-      if (typeof d.exitPictureInPicture === "function") {
-        await d.exitPictureInPicture().catch(() => {});
-      }
-    },
+    exitPiP: closePip,
     async requestFullscreen() {
       if (!host) return;
       if (typeof host.requestFullscreen === "function") {
@@ -1395,6 +1465,8 @@ export function createHtml5Bridge(): PlayerBridge {
         mediaSessionBound = false;
       }
       unbind();
+      boxWatcher?.disconnect();
+      boxWatcher = null;
       if (video) {
         try {
           video.pause();

@@ -105,7 +105,7 @@ export function HarborAccountDialog({
             id={headingId}
             className="flex-1 font-display text-[29px] leading-9 tracking-tight text-ink"
           >
-            {t("Harbor account")}
+            {t("Community account")}
           </h2>
           <button
             type="button"

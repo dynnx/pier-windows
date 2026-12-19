@@ -3,6 +3,7 @@ import type { ControllerCursorId } from "@/lib/gamepad/cursor";
 import type { ThemeSettings } from "@/lib/theme";
 import type { CustomList } from "@/lib/lists/types";
 import type { SourceRow } from "@/lib/custom-sources";
+import type { HomeTile } from "@/lib/home-tiles";
 import type { CustomStreamFilter } from "@/lib/streams/custom-filters";
 import type { QualityLimit, SeasonPackChoice } from "@/lib/streams/limits";
 import type { ModernSort } from "@/lib/streams/modern-sort";
@@ -603,6 +604,8 @@ export type Settings = {
   matchDisplayRate: boolean;
   /** Speed while holding the mouse button or the play key. */
   holdSpeedRate: number;
+  /** Fingers on the video skip, seek and change sound and brightness, in the browser version. */
+  touchGestures: boolean;
   volumeBoostMax: number;
   mpvTweaks: Record<string, string>;
   playerSvp: boolean;
@@ -851,6 +854,9 @@ export type Settings = {
     addonNames?: boolean;
     /** Rows that start switched off and have been switched on. */
     shown?: string[];
+    /** A Home of the user's own making, and whether it is the one on show. */
+    tiles?: HomeTile[];
+    tilesOn?: boolean;
   };
   navCustomization: {
     order: string[];
@@ -991,7 +997,7 @@ export type Settings = {
   studioMenuHidden: boolean;
   /**
    * Studio: the menu as a floating panel, or Harbor's old full-height sidebar with the same pages.
-   * Null follows the app's own default, which is not the same everywhere, so it never syncs.
+   * Null is the classic menu. It belongs to this device, so it never syncs.
    */
   studioMenuStyle: "classic" | "floating" | null;
   /** Not used since the menu has four groups (2026-12-18); kept so saved settings still read. */

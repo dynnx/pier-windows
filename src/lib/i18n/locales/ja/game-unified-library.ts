@@ -93,7 +93,7 @@ export default {
   "games.unified.playtime.most": "記録時間が長い順",
   "games.unified.playtime.steam": "Steamで{time}",
   "games.unified.playtime.zeroSteam": "Steamにプレイ時間の記録はありません",
-  "games.unified.playtime.zeroHarbor": "Harborにプレイ時間の記録はありません",
+  "games.unified.playtime.zeroHarbor": "Pierにプレイ時間の記録はありません",
   "games.unified.playtime.unknownHint":
     "Steamアカウントのプレイ時間を取得できないか、このソースはプレイ時間を提供していません。",
   "games.unified.playtime.note":

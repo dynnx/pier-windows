@@ -683,7 +683,7 @@ const settings: Record<string, string> = {
   "Couldn't load subtitles. You can start anyway and add one later in the player.":
     "Altyazılar yüklenemedi. Yine de başlatabilir ve daha sonra oynatıcıdan altyazı ekleyebilirsiniz.",
   "Couldn't load this collection right now.": "Bu koleksiyon şu anda yüklenemedi.",
-  "Couldn't reach Harbor, check your connection": "Harbor'a ulaşılamadı. Bağlantınızı kontrol edin",
+  "Couldn't reach Pier, check your connection": "Pier'e ulaşılamadı. Bağlantınızı kontrol edin",
   "Couldn't reach MyAnimeList. Try refreshing.": "MyAnimeList'e ulaşılamadı. Yenilemeyi deneyin.",
   "Couldn't reach that pack": "Bu pakete ulaşılamadı",
   "Couldn't reach that pack (HTTP {n})": "Bu pakete ulaşılamadı (HTTP {n})",
@@ -703,7 +703,7 @@ const settings: Record<string, string> = {
   "Cover Image URL": "Kapak Görseli URL'si",
   Create: "Oluştur",
   "Create Custom Token": "Özel Belirteç Oluştur",
-  "Create Harbor account": "Harbor hesabı oluştur",
+  "Create community account": "Topluluk hesabı oluştur",
   "Create Token": "Belirteç Oluştur",
   "Create a group": "Grup oluştur",
   "Create a group to watch and share together.":
@@ -842,7 +842,7 @@ const settings: Record<string, string> = {
   "Distance from bottom": "Alttan uzaklık",
   Documentation: "Belgeler",
   "Documentation: run your own relay": "Belgeler: Kendi aktarıcınızı çalıştırın",
-  "Donating to Harbor": "Harbor'a bağış yapmak",
+  "Donating to Pier": "Pier'e bağış yapmak",
   "Done.": "Tamamlandı.",
   "Dot image": "Nokta görseli",
   "Dot size": "Nokta boyutu",
@@ -965,8 +965,7 @@ const settings: Record<string, string> = {
   "Everything here is already in your account.": "Buradaki her şey zaten hesabınızda.",
   "Everything releasing in the current month from TMDB.":
     "TMDB'de içinde bulunduğumuz ay yayımlanan her şey.",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "Buraya kaydettiğiniz her şey bu tarayıcıda kalır: Stremio oturumunuz, API anahtarlarınız, izleme ilerlemeniz, seçici önbelleğiniz ve kapattığınız ipuçları. Harbor sunucuları bunların hiçbirini görmez. Tarayıcı verilerinizi temizlerseniz hepsi silinir.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "Buraya kaydettiğiniz her şey bu tarayıcıda kalır: Stremio oturumunuz, API anahtarlarınız, izleme ilerlemeniz, seçici önbelleğiniz ve kapattığınız ipuçları. Pier sunucuları bunların hiçbirini görmez. Tarayıcı verilerinizi temizlerseniz hepsi silinir.",
   "Everything your addons offer, shown as posters. Scroll, search, or filter to what you want.":
     "Eklentilerinizin sunduğu her şey posterlerle gösterilir. Kaydırın, arayın veya istediğinizi bulmak için filtreleyin.",
   "Excludes direct and debrid streams with no seeders.":
@@ -1200,7 +1199,8 @@ const settings: Record<string, string> = {
   "Pier Shipyard did not finish updating Pier. Nothing was changed.":
     "Pier Shipyard Pier güncellemesini tamamlayamadı. Hiçbir değişiklik yapılmadı.",
   "Pier Voyages": "Pier Yolculukları",
-  "Harbor account": "Harbor hesabı",
+  "Community account": "Topluluk hesabı",
+  "Pier account": "Pier hesabı",
   "Pier catches stremio:// install links so the configure-and-install flow stays inside the app.":
     "Pier stremio:// kurulum bağlantılarını yakalar, böylece yapılandırma ve kurulum akışı uygulama içinde kalır.",
   "Pier catches stremio:// install links so the configure-and-install flow stays inside the app. Every install also syncs to your Stremio account, so the official app remains the canonical home for your library.":
@@ -1293,8 +1293,7 @@ const settings: Record<string, string> = {
   "Pier's native player chrome.": "Pier'in yerel oynatıcı arayüzü.",
   "Pier's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "Pier'in oynatıcısı ara değerlemeyi normal oynatma gibi gömülü olarak kendisi uygular ve lisanslama için SVP Manager'ı sistem tepsisinde başlatır. Uygulamak için oynatmayı yeniden başlatın. Görüntü kararır veya video başlamazsa bunu kapatın.",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "Harbor'ın herkese açık aktarıcısı otomatik olarak güncellenir; bir şey yapmanız gerekmez.",
+  "The public relay updates automatically; nothing to do.": "Topluluğun herkese açık aktarıcısı otomatik olarak güncellenir; bir şey yapmanız gerekmez.",
   "Hard stroke around each letter. High contrast.":
     "Her harfin çevresinde keskin bir kontur. Yüksek kontrast.",
   "Hardware acceleration": "Donanım hızlandırma",
@@ -1347,8 +1346,7 @@ const settings: Record<string, string> = {
   High: "Yüksek",
   "High-contrast panel for busy scenes.": "Hareketli sahneler için yüksek kontrastlı panel.",
   Hit: "Şuna bas:",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "Günlük kotanız mı doldu? Harbor'ın herkese açık aktarıcısını kullanın veya kendi aktarıcınızı barındırın.",
+  "Hit your daily quota? Use the public relay, or host your own.": "Günlük kotanız mı doldu? Topluluğun herkese açık aktarıcısını kullanın veya kendi aktarıcınızı barındırın.",
   "Hitting Play jumps straight into playback with the best stream Pier finds.":
     "Oynat'a bastığınızda Pier'in bulduğu en iyi yayınla doğrudan oynatma başlar.",
   "Hitting Play opens the source list so you can choose quality, debrid, and audio yourself.":
@@ -1582,8 +1580,7 @@ const settings: Record<string, string> = {
   "Lead with the show name instead of the episode title at the top of the player.":
     "Oynatıcının üst kısmında bölüm başlığı yerine dizi adını öne alın.",
   "Leave a comment. No links.": "Yorum yapın. Bağlantı eklemeyin.",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Harbor'ın kendi topluluk sunucusunu kullanmak için boş bırakın. Bunun yerine kendi sunucunuzu kullanmak için bir URL girin. Aşağıdaki özel mod her iki durumda da tüm iletişimi durdurur.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "Topluluğun kendi topluluk sunucusunu kullanmak için boş bırakın. Bunun yerine kendi sunucunuzu kullanmak için bir URL girin. Aşağıdaki özel mod her iki durumda da tüm iletişimi durdurur.",
   "Leave everything below it alone. Scroll down, click {b1}, then {b2}. Copy the long string it shows you (you only see it once) and bring it back here.":
     "Altındaki ayarlara dokunmayın. Aşağı kaydırıp {b1}, ardından {b2} seçeneğine tıklayın. Gösterilen uzun metni kopyalayıp buraya dönün. Bu metni yalnızca bir kez görebilirsiniz.",
   "Leave group": "Gruptan ayrıl",

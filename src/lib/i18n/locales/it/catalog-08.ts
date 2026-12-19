@@ -102,8 +102,7 @@ const catalog08: Record<string, string> = {
   "Something unexpected went wrong. Nothing may have been written. Retry to re-check.":
     "Si è verificato un errore imprevisto. È possibile che non sia stato scritto nulla. Riprova per verificare.",
   "Something went wrong on the way there.": "Qualcosa è andato storto durante il percorso.",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
-    "Si è verificato un errore nel contattare Harbor. Controlla la connessione e riprova.",
+  "Something went wrong reaching Pier. Check your connection and try again.": "Si è verificato un errore nel contattare Pier. Controlla la connessione e riprova.",
   "Something went wrong reaching the ranking feed.":
     "Si è verificato un errore nel recuperare il feed della classifica.",
   "Something went wrong.": "Qualcosa è andato storto.",
@@ -224,8 +223,7 @@ const catalog08: Record<string, string> = {
   "Start here. The ones almost everyone has.": "Inizia da qui. Quelli che hanno quasi tutti.",
   "Start import": "Avvia importazione",
   "Start of manga": "Inizio del manga",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "Avvia o interrompi la registrazione di una GIF del video, senza sottotitoli. Viene salvata in Immagini/Harbor.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "Avvia o interrompi la registrazione di una GIF del video, senza sottotitoli. Viene salvata in Immagini/Pier.",
   "Start over": "Ricomincia",
   "Start playback": "Avvia riproduzione",
   "Start recording": "Avvia registrazione",
@@ -377,8 +375,7 @@ const catalog08: Record<string, string> = {
     "Gli stream oltre {cap} Mbps avranno una priorità inferiore, anche se sono nella cache.",
   Stremio: "Stremio",
   "Stremio ID": "ID Stremio",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "I sostenitori di Stremio ricevono un badge speciale sul loro profilo Harbor.",
+  "Stremio Supporters get a special badge on their profile.": "I sostenitori di Stremio ricevono un badge speciale sul loro profilo della community.",
   "Stremio account": "Account Stremio",
   "Stremio account (email / sign out)": "Account Stremio (email / Esci)",
   "Stremio addon, packaged into Pier's catalog.":
@@ -505,7 +502,7 @@ const catalog08: Record<string, string> = {
   Supernatural: "Soprannaturale",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
     "Sostieni ElfHosted o Stremio, oppure fai una donazione a uno degli enti qui sotto: il badge apparirà sul tuo profilo.",
-  "Support Harbor": "Sostieni Harbor",
+  "Support Pier": "Sostieni Pier",
   "Support Stremio": "Sostieni Stremio",
   Supporting: "Supporto attivo",
   "Sure?": "Confermi?",
@@ -1033,8 +1030,7 @@ const catalog08: Record<string, string> = {
     "Il sottotitolo non contiene abbastanza dialoghi leggibili per misurarne la sincronizzazione.",
   "There wasn't enough matching dialogue to make a safe correction.":
     "Non c'erano abbastanza dialoghi corrispondenti per effettuare una correzione sicura.",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "Questi avatar sono originali Harbor. I pacchetti importati vengono archiviati solo su questo dispositivo: sei tu a sceglierne il contenuto e ne sei responsabile.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "Questi avatar sono originali Pier. I pacchetti importati vengono archiviati solo su questo dispositivo: sei tu a sceglierne il contenuto e ne sei responsabile.",
   "These badges are drawn on posters as you browse. RPDB, in the keys above, is a separate option that bakes scores into the poster image itself.":
     "Questi badge vengono mostrati sulle locandine durante la navigazione. RPDB, configurabile con le chiavi qui sopra, è un'opzione separata che incorpora i punteggi direttamente nell'immagine della locandina.",
   "These cards run down your public profile. Set the order they appear in, and hide any you would rather keep to yourself.":

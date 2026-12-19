@@ -290,7 +290,7 @@ export function GameNotes({
       const data = unreadable
         ? (localStorage.getItem(key) ?? "")
         : JSON.stringify({ version: 1, revision: 0, notes }, null, 2);
-      await saveTextFileWithPath("Harbor game notes.json", data, ["json"], "Pier", {
+      await saveTextFileWithPath("Pier game notes.json", data, ["json"], "Pier", {
         nativeFailure: "throw",
       });
     } catch {
@@ -352,7 +352,7 @@ export function GameNotes({
         onClick={(event) => {
           if (!isTauri()) return;
           event.preventDefault();
-          void import("@tauri-apps/plugin-opener")
+          void import("@/lib/open-link")
             .then(({ openUrl }) => openUrl(url))
             .catch(() => {
               if (live.current) setError("games.links.openError");

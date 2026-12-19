@@ -6,7 +6,7 @@ import { useT } from "./i18n";
 import { useProfiles } from "./profiles";
 import { mangaFavoriteFailureMessage, useMangaFavorites } from "./manga-favorites";
 import { listMangaProgress, type MangaProgressEntry } from "./manga-progress";
-import { activeMangaSourceId, listMangaSources, setActiveMangaSource } from "./manga/sources";
+import { activeMangaSourceId, knownMangaSources, setActiveMangaSource } from "./manga/sources";
 import {
   mangaContextProgress,
   mangaContextSource,
@@ -43,7 +43,7 @@ export function useMangaContext<T extends HTMLElement = HTMLButtonElement>(
   // Raw IDs are owned by the source that rendered them, even if another source
   // is selected while its old results are still on screen.
   const source = useMemo(
-    () => mangaContextSource(manga.id, listMangaSources(), manga.sourceId ?? activeMangaSourceId()),
+    () => mangaContextSource(manga.id, knownMangaSources(), manga.sourceId ?? activeMangaSourceId()),
     [manga.id, manga.sourceId],
   );
   const current = useRef({ manga, options, favorites, pid, navigation, openManga });
@@ -60,7 +60,7 @@ export function useMangaContext<T extends HTMLElement = HTMLButtonElement>(
     const actor = pid;
     const sourceCurrent = () =>
       !source ||
-      listMangaSources().some(
+      knownMangaSources().some(
         (item) =>
           item.id === source.id && item.baseUrl === source.baseUrl && item.kind === source.kind,
       );
@@ -90,7 +90,7 @@ export function useMangaContext<T extends HTMLElement = HTMLButtonElement>(
         const progress = mangaContextProgress(listMangaProgress(actor), id, source?.id);
         const available =
           source &&
-          listMangaSources().some((s) => s.id === source.id && s.baseUrl === source.baseUrl);
+          knownMangaSources().some((s) => s.id === source.id && s.baseUrl === source.baseUrl);
         const native = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
         const openDownload =
           latest.options.download ??

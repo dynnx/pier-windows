@@ -128,7 +128,7 @@ const hi: Record<string, string> = {
   ...gameHub,
   ...floatingPlayer,
   ...gameAntiCheat,
-  "Translations": "अनुवाद",
+  Translations: "अनुवाद",
   "Translating…": "अनुवाद हो रहा है…",
   "Showing {lang}": "{lang} दिखाया जा रहा है",
   "Show all": "सभी दिखाएँ",
@@ -440,6 +440,7 @@ const hi: Record<string, string> = {
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
+  ...mangaImport,
   ...bpSettingsLook,
   ...menuPosition,
   ...studioShell,
@@ -452,6 +453,7 @@ const hi: Record<string, string> = {
   ...appleMusic,
   ...studioLivetv,
   ...studioPlayer,
+  ...serverPlayer,
   ...studioReader,
   ...studioNotify,
   ...studioDownloads,
@@ -459,9 +461,13 @@ const hi: Record<string, string> = {
   ...studioPlugins,
   ...addonsPage,
   ...catchUp,
+  ...homeTiles,
   ...studioSettings,
   ...studioHarborExtras,
   ...studioGames,
+  ...worksWith,
+  ...community,
+  ...youtubePlayer,
 };
 
 export default hi;
@@ -483,6 +489,7 @@ import studioMusic from "./hi/studio-music";
 import appleMusic from "./hi/apple-music";
 import studioLivetv from "./hi/studio-livetv";
 import studioPlayer from "./hi/studio-player";
+import serverPlayer from "./hi/server-player";
 import studioReader from "./hi/studio-reader";
 import studioNotify from "./hi/studio-notify";
 import studioDownloads from "./hi/studio-downloads";
@@ -490,10 +497,15 @@ import studioAssistant from "./hi/studio-assistant";
 import studioPlugins from "./hi/studio-plugins";
 import addonsPage from "./hi/addons-page";
 import catchUp from "./hi/catch-up";
+import homeTiles from "./hi/home-tiles";
 import studioSettings from "./hi/studio-settings";
 import studioHarborExtras from "./hi/studio-harbor-extras";
 import studioGames from "./hi/studio-games";
 import googleTvStudio from "./hi/google-tv-studio";
 import googleTvAddons from "./hi/google-tv-addons";
 import togetherSimple from "./hi/together-simple";
+import mangaImport from "./hi/manga-import";
 import bpSettingsLook from "./hi/bp-settings-look";
+import worksWith from "./hi/works-with";
+import community from "./hi/community";
+import youtubePlayer from "./hi/youtube-player";

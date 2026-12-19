@@ -8,7 +8,6 @@ const addonsPage: Record<string, string> = {
   "From the lists you added": "추가한 목록에서",
   "Pier doesn't know what this is. It needs the link of an add-on, or of a list of add-ons.":
     "Pier가 알 수 없는 링크입니다. 애드온이나 애드온 목록의 링크가 필요합니다.",
-  "Pier has no list of book add-ons": "Pier에는 책 애드온 목록이 없습니다",
   "Pier knows this kind of add-on, but can't run anything in it.":
     "Pier가 아는 종류의 애드온이지만, 이 안의 어떤 것도 실행할 수 없습니다.",
   "If you have a link to one, add it here.": "링크가 있다면 여기에 추가하세요.",

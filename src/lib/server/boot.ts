@@ -4,11 +4,18 @@ import { clipboardForHttp } from "./clipboard";
 import { serverFetch } from "./fetch";
 import { idsForHttp } from "./ids";
 import { serverImages } from "./image";
-import { callServer } from "./info";
+import { callServer, type ServerCan } from "./info";
 import { addonFetch, ServerSocket } from "./socket";
 import { asLocalStorage, ServerStorage, type Items } from "./storage";
 
-type State = { rev: number; items: Items; ticket: string; version: string; ffmpeg: boolean };
+type State = {
+  rev: number;
+  items: Items;
+  ticket: string;
+  version: string;
+  ffmpeg: boolean;
+  can?: ServerCan;
+};
 
 let note: HTMLElement | null = null;
 
@@ -43,7 +50,12 @@ function nameFrames(): void {
 async function start(): Promise<void> {
   const state = await callServer<State>("/api/state");
   const page = crypto.getRandomValues(new Uint32Array(4)).join("-");
-  window.__HARBOR_SERVER__ = { page, version: state.version, ffmpeg: state.ffmpeg };
+  window.__HARBOR_SERVER__ = {
+    page,
+    version: state.version,
+    ffmpeg: state.ffmpeg,
+    can: state.can,
+  };
 
   const store = new ServerStorage(window.localStorage, page);
   store.fill(state.rev, state.items);
@@ -59,8 +71,13 @@ async function start(): Promise<void> {
   const socket = new ServerSocket(page, state.ticket);
   socket.onChange = (change) => store.remote(change);
   socket.onSubling = () => window.dispatchEvent(new Event("harbor:server-subling"));
+  socket.onNotice = (notice) =>
+    window.dispatchEvent(new CustomEvent(`harbor:server-${notice.t}`, { detail: notice }));
   socket.onHello = async (rev) => {
     socket.onSubling();
+    // What was saved or recorded while the line was down.
+    socket.onNotice({ t: "saved", event: "changed" });
+    socket.onNotice({ t: "recordings", event: "changed" });
     if (rev <= store.rev) return;
     const now = await callServer<State>("/api/state").catch(() => null);
     if (now) store.refill(now.rev, now.items);

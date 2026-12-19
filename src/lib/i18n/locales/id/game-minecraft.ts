@@ -43,7 +43,7 @@ export default {
   "games.minecraft.lifecycle.exportNote":
     "Buat berkas .mrpack portabel berisi mod dan konfigurasi.",
   "games.minecraft.lifecycle.privateNote":
-    "Data akun Harbor, berkas runtime, dan log tidak disertakan. Periksa konfigurasi mod sebelum berbagi.",
+    "Data akun Pier, berkas runtime, dan log tidak disertakan. Periksa konfigurasi mod sebelum berbagi.",
   "games.minecraft.lifecycle.included": "Berkas disertakan",
   "games.minecraft.lifecycle.referenced": "Referensi unduhan",
   "games.minecraft.lifecycle.referenceNote":

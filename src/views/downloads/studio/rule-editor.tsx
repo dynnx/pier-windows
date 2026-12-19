@@ -27,6 +27,7 @@ import { useDownloadProfiles } from "@/lib/auto-download/profiles";
 import { previewRule, type RulePreview } from "@/lib/auto-download/runner";
 import type { Meta } from "@/lib/cinemeta";
 import { useT } from "@/lib/i18n";
+import { savesOnServer } from "@/lib/server/saved";
 import { useSettings } from "@/lib/settings";
 import { P2P_OPTIONS, QUALITY_OPTIONS, STOP_OPTIONS, stopEquals } from "../auto-download-controls";
 import { saveAutoDownloadChange } from "../auto-download-feedback";
@@ -278,6 +279,7 @@ export function RuleEditor({ ruleId, onDone }: { ruleId: string | null; onDone: 
                   />
                 }
               />
+              {!savesOnServer() && (
               <SettingsRow
                 title={t("Save to")}
                 description={t(
@@ -299,6 +301,7 @@ export function RuleEditor({ ruleId, onDone }: { ruleId: string | null; onDone: 
                   </>
                 }
               />
+              )}
               <SettingsRow
                 title={t("Before downloading")}
                 control={

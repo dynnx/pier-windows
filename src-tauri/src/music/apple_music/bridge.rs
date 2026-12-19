@@ -3,6 +3,8 @@
 use std::path::Path;
 use std::process::{Output, Stdio};
 use std::time::Duration;
+use super::follow::Reading;
+use tokio::io::{AsyncBufReadExt, BufReader, Lines};
 use tokio::process::{Child, Command};
 
 pub const MISSING: &str = "music.appleMusic.missing";
@@ -96,16 +98,41 @@ pub async fn shrink(files: &[std::path::PathBuf]) -> bool {
     matches!(finish(command, COVERS_LIMIT).await, Ok(output) if output.status.success())
 }
 
-pub fn watch() -> Result<Child, String> {
+pub fn missing() -> &'static str {
+    MISSING
+}
+
+pub struct Watch {
+    lines: Lines<BufReader<crate::child_pipe::Reader>>,
+    /// Stops the helper when the watch ends.
+    _child: Child,
+}
+
+impl Watch {
+    pub async fn next(&mut self) -> Option<Reading> {
+        while let Ok(Some(line)) = self.lines.next_line().await {
+            if let Ok(reading) = serde_json::from_str(&line) {
+                return Some(reading);
+            }
+        }
+        None
+    }
+}
+
+pub fn watch() -> Result<Watch, String> {
     let mut command = osascript(Some("JavaScript"), WATCH, &[]);
     command
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::piped());
     crate::proc_guard::configure_command(&mut command);
-    let child = command.spawn().map_err(|_| FAILED.to_string())?;
+    let mut child = command.spawn().map_err(|_| FAILED.to_string())?;
     crate::proc_guard::adopt(&child);
-    Ok(child)
+    let pipe = crate::child_pipe::take_stderr(&mut child).ok_or_else(|| FAILED.to_string())?;
+    Ok(Watch {
+        lines: BufReader::new(pipe).lines(),
+        _child: child,
+    })
 }
 
 fn osascript(language: Option<&str>, source: &str, arguments: &[&str]) -> Command {

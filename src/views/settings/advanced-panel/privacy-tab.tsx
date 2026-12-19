@@ -1,4 +1,4 @@
-import harborDiscord from "@/assets/harbor-discord.svg";
+import { DiscordIcon } from "@/components/discord-icon";
 import { useInstallFeatures } from "@/lib/features/install";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
@@ -43,14 +43,7 @@ function DiscordPresenceRow() {
         sub={t(
           "Display what you are watching on your Discord profile, with the show poster and a live progress bar. Requires the Discord desktop app to be running.",
         )}
-        leading={
-          <img
-            src={harborDiscord}
-            alt=""
-            draggable={false}
-            className="h-5 w-5 shrink-0 object-contain"
-          />
-        }
+        leading={<DiscordIcon size={20} className="shrink-0 text-[#7d99ed]" />}
         value={on}
         onChange={(discordRichPresence) => update({ discordRichPresence })}
       />

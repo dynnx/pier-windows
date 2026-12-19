@@ -369,7 +369,7 @@ test("an unsaved Pier session stays on the login form with an actionable storage
     await f.click(document.querySelector("button[type='submit']")!);
     assert.match(
       document.querySelector("[role='alert']")!.textContent!,
-      /Could not save your Harbor sign-in/,
+      /Could not save your community sign-in/,
     );
     assert.equal(f.closes(), 0);
     assert.equal(f.auth.currentAuthor(), null);

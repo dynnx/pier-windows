@@ -1,0 +1,26 @@
+const mangaImport: Record<string, string> = {
+  "Import from another app": "Импорт из другого приложения",
+  "Choose backup": "Выбрать копию",
+  "Brings over the manga you follow and the chapter you reached in each.": "Переносит мангу, за которой вы следите, и главу, до которой вы дошли.",
+  "Works with Mihon, Tachiyomi and the apps based on them, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi and Tachimanga.": "Работает с Mihon, Tachiyomi и приложениями на их основе, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi и Tachimanga.",
+  "Make a backup in the other app, then choose that file here. What is already in your library stays as it is.": "Сделайте резервную копию в другом приложении и выберите этот файл здесь. То, что уже есть в библиотеке, не изменится.",
+  "Finding your manga: {done} of {total}": "Поиск манги: {done} из {total}",
+  "Reading the backup": "Чтение копии",
+  "A big library takes a few minutes. Keep Pier open.": "Большая библиотека займёт несколько минут. Не закрывайте Pier.",
+  "Added to your library": "Добавлено в библиотеку",
+  "Already in your library": "Уже было в библиотеке",
+  "Reading places brought over": "Перенесено мест чтения",
+  "Kotatsu only saves how far you are in percent, so each chapter is a close guess.": "Kotatsu хранит прогресс только в процентах, поэтому глава определяется приблизительно.",
+  "Categories are not brought over.": "Категории не переносятся.",
+  "Not found. You can still search for these.": "Не найдено. Их можно поискать вручную.",
+  "Adult titles and novels, which Pier does not list with manga.": "Манга для взрослых и романы, которые Pier не показывает среди манги.",
+  "Pier does not know this file. Choose a backup made by one of the apps above.": "Pier не знает этот файл. Выберите копию из одного из приложений выше.",
+  "This backup is damaged. Make a new one and try again.": "Эта копия повреждена. Сделайте новую и попробуйте снова.",
+  "This backup has a password. Make one without a password and try again.": "Эта копия защищена паролем. Сделайте копию без пароля и попробуйте снова.",
+  "This file is too big to be a library backup.": "Этот файл слишком большой для копии библиотеки.",
+  "There is no manga in this backup.": "В этой копии нет манги.",
+  "The import did not finish, so nothing was added. Check your connection and try again.": "Импорт не завершён, ничего не добавлено. Проверьте подключение и попробуйте снова.",
+  "Your library is saved. Add a manga source to start reading.": "Библиотека сохранена. Добавьте источник манги, чтобы начать читать.",
+};
+
+export default mangaImport;

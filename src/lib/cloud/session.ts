@@ -1,5 +1,6 @@
 import { getSecret, setSecret, subscribeSecretsReady } from "@/lib/secret-store";
 import type { CloudTrouble, GitHubUser } from "./github";
+import { forgetAskOrder } from "./ask-everywhere";
 import { forgetRosterBook } from "./roster-shelf";
 
 const KEY = "harbor.github.session.v1";
@@ -88,7 +89,10 @@ export function signedIn(user: GitHubUser, token: string): void {
   const before = cloudSession();
   // The same person signing in again goes on where they were.
   const same = before?.login === user.login;
-  if (before && !same) forgetRosterBook();
+  if (before && !same) {
+    forgetRosterBook();
+    forgetAskOrder();
+  }
   if (!same) setSecret(SEAL_KEY, null);
   session = { ...user, token, gist: same ? before.gist : null };
   setSecret(KEY, JSON.stringify(session));
@@ -108,6 +112,7 @@ export function signOutOfGitHub(): void {
   setSecret(KEY, null);
   setSecret(SEAL_KEY, null);
   forgetRosterBook();
+  forgetAskOrder();
   try {
     localStorage.removeItem(SYNCED_KEY);
   } catch {

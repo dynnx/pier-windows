@@ -613,7 +613,7 @@ const catalog05: Record<string, string> = {
   "No EPG channels match. This playlist's EPG source may be empty.":
     "Nessun canale EPG corrispondente. La sorgente EPG di questa playlist potrebbe essere vuota.",
   "No Frills": "Senza fronzoli",
-  "No Harbor account yet": "Non hai ancora un account Harbor",
+  "No community account yet": "Non hai ancora un account della community",
   "No Integrations option? You need the Manage Webhooks permission. Ask whoever owns the server.":
     "L'opzione Integrazioni non è presente? Ti serve l'autorizzazione Gestisci webhook. Chiedila al proprietario del server.",
   "No JavaScript. Scripts, inline handlers, and javascript: URLs are removed.":

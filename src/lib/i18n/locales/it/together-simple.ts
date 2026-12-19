@@ -18,7 +18,7 @@ const togetherSimple: Record<string, string> = {
     "Le stanze funzionano senza configurare nulla. Un relay tuo serve solo se la tua rete le blocca o se un amico ha un Pier più vecchio.",
   "Use my own relay": "Usa il mio relay",
   "Set up a relay": "Configura un relay",
-  "Invite Harbor friends": "Invita amici di Harbor",
+  "Invite friends": "Invita amici della community",
   "Room options": "Opzioni della stanza",
   "Send a friend the code or the link.": "Manda a un amico il codice o il link.",
   "Room open": "Stanza aperta",

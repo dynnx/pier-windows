@@ -1,0 +1,26 @@
+const mangaImport: Record<string, string> = {
+  "Import from another app": "ほかのアプリから取り込む",
+  "Choose backup": "バックアップを選ぶ",
+  "Brings over the manga you follow and the chapter you reached in each.": "フォロー中のマンガと、それぞれ読んだところまでの話数を引き継ぎます。",
+  "Works with Mihon, Tachiyomi and the apps based on them, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi and Tachimanga.": "Mihon、Tachiyomiとその派生アプリ、Suwayomi、Aidoku、Paperback、Kotatsu、Mangayomi、Tachimangaに対応しています。",
+  "Make a backup in the other app, then choose that file here. What is already in your library stays as it is.": "ほかのアプリでバックアップを作り、そのファイルをここで選んでください。すでにライブラリにあるものはそのまま残ります。",
+  "Finding your manga: {done} of {total}": "マンガを探しています: {done} / {total}",
+  "Reading the backup": "バックアップを読み込み中",
+  "A big library takes a few minutes. Keep Pier open.": "大きなライブラリは数分かかります。Pierを開いたままにしてください。",
+  "Added to your library": "ライブラリに追加",
+  "Already in your library": "すでにライブラリにあったもの",
+  "Reading places brought over": "引き継いだ読書位置",
+  "Kotatsu only saves how far you are in percent, so each chapter is a close guess.": "Kotatsuは進み具合を割合でしか保存しないため、話数はおおよその値です。",
+  "Categories are not brought over.": "カテゴリは引き継がれません。",
+  "Not found. You can still search for these.": "見つかりませんでした。自分で検索することはできます。",
+  "Adult titles and novels, which Pier does not list with manga.": "Pierがマンガに表示しない成人向け作品と小説です。",
+  "Pier does not know this file. Choose a backup made by one of the apps above.": "このファイルは認識できません。上のアプリで作ったバックアップを選んでください。",
+  "This backup is damaged. Make a new one and try again.": "このバックアップは壊れています。新しく作り直してもう一度お試しください。",
+  "This backup has a password. Make one without a password and try again.": "このバックアップにはパスワードがあります。パスワードなしで作り直してもう一度お試しください。",
+  "This file is too big to be a library backup.": "ライブラリのバックアップとしてはファイルが大きすぎます。",
+  "There is no manga in this backup.": "このバックアップにマンガはありません。",
+  "The import did not finish, so nothing was added. Check your connection and try again.": "取り込みが完了しなかったため、何も追加されていません。接続を確認してもう一度お試しください。",
+  "Your library is saved. Add a manga source to start reading.": "ライブラリを保存しました。読むにはマンガのソースを追加してください。",
+};
+
+export default mangaImport;

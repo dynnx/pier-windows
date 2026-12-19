@@ -352,14 +352,11 @@ const catalog07: Record<string, string> = {
     "Salva fotogrammi più nitidi invece di miniature leggere. Sulle schede risultano più definiti, ma occupano più spazio, quindi ne vengono conservati meno e i più vecchi vengono eliminati.",
   "Save status": "Salva lo stato",
   "Save sync": "Salva la sincronizzazione",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "Salva il fotogramma corrente (solo video, senza sottotitoli) come PNG in Immagini/Harbor.",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "Salva il fotogramma corrente (solo video, senza sottotitoli) come PNG in Immagini/Pier.",
   "Save the last 30 seconds": "Salva gli ultimi 30 secondi",
-  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Salva gli ultimi 30 secondi come clip video con audio, scegliendo se includere o meno i sottotitoli. La clip viene salvata in Immagini/Harbor.",
+  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "Salva gli ultimi 30 secondi come clip video con audio, scegliendo se includere o meno i sottotitoli. La clip viene salvata in Immagini/Pier.",
   "Save the worker source. Copy": "Salva il codice sorgente del worker. Copia",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Salva il codice sorgente del worker. Copia {code1} dal repository di Harbor in una nuova directory con il nome {code2}.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Salva il codice sorgente del worker. Copia {code1} dal repository di Pier in una nuova directory con il nome {code2}.",
   "Save this": "Salva",
   "Save this look": "Salva questo stile",
   "Save this look as a template": "Salva questo stile come modello",
@@ -652,8 +649,7 @@ const catalog07: Record<string, string> = {
     "Il test automatico è disattivato quando è attivo lo streaming remoto rigoroso. Scarica un piccolo file di prova tramite P2P su questo dispositivo.",
   Send: "Invia",
   "Send a bug report": "Invia una segnalazione di bug",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Invia una segnalazione di bug direttamente al team di Harbor. Screenshot e registrazioni dello schermo sono benvenuti.",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "Invia una segnalazione di bug direttamente al team della community. Screenshot e registrazioni dello schermo sono benvenuti.",
   "Send audio to specific speakers, headphones or a receiver. System default follows Windows.":
     "Invia l'audio ad altoparlanti, cuffie o ricevitori specifici. L'opzione predefinita di sistema usa l'impostazione di Windows.",
   "Send code": "Invia codice",
@@ -726,7 +722,7 @@ const catalog07: Record<string, string> = {
   "Session ID or v4 access token": "ID sessione o token di accesso v4",
   "Set PIN": "Imposta PIN",
   "Set a 4-digit PIN": "Imposta un PIN di 4 cifre",
-  "Set a Harbor profile picture first": "Prima imposta un'immagine del profilo Harbor",
+  "Set a profile picture first": "Prima imposta un'immagine del profilo della community",
   "Set a PIN": "Imposta un PIN",
   "Set a PIN for {name}": "Imposta un PIN per {name}",
   "Set a course": "Traccia la rotta",
@@ -862,10 +858,8 @@ const catalog07: Record<string, string> = {
   "Short seek (Shift + arrows)": "Spostamento breve (Shift + frecce)",
   "Short seek back": "Breve salto indietro",
   "Short seek forward": "Breve salto avanti",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "In breve: non farlo. Harbor non accetta donazioni né trattiene percentuali su quanto appare in questa pagina.",
-  "Short version: don't. Harbor takes no donations.":
-    "In breve: non farlo. Harbor non accetta donazioni.",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "In breve: non farlo. Pier non accetta donazioni né trattiene percentuali su quanto appare in questa pagina.",
+  "Short version: don't. Pier takes no donations.": "In breve: non farlo. Pier non accetta donazioni.",
   "Short {word} {n} seconds": "Breve {word} di {n} secondi",
   Shortcuts: "Scorciatoie",
   Shots: "Tiri",
@@ -1053,8 +1047,7 @@ const catalog07: Record<string, string> = {
     "Mostra le tue liste AniList come caroselli nella pagina Anime, sincronizza i progressi di visione quando finisci gli episodi e usa il tuo avatar AniList come foto di Pier. Gratis su anilist.co.",
   "Show your AniList profile picture as your Pier avatar.":
     "Usa la tua immagine del profilo AniList come avatar di Pier.",
-  "Show your Harbor profile picture on the community":
-    "Mostra la tua immagine del profilo Harbor nella community",
+  "Show your profile picture on the community": "Mostra la tua immagine del profilo della community nella community",
   "Show your Simkl card": "Mostra la tua scheda Simkl",
   "Show your favourite games, books and music on your profile":
     "Mostra sul tuo profilo i tuoi giochi, libri e brani musicali preferiti",
@@ -1126,8 +1119,8 @@ const catalog07: Record<string, string> = {
   "Sign in from the sidebar after saving. Library and addons stay separate.":
     "Accedi dalla barra laterale dopo aver salvato. La Libreria e gli Add-on restano separati.",
   "Sign in to": "Accedi a",
-  "Sign in to Harbor": "Accedi a Harbor",
-  "Sign in to Harbor to check availability.": "Accedi a Harbor per verificare la disponibilità.",
+  "Sign in to the community": "Accedi alla community",
+  "Sign in to the community to check availability.": "Accedi alla community per verificare la disponibilità.",
   "Sign in to Stremio": "Accedi a Stremio",
   "Sign in to Stremio first so Pier knows which watchlist to sync.":
     "Accedi prima a Stremio, così Pier saprà quale Lista sincronizzare.",
@@ -1162,8 +1155,7 @@ const catalog07: Record<string, string> = {
   "Sign in to sync your library, watch progress, and addons.":
     "Accedi per sincronizzare Libreria, avanzamento di visione e Add-on.",
   "Sign in to upload a custom image.": "Accedi per caricare un'immagine personalizzata.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "Prima accedi al tuo account Harbor. Le valutazioni importate vengono salvate nel tuo profilo.",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "Prima accedi al tuo account della community. Le valutazioni importate vengono salvate nel tuo profilo.",
   "Sign in with": "Accedi con",
   "Sign in with Discord": "Accedi con Discord",
   "Sign in with Stremio": "Accedi con Stremio",
@@ -1171,14 +1163,13 @@ const catalog07: Record<string, string> = {
   "Sign in with email": "Accedi con l'email",
   "Sign in, or make an account": "Accedi o crea un account",
   "Sign out": "Esci",
-  "Sign out of Harbor account": "Esci dall'account Harbor",
+  "Sign out of the community account": "Esci dall'account della community",
   "Sign-in failed": "Accesso non riuscito",
   "Signed in as {name}": "Accesso effettuato come {name}",
   "Signed in as {username}": "Accesso effettuato come {username}",
-  "Signed in to your Harbor account": "Accesso al tuo account Harbor effettuato",
+  "Signed in to your community account": "Accesso al tuo account della community effettuato",
   "Signed in. Your library is on the TV.": "Accesso effettuato. La tua Libreria è sulla TV.",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
-    "Accesso al tuo account Harbor in corso. I tuoi profili appariranno tra poco.",
+  "Signing in to your community account. Your profiles will appear in a moment.": "Accesso al tuo account della community in corso. I tuoi profili appariranno tra poco.",
   "Signing in...": "Accesso in corso...",
   "Signing in…": "Accesso in corso…",
   "Signing the TV in to Stremio, Trakt, AniList and the metadata keys. Scan the code with your phone from the TV itself.":

@@ -10,6 +10,7 @@ import {
   useDownloads,
 } from "@/lib/download/downloads-store";
 import { buildDefaultFilename, extensionFromUrl } from "@/lib/download/filename";
+import { savesOnServer } from "@/lib/server/saved";
 import { useSettings } from "@/lib/settings";
 import { isWindowsDesktop } from "@/lib/platform";
 import type { PlayEpisode } from "@/lib/view";
@@ -36,7 +37,8 @@ export function useVideoDownload({ url, meta, episode, headers }: Args) {
   const [localError, setLocalError] = useState<string | null>(null);
   const matchesSource = (item: (typeof downloads)[number]) =>
     item.metaId === meta.id &&
-    item.url === url &&
+    // On Pier Server the file has the server's name for it, not the stream's address.
+    (item.url === url || savesOnServer()) &&
     item.season === (episode?.season ?? null) &&
     item.episode === (episode?.episode ?? null);
   const selected = downloadId ? downloads.find((item) => item.id === downloadId) : null;
@@ -66,6 +68,12 @@ export function useVideoDownload({ url, meta, episode, headers }: Args) {
     if (preparing || current?.status === "downloading" || current?.status === "paused") return;
     setPreparing(true);
     setLocalError(null);
+    if (savesOnServer()) {
+      await enqueueDownload({ meta, episode, url, headers })
+        .then(setDownloadId)
+        .catch((e) => setLocalError(e instanceof Error ? e.message : t("Download failed")));
+      return setPreparing(false);
+    }
     const defaultFilename = buildDefaultFilename(meta, episode, url);
     const ext = extensionFromUrl(url);
     const sep = isWindowsDesktop() ? "\\" : "/";

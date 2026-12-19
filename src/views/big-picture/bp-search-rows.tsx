@@ -9,6 +9,7 @@ import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { addonLogoSrc, resolveAddonLogo } from "@/components/addon-logo";
 import { SFX } from "@/lib/sfx";
 import { bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "./bp-art";
+import { useBpT } from "./bp-i18n";
 import { useBpStudio } from "./studio";
 import { useBpLivePlay } from "./use-bp-live";
 
@@ -203,7 +204,17 @@ export function BpCollectionCell({
   );
 }
 
-export function BpMangaCell({ manga, onOpen }: { manga: MangaSummary; onOpen: () => void }) {
+export function BpMangaCell({
+  manga,
+  source,
+  onOpen,
+}: {
+  manga: MangaSummary;
+  /** Named where titles of many sources share a row. */
+  source?: string;
+  onOpen: () => void;
+}) {
+  const t = useBpT();
   const src = useProxiedImageSrc(bpCardArt(manga.cover, bpBoxPx(MANGA_BOX)));
   return (
     <button
@@ -235,6 +246,7 @@ export function BpMangaCell({ manga, onOpen }: { manga: MangaSummary; onOpen: ()
       <span aria-hidden className="absolute inset-0" style={{ background: COLLECTION_SCRIM }} />
       <span className="relative line-clamp-2 p-[clamp(8px,0.7vw,14px)] text-[clamp(13px,1.55vh,17px)] font-semibold leading-tight text-ink">
         {manga.title}
+        {source && <span className="block truncate font-medium text-ink-muted">{t(source)}</span>}
       </span>
     </button>
   );

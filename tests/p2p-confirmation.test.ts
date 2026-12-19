@@ -13,7 +13,7 @@ const pickHandlerSource = readFileSync(
 test("confirming the P2P modal always forces the local torrent engine", () => {
   assert.equal(
     pickHandlerSource.match(/setP2pConfirm\(\{\s*stream,\s*forceP2p:\s*true\s*\}\)/g)?.length,
-    2,
+    3,
   );
   assert.doesNotMatch(pickHandlerSource, /setP2pConfirm\(\{\s*stream\s*\}\)/);
 });

@@ -116,6 +116,12 @@ pub async fn speech_report_ml(
     speech_report_pcm(&pcm, start_sec, len_sec, cfg, backend)
 }
 
+/// How likely each 32 ms of 16 kHz sound is speech, for subtitles made from the sound.
+#[cfg(feature = "silero-vad")]
+pub(crate) fn speech_probs(pcm: &[f32]) -> Result<Vec<f32>, String> {
+    silero::probs(pcm)
+}
+
 pub(super) fn speech_report_pcm(
     pcm: &[f32],
     start_sec: f32,

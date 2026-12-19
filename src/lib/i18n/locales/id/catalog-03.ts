@@ -573,8 +573,7 @@ const catalog: Record<string, string> = {
   "Everything here is already in your account.": "Semua yang ada di sini sudah ada di akun Anda.",
   "Everything here took effect straight away, and it is saved on this device.":
     "Semua perubahan di sini langsung diterapkan dan disimpan di perangkat ini.",
-  "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
-    "Semua yang ada di halaman ini disimpan ke akun Harbor Anda. TV Anda akan membacanya saat pemeriksaan berikutnya, jadi Anda dapat mengatur semuanya dari sini tanpa perlu menyentuh remote.",
+  "Everything on this page is written to your community account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.": "Semua yang ada di halaman ini disimpan ke akun komunitas Anda. TV Anda akan membacanya saat pemeriksaan berikutnya, jadi Anda dapat mengatur semuanya dari sini tanpa perlu menyentuh remote.",
   "Everything on this page of {genre} is hidden by your anime filter.":
     "Semua di halaman {genre} ini disembunyikan oleh filter anime Anda.",
   "Everything originally in {name}: movies and series across every genre, era, and hidden gems.":
@@ -583,8 +582,7 @@ const catalog: Record<string, string> = {
   "Everything releasing this month from TMDB": "Semua yang dirilis bulan ini dari TMDB",
   "Everything you pick is saved into one file. Restoring it later only touches what is in the file. Your Stremio sign-in is always left out.":
     "Semua yang Anda pilih disimpan dalam satu file. Saat dipulihkan nanti, hanya data dalam file tersebut yang akan terpengaruh. Data masuk Stremio Anda selalu dikecualikan.",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "Semua yang Anda simpan di sini tetap berada di browser ini. Data masuk Stremio, kunci API, progres tontonan, cache pemilih, tips yang ditutup. Server Harbor tidak pernah melihat semua itu. Menghapus data browser akan menghapusnya.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "Semua yang Anda simpan di sini tetap berada di browser ini. Data masuk Stremio, kunci API, progres tontonan, cache pemilih, tips yang ditutup. Server Pier tidak pernah melihat semua itu. Menghapus data browser akan menghapusnya.",
   "Everything your addons offer, shown as posters. Scroll, search, or filter to what you want.":
     "Semua yang ditawarkan addon Anda, ditampilkan sebagai poster. Gulir, cari, atau filter untuk menemukan yang Anda inginkan.",
   Excellence: "Keunggulan",

@@ -2,7 +2,7 @@ const settings: Record<string, string> = {
   "Could not sync your display name. Check your connection and try again.":
     "تعذّرت مزامنة اسم العرض. تحقّق من اتصالك وحاول مرة أخرى.",
   "Syncing display name…": "جارٍ مزامنة اسم العرض…",
-  "Display name saved to your Harbor account.": "تم حفظ اسم العرض في حسابك في هاربور.",
+  "Display name saved to your community account.": "تم حفظ اسم العرض في حسابك في هاربور.",
   "Content advisory theme": "سمة التنبيه بالمحتوى",
   "Choose whether the content advisory appears in full color or a restrained monochrome tone. Also affects the Content Advisory section on detail pages.":
     "اختر ما إذا كان التنبيه بالمحتوى سيظهر بألوان كاملة أو بنمط أحادي اللون هادئ. يؤثر أيضاً على قسم التنبيه بالمحتوى في صفحات التفاصيل.",
@@ -15,11 +15,11 @@ const settings: Record<string, string> = {
   "Smooth scrolling": "تمرير سلس",
   "Eases mouse-wheel scrolling instead of jumping line by line. Turn off if you prefer an instant response or notice any lag.":
     "تمرير سلس بعجلة الفأرة بدلا من القفز سطرا بسطر. عطله إذا كنت تفضل استجابة فورية أو لاحظت بطئا.",
-  "Sign in to Harbor": "تسجيل الدخول إلى Harbor",
-  "Create Harbor account": "إنشاء حساب Harbor",
+  "Sign in to the community": "تسجيل الدخول إلى المجتمع",
+  "Create community account": "إنشاء حساب المجتمع",
   "Claim your handle": "المطالبة بمعرّفك (@handle)",
   "Reset password (recovery key)": "إعادة تعيين كلمة المرور (مفتاح الاسترداد)",
-  "Sign out of Harbor account": "تسجيل الخروج من حساب Harbor",
+  "Sign out of the community account": "تسجيل الخروج من حساب المجتمع",
   "Verified status": "حالة التوثيق",
   "Settings for this profile (shared or independent)":
     "إعدادات هذا الملف الشخصي (مشتركة أو مستقلة)",
@@ -1078,8 +1078,7 @@ const settings: Record<string, string> = {
   "Push upcoming releases to Discord or Telegram. Pick which calendars feed the notifications.":
     "إرسال الإصدارات القادمة إلى Discord أو Telegram. اختر التقاويم التي تغذي الإشعارات.",
   "Report a bug": "الإبلاغ عن خطأ",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "أرسل تقرير خطأ مباشرة إلى فريق Harbor. نرحب بلقطات الشاشة وتسجيلات الشاشة.",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "أرسل تقرير خطأ مباشرة إلى فريق المجتمع. نرحب بلقطات الشاشة وتسجيلات الشاشة.",
   "Show Rotten Tomatoes score on cards": "إظهار تقييم Rotten Tomatoes على البطاقات",
   "Fresh tomatoes for 60% and up, splat for anything under.":
     "طماطم طازجة لنسبة 60% فأكثر، ولطخة لما دونها.",
@@ -1147,7 +1146,7 @@ const settings: Record<string, string> = {
   "Reveal the show or movie artwork.": "إظهار صورة العرض أو الفيلم.",
   Legal: "إشعار قانوني",
   "Made with": "صُنع بـ",
-  "by Harbor contributors": "بواسطة مساهمي Harbor",
+  "by Harbor contributors": "بواسطة مساهمي Pier",
   "Know more": "اعرف المزيد",
   "A special thank you to the team at Stremio-Addons. Please consider supporting them.":
     "شكر خاص لفريق Stremio-Addons. يرجى التفكير في دعمهم.",
@@ -1690,8 +1689,7 @@ const settings: Record<string, string> = {
   "For users who want to deploy themselves or already have a wrangler workflow.":
     "للمستخدمين الذين يرغبون في النشر بأنفسهم أو لديهم سير عمل بـ wrangler بالفعل.",
   "Install wrangler and authenticate:": "قم بتثبيت wrangler والمصادقة:",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "احفظ مصدر worker. انسخ {code1} من مستودع Harbor إلى مجلد جديد باسم {code2}.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "احفظ مصدر worker. انسخ {code1} من مستودع Pier إلى مجلد جديد باسم {code2}.",
   "Save this {code} next to it:": "احفظ ملف {code} هذا بجانبه:",
   "Deploy:": "نشر:",
   "Note the URL Cloudflare returns. It looks like {code}.":
@@ -1802,11 +1800,9 @@ const settings: Record<string, string> = {
   "Step zoom in to crop baked-in black bars (Zoom mode).":
     "تكبير تدريجي لقص الأشرطة السوداء المدمجة (وضع التكبير).",
   Screenshot: "لقطة شاشة",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "حفظ الإطار الحالي (فيديو فقط، بدون ترجمة) كصورة PNG في مجلد Pictures/Harbor.",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "حفظ الإطار الحالي (فيديو فقط، بدون ترجمة) كصورة PNG في مجلد Pictures/Pier.",
   "Record GIF": "تسجيل صورة متحركة (GIF)",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "بدء أو إيقاف تسجيل صورة متحركة للفيديو (بدون ترجمة). يتم حفظها في مجلد Pictures/Harbor.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "بدء أو إيقاف تسجيل صورة متحركة للفيديو (بدون ترجمة). يتم حفظها في مجلد Pictures/Pier.",
   "Seek back": "رجوع",
   "Jump back by the Back seek step set under Behavior.":
     "الرجوع للخلف حسب خطوة الرجوع المحددة في السلوك.",
@@ -2390,8 +2386,7 @@ const settings: Record<string, string> = {
   "Repair now": "إصلاح الآن",
   "Web build": "إصدار الويب",
   "Where your data lives": "أين تقيم بياناتك",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "كل ما تحفظه هنا يبقى في هذا المتصفّح. تسجيل دخولك إلى Stremio ومفاتيح API وتقدّم المشاهدة وذاكرة الأداة المؤقّتة والتلميحات المرفوضة. لا ترى خوادم Harbor أيًا منها أبدًا. ومسح بيانات متصفّحك يمحوها.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "كل ما تحفظه هنا يبقى في هذا المتصفّح. تسجيل دخولك إلى Stremio ومفاتيح API وتقدّم المشاهدة وذاكرة الأداة المؤقّتة والتلميحات المرفوضة. لا ترى خوادم Pier أيًا منها أبدًا. ومسح بيانات متصفّحك يمحوها.",
   "The web build can't run mpv, the trickplay generator, the local bandwidth probe, or your own Cloudflare relay. If you want HDR passthrough, TrueHD or DTS-HD audio, and smoother seeking, grab the desktop app.":
     "لا يستطيع إصدار الويب تشغيل mpv أو مولّد trickplay أو مسبار النطاق الترددي المحلي أو مُرحّل Cloudflare الخاص بك. إن أردت تمرير HDR وصوت TrueHD أو DTS-HD وتقديمًا أنعم، فاحصل على تطبيق سطح المكتب.",
   "Get Pier for desktop": "احصل على Pier لسطح المكتب",
@@ -2407,8 +2402,7 @@ const settings: Record<string, string> = {
   "Testing…": "جارٍ الاختبار…",
   "Relay version {version}. Update available.": "إصدار المُرحّل {version}. يتوفّر تحديث.",
   "Relay is current (v{version}).": "المُرحّل محدّث (الإصدار {version}).",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "يتحدّث مُرحّل Harbor العام تلقائيًا؛ لا شيء عليك فعله.",
+  "The public relay updates automatically; nothing to do.": "يتحدّث مُرحّل المجتمع العام تلقائيًا؛ لا شيء عليك فعله.",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "أعد النشر لالتقاط أحدث إصلاحات المشاهدة الجماعية. تختفي اللافتة داخل التطبيق بمجرّد أن يصبح الإصدار الجديد مباشرًا.",
   "Running the latest Watch Together protocol.": "يشغّل أحدث بروتوكول للمشاهدة الجماعية.",
@@ -2431,9 +2425,8 @@ const settings: Record<string, string> = {
   "Enter an existing relay URL:": "أدخل رابط مُرحّل موجود:",
   "Only enter URLs for relays you operate or trust. A relay only carries Watch Together sync messages (play, pause, seek). Nothing else passes through it.":
     "أدخل فقط روابط المُرحّلات التي تشغّلها أو تثق بها. لا يحمل المُرحّل سوى رسائل مزامنة المشاهدة الجماعية (تشغيل، إيقاف مؤقّت، تقديم). ولا يمرّ عبره شيء آخر.",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "بلغت حصّتك اليومية؟ استخدم مُرحّل Harbor العام، أو استضِف مُرحّلك الخاص.",
-  "Use Harbor's public relay": "استخدام مُرحّل Harbor العام",
+  "Hit your daily quota? Use the public relay, or host your own.": "بلغت حصّتك اليومية؟ استخدم مُرحّل المجتمع العام، أو استضِف مُرحّلك الخاص.",
+  "Use the public relay": "استخدام مُرحّل المجتمع العام",
   "Documentation: run your own relay": "الوثائق: شغّل مُرحّلك الخاص",
   "Install failed": "فشل التثبيت",
   "Installed via {label}": "مُثبّت عبر {label}",
@@ -2616,7 +2609,7 @@ const settings: Record<string, string> = {
     "انتظر حتى ينتهي الرفع. يتم كتابة رابط الموزع في",
   "in Pier settings.": "ضمن إعدادات Pier.",
   "Save the worker source. Copy": "احفظ مصدر worker. انسخ",
-  "from the Harbor repo into a new directory as": "من مستودع Harbor إلى مجلد جديد باسم",
+  "from the Pier repo into a new directory as": "من مستودع Pier إلى مجلد جديد باسم",
   "Save this": "احفظ هذا",
   "next to it:": "بجانبه:",
   "Note the URL Cloudflare returns. It looks like": "لاحظ الرابط الذي يعيده Cloudflare. يبدو هكذا",

@@ -58,18 +58,23 @@ function describe(error: SourceError): { title: string; detail: string; offline:
 export function SourceErrorCard({
   error,
   onlySource = false,
+  reason,
   onChoose,
   onRetry,
 }: {
   error: SourceError;
   /** A site video or a file on the viewer's own server: there is nothing else to pick from. */
   onlySource?: boolean;
+  /** What the player itself said, when it knows better than the status. */
+  reason?: string | null;
   onChoose: () => void;
   onRetry: () => void;
 }) {
   const t = useT();
   const studio = useIsStudio();
-  const info = describe(error);
+  const info = reason
+    ? { title: "Pier couldn't play this source", detail: reason, offline: false }
+    : describe(error);
   const codeLabel = error.status === 0 ? t("No response") : `HTTP ${error.status}`;
   const statusName = STATUS_TEXT[error.status];
 
@@ -81,7 +86,7 @@ export function SourceErrorCard({
             <h2 className="text-[20px] font-semibold leading-7 text-ink">{t(info.title)}</h2>
             <p className="text-[16px] leading-6 text-ink-muted">{t(info.detail)}</p>
           </div>
-          {(!error.exhausted || !!error.host) && (
+          {!reason && (!error.exhausted || !!error.host) && (
             <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 text-[15px] leading-6">
               <dt className="text-ink-subtle">
                 {error.exhausted ? t("Last source tried") : t("Source said")}
@@ -127,7 +132,7 @@ export function SourceErrorCard({
           <h2 className="font-display text-[20px] font-medium text-ink">{t(info.title)}</h2>
           <p className="text-[13.5px] leading-relaxed text-ink-muted">{t(info.detail)}</p>
         </div>
-        {(!error.exhausted || !!error.host) && (
+        {!reason && (!error.exhausted || !!error.host) && (
           <div className="flex w-full flex-col gap-1 rounded-xl border border-edge-soft bg-canvas/50 px-4 py-3">
             <div className="flex items-center justify-between gap-3">
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-subtle">

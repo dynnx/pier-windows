@@ -120,19 +120,16 @@ const contextActions: Record<string, string> = {
   "Delete local copy only": "حذف النسخة المحلية فقط",
   "Pier will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.":
     "سيتحقّق Pier من حسابك ويحذف هذه المجموعة منه إن كانت موجودة، ثم يحذف المجموعة المحلية. ستبقى المجموعات الأخرى في حسابك كما هي.",
-  "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.":
-    "يؤدي الحذف المحلي فقط إلى إزالة هذه المجموعة من هذا الجهاز. ستبقى أي نسخة في حسابك على Harbor كما هي؛ لم يتم التحقّق من حالتها الحالية.",
+  "Local-only deletion removes this collection from this device. Any copy in your community account remains unchanged; its current status has not been verified.": "يؤدي الحذف المحلي فقط إلى إزالة هذه المجموعة من هذا الجهاز. ستبقى أي نسخة في حسابك على المجتمع كما هي؛ لم يتم التحقّق من حالتها الحالية.",
   "Retry account check": "إعادة التحقّق من الحساب",
   "The account collection data could not be read safely.":
     "تعذّرت قراءة بيانات مجموعات الحساب بأمان.",
-  "The Harbor account changed while reading its collections.":
-    "تغيّر حساب Harbor أثناء قراءة مجموعاته.",
-  "The Harbor account collections could not be read.": "تعذّرت قراءة مجموعات حساب Harbor.",
-  "The Harbor account could not be verified.": "تعذّر التحقّق من حساب Harbor.",
+  "The community account changed while reading its collections.": "تغيّر حساب المجتمع أثناء قراءة مجموعاته.",
+  "The community account collections could not be read.": "تعذّرت قراءة مجموعات حساب المجتمع.",
+  "The community account could not be verified.": "تعذّر التحقّق من حساب المجتمع.",
   "The server did not confirm access to your complete account collections.":
     "لم يؤكّد الخادم إمكانية الوصول إلى جميع مجموعات حسابك.",
-  "Your Harbor account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.":
-    "تعذّر التحقّق من نسختك في حساب Harbor. لم يُحذف أي شيء. يمكنك إعادة المحاولة، أو حذف النسخة المحلية فقط والإبقاء على أي نسخة في الحساب كما هي.",
+  "Your community account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.": "تعذّر التحقّق من نسختك في حساب المجتمع. لم يُحذف أي شيء. يمكنك إعادة المحاولة، أو حذف النسخة المحلية فقط والإبقاء على أي نسخة في الحساب كما هي.",
   "Updated: {providers}.": "تم التحديث لدى: {providers}.",
   "No changes were made.": "لم تُجرَ أي تغييرات.",
   "Pier watchlist cache": "ذاكرة قائمة المشاهدة المؤقتة في Pier",
@@ -176,10 +173,8 @@ const contextActions: Record<string, string> = {
   "Your profile items could not be read safely. No changes were made.":
     "تعذّرت قراءة عناصر ملفك الشخصي بأمان. لم تُجرَ أي تغييرات.",
   "Sign in to publish your collections.": "سجّل الدخول لنشر مجموعاتك.",
-  "The active profile or Harbor account changed. Reopen the collection action.":
-    "تغيّر الملف الشخصي النشط أو حساب Harbor. أعد فتح إجراء المجموعة.",
-  "The Harbor account changed. Reopen the collection action.":
-    "تغيّر حساب Harbor. أعد فتح إجراء المجموعة.",
+  "The active profile or community account changed. Reopen the collection action.": "تغيّر الملف الشخصي النشط أو حساب المجتمع. أعد فتح إجراء المجموعة.",
+  "The community account changed. Reopen the collection action.": "تغيّر حساب المجتمع. أعد فتح إجراء المجموعة.",
   "The server response did not confirm the requested collections. Your local collections were kept; refresh the published collection before retrying.":
     "لم تؤكّد استجابة الخادم المجموعات المطلوبة. بقيت مجموعاتك المحلية محفوظة؛ حدّث المجموعة المنشورة قبل إعادة المحاولة.",
   "The server accepted the collection changes, but the local profile or account changed. Reopen the collection to reconcile its state.":
@@ -362,9 +357,8 @@ const contextActions: Record<string, string> = {
   "Save image…": "حفظ الصورة…",
   "Shared copies on your profile are preserved.": "تبقى النسخ المشتركة على ملفك الشخصي محفوظة.",
   "Sign in and reopen the share dialog.": "سجّل الدخول ثم أعد فتح نافذة المشاركة.",
-  "Sign in to Harbor to add items to your profile.":
-    "سجّل الدخول إلى Harbor لإضافة عناصر إلى ملفك الشخصي.",
-  "Sign in to Harbor to open your profile.": "سجّل الدخول إلى Harbor لفتح ملفك الشخصي.",
+  "Sign in to the community to add items to your profile.": "سجّل الدخول إلى المجتمع لإضافة عناصر إلى ملفك الشخصي.",
+  "Sign in to the community to open your profile.": "سجّل الدخول إلى المجتمع لفتح ملفك الشخصي.",
   "Sign in to perform this action.": "سجّل الدخول لتنفيذ هذا الإجراء.",
   "Simkl did not confirm plan-to-watch status.": "لم يؤكّد Simkl حالة التخطيط للمشاهدة.",
   "Simkl disconnected.": "انقطع اتصال Simkl.",
@@ -381,8 +375,7 @@ const contextActions: Record<string, string> = {
   "The active profile could not be read.": "تعذّرت قراءة الملف الشخصي النشط.",
   "The active profile or account changed. Reopen the comment menu.":
     "تغيّر الملف الشخصي النشط أو الحساب. أعد فتح قائمة التعليق.",
-  "The active profile or Harbor account changed. Reopen the share dialog.":
-    "تغيّر الملف الشخصي النشط أو حساب Harbor. أعد فتح نافذة المشاركة.",
+  "The active profile or community account changed. Reopen the share dialog.": "تغيّر الملف الشخصي النشط أو حساب المجتمع. أعد فتح نافذة المشاركة.",
   "The active profile or Stremio account changed. Reopen the menu.":
     "تغيّر الملف الشخصي النشط أو حساب Stremio. أعد فتح القائمة.",
   "The browser could not copy this image.": "تعذّر على المتصفح نسخ هذه الصورة.",
@@ -405,8 +398,7 @@ const contextActions: Record<string, string> = {
   "The downloaded file is missing or no longer exists.": "الملف المنزّل مفقود أو لم يعد موجودًا.",
   "The episode identity is invalid.": "معرّف الحلقة غير صالح.",
   "The friend request is no longer available.": "لم يعد طلب الصداقة متاحًا.",
-  "The Harbor account changed. Reopen the delete confirmation.":
-    "تغيّر حساب Harbor. أعد فتح نافذة تأكيد الحذف.",
+  "The community account changed. Reopen the delete confirmation.": "تغيّر حساب المجتمع. أعد فتح نافذة تأكيد الحذف.",
   "The image content does not match its reported format.": "محتوى الصورة لا يطابق تنسيقها المعلن.",
   "The image is too large (maximum 32 MB).": "الصورة كبيرة جدًا (الحد الأقصى 32 ميغابايت).",
   "The image is too large to copy. Save the original image instead.":

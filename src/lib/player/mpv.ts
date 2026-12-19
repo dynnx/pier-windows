@@ -299,6 +299,8 @@ function normalizeMediaPath(path: string): string {
   return path.replace(/\\/g, "/");
 }
 
+const JOINED_SEEK_GAP_MS = 400;
+
 export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
   let host: HTMLElement | null = null;
   let snap: PlayerSnapshot = initialPlayerSnapshot();
@@ -349,6 +351,25 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
   // Timestamp of the last user-issued seek, so an in-flight output reload does
   // not re-seek (and rewind) after the viewer's own seek.
   let lastUserSeekAt = 0;
+  // Picture and sound from two addresses (YouTube) are both asked for again at every jump, and
+  // a burst of them leaves the picture standing still. The first goes at once, then the latest.
+  let seekGap: number | null = null;
+  let nextSeek: (() => void) | null = null;
+  const clearSeekGap = () => {
+    if (seekGap != null) window.clearTimeout(seekGap);
+    seekGap = null;
+    nextSeek = null;
+  };
+  const openSeekGap = () => {
+    seekGap = window.setTimeout(() => {
+      seekGap = null;
+      const send = nextSeek;
+      nextSeek = null;
+      if (!send) return;
+      send();
+      openSeekGap();
+    }, JOINED_SEEK_GAP_MS);
+  };
   let suppressEndFileUntil = 0;
   let svpFilterFailed = false;
   let secondarySid: string | null = null;
@@ -1276,6 +1297,7 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
     },
     async load(src: PlayerSource) {
       clearAudioDeviceReload();
+      clearSeekGap();
       cancelSeedSubtitles();
       const activeLoadId = ++mediaLoadId;
       if (activeTraceId && activeTraceId !== src.traceId) {
@@ -1492,7 +1514,16 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
       snap.secondarySubText = "";
       emit();
       const flags = precision === "keyframes" ? "absolute+keyframes" : "absolute+exact";
-      invoke("mpv_command", { cmd: ["seek", sec, flags] }).catch(() => {});
+      const send = () => {
+        invoke("mpv_command", { cmd: ["seek", sec, flags] }).catch(() => {});
+      };
+      if (!expectedMediaPath?.startsWith("edl://")) return send();
+      if (seekGap != null) {
+        nextSeek = send;
+        return;
+      }
+      send();
+      openSeekGap();
     },
     frameStep(dir) {
       invoke("mpv_command", { cmd: [dir > 0 ? "frame-step" : "frame-back-step"] }).catch(() => {});
@@ -1780,6 +1811,7 @@ export function createMpvBridge(mpvOptions?: MpvOptions): PlayerBridge {
       };
     },
     destroy() {
+      clearSeekGap();
       cancelSeedSubtitles();
       mediaLoadId += 1;
       clearAudioDeviceReload();

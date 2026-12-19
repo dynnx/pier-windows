@@ -87,14 +87,11 @@ const catalogSU: Record<string, string> = {
     "हल्के थंबनेल के बजाय ज़्यादा शार्प फ़्रेम सेव करें। वे कार्ड पर अधिक स्पष्ट दिखते हैं, लेकिन ज़्यादा जगह लेते हैं, इसलिए सबसे पुराने हटने से पहले कम फ़्रेम ही रखे जाते हैं।",
   "Save status": "स्थिति सेव करें",
   "Save sync": "सिंक सेव करें",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "मौजूदा फ़्रेम को PNG के रूप में Pictures/Harbor में सेव करें (सिर्फ़ वीडियो, सबटाइटल नहीं)।",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "मौजूदा फ़्रेम को PNG के रूप में Pictures/Pier में सेव करें (सिर्फ़ वीडियो, सबटाइटल नहीं)।",
   "Save the last 30 seconds": "पिछले 30 सेकंड सेव करें",
-  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "सबटाइटल चालू या बंद चुनकर पिछले 30 सेकंड को ऑडियो सहित वीडियो क्लिप के रूप में सेव करें। यह Pictures/Harbor में सेव होगा।",
+  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "सबटाइटल चालू या बंद चुनकर पिछले 30 सेकंड को ऑडियो सहित वीडियो क्लिप के रूप में सेव करें। यह Pictures/Pier में सेव होगा।",
   "Save the worker source. Copy": "वर्कर सोर्स सेव करें। कॉपी करें",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "वर्कर सोर्स सेव करें। Harbor रेपो से {code1} कॉपी करके नई डायरेक्टरी में {code2} नाम से रखें।",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "वर्कर सोर्स सेव करें। Pier रेपो से {code1} कॉपी करके नई डायरेक्टरी में {code2} नाम से रखें।",
   "Save theme": "थीम सेव करें",
   "Save this": "इसे सेव करें",
   "Save this look": "यह लुक सेव करें",
@@ -390,8 +387,7 @@ const catalogSU: Record<string, string> = {
     "सख्त रिमोट स्ट्रीमिंग चालू होने पर स्व-परीक्षण बंद रहता है। यह इस मशीन पर पीयर-टू-पीयर के ज़रिए एक छोटी टेस्ट फ़ाइल डाउनलोड करता है।",
   Send: "भेजें",
   "Send a bug report": "बग रिपोर्ट भेजें",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "बग रिपोर्ट सीधे Harbor टीम को भेजें। आप स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग भी भेज सकते हैं।",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "बग रिपोर्ट सीधे कम्युनिटी टीम को भेजें। आप स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग भी भेज सकते हैं।",
   "Send audio to specific speakers, headphones or a receiver. System default follows Windows.":
     "ऑडियो चुने हुए स्पीकर, हेडफ़ोन या रिसीवर पर भेजें। सिस्टम डिफ़ॉल्ट Windows की सेटिंग के अनुसार चलता है।",
   "Send code": "कोड भेजें",
@@ -414,8 +410,7 @@ const catalogSU: Record<string, string> = {
   "Sending…": "भेजा जा रहा है…",
   "Sends only the chapter you open to DeepSeek. Volumes, chapters, and metadata stay unchanged.":
     "DeepSeek को केवल वही अध्याय भेजता है जिसे आप खोलते हैं। खंड, अध्याय और मेटाडेटा अपरिवर्तित रहते हैं।",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "ऊपर दिया गया संदर्भ सीधे Harbor टीम को भेजता है। कोई कुंजी या लाइब्रेरी डेटा नहीं भेजा जाता।",
+  "Sends the context above straight to the team. No keys or library data.": "ऊपर दिया गया संदर्भ सीधे कम्युनिटी टीम को भेजता है। कोई कुंजी या लाइब्रेरी डेटा नहीं भेजा जाता।",
   Sent: "भेज दिया गया",
   "Sent {n} to Trakt": "{n} को Trakt पर भेजा गया",
   "Sent. Check your channel.": "भेज दिया गया। अपना चैनल देखें।",
@@ -468,7 +463,7 @@ const catalogSU: Record<string, string> = {
   "Session ID or v4 access token": "सेशन ID या v4 एक्सेस टोकन",
   "Set PIN": "PIN सेट करें",
   "Set a 4-digit PIN": "4-अंकों का PIN सेट करें",
-  "Set a Harbor profile picture first": "पहले Harbor प्रोफ़ाइल चित्र सेट करें",
+  "Set a profile picture first": "पहले कम्युनिटी प्रोफ़ाइल चित्र सेट करें",
   "Set a PIN": "PIN सेट करें",
   "Set a PIN for {name}": "{name} के लिए PIN सेट करें",
   "Set a course": "दिशा तय करें",
@@ -608,9 +603,8 @@ const catalogSU: Record<string, string> = {
   "Short seek (Shift + arrows)": "थोड़ा सीक करें (Shift + तीर कुंजियाँ)",
   "Short seek back": "थोड़ा पीछे सीक करें",
   "Short seek forward": "थोड़ा आगे सीक करें",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "संक्षेप में: मत करें। Harbor न तो दान लेता है, न ही इस पेज की किसी चीज़ से कोई हिस्सा लेता है।",
-  "Short version: don't. Harbor takes no donations.": "संक्षेप में: मत करें। Harbor कोई दान नहीं लेता।",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "संक्षेप में: मत करें। Pier न तो दान लेता है, न ही इस पेज की किसी चीज़ से कोई हिस्सा लेता है।",
+  "Short version: don't. Pier takes no donations.": "संक्षेप में: मत करें। Pier कोई दान नहीं लेता।",
   "Short {word} {n} seconds": "छोटा {word} {n} सेकंड",
   Shortcuts: "शॉर्टकट",
   Shots: "शॉट्स",
@@ -795,7 +789,7 @@ const catalogSU: Record<string, string> = {
     "ऐनिमे पेज पर अपनी AniList सूचियाँ कंटेंट पंक्तियों के रूप में दिखाएँ, एपिसोड पूरे करते समय देखने की प्रगति सिंक रखें और अपने AniList अवतार को Pier की फ़ोटो के रूप में इस्तेमाल करें। anilist.co पर मुफ़्त।",
   "Show your AniList profile picture as your Pier avatar.":
     "अपनी AniList प्रोफ़ाइल फ़ोटो को Pier अवतार के रूप में इस्तेमाल करें।",
-  "Show your Harbor profile picture on the community": "कम्युनिटी में अपना Harbor प्रोफ़ाइल चित्र दिखाएँ",
+  "Show your profile picture on the community": "कम्युनिटी में अपना कम्युनिटी प्रोफ़ाइल चित्र दिखाएँ",
   "Show your Letterboxd card": "अपना Letterboxd कार्ड दिखाएँ",
   "Show your Simkl card": "अपना Simkl कार्ड दिखाएँ",
   "Show your favourite games, books and music on your profile":
@@ -871,8 +865,8 @@ const catalogSU: Record<string, string> = {
   "Sign in from the sidebar after saving. Library and addons stay separate.":
     "सेव करने के बाद साइडबार से साइन इन करें। लाइब्रेरी और ऐडऑन अलग रहते हैं।",
   "Sign in to": "इसमें साइन इन करें",
-  "Sign in to Harbor": "Harbor में साइन इन करें",
-  "Sign in to Harbor to check availability.": "उपलब्धता जाँचने के लिए Harbor में साइन इन करें।",
+  "Sign in to the community": "कम्युनिटी में साइन इन करें",
+  "Sign in to the community to check availability.": "उपलब्धता जाँचने के लिए कम्युनिटी में साइन इन करें।",
   "Sign in to Stremio": "Stremio में साइन इन करें",
   "Sign in to Stremio first so Pier knows which watchlist to sync.":
     "पहले Stremio में साइन इन करें, ताकि Pier जान सके कि कौन-सी वॉचलिस्ट सिंक करनी है।",
@@ -906,8 +900,7 @@ const catalogSU: Record<string, string> = {
   "Sign in to sync your library, watch progress, and addons.":
     "अपनी लाइब्रेरी, देखने की प्रगति और ऐडऑन सिंक करने के लिए साइन इन करें।",
   "Sign in to upload a custom image.": "कस्टम इमेज अपलोड करने के लिए साइन इन करें।",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "पहले अपने Harbor खाते में साइन इन करें। इंपोर्ट की गई रेटिंग आपकी प्रोफ़ाइल में सेव होती हैं।",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "पहले अपने कम्युनिटी खाते में साइन इन करें। इंपोर्ट की गई रेटिंग आपकी प्रोफ़ाइल में सेव होती हैं।",
   "Sign in with": "इससे साइन इन करें",
   "Sign in with Discord": "Discord से साइन इन करें",
   "Sign in with Stremio": "Stremio से साइन इन करें",
@@ -915,15 +908,14 @@ const catalogSU: Record<string, string> = {
   "Sign in with email": "ईमेल से साइन इन करें",
   "Sign in, or make an account": "साइन इन करें या अकाउंट बनाएँ",
   "Sign out": "साइन आउट करें",
-  "Sign out of Harbor account": "Harbor खाते से साइन आउट करें",
+  "Sign out of the community account": "कम्युनिटी खाते से साइन आउट करें",
   "Sign-in failed": "साइन इन नहीं हो सका",
   "Sign-in failed.": "साइन-इन विफल रहा।",
   "Signed in as {name}": "{name} के रूप में साइन इन हैं",
   "Signed in as {username}": "{username} के रूप में साइन इन हैं",
-  "Signed in to your Harbor account": "अपने Harbor अकाउंट में साइन इन हैं",
+  "Signed in to your community account": "अपने कम्युनिटी अकाउंट में साइन इन हैं",
   "Signed in. Your library is on the TV.": "साइन इन हो गया। आपकी लाइब्रेरी TV पर है।",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
-    "आपके Harbor खाते में साइन इन किया जा रहा है। आपकी प्रोफ़ाइलें कुछ ही पल में दिखाई देंगी।",
+  "Signing in to your community account. Your profiles will appear in a moment.": "आपके कम्युनिटी खाते में साइन इन किया जा रहा है। आपकी प्रोफ़ाइलें कुछ ही पल में दिखाई देंगी।",
   "Signing in...": "साइन इन हो रहा है...",
   "Signing in…": "साइन इन हो रहा है…",
   "Signing the TV in to Stremio, Trakt, AniList and the metadata keys. Scan the code with your phone from the TV itself.":
@@ -1063,8 +1055,7 @@ const catalogSU: Record<string, string> = {
   "Something unexpected went wrong. Nothing may have been written. Retry to re-check.":
     "कुछ अनपेक्षित गड़बड़ी हुई। हो सकता है कुछ भी सेव न हुआ हो। फिर से जाँचने के लिए दोबारा कोशिश करें।",
   "Something went wrong on the way there.": "वहाँ पहुँचने के दौरान कुछ गड़बड़ी हुई।",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
-    "Harbor से कनेक्ट करते समय कुछ गड़बड़ी हुई। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
+  "Something went wrong reaching Pier. Check your connection and try again.": "Pier से कनेक्ट करते समय कुछ गड़बड़ी हुई। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
   "Something went wrong reaching the ranking feed.": "रैंकिंग फ़ीड तक पहुँचने में कुछ गड़बड़ी हुई।",
   "Something went wrong.": "कुछ गड़बड़ी हुई।",
   Song: "गाना",
@@ -1189,8 +1180,7 @@ const catalogSU: Record<string, string> = {
   "Start here. The ones almost everyone has.": "यहाँ से शुरू करें। ये लगभग सभी के पास होते हैं।",
   "Start import": "इंपोर्ट शुरू करें",
   "Start of manga": "मंगा की शुरुआत",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "वीडियो की GIF रिकॉर्डिंग शुरू या बंद करें (सबटाइटल के बिना)। Pictures/Harbor में सेव होती है।",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "वीडियो की GIF रिकॉर्डिंग शुरू या बंद करें (सबटाइटल के बिना)। Pictures/Pier में सेव होती है।",
   "Start over": "फिर से शुरू करें",
   "Start playback": "प्लेबैक शुरू करें",
   "Start recording": "रिकॉर्डिंग शुरू करें",
@@ -1345,8 +1335,7 @@ const catalogSU: Record<string, string> = {
     "{cap} Mbps से ज़्यादा की स्ट्रीम्स की रैंक कम होगी, भले ही वे कैश की गई हों।",
   Stremio: "Stremio",
   "Stremio ID": "Stremio ID",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Stremio Supporters को उनकी Harbor प्रोफ़ाइल पर एक खास बैज मिलता है।",
+  "Stremio Supporters get a special badge on their profile.": "Stremio Supporters को उनकी कम्युनिटी प्रोफ़ाइल पर एक खास बैज मिलता है।",
   "Stremio account": "Stremio अकाउंट",
   "Stremio account (email / sign out)": "Stremio अकाउंट (ईमेल / साइन आउट)",
   "Stremio addon, packaged into Pier's catalog.": "Pier के कैटलॉग में शामिल किया गया Stremio ऐडऑन।",
@@ -1470,7 +1459,7 @@ const catalogSU: Record<string, string> = {
   "Superstar!": "सुपरस्टार!",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
     "ElfHosted या Stremio का समर्थन करें, या नीचे दिए किसी चैरिटी संगठन को दान दें, और बैज आपकी प्रोफ़ाइल पर आ जाएगा।",
-  "Support Harbor": "Harbor का समर्थन करें",
+  "Support Pier": "Pier का समर्थन करें",
   "Support Stremio": "Stremio का समर्थन करें",
   Supporting: "समर्थन किया जा रहा है",
   Sure: "ज़रूर",
@@ -2027,8 +2016,7 @@ const catalogSU: Record<string, string> = {
     "इस सबटाइटल में इसकी टाइमिंग मापने के लिए पर्याप्त पढ़ने योग्य संवाद नहीं हैं।",
   "There wasn't enough matching dialogue to make a safe correction.":
     "सुरक्षित सुधार करने के लिए पर्याप्त मेल खाते संवाद नहीं मिले।",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "ये अवतार Harbor की मौलिक रचनाएँ हैं। इंपोर्ट किए गए पैक केवल इसी डिवाइस पर स्टोर होते हैं: उनमें क्या शामिल होगा, यह आप चुनते हैं और उस सामग्री की ज़िम्मेदारी आपकी है।",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "ये अवतार Pier की मौलिक रचनाएँ हैं। इंपोर्ट किए गए पैक केवल इसी डिवाइस पर स्टोर होते हैं: उनमें क्या शामिल होगा, यह आप चुनते हैं और उस सामग्री की ज़िम्मेदारी आपकी है।",
   "These badges are drawn on posters as you browse. RPDB, in the keys above, is a separate option that bakes scores into the poster image itself.":
     "ब्राउज़ करते समय ये बैज पोस्टर पर दिखाए जाते हैं। ऊपर दी गई कीज़ में मौजूद RPDB एक अलग विकल्प है, जो स्कोर को सीधे पोस्टर इमेज में जोड़ देता है।",
   "These cards run down your public profile. Set the order they appear in, and hide any you would rather keep to yourself.":
@@ -2133,8 +2121,7 @@ const catalogSU: Record<string, string> = {
     "इस लेआउट में सिर्फ़ आइकन दिखते हैं, इसलिए लेबल नहीं दिखाए जाते।",
   "This layout shows icons only, so renaming is off here. Reorder and hide still apply.":
     "इस लेआउट में सिर्फ़ आइकन दिखते हैं, इसलिए यहाँ नाम नहीं बदले जा सकते। क्रम बदलने और छिपाने के विकल्प फिर भी उपलब्ध हैं।",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "यह लिंक किसी बाहरी साइट पर ले जाता है, जिसे Pier न तो नियंत्रित करता है और न ही उसकी विश्वसनीयता की पुष्टि करता है। आगे बढ़ने से पहले पते को तीन बार जाँच लें और Pier के अलावा कहीं भी अपना Harbor पासवर्ड दर्ज न करें।",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "यह लिंक किसी बाहरी साइट पर ले जाता है, जिसे Pier न तो नियंत्रित करता है और न ही उसकी विश्वसनीयता की पुष्टि करता है। आगे बढ़ने से पहले पते को तीन बार जाँच लें और Pier के अलावा कहीं भी अपना Pier पासवर्ड दर्ज न करें।",
   "This list is empty, or its items couldn't be matched.":
     "यह सूची खाली है या इसके आइटमों का मिलान नहीं हो सका।",
   "This list is full ({max} items)": "यह सूची भर गई है ({max} आइटम)",
@@ -2771,7 +2758,7 @@ const catalogSU: Record<string, string> = {
   "Use Cinemeta for title metadata": "शीर्षक मेटाडेटा के लिए Cinemeta इस्तेमाल करें",
   "Use Cinemeta instead": "इसके बजाय Cinemeta इस्तेमाल करें",
   "Use Pier's built-in engine (beta)": "Pier का बिल्ट-इन इंजन इस्तेमाल करें (बीटा)",
-  "Use Harbor's public relay": "Harbor का सार्वजनिक रिले इस्तेमाल करें",
+  "Use the public relay": "कम्युनिटी का सार्वजनिक रिले इस्तेमाल करें",
   "Use MyAnimeList avatar": "MyAnimeList अवतार इस्तेमाल करें",
   "Use Simkl avatar": "Simkl अवतार इस्तेमाल करें",
   "Use Trakt avatar": "Trakt अवतार इस्तेमाल करें",

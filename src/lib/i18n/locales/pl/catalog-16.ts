@@ -335,7 +335,7 @@ const catalog16: Record<string, string> = {
   "{name} is over 100 MB.": "Plik {name} przekracza 100 MB.",
   "{name} is taken": "Nazwa {name} jest zajęta",
   "{name} left the video": "{name} opuszcza film",
-  "{name} on Harbor": "{name} w Harbor",
+  "{name} on Pier": "{name} w Pier",
   "{name} reached {count} five-star ratings": "{name} ma już {count} pięciogwiazdkowych ocen",
   "{name} started watching": "{name} rozpoczął oglądanie",
   "{name} wants you here": "{name} zaprasza tutaj",

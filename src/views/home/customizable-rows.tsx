@@ -321,6 +321,7 @@ const CustomizableRow = memo(function CustomizableRow({
       rowEl = (
         <CatalogMixRow
           rowKey={row.key}
+          shape={row.shape}
           metas={metas}
           ranked={ranked}
           row={{
@@ -366,7 +367,11 @@ const CustomizableRow = memo(function CustomizableRow({
     return rowEl;
   };
   return (
-    <div key={row.key} data-scroll-anchor={`row:${row.key}`} className={studio ? "empty:hidden" : ""}>
+    <div
+      key={row.key}
+      data-scroll-anchor={`row:${row.key}`}
+      className={studio ? "empty:hidden" : ""}
+    >
       {editMode && (
         <RowControls
           name={title}

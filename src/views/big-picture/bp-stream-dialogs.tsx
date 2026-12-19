@@ -183,10 +183,12 @@ const BTN_LOUD = `${BTN_BASE} bg-[var(--bp-on)] text-ink`;
 
 export function BpP2pDialog({
   stream,
+  hasDebrid,
   onConfirm,
   onCancel,
 }: {
   stream: ScoredStream;
+  hasDebrid: boolean;
   onConfirm: (remember: boolean) => void;
   onCancel: () => void;
 }) {
@@ -198,9 +200,15 @@ export function BpP2pDialog({
   return (
     <BpStreamDialog
       title={t("Stream this via peer-to-peer?")}
-      body={t(
-        "This source isn't cached on your debrid, so Pier would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.",
-      )}
+      body={[
+        hasDebrid &&
+          t(
+            "This source isn't cached on your debrid, so Pier would pull it directly from peers. It can take a moment to start and may buffer on low-seed torrents.",
+          ),
+        t("Other people in the torrent can see your internet address."),
+      ]
+        .filter(Boolean)
+        .join(" ")}
       facts={{
         name: stream.parsedTitle || stream.title || stream.name || t("This source"),
         seeders: stream.seeders != null ? t("{n} seeders", { n: stream.seeders }) : null,

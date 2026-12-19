@@ -1,7 +1,7 @@
 import { isCached } from "./cached";
 import { rankAndPick } from "./scoring";
 import type { DebridSlug, ParsedStream, RankedPicker, Resolution, ScoredStream } from "./types";
-import type { Rejection } from "./trust";
+import { isYoutubeRow, type Rejection } from "./trust";
 
 export type QualityLimit = "any" | "4K" | "1080p" | "720p" | "480p";
 export type SeasonPackChoice = "auto" | "allow" | "episodes" | "hide";
@@ -128,9 +128,11 @@ export function applyStreamLimits(
   let all = found.picker.all;
   const hidden: Rejection[] = [];
   for (const check of checksOf(limits, opts.episode)) {
-    const keep = all.filter((s) => !check.hides(s));
+    // A YouTube row does not say what quality YouTube will give.
+    const hides = (s: ParsedStream) => !isYoutubeRow(s) && check.hides(s);
+    const keep = all.filter((s) => !hides(s));
     if (keep.length === all.length || (keep.length === 0 && !check.hard)) continue;
-    for (const stream of all) if (check.hides(stream)) hidden.push({ stream, reason: check.reason });
+    for (const stream of all) if (hides(stream)) hidden.push({ stream, reason: check.reason });
     all = keep;
   }
   let reranked = hidden.length > 0;

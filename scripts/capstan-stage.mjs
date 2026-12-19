@@ -472,7 +472,12 @@ function runLayerScript(script, extraEnv = {}) {
   const shells = posixShells();
   for (const [index, shell] of shells.entries()) {
     const env = { ...process.env, ...extraEnv };
-    if (index > 0) env.PATH = `${shellPath(shell)}${delimiter}${env.PATH ?? ""}`;
+    if (index > 0) {
+      // Windows usually spells it "Path", and a copy of process.env is case sensitive.
+      const rest = process.env.PATH ?? "";
+      for (const key of Object.keys(env)) if (key.toUpperCase() === "PATH") delete env[key];
+      env.PATH = `${shellPath(shell)}${delimiter}${rest}`;
+    }
     try {
       execFileSync(shell, [script], {
         cwd: src,

@@ -1,3 +1,4 @@
+import { textForPc } from "@/lib/platform";
 import { BookOpen, Check, Copy, Download, Play, Redo2, Undo2, X } from "../../icons";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -158,7 +159,7 @@ export function CodePopout({
                 type="button"
                 onClick={onUndo}
                 disabled={!canUndo}
-                title={t("Undo (Ctrl/Cmd + Z)")}
+                title={textForPc(t("Undo (Ctrl/Cmd + Z)"))}
                 className="grid h-11 w-11 place-items-center rounded-md text-ink-subtle transition-colors hover:bg-elevated hover:text-ink disabled:pointer-events-none disabled:opacity-30"
               >
                 <Undo2 size={16} strokeWidth={2.2} />
@@ -167,7 +168,7 @@ export function CodePopout({
                 type="button"
                 onClick={onRedo}
                 disabled={!canRedo}
-                title={t("Redo (Ctrl/Cmd + Shift + Z)")}
+                title={textForPc(t("Redo (Ctrl/Cmd + Shift + Z)"))}
                 className="grid h-11 w-11 place-items-center rounded-md text-ink-subtle transition-colors hover:bg-elevated hover:text-ink disabled:pointer-events-none disabled:opacity-30"
               >
                 <Redo2 size={16} strokeWidth={2.2} />

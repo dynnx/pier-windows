@@ -175,11 +175,13 @@ librespot-oauth = { version = "0.8", optional = true }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
 
 [target.'cfg(windows)'.dependencies]
+windows-future = "0.3"
 windows = { version = "0.62", features = [
   "Win32_Foundation",
   "Win32_Security",
   "Win32_Security_Cryptography",
   "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Input_KeyboardAndMouse",
   "Win32_UI_Shell",
   "Win32_UI_Shell_PropertiesSystem",
   "Win32_Graphics_Dwm",
@@ -190,6 +192,7 @@ windows = { version = "0.62", features = [
   "Win32_System_Threading",
   "Win32_System_Com",
   "Win32_System_Com_StructuredStorage",
+  "Win32_System_Ole",
   "Win32_System_Variant",
   "Win32_Media_Audio",
   "Win32_System_Registry",
@@ -203,6 +206,8 @@ windows = { version = "0.62", features = [
   "Win32_System_LibraryLoader",
   "Win32_System_WinRT",
   "UI_Notifications",
+  "Security_Credentials_UI",
+  "Win32_Globalization",
   "Win32_System_WinRT_Direct3D11",
   "Win32_System_WinRT_Graphics_Capture",
   "Win32_Graphics_Direct3D",
@@ -211,11 +216,13 @@ windows = { version = "0.62", features = [
   "Graphics_DirectX_Direct3D11",
   "Graphics_Imaging",
   "Media",
+  "Media_Control",
   "Foundation",
   "Storage_Streams",
 ] }
 window-vibrancy = "0.6"
 wasapi = "0.15"
+windows-core = "0.62" # the implement macro names it
 webview2-com = "0.39"
 
 [target.'cfg(target_os = "linux")'.dependencies]

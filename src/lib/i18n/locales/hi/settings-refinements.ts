@@ -203,16 +203,14 @@ const settingsRefinements: Record<string, string> = {
     "{name} सहेजा नहीं जा सका। लिखने की अनुमति वाला फ़ोल्डर चुनकर फिर कोशिश करें।",
   "Couldn't copy the address. Select it above and copy it manually.":
     "पता कॉपी नहीं हो सका। ऊपर इसे चुनकर मैन्युअल रूप से कॉपी करें।",
-  "Couldn't reach Harbor. Check your connection and try again.":
-    "Harbor से संपर्क नहीं हो पाया। कनेक्शन जाँचकर फिर कोशिश करें।",
+  "Couldn't reach Pier. Check your connection and try again.": "Pier से संपर्क नहीं हो पाया। कनेक्शन जाँचकर फिर कोशिश करें।",
   "Covers everything. The taskbar is hidden.": "पूरी स्क्रीन भरता है। टास्कबार छिपा रहता है।",
   "Create a stream filter": "स्ट्रीम फ़िल्टर बनाएँ",
-  "Create a theme or share one you've made with the Harbor community.":
-    "कोई थीम बनाएँ या अपनी बनाई हुई थीम Harbor समुदाय के साथ साझा करें।",
+  "Create a theme or share one you've made with the community.": "कोई थीम बनाएँ या अपनी बनाई हुई थीम समुदाय के साथ साझा करें।",
   "Create my account": "मेरा खाता बनाएँ",
   "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
     "Pier इस्तेमाल करने वाले हर व्यक्ति के लिए प्रोफ़ाइल बनाएँ। हर प्रोफ़ाइल का अपना रूप, सेटिंग और PIN हो सकता है।",
-  "Create your Harbor account": "अपना Harbor खाता बनाएँ",
+  "Create your community account": "अपना कम्युनिटी खाता बनाएँ",
   "Create your first filter with the stream quality you prefer.":
     "अपनी पसंदीदा स्ट्रीम गुणवत्ता के साथ पहला फ़िल्टर बनाएँ।",
   "Custom color": "पसंद का रंग",
@@ -239,8 +237,7 @@ const settingsRefinements: Record<string, string> = {
   "Email address or Discord handle": "ईमेल पता या Discord हैंडल",
   "Enable P2P streaming to run the local engine self-test.":
     "स्थानीय इंजन का स्व-परीक्षण चलाने के लिए P2P स्ट्रीमिंग चालू करें।",
-  "Enter a full http:// or https:// address, or leave blank to use Harbor's server.":
-    "पूरा http:// या https:// पता दर्ज करें, या Harbor का सर्वर इस्तेमाल करने के लिए खाली छोड़ें।",
+  "Enter a full http:// or https:// address, or leave blank to use the shared server.": "पूरा http:// या https:// पता दर्ज करें, या कम्युनिटी का सर्वर इस्तेमाल करने के लिए खाली छोड़ें।",
   "Enter a size of 0 or more.": "0 या उससे अधिक आकार दर्ज करें।",
   "Enter a whole number of 0 or more.": "0 या उससे बड़ा पूर्णांक दर्ज करें।",
   "Enter all 4 digits to save this PIN.": "यह PIN सहेजने के लिए सभी 4 अंक दर्ज करें।",
@@ -294,13 +291,10 @@ const settingsRefinements: Record<string, string> = {
     "Pier इस क्रम में उपशीर्षक खोजता है। पसंदीदा भाषा सबसे पहले रखें।",
   "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
     "अपने दूसरे डिवाइसों पर Pier: वेब ऐप, फ़ोन रिमोट और मंगा रीडर रिमोट।",
-  "Harbor profile showing watch statistics": "देखने के आँकड़े दिखाने वाली Harbor प्रोफ़ाइल",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harbor अपना कम्युनिटी सर्वर इस्तेमाल करता है। आप इसे अपने चलाए हुए सर्वर से भी जोड़ सकते हैं।",
+  "Pier uses a shared community server. You can point it at a server you run yourself.": "Pier एक साझा कम्युनिटी सर्वर इस्तेमाल करता है। आप इसे अपने चलाए हुए सर्वर पर सेट कर सकते हैं।",
   "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "Pier का अंतर्निहित पीयर-टू-पीयर इंजन, उसका स्व-परीक्षण और आपके चुने स्ट्रीमिंग सर्वर।",
-  "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "Harbor का लाइसेंस, इसकी नींव बने प्रोजेक्ट और इसे संभव बनाने वाले लोग और सेवाएँ।",
+  "Pier's licence, the projects it is built on, and the people and services that make it possible.": "Pier का लाइसेंस, इसकी नींव बने प्रोजेक्ट और इसे संभव बनाने वाले लोग और सेवाएँ।",
   "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "Pier का रिमोट सर्वर पोर्ट {WEB_PORT} पर जवाब नहीं दे रहा है। जाँचें कि डेस्कटॉप सर्वर चल रहा है, या उसे फिर शुरू करने के लिए यह सेटिंग बंद करके चालू करें।",
   "Pier, with a few classics.": "कुछ क्लासिक फ़िल्मों के साथ Pier।",
@@ -413,7 +407,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "सूचना स्रोत",
   "On your local network": "आपके स्थानीय नेटवर्क पर",
   "On-screen controls": "स्क्रीन पर कंट्रोल",
-  "Open Harbor account": "Harbor खाता खोलें",
+  "Open community account": "कम्युनिटी खाता खोलें",
   "Open Stremio settings": "Stremio सेटिंग खोलें",
   "Open on YouTube": "YouTube पर खोलें",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -521,8 +515,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up a destination": "गंतव्य सेट करें",
   "Set up rating providers": "रेटिंग प्रदाता सेट करें",
   "Set up song identification": "गीत पहचान सेट करें",
-  "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "यहाँ से अपना टेलीविज़न सेट करें। इस पेज की हर सेटिंग आपके Harbor खाते में सहेजी जाती है और TV पर Big Picture उसे लेता है, ताकि रिमोट से टाइप न करना पड़े।",
+  "Set up your television from here. Everything on this page is written to your community account and picked up by Big Picture on the TV, so you never have to type on a remote.": "यहाँ से अपना टेलीविज़न सेट करें। इस पेज की हर सेटिंग आपके कम्युनिटी खाते में सहेजी जाती है और TV पर Big Picture उसे लेता है, ताकि रिमोट से टाइप न करना पड़े।",
   "Sets the age level for the kids space.": "बच्चों के क्षेत्र के लिए उम्र का स्तर तय करता है।",
   "Setting up SVP…": "SVP सेट हो रहा है…",
   "Share your style": "अपना स्टाइल साझा करें",
@@ -607,8 +600,7 @@ const settingsRefinements: Record<string, string> = {
   "Testing remote streaming server": "रिमोट स्ट्रीमिंग सर्वर की जाँच हो रही है",
   "Text is enlarged in this preview so you can judge the style.":
     "स्टाइल परखने के लिए इस प्रीव्यू में टेक्स्ट बड़ा दिखाया गया है।",
-  "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "यह Stremio खाता पहले से किसी दूसरे Harbor खाते से जुड़ा है। पहले वहाँ से इसे अलग करें।",
+  "That Stremio account is already linked to a different community account. Unlink it there first.": "यह Stremio खाता पहले से किसी दूसरे कम्युनिटी खाते से जुड़ा है। पहले वहाँ से इसे अलग करें।",
   "That Stremio sign-in did not go through. Try again.":
     "Stremio में साइन इन नहीं हो पाया। फिर कोशिश करें।",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
@@ -830,8 +822,7 @@ const settingsRefinements: Record<string, string> = {
   "Clip length": "क्लिप की लंबाई",
   "How many seconds Save video clip keeps, counting back from where you are.":
     "वीडियो क्लिप सेव करें मौजूदा जगह से पीछे गिनते हुए कितने सेकंड रखता है।",
-  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "वीडियो के आख़िरी सेकंड (क्लिप की लंबाई के अनुसार) ऑडियो सहित क्लिप के रूप में सेव करें, सबटाइटल के साथ या बिना। Pictures/Harbor में सेव होता है।",
+  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "वीडियो के आख़िरी सेकंड (क्लिप की लंबाई के अनुसार) ऑडियो सहित क्लिप के रूप में सेव करें, सबटाइटल के साथ या बिना। Pictures/Pier में सेव होता है।",
   "Cycle subtitles backward": "सबटाइटल पीछे की ओर बदलें",
   "Cycle through subtitle tracks in reverse order.": "सबटाइटल ट्रैक उल्टे क्रम में बदलें।",
   "Set loop start (A)": "लूप की शुरुआत सेट करें (A)",
@@ -922,7 +913,7 @@ const settingsRefinements: Record<string, string> = {
   GIFs: "GIF",
   "Video clips": "वीडियो क्लिप",
   "Player captures": "प्लेयर कैप्चर",
-  "Pictures/Harbor": "चित्र/Harbor",
+  "Pictures/Pier": "चित्र/Pier",
   "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.":
     "मौजूदा फ़्रेम (सिर्फ़ वीडियो, बिना सबटाइटल) को PNG के रूप में स्क्रीनशॉट फ़ोल्डर में सहेजता है।",
   "Start or stop recording a GIF of the video (no subtitles). Saves to the GIFs folder.":
@@ -942,6 +933,15 @@ const settingsRefinements: Record<string, string> = {
   "Open the layout editor over the video, without leaving playback.":
     "प्लेबैक छोड़े बिना वीडियो के ऊपर लेआउट एडिटर खोलता है।",
   Example: "उदाहरण",
+  "Ask who's watching when Pier opens": "Pier खुलने पर पूछें कि कौन देख रहा है",
+  "Use on all my devices": "मेरे सभी डिवाइस पर इस्तेमाल करें",
+  "Use everywhere": "हर जगह इस्तेमाल करें",
+  "Done. Your other devices change the next time they sync.":
+    "हो गया। आपके बाकी डिवाइस अगली बार सिंक होने पर बदल जाएँगे।",
+  "Turns the question off on every device in your Pier account.":
+    "आपके Pier अकाउंट के हर डिवाइस पर यह सवाल बंद करता है।",
+  "Turns the question on for every device in your Pier account.":
+    "आपके Pier अकाउंट के हर डिवाइस पर यह सवाल चालू करता है।",
 };
 
 export default settingsRefinements;

@@ -6,6 +6,7 @@ import { localPlayerSrc } from "@/lib/local-library/player-src";
 import { createMediaServerPlayerSrc } from "@/lib/media-server/playback";
 import { decidePlaybackSource } from "@/lib/media-server/playback-policy";
 import { useMediaServerHealth } from "@/hooks/use-media-server-health";
+import { useDebridClients } from "@/lib/debrid/registry";
 import { useSettings } from "@/lib/settings";
 import { SFX } from "@/lib/sfx";
 import type { ScoredStream } from "@/lib/streams/types";
@@ -221,6 +222,7 @@ export function BpStreams({
   const t = useBpT();
   const studio = useBpStudio();
   const { settings } = useSettings();
+  const debrids = useDebridClients();
   // The switcher is a card over a running film and must never hide what is
   // behind it. Every other mode here is an opaque full-page surface.
   const setModalNode = useBpPageModal(mode !== "switch");
@@ -658,6 +660,7 @@ export function BpStreams({
       {play.p2pConfirm && (
         <BpP2pDialog
           stream={play.p2pConfirm}
+          hasDebrid={debrids.length > 0}
           onConfirm={play.confirmP2p}
           onCancel={play.cancelP2p}
         />

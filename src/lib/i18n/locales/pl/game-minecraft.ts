@@ -42,8 +42,7 @@ export default {
   "games.minecraft.lifecycle.worlds": "Dołącz światy",
   "games.minecraft.lifecycle.settings": "Dołącz sterowanie i listę serwerów",
   "games.minecraft.lifecycle.exportNote": "Utwórz przenośny plik .mrpack z modami i konfiguracją.",
-  "games.minecraft.lifecycle.privateNote":
-    "Dane konta Harbor, pliki uruchomieniowe i dzienniki są pomijane. Sprawdź konfigurację modów przed udostępnieniem.",
+  "games.minecraft.lifecycle.privateNote": "Dane konta Pier, pliki uruchomieniowe i dzienniki są pomijane. Sprawdź konfigurację modów przed udostępnieniem.",
   "games.minecraft.lifecycle.included": "Dołączone pliki",
   "games.minecraft.lifecycle.referenced": "Odnośniki pobierania",
   "games.minecraft.lifecycle.referenceNote":

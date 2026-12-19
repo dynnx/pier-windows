@@ -39,6 +39,22 @@ fn instance_id() -> &'static str {
 fn device_name() -> String {
     #[cfg(windows)]
     {
+        // COMPUTERNAME is the old short form: capitals, and cut off after 15 letters.
+        use windows::Win32::System::SystemInformation::{
+            ComputerNamePhysicalDnsHostname, GetComputerNameExW,
+        };
+        let mut buf = [0u16; 256];
+        let mut len = buf.len() as u32;
+        let text = windows::core::PWSTR(buf.as_mut_ptr());
+        let known = unsafe {
+            GetComputerNameExW(ComputerNamePhysicalDnsHostname, Some(text), &mut len).is_ok()
+        };
+        if known {
+            let name = String::from_utf16_lossy(&buf[..(len as usize).min(buf.len())]);
+            if !name.trim().is_empty() {
+                return name.trim().to_string();
+            }
+        }
         if let Ok(name) = std::env::var("COMPUTERNAME") {
             let trimmed = name.trim();
             if !trimmed.is_empty() {

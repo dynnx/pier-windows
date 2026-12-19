@@ -23,7 +23,7 @@ const sweepF: Record<string, string> = {
   Sundown: "日落",
   Superheroes: "超级英雄",
   Supernatural: "超自然",
-  "Support Harbor": "支持 Harbor",
+  "Support Pier": "支持 Pier",
   "Support Stremio": "支持 Stremio",
   Supporting: "配角",
   "Sure?": "确定吗？",
@@ -255,8 +255,7 @@ const sweepF: Record<string, string> = {
   "THEN notify on": "然后通知到",
   "There wasn't enough matching dialogue to make a safe correction.":
     "匹配的对白不足，无法安全校正。",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "这些头像是 Harbor 原创内容。导入的头像包仅存储在此设备上：其中包含什么由你决定，你也需要为这些内容负责。",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "这些头像是 Pier 原创内容。导入的头像包仅存储在此设备上：其中包含什么由你决定，你也需要为这些内容负责。",
   "These episodes are already downloading.": "这些剧集已在下载。",
   "These two points are very close ({n}s apart). Pick one near the start and one near the end, or the timing can drift at the edges.":
     "这两个时间点非常接近（相差 {n} 秒）。请选择一个靠近开头、另一个靠近结尾的时间点，否则两端的时间可能会发生偏移。",
@@ -707,7 +706,7 @@ const sweepF: Record<string, string> = {
   "Use exclusively (never fall back to local)": "仅使用此服务器（绝不回退到本地）",
   "Use free IMDb data without a TMDB key": "无需 TMDB 密钥即可使用免费的 IMDb 数据",
   "Use Pier's built-in engine (beta)": "使用 Pier 内置引擎（测试版）",
-  "Use Harbor's public relay": "使用 Harbor 的公共中继",
+  "Use the public relay": "使用社区的公共中继",
   "Use in Nuvio": "在 Nuvio 中使用",
   "Use it": "使用此项",
   "Use liquid glass": "使用液态玻璃",
@@ -1113,7 +1112,7 @@ const sweepF: Record<string, string> = {
   "Your AniList": "您的 AniList",
   "Your AniList is empty": "您的 AniList 为空",
   "Your AniList: {name}": "您的 AniList：{name}",
-  "Your avatar, name, and handle across Harbor.": "你在 Harbor 中使用的头像、名称和账号名。",
+  "Your avatar, name, and handle across Pier.": "你在 Pier 中使用的头像、名称和账号名。",
   'Your boss says "submit your timesheet by Friday". You\'re recording:':
     "老板说“周五前提交工时表”。你需要记录：",
   "Your business profit": "你的经营利润",
@@ -1128,8 +1127,8 @@ const sweepF: Record<string, string> = {
     "你的好友还没有分享任何内容。动态分享默认关闭。",
   "Your groups": "你的小组",
   "Your handle": "你的用户名",
-  "Your handle across Harbor, and your verified status.": "你在 Harbor 中使用的用户名及认证状态。",
-  "Your handle across Harbor.": "你在 Harbor 各处使用的用户名。",
+  "Your handle across Pier, and your verified status.": "你在 Pier 中使用的用户名及认证状态。",
+  "Your handle across Pier.": "你在 Pier 各处使用的用户名。",
   "Your holiday plans": "你的休假计划",
   "Your IP or device is blocked. Some providers geo restrict or limit how many devices can connect at once.":
     "你的 IP 或设备已被屏蔽。部分提供商会实施地区限制，或限制同时连接的设备数量。",

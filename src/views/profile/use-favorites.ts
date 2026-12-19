@@ -58,7 +58,7 @@ async function changeOwnFavorites(
   const profile = activeProfileId();
   const key = ownKey();
   const token = authToken();
-  if (!handle) throw new Error("Sign in to Harbor to add items to your profile.");
+  if (!handle) throw new Error("Sign in to the community to add items to your profile.");
   if (changingFavorites) throw new Error("A profile update is already in progress.");
   changingFavorites = true;
   try {

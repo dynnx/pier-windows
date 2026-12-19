@@ -62,8 +62,8 @@ const profileFill: Record<string, string> = {
   "Could not update banner.": "Impossible de mettre à jour la bannière.",
   "Could not update group photo.": "Impossible de mettre à jour la photo du groupe.",
   "Could not update photo.": "Impossible de mettre à jour la photo.",
-  "Couldn't reach Harbor, check your connection":
-    "Impossible de joindre Harbor, vérifiez votre connexion",
+  "Couldn't reach Pier, check your connection":
+    "Impossible de joindre Pier, vérifiez votre connexion",
   "Create a group to watch and share together.":
     "Créez un groupe pour regarder et partager ensemble.",
   "Create group": "Créer le groupe",
@@ -170,7 +170,7 @@ const profileFill: Record<string, string> = {
   "Rate this": "Noter ceci",
   "Rating removed": "Note supprimée",
   "Rating saved": "Note enregistrée",
-  "Ratings need a Harbor account": "Un compte Harbor est requis pour attribuer des notes",
+  "Ratings need a community account": "Un compte communautaire est requis pour attribuer des notes",
   "Recent activity": "Activité récente",
   "Remove friend": "Supprimer l’ami",
   "Remove rating": "Supprimer la note",
@@ -212,8 +212,8 @@ const profileFill: Record<string, string> = {
   "Slow down a moment before posting again": "Attendez un peu avant de publier à nouveau",
   "Social links": "Liens vers les réseaux sociaux",
   "Something went wrong on the way there.": "Une erreur s’est produite en chemin.",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
-    "Impossible de joindre Harbor. Vérifiez votre connexion et réessayez.",
+  "Something went wrong reaching Pier. Check your connection and try again.":
+    "Impossible de joindre Pier. Vérifiez votre connexion et réessayez.",
   "Start typing to find people.": "Commencez à saisir du texte pour trouver des personnes.",
   "Stored as a small optimized webp.": "Stocké sous forme de petit fichier webp optimisé.",
   "Tap a star to change, then save": "Touchez une étoile pour modifier la note, puis enregistrez",
@@ -256,8 +256,8 @@ const profileFill: Record<string, string> = {
     "Vous attribuez des notes trop rapidement, réessayez dans un instant",
   "You have no lists yet": "Vous n’avez pas encore de listes",
   "You have reached the {max} link limit": "Vous avez atteint la limite de {max} liens",
-  "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "Votre compte Harbor est distinct de votre connexion Stremio. Créez-en un gratuitement ou connectez-vous depuis les paramètres.",
+  "Your community account is separate from your Stremio sign in. Create one free or sign in from Settings.":
+    "Votre compte communautaire est distinct de votre connexion Stremio. Créez-en un gratuitement ou connectez-vous depuis les paramètres.",
   "Your links": "Vos liens",
   "Your rating": "Votre note",
   "Your rating {n}/10": "Votre note : {n}/10",
@@ -270,7 +270,7 @@ const profileFill: Record<string, string> = {
   "{count} of {total} showing": "{count} sur {total} affichés",
   "{count}/{max} selected": "{count}/{max} sélectionnés",
   "{label} handle": "identifiant {label}",
-  "{name} on Harbor": "{name} sur Harbor",
+  "{name} on Pier": "{name} sur Pier",
   "{name}'s ratings": "Notes de {name}",
   "{selected}/{max} selected": "{selected}/{max} sélectionnés",
   "{title} on Pier": "{title} sur Pier",

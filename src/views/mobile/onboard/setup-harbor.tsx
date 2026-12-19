@@ -78,7 +78,7 @@ export function SetupHarbor({
         setPassword("");
         const s = readSession();
         if (!s) {
-          setError(t("Harbor signed you up but returned no session. Try signing in instead."));
+          setError(t("Pier signed you up but returned no session. Try signing in instead."));
           return;
         }
         onRecovery(recoveryCode, s);
@@ -124,7 +124,7 @@ export function SetupHarbor({
     <SetupShell {...chrome} action={action}>
       <SetupSlipway step="harbor" built={chrome.built} won={confirmed} />
       <SetupHeading
-        title={confirmed ? t("You are aboard.") : t("Your Harbor account")}
+        title={confirmed ? t("You are aboard.") : t("Your community account")}
         body={
           confirmed
             ? undefined
@@ -133,7 +133,7 @@ export function SetupHarbor({
       />
 
       {confirmed ? (
-        <SetupOk>{t("Your Harbor account is signed in on the TV.")}</SetupOk>
+        <SetupOk>{t("Your community account is signed in on the TV.")}</SetupOk>
       ) : (
         <SetupForm onSubmit={submit}>
           <div className="flex gap-2" role="tablist">

@@ -1,3 +1,4 @@
+import type { Meta } from "@/lib/cinemeta";
 import type { PlayEpisode } from "@/lib/view";
 import { splitAnimeStreamCoordinates } from "./anime-identity-core";
 
@@ -45,6 +46,20 @@ export function unverifiedAnimeSeasonId(
   if (typeof episode.imdbSeason !== "number" || episode.imdbSeason < 2) return null;
   const [scheme, entry] = metaId.split(":");
   return `${scheme}:${entry}:${episode.episode}`;
+}
+
+/** The episode with the id its add-on gave it. Play and Resume only know the numbers, and an
+ * add-on with its own ids (a YouTube channel's videos) can't be asked by number. */
+export function withListedVideoId(
+  meta: Pick<Meta, "id" | "addonOrigin" | "videos">,
+  episode: PlayEpisode | undefined,
+): PlayEpisode | undefined {
+  if (!episode || episode.videoId || !meta.addonOrigin) return episode;
+  if (/^(tt\d|tmdb:|kitsu:|mal:|anilist:|anidb:)/.test(meta.id)) return episode;
+  const listed = meta.videos?.find(
+    (v) => (v.season ?? 1) === episode.season && (v.episode ?? v.number) === episode.episode,
+  );
+  return listed?.id ? { ...episode, videoId: listed.id } : episode;
 }
 
 /** A catalog's originating addon must receive episode coordinates, not the series ID. */

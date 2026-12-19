@@ -38,6 +38,7 @@ import {
   sameSearchTitle,
 } from "@/lib/search-top-match";
 import { searchManga } from "@/lib/manga/api";
+import { comicHits, searchComics, type ComicHit } from "@/lib/manga/comics/search-comics";
 import type { MangaSummary } from "@/lib/manga/model";
 import { searchEBooks, type EBook } from "@/lib/ebook/api";
 import { searchTyped } from "@/lib/music/catalog";
@@ -395,6 +396,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
       const acc = {
         anime: [] as Awaited<typeof animePromise>,
         manga: [] as MangaSummary[],
+        comics: [] as ComicHit[],
         music: [] as MusicSearchHit[],
         ebooks: [] as EBook[],
         sports: [] as SportsEventHit[],
@@ -415,6 +417,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
           liveTv: [],
           anime: [],
           manga: [],
+          comics: [],
           music: [],
           ebooks: [],
           sports: [],
@@ -499,6 +502,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
           liveTv,
           anime: acc.anime,
           manga: acc.manga,
+          comics: acc.comics,
           music: acc.music,
           ebooks: acc.ebooks,
           sports: acc.sports,
@@ -524,6 +528,19 @@ export function SearchProvider({ children }: { children: ReactNode }) {
         acc.manga = m;
         publish();
       });
+      const comicsPromise = mangaAllowed
+        ? guard(
+            searchComics(
+              trimmed,
+              (answers) => {
+                acc.comics = comicHits(answers);
+                publish();
+              },
+              signal,
+            ),
+            undefined,
+          )
+        : Promise.resolve(undefined);
       void musicPromise.then((m) => {
         acc.music = m;
         publish();
@@ -565,6 +582,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
         tmdbPromise,
         animePromise,
         mangaPromise,
+        comicsPromise,
         charactersPromise,
         addonPromise,
         cinemetaPromise,

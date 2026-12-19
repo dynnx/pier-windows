@@ -10,7 +10,7 @@ import {
 import { isFfmpegPresent, type CastDeviceInfo, type TranscodeProfile } from "@/lib/cast";
 import { useDebridClients } from "@/lib/debrid/registry";
 import { peekPickerCache } from "@/lib/picker-cache";
-import { registerStreamProxy } from "@/lib/stream-proxy";
+import { proxyLink } from "@/lib/stream-proxy";
 import { harborServer } from "@/lib/server/info";
 import { resolveStream } from "@/lib/streams/resolve";
 import type { ScoredStream } from "@/lib/streams/types";
@@ -125,15 +125,16 @@ export async function resolveCompatibleCastUrl(
       false,
       false,
       undefined,
-      true,
+      undefined,
       false,
       selection,
     );
-    if (r.ok) {
+    // A TV can open one address, and YouTube gives two or its own player.
+    if (r.ok && r.via !== "youtube") {
       let url = r.data.url;
       if (r.data.headers && Object.keys(r.data.headers).length > 0) {
         try {
-          const proxied = await registerStreamProxy(r.data.url, r.data.headers);
+          const proxied = await proxyLink(r.data);
           url = proxied.url;
         } catch {
           url = "";

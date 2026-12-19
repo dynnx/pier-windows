@@ -27,6 +27,7 @@ import { esportsGame } from "@/lib/sports/esports-catalog";
 import { esportsPickGames } from "@/lib/sports/esports-team-picks";
 import { PersonalizeEsportsTeams } from "./personalize-esports-teams";
 import { ensureDesktopNotifyPermission } from "@/lib/calendar";
+import { alertsLimit } from "@/lib/page-notices";
 import { PersonalizeRows, SetupSwitch } from "./personalize-rows";
 import { matchesTeamSearch, normalizeSportsSearch } from "@/lib/sports/search-text";
 
@@ -274,9 +275,10 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
             {(teams.length > 0 || esportsTeams.length > 0) && (
               <SetupSwitch
                 title={t("Remind me of every game")}
-                description={t(
-                  "A notification on this computer 10 minutes before a team you follow plays.",
-                )}
+                description={
+                  alertsLimit() ??
+                  t("A notification on this computer 10 minutes before a team you follow plays.")
+                }
                 checked={teamReminders}
                 onChange={(on) => {
                   setTeamReminders(on);

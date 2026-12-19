@@ -183,14 +183,11 @@ const catalog11: Record<string, string> = {
     "Zapisuj ostrzejsze klatki zamiast uproszczonych miniatur. Wyglądają wyraźniej na karcie, ale zajmują więcej miejsca, więc przed usunięciem najstarszych przechowywanych jest ich mniej.",
   "Save status": "Zapisz status",
   "Save sync": "Zapisz synchronizację",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "Zapisz bieżącą klatkę jako plik PNG w folderze Obrazy/Harbor (tylko obraz, bez napisów).",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "Zapisz bieżącą klatkę jako plik PNG w folderze Obrazy/Pier (tylko obraz, bez napisów).",
   "Save the last 30 seconds": "Zapisz ostatnie 30 sekund",
-  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Zapisz ostatnie 30 sekund jako klip wideo z dźwiękiem, z możliwością włączenia lub wyłączenia napisów. Plik zostanie zapisany w folderze Pictures/Harbor.",
+  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "Zapisz ostatnie 30 sekund jako klip wideo z dźwiękiem, z możliwością włączenia lub wyłączenia napisów. Plik zostanie zapisany w folderze Pictures/Pier.",
   "Save the worker source. Copy": "Zapisz kod źródłowy workera. Skopiuj",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Zapisz kod źródłowy skryptu Worker. Skopiuj plik {code1} z repozytorium Harbor do nowego katalogu jako {code2}.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Zapisz kod źródłowy skryptu Worker. Skopiuj plik {code1} z repozytorium Pier do nowego katalogu jako {code2}.",
   "Save theme": "Zapisz motyw",
   "Save this": "Zapisz ten plik",
   "Save this look": "Zapisz ten styl",
@@ -462,8 +459,7 @@ const catalog11: Record<string, string> = {
     "Autotest jest niedostępny przy włączonym rygorystycznym zdalnym przesyłaniu strumieniowym. Pobiera mały plik testowy bezpośrednio od innych użytkowników na to urządzenie.",
   Send: "Wyślij",
   "Send a bug report": "Wyślij zgłoszenie błędu",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Wyślij zgłoszenie błędu bezpośrednio do zespołu Harbor. Zrzuty ekranu i nagrania ekranu są mile widziane.",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "Wyślij zgłoszenie błędu bezpośrednio do zespołu społeczności. Zrzuty ekranu i nagrania ekranu są mile widziane.",
   "Send audio to specific speakers, headphones or a receiver. System default follows Windows.":
     "Wysyłaj dźwięk do wybranych głośników, słuchawek lub amplitunera. Ustawienie domyślne systemu jest zgodne z ustawieniem Windows.",
   "Send rating": "Wyślij ocenę",
@@ -485,8 +481,7 @@ const catalog11: Record<string, string> = {
   "Sending…": "Wysyłanie…",
   "Sends only the chapter you open to DeepSeek. Volumes, chapters, and metadata stay unchanged.":
     "Do DeepSeek wysyłany jest tylko otwarty rozdział. Tomy, rozdziały i metadane pozostają bez zmian.",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "Wysyła powyższy kontekst bezpośrednio do zespołu Harbor. Bez kluczy ani danych biblioteki.",
+  "Sends the context above straight to the team. No keys or library data.": "Wysyła powyższy kontekst bezpośrednio do zespołu społeczności. Bez kluczy ani danych biblioteki.",
   Sent: "Wysłano",
   "Sent {n} to Trakt": "Wysłano {n} elementów do Trakt",
   "Sent. Check your channel.": "Wysłano. Sprawdź swój kanał.",
@@ -540,7 +535,7 @@ const catalog11: Record<string, string> = {
   "Session ID or v4 access token": "Identyfikator sesji lub token dostępu v4",
   "Set PIN": "Ustaw PIN",
   "Set a 4-digit PIN": "Ustaw 4-cyfrowy PIN",
-  "Set a Harbor profile picture first": "Najpierw ustaw zdjęcie profilowe Harbor",
+  "Set a profile picture first": "Najpierw ustaw zdjęcie profilowe społeczności",
   "Set a PIN": "Ustaw PIN",
   "Set a PIN for {name}": "Ustaw PIN profilu {name}",
   "Set a course": "Wyznacz kurs",
@@ -679,10 +674,8 @@ const catalog11: Record<string, string> = {
   "Short seek (Shift + arrows)": "Krótkie przewijanie (Shift + strzałki)",
   "Short seek back": "Krótkie przewinięcie wstecz",
   "Short seek forward": "Krótkie przewinięcie do przodu",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "W skrócie: nie rób tego. Harbor nie przyjmuje darowizn ani nie pobiera prowizji od niczego na tej stronie.",
-  "Short version: don't. Harbor takes no donations.":
-    "W skrócie: nie rób tego. Harbor nie przyjmuje darowizn.",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "W skrócie: nie rób tego. Pier nie przyjmuje darowizn ani nie pobiera prowizji od niczego na tej stronie.",
+  "Short version: don't. Pier takes no donations.": "W skrócie: nie rób tego. Pier nie przyjmuje darowizn.",
   "Short {word} {n} seconds": "Krótkie {word}: {n} sekund",
   Shortcuts: "Skróty",
   Shots: "Strzały",

@@ -5,7 +5,13 @@ import type { MangaChapter } from "./model";
 import { linkedIds, linkedListing, linkListing } from "./reading-links";
 import { untilSlow } from "./source-failure";
 import { checkSource, readableChapters, splitRouted } from "./source-match";
-import { activeMangaSourceId, aggregateSubProviders, ensureMangaSources } from "./sources";
+import {
+  activeMangaSourceId,
+  aggregateSubProviders,
+  ensureMangaSources,
+  isComicTitle,
+  providerById,
+} from "./sources";
 import type { MangaProvider } from "./types";
 
 /** One chapter as another source has it, with that source's list to read on in. */
@@ -37,7 +43,7 @@ export function sameChapter(
 /** The source a chapter is read from. */
 export function sourceOfChapter(chapterId: string): { id: string; name: string } | null {
   const id = chapterSourceIdFromId(chapterId) || activeMangaSourceId();
-  const found = aggregateSubProviders().find((provider) => provider.id === id);
+  const found = providerById(id);
   return found ? { id, name: found.name } : null;
 }
 
@@ -64,7 +70,7 @@ export async function chaptersFrom(
   manga: { id: string; title: string },
 ): Promise<MangaChapter[]> {
   await ensureMangaSources();
-  const provider = aggregateSubProviders().find((one) => one.id === sourceId);
+  const provider = providerById(sourceId);
   const listing = provider && (await listingOf(manga));
   if (!provider || !listing) return [];
   const state = await askSource(provider, listing);
@@ -78,6 +84,8 @@ export async function findOtherCopies(
   onCopy: (copy: ChapterCopy) => void,
 ): Promise<void> {
   await ensureMangaSources();
+  // Manga sources would offer another book of the same name.
+  if (isComicTitle(manga.id)) return;
   const own = chapterSourceIdFromId(chapter.id) || activeMangaSourceId();
   // Nobody asked these sources for anything, so none may open a site's check.
   const others = aggregateSubProviders(true).filter((provider) => provider.id !== own);

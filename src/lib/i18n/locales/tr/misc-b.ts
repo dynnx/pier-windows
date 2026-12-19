@@ -4,7 +4,7 @@ const miscB: Record<string, string> = {
   Hebrew: "İbranice",
   "Help & feedback": "Yardım ve geri bildirim",
   "Help & support": "Yardım ve destek",
-  "Help translate Harbor": "Harbor çevirisine yardım edin",
+  "Help translate Pier": "Pier çevirisine yardım edin",
   "Here for the late-night sci-fi": "Geç saatlerde bilim kurgu izlemek için buradayım",
   Hero: "Kahraman",
   "Hero trailer preview": "Öne çıkan fragman önizlemesi",
@@ -339,8 +339,7 @@ const miscB: Record<string, string> = {
   "Leave setup?": "Kurulumdan çıkılsın mı?",
   "Leave the show?": "Yayından ayrılmak istiyor musunuz?",
   "Leave the video": "Videodan ayrıl",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "Harbor'ın kendi topluluk sunucusunu kullanmak için burayı boş bırakın veya kendi çalıştırdığınız sunucunun adresini girin.",
+  "Leave this blank to use the shared community server, or enter the address of a server you run yourself.": "Topluluğun kendi topluluk sunucusunu kullanmak için burayı boş bırakın veya kendi çalıştırdığınız sunucunun adresini girin.",
   "Leave what you're watching?": "İzlediğiniz içerikten çıkmak istiyor musunuz?",
   Left: "Sol",
   "Left edge": "Sol kenar",
@@ -371,7 +370,7 @@ const miscB: Record<string, string> = {
   "Link Discord": "Discord'u bağla",
   "Link a title": "Bir yapımı bağla",
   "Linked as {username}": "{username} olarak bağlandı",
-  "Linked to your Harbor account.": "Harbor hesabınıza bağlandı.",
+  "Linked to your community account.": "Topluluk hesabınıza bağlandı.",
   "List view": "Liste görünümü",
   "Listed collections will appear in community browse when that rolls out.":
     "Toplulukta göz atma özelliği kullanıma sunulduğunda listelenen koleksiyonlar bu bölümde görünür.",
@@ -643,7 +642,7 @@ const miscB: Record<string, string> = {
   "No .nfo files detected. TMDB matching is recommended.":
     ".nfo dosyası algılanmadı. TMDB eşleştirmesi önerilir.",
   "No .nfo files here": "Burada .nfo dosyası yok",
-  "No Harbor account yet": "Henüz Harbor hesabınız yok",
+  "No community account yet": "Henüz topluluk hesabınız yok",
   "No Label": "Etiket Yok",
   "No adaptations found.": "Uyarlama bulunamadı.",
   "No art": "Görsel yok",
@@ -1269,7 +1268,7 @@ const miscB: Record<string, string> = {
   "Ratings count from {movie}+ votes, {tv}+ for TV":
     "Puanlar {movie}+ oya, TV için {tv}+ oya dayanır",
   "Re-download": "Yeniden indir",
-  "Re-sync from your Harbor profile picture": "Harbor'daki profil fotoğrafınızdan yeniden eşitle",
+  "Re-sync from your profile picture": "Topluluktaki profil fotoğrafınızdan yeniden eşitle",
   "Reaching your TV": "TV'nize bağlanılıyor",
   Read: "Oku",
   "Read EPUB, text, Markdown, and HTML books already on this device.":
@@ -1542,8 +1541,7 @@ const miscB: Record<string, string> = {
     "Daha az yer kaplayan küçük resimler yerine daha net kareler kaydedin. Kartta daha keskin görünürler ancak daha fazla yer kaplarlar. Bu nedenle en eskiler kaldırılmadan önce daha az sayıda kare tutulur.",
   "Save sync": "Kayıtları eşitle",
   "Save the last 30 seconds": "Son 30 saniyeyi kaydet",
-  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "Son 30 saniyeyi sesli bir video klip olarak kaydedin ve altyazıların açık veya kapalı olmasını seçin. Pictures/Harbor klasörüne kaydedilir.",
+  "Save the last 30 seconds as a video clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "Son 30 saniyeyi sesli bir video klip olarak kaydedin ve altyazıların açık veya kapalı olmasını seçin. Pictures/Pier klasörüne kaydedilir.",
   "Save video clip": "Video klibi kaydet",
   "Save your recovery code": "Kurtarma kodunuzu kaydedin",
   "Saved .nfo and artwork": "Kaydedilen .nfo ve görseller",

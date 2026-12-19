@@ -227,7 +227,8 @@ const appFill: Record<string, string> = {
     "Regroupez les films et séries que vous souhaitez garder à portée de main.",
   "Groups are where people watch and read together. Start one and invite your friends.":
     "Les groupes permettent de regarder et de lire ensemble. Créez-en un et invitez vos amis.",
-  "Harbor account": "Compte Harbor",
+  "Community account": "Compte communautaire",
+  "Pier account": "Compte Pier",
   "Pier checks a few times a day while it's open and lets you know here.":
     "Pier vérifie plusieurs fois par jour tant que l’application est ouverte et vous en informe ici.",
   "Pier couldn't analyze the audio for this source. Try again or adjust it manually.":
@@ -594,8 +595,7 @@ const appFill: Record<string, string> = {
     "Ce sous-titre ne contient pas assez de dialogues lisibles pour mesurer sa synchronisation.",
   "There wasn't enough matching dialogue to make a safe correction.":
     "Il n’y avait pas assez de dialogues correspondants pour effectuer une correction fiable.",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "Ces avatars sont des créations originales de Harbor. Les packs importés sont stockés uniquement sur cet appareil : vous choisissez leur contenu et vous en êtes responsable.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "Ces avatars sont des créations originales de Pier. Les packs importés sont stockés uniquement sur cet appareil : vous choisissez leur contenu et vous en êtes responsable.",
   "This doesn't look like a Pier plugin repo. Pier expects a JSON file shaped { name, plugins: [ ... ] }.":
     "Ceci ne semble pas être un dépôt de plugins Pier. Pier attend un fichier JSON au format { name, plugins: [ ... ] }.",
   "This group has not written a description yet.":
@@ -702,8 +702,7 @@ const appFill: Record<string, string> = {
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "Vos amis n’ont encore rien partagé. Le partage d’activité est désactivé par défaut.",
   "Your groups": "Vos groupes",
-  "Your handle across Harbor, and your verified status.":
-    "Votre identifiant dans Harbor et votre statut vérifié.",
+  "Your handle across Pier, and your verified status.": "Votre identifiant dans Pier et votre statut vérifié.",
   "Your MyAnimeList is empty": "Votre liste MyAnimeList est vide",
   "Your queue": "Votre file d’attente",
   "Your queue is empty. Add movies or shows and they'll play back-to-back here.":

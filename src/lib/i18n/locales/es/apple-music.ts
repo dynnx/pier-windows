@@ -1,3 +1,5 @@
+import { windowsTexts } from "../../windows";
+
 // Apple Music, played through the Music app.
 const appleMusic: Record<string, string> = {
   "music.appleMusic.title": "Biblioteca de Apple Music",
@@ -32,6 +34,40 @@ const appleMusic: Record<string, string> = {
   "music.appleMusic.row.artist-albums": "Álbumes",
   "music.cast.appleMusic":
     "Apple Music suena dentro de la app Música y no se puede enviar desde Pier. Usa AirPlay en Música.",
+  "music.appleMusic.appOnly":
+    "Pier puede mostrar y controlar lo que suena en la app Apple Music. Windows no le deja leer tu biblioteca ni iniciar canciones allí. Para eso, tu música debe estar en iTunes para Windows.",
+  "music.appleMusic.itunesEmpty":
+    "iTunes no tiene canciones. Si usas la app Apple Music, tu biblioteca se movió allí y Pier no puede leerla.",
+  "music.appleMusic.app.title": "Sonando en la app Apple Music",
+  "music.appleMusic.app.nothing": "No suena nada en la app Apple Music.",
+  "music.appleMusic.app.failed": "La app Apple Music no lo hizo. Inténtalo de nuevo.",
+  "music.appleMusic.app.open": "Abrir Apple Music",
 };
 
-export default appleMusic;
+/** iTunes takes the place of the Music app there. */
+export const onWindows: Record<string, string> = {
+  "music.appleMusic.intro":
+    "Explora y reproduce las playlists, canciones y álbumes de iTunes en este PC. Pier abre iTunes para leerlos.",
+  "music.appleMusic.audio":
+    "Apple Music suena a través de iTunes, así que el ecualizador, el fundido, los altavoces y las descargas de Pier no se aplican.",
+  "music.appleMusic.empty":
+    "Aún no hay nada en tu biblioteca de iTunes. Añade canciones o playlists en iTunes y actualiza.",
+  "music.appleMusic.connecting":
+    "Leyendo tu biblioteca de iTunes. Si es grande, puede tardar unos minutos.",
+  "music.appleMusic.missing":
+    "No se encontró iTunes en este PC. Pier lee y reproduce tu biblioteca de Apple Music mediante iTunes para Windows.",
+  "music.appleMusic.unreachable":
+    "Pier no pudo conectar con iTunes. Abre iTunes e inténtalo de nuevo.",
+  "music.appleMusic.timeout":
+    "iTunes tardó demasiado en responder. Comprueba si muestra un mensaje e inténtalo de nuevo.",
+  "music.appleMusic.failed": "iTunes no pudo hacerlo. Inténtalo de nuevo.",
+  "music.appleMusic.gone":
+    "Esta canción ya no está en tu biblioteca de iTunes. Actualiza Apple Music.",
+  "music.appleMusic.wontStart":
+    "iTunes no inició esta canción. Abre iTunes y comprueba que has iniciado sesión, que tu suscripción está activa y que la canción suena allí.",
+  "music.appleMusic.outside": "Apple Music suena dentro de iTunes, así que no se puede usar aquí.",
+  "music.cast.appleMusic":
+    "Apple Music suena dentro de iTunes y no se puede enviar desde Pier. Usa AirPlay en iTunes.",
+};
+
+export default { ...appleMusic, ...windowsTexts(onWindows) };

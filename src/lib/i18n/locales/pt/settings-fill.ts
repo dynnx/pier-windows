@@ -1,6 +1,5 @@
 const settingsFill: Record<string, string> = {
-  "Your avatar, name, and handle across Harbor.":
-    "Seu avatar, nome e identificador em todo o Harbor.",
+  "Your avatar, name, and handle across Pier.": "Seu avatar, nome e identificador em todo o Pier.",
   'Adds an "Ask AI" button to search, so you can type things like a plain-language request.':
     'Adiciona um botão "Perguntar à IA" à busca, para você digitar pedidos em linguagem simples.',
   "Get a key at": "Obtenha uma chave em",
@@ -47,8 +46,7 @@ const settingsFill: Record<string, string> = {
     "Consulta primeiro o banco de dados compartilhado. Quando esta legenda exata já tiver sido sincronizada por outra pessoa, a sua se encaixa no lugar sem nenhuma análise.",
   "Community sync server": "Servidor de sincronização da comunidade",
   "https://sync.harborcommunity.site": "https://sync.harborcommunity.site",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Deixe em branco para usar o próprio servidor da comunidade do Harbor. Insira uma URL para apontar para o seu próprio servidor. O modo privado abaixo interrompe todo contato de qualquer forma.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "Deixe em branco para usar o próprio servidor da comunidade. Insira uma URL para apontar para o seu próprio servidor. O modo privado abaixo interrompe todo contato de qualquer forma.",
   "Private mode": "Modo privado",
   "Never contact the community server in either direction. Nothing is looked up and nothing is contributed from this device.":
     "Nunca entra em contato com o servidor da comunidade em nenhuma direção. Nada é consultado e nada é compartilhado a partir deste dispositivo.",
@@ -310,7 +308,7 @@ const settingsFill: Record<string, string> = {
   "Hide this": "Ocultar",
   "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
     "Inclui Comet, MediaFusion, AIOStreams, StremThru, Jackettio e outros, além de contas TorBox e Usenet. Sem Docker, servidor ou configuração.",
-  "Support Harbor": "Apoiar o Harbor",
+  "Support Pier": "Apoiar o Pier",
   "Who keeps this running": "Quem mantém tudo funcionando",
   "Pier's backend runs on ElfHosted. They took it on without being asked, and Pier has never charged for anything.":
     "O backend do Pier funciona na ElfHosted. Eles assumiram esse trabalho por iniciativa própria, e o Pier nunca cobrou por nada.",
@@ -318,9 +316,8 @@ const settingsFill: Record<string, string> = {
     "Se você usa o Pier e quer contribuir financeiramente, uma assinatura da ElfHosted é a opção mais útil. Você recebe uma instância gerenciada e ajuda a manter os servidores dos quais o Pier depende.",
   "Browse ElfHosted": "Conhecer a ElfHosted",
   "One-off donation": "Doação única",
-  "Donating to Harbor": "Doar para o Harbor",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "Resumindo: não doe. O Harbor não aceita doações nem recebe comissão por nada desta página.",
+  "Donating to Pier": "Doar para o Pier",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "Resumindo: não doe. O Pier não aceita doações nem recebe comissão por nada desta página.",
   "People have offered plenty of times and the answer has stayed no. If you were going to send something, send it to ElfHosted above so the infrastructure stays up, or to one of the charities below. Both do more good than paying me would.":
     "Muitas pessoas já ofereceram, mas a resposta continua sendo não. Se você pretendia enviar algo, apoie a ElfHosted acima para manter a infraestrutura ou uma das instituições abaixo. O dinheiro será mais útil assim.",
   "If you would rather give it away": "Se preferir fazer uma doação",
@@ -350,8 +347,7 @@ const settingsFill: Record<string, string> = {
   "Month to month, cancel anytime, and you can try the whole thing for $1 for a week.":
     "Mês a mês, cancele quando quiser, e você pode testar tudo por $1 durante uma semana.",
   "See what you get": "Veja o que você ganha",
-  "Short version: don't. Harbor takes no donations.":
-    "Versão curta: não. O Harbor não aceita doações.",
+  "Short version: don't. Pier takes no donations.": "Versão curta: não. O Pier não aceita doações.",
   "If you were going to send something, send it to ElfHosted above so the servers stay paid for, or to one of the charities below. Both do more good with it.":
     "Se você ia enviar algo, envie para a ElfHosted acima, para manter os servidores pagos, ou para uma das instituições abaixo. Ambas fazem mais bem com isso.",
   "Badges for giving": "Emblemas por contribuir",
@@ -381,8 +377,7 @@ const settingsFill: Record<string, string> = {
   "Pier speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
     "O Pier fala o protocolo de addons do Stremio, e todo o ecossistema de addons nasce do trabalho deles. O Stremio é financiado pela sua comunidade, e quem contribui ganha acesso antecipado a recursos experimentais. Se você puder, mande algo para eles também.",
   "Support Stremio": "Apoiar o Stremio",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Apoiadores do Stremio ganham um emblema especial no seu perfil do Harbor.",
+  "Stremio Supporters get a special badge on their profile.": "Apoiadores do Stremio ganham um emblema especial no seu perfil da comunidade.",
   "Your own private {name}, bundled with Debridge": "O seu {name} privado, com Debridge incluído",
   "Who keeps the lights on, what Pier is built on, and where to put money if you want to.":
     "Quem mantém tudo funcionando, sobre o que o Pier é construído, e onde colocar dinheiro se você quiser.",

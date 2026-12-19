@@ -1,6 +1,5 @@
 const settingsFill: Record<string, string> = {
-  "Your avatar, name, and handle across Harbor.":
-    "Harbor全体で使用するアバター、名前、ハンドルネームです。",
+  "Your avatar, name, and handle across Pier.": "Pier全体で使用するアバター、名前、ハンドルネームです。",
   'Adds an "Ask AI" button to search, so you can type things like a plain-language request.':
     "検索に「AIに聞く」ボタンを追加し、自然な言葉でリクエストを入力できるようにします。",
   "Get a key at": "キーの取得先",
@@ -41,8 +40,7 @@ const settingsFill: Record<string, string> = {
     "最初に共有データベースを確認します。同じ字幕がすでにほかのユーザーによって同期されていれば、解析せずにすぐ適用されます。",
   "Community sync server": "コミュニティ同期サーバー",
   "https://sync.harborcommunity.site": "https://sync.harborcommunity.site",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "空欄にするとHarbor公式のコミュニティサーバーを使用します。独自サーバーを使う場合はURLを入力してください。下のプライベートモードを有効にすると、どちらの場合も通信をすべて停止します。",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "空欄にするとコミュニティサーバーを使用します。独自サーバーを使う場合はURLを入力してください。下のプライベートモードを有効にすると、どちらの場合も通信をすべて停止します。",
   "Private mode": "プライベートモード",
   "Never contact the community server in either direction. Nothing is looked up and nothing is contributed from this device.":
     "コミュニティサーバーとの送受信を一切行いません。このデバイスから検索も投稿も行われません。",
@@ -302,7 +300,7 @@ const settingsFill: Record<string, string> = {
   "Hide this": "非表示",
   "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
     "Comet、MediaFusion、AIOStreams、StremThru、Jackettioなどに加え、TorBoxとUsenetのアカウントも含まれます。Dockerもサーバーも設定も不要です。",
-  "Support Harbor": "Harborを支援",
+  "Support Pier": "Pierを支援",
   "Who keeps this running": "運営を支えているのは",
   "Pier's backend runs on ElfHosted. They took it on without being asked, and Pier has never charged for anything.":
     "PierのバックエンドはElfHosted上で稼働しています。頼まれたわけでもないのに運営を引き受けてくれました。Pierはこれまで一切料金を請求していません。",
@@ -310,9 +308,8 @@ const settingsFill: Record<string, string> = {
     "Pierを利用していて支援にお金を使いたいなら、ElfHostedのサブスクリプションが最も役立ちます。管理済みインスタンスを利用でき、Pierが依存するサーバーの費用も支えられます。",
   "Browse ElfHosted": "ElfHostedを見る",
   "One-off donation": "1回限りの寄付",
-  "Donating to Harbor": "Harborへの寄付",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "要するに、寄付は不要です。Harborは寄付を受け付けず、このページから収益も得ていません。",
+  "Donating to Pier": "Pierへの寄付",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "要するに、寄付は不要です。Pierは寄付を受け付けず、このページから収益も得ていません。",
   "People have offered plenty of times and the answer has stayed no. If you were going to send something, send it to ElfHosted above so the infrastructure stays up, or to one of the charities below. Both do more good than paying me would.":
     "これまで何度も申し出をいただきましたが、答えは変わらず「いいえ」です。お金を送りたい場合は、インフラを維持できるよう上記のElfHostedへ送るか、下記の慈善団体へ寄付してください。私に支払うより、どちらも有意義に役立てられます。",
   "If you would rather give it away": "寄付するなら",
@@ -342,8 +339,7 @@ const settingsFill: Record<string, string> = {
   "Month to month, cancel anytime, and you can try the whole thing for $1 for a week.":
     "月単位でいつでも解約可能。すべての機能を1週間$1で試せます。",
   "See what you get": "利用できる内容を見る",
-  "Short version: don't. Harbor takes no donations.":
-    "要するに、寄付は不要です。Harborは寄付を受け付けていません。",
+  "Short version: don't. Pier takes no donations.": "要するに、寄付は不要です。Pierは寄付を受け付けていません。",
   "If you were going to send something, send it to ElfHosted above so the servers stay paid for, or to one of the charities below. Both do more good with it.":
     "お金を送りたい場合は、サーバー費用を支えられるよう上記のElfHostedへ送るか、下記の慈善団体へ寄付してください。どちらも、より有意義に役立てられます。",
   "Badges for giving": "支援でもらえるバッジ",
@@ -373,8 +369,7 @@ const settingsFill: Record<string, string> = {
   "Pier speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
     "PierはStremioのアドオンプロトコルに対応しており、アドオンのエコシステム全体も彼らの取り組みから生まれました。Stremioはコミュニティの支援で運営され、支援者は実験的な機能を先行利用できます。余裕があれば、Stremioへの支援もご検討ください。",
   "Support Stremio": "Stremioを支援",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Stremioの支援者には、Harborプロフィールで特別なバッジが付与されます。",
+  "Stremio Supporters get a special badge on their profile.": "Stremioの支援者には、コミュニティプロフィールで特別なバッジが付与されます。",
   "Your own private {name}, bundled with Debridge": "Debridge込みの専用プライベート{name}",
   "Who keeps the lights on, what Pier is built on, and where to put money if you want to.":
     "Pierの運営を支える人々、基盤となる技術、支援したい場合の寄付先をご紹介します。",

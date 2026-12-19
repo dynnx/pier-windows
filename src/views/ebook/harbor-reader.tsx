@@ -12,6 +12,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type SetStateAction,
 } from "react";
+import { useReaderTrackpad } from "@/lib/use-reader-trackpad";
 import { createPortal } from "react-dom";
 import {
   Bookmark,
@@ -126,6 +127,12 @@ import {
   type NarrationPosition,
   type NarrationWindow,
 } from "@/lib/ebook/narration-window";
+import {
+  nextSpoken,
+  readingVoice,
+  sortedDeviceVoices,
+  writtenIn,
+} from "@/lib/ebook/device-voice";
 
 type Props = {
   profile: string;
@@ -365,12 +372,14 @@ const fallbackNarrationVoices: ReaderNarrationVoice[] = narrationVoices.map(
 const deviceNarration = () => Boolean(harborServer());
 const deviceVoice = (id: string) =>
   window.speechSynthesis?.getVoices().find((voice) => voice.voiceURI === id);
-/** The chosen voice, or else the device's usual one, best in the reader's own language. */
-const usableDeviceVoice = (voices: ReaderNarrationVoice[], id: string) =>
-  voices.find((voice) => voice.id === id) ??
-  voices.find((voice) => deviceVoice(voice.id)?.default) ??
-  voices.find((voice) => voice.locale === navigator.language) ??
-  voices[0];
+/** The voice that reads this text on the device, or undefined when it has none. */
+const usableDeviceVoice = (id: string, language: string) =>
+  readingVoice(
+    window.speechSynthesis?.getVoices() ?? [],
+    id,
+    language,
+    navigator.language,
+  );
 const voiceDetail = (voice: ReaderNarrationVoice) =>
   [voice.locale, voice.gender].filter(Boolean).join(" · ");
 
@@ -1011,7 +1020,7 @@ export function HarborReader({
       // Browsers hand over their voices late, and say so with this event.
       const list = () =>
         setAvailableNarrationVoices(
-          speech.getVoices().map((voice) => ({
+          sortedDeviceVoices(speech.getVoices()).map((voice) => ({
             id: voice.voiceURI,
             locale: voice.lang.replace("_", "-"),
             gender: "",
@@ -1216,7 +1225,13 @@ export function HarborReader({
   const scroller = useRef<HTMLDivElement>(null);
   const article = useRef<HTMLElement>(null);
   const blocks = useRef<Array<HTMLElement | null>>([]);
-  const speechIndex = useRef(0);
+  /** What the device is saying, to go on from there after a pause. */
+  const speechAt = useRef<{
+    from: NarrationPosition;
+    locale: string;
+    voiceId: string;
+  } | null>(null);
+  const utteranceNow = useRef<SpeechSynthesisUtterance | null>(null);
   const tracedLine = useRef(-1);
   const smartTarget = useRef<number | null>(null);
   const chromeTimer = useRef<number | undefined>(undefined);
@@ -1263,6 +1278,10 @@ export function HarborReader({
             .map((value) => value.replace(/\n/g, " ").trim())
             .filter(Boolean),
     [pdfPage, pdfText, readerText],
+  );
+  const bookLanguage = useMemo(
+    () => (deviceNarration() ? writtenIn(paragraphs) : ""),
+    [paragraphs],
   );
   const paragraphProgress = pdfPage ? 1 : Math.max(1, paragraphs.length);
   const resumeVolumeLabel =
@@ -2121,13 +2140,21 @@ export function HarborReader({
 
   const toggleNarrationPause = () => {
     if (narrationPaused) {
-      if (audio.current) void audio.current.play();
-      else window.speechSynthesis?.resume();
       setNarrationPaused(false);
+      if (audio.current) void audio.current.play();
+      else if (speechAt.current) {
+        const { from, locale, voiceId } = speechAt.current;
+        speakWithDevice(from.index, locale, from.offset, voiceId);
+      }
       return;
     }
-    audio.current?.pause();
-    window.speechSynthesis?.pause();
+    if (audio.current) audio.current.pause();
+    else {
+      // Android ends the sentence instead of pausing it, and Chrome forgets a long pause, so the
+      // device stops here and says the same sentence again later.
+      narrationRun.current += 1;
+      window.speechSynthesis?.cancel();
+    }
     setNarrationPaused(true);
   };
 
@@ -2222,39 +2249,39 @@ export function HarborReader({
     voiceId = "",
   ) => {
     if (!("speechSynthesis" in window) || !paragraphs.length) return;
-    window.speechSynthesis.cancel();
+    const speech = window.speechSynthesis;
+    const busy = speech.speaking || speech.pending;
+    speech.cancel();
     const run = ++narrationRun.current;
     const chosen = voiceId ? deviceVoice(voiceId) : undefined;
     // A pause outlives what was being read, and would hold back the next words.
-    if (deviceNarration()) window.speechSynthesis.resume();
-    speechIndex.current = index;
+    speech.resume();
     setSpeaking(true);
     setNarrationPaused(false);
-    const next = () => {
-      // Stopping can also report "end", which must not start the next paragraph.
+    const say = (from: NarrationPosition) => {
+      // Stopping can also report "end", which must not start the next words.
       if (run !== narrationRun.current) return;
-      const text = paragraphs[speechIndex.current]?.slice(
-        speechIndex.current === index ? offset : 0,
-      );
-      if (text === undefined) return setSpeaking(false);
-      const utterance = new SpeechSynthesisUtterance(text);
+      const piece = nextSpoken(paragraphs, from);
+      speechAt.current = { from, locale, voiceId };
+      if (!piece) return setSpeaking(false);
+      const utterance = new SpeechSynthesisUtterance(piece.text);
+      // Kept here, or the browser may throw it away before it says it is done.
+      utteranceNow.current = utterance;
       utterance.lang = locale;
       if (chosen) utterance.voice = chosen;
       utterance.rate = 0.95;
       utterance.onstart = () => {
-        if (run === narrationRun.current) goTo(speechIndex.current);
+        if (run === narrationRun.current) goTo(piece.index);
       };
-      utterance.onend = () => {
-        if (run !== narrationRun.current) return;
-        speechIndex.current += 1;
-        next();
-      };
+      utterance.onend = () => say(piece.next);
       utterance.onerror = () => {
         if (run === narrationRun.current) setSpeaking(false);
       };
-      window.speechSynthesis.speak(utterance);
+      speech.speak(utterance);
     };
-    next();
+    // Some browsers lose words that are handed over right after a stop.
+    if (busy) window.setTimeout(() => say({ index, offset }), 60);
+    else say({ index, offset });
   };
 
   const speakFrom = async (
@@ -2262,10 +2289,15 @@ export function HarborReader({
     voiceId = prefs.narrationVoice,
   ): Promise<void> => {
     if (deviceNarration()) {
-      const voice = usableDeviceVoice(availableNarrationVoices, voiceId);
+      const voice = usableDeviceVoice(voiceId, bookLanguage);
       stopSpeech();
       if (voice)
-        speakWithDevice(start.index, voice.locale, start.offset, voice.id);
+        speakWithDevice(
+          start.index,
+          voice.lang.replace("_", "-"),
+          start.offset,
+          voice.voiceURI,
+        );
       return;
     }
     const [ahead, ...later] = narrationAhead.current;
@@ -2898,6 +2930,29 @@ export function HarborReader({
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
   }, [studio]);
+  const readerRoot = useRef<HTMLDivElement>(null);
+  useReaderTrackpad(readerRoot, {
+    enabled: !panel && !chaptersOpen,
+    onTurn:
+      readingMode === "book"
+        ? (fingers) => {
+            if ((fingers === "left") !== (effectiveDirection === "rtl")) bookApi.current?.next();
+            else bookApi.current?.prev();
+          }
+        : null,
+    size: pdfPage ? pdfView.zoom : prefs.fontSize,
+    onSize: (size, done) => {
+      if (pdfPage) {
+        onPdfViewChange((view) => zoomPdfView(view, Math.round(size * 20) / 20 - view.zoom));
+        return;
+      }
+      // Pages of a book are laid out anew for each text size, so that waits for the end.
+      if (readingMode === "book" && !done) return;
+      const fontSize = Math.max(15, Math.min(34, Math.round(size)));
+      if (fontSize !== prefs.fontSize) patchPrefs({ fontSize });
+    },
+  });
+
   // While a Studio panel or popover is open the chrome stays up.
   const studioChromeVisible = chromeVisible || studioPanelOpen || flowOpen;
 
@@ -3001,10 +3056,8 @@ export function HarborReader({
             voices={availableNarrationVoices}
             value={
               deviceNarration()
-                ? usableDeviceVoice(
-                    availableNarrationVoices,
-                    prefs.narrationVoice,
-                  ).id
+                ? (usableDeviceVoice(prefs.narrationVoice, bookLanguage)
+                    ?.voiceURI ?? "")
                 : prefs.narrationVoice
             }
             disabled={false}
@@ -3442,6 +3495,8 @@ export function HarborReader({
 
   return (
     <div
+      ref={readerRoot}
+      data-own-swipe
       className="fixed inset-0 z-[90] overflow-hidden transition-colors duration-300"
       onContextMenu={readerBackground.onContextMenu}
       style={{
@@ -3934,10 +3989,23 @@ export function HarborReader({
           direction={effectiveDirection}
           onColor={applyInk}
           onListen={() => {
-            window.speechSynthesis.cancel();
+            const speech = window.speechSynthesis;
+            if (!speech) return;
+            if (deviceNarration()) stopSpeech();
+            speech.cancel();
             const utterance = new SpeechSynthesisUtterance(selection.text);
             utterance.lang = effectiveDirection === "rtl" ? "ar" : "en";
-            window.speechSynthesis.speak(utterance);
+            if (deviceNarration()) {
+              const voice = usableDeviceVoice(
+                prefs.narrationVoice,
+                writtenIn([selection.text]) || bookLanguage,
+              );
+              if (voice) {
+                utterance.voice = voice;
+                utterance.lang = voice.lang;
+              }
+            }
+            speech.speak(utterance);
           }}
           onNote={() =>
             setEditing(selectedAnnotation ?? draftAnnotation(false))

@@ -133,20 +133,16 @@ const contextActionsFallback: Record<string, string> = {
   "Delete local copy only": "Delete local copy only",
   "Pier will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.":
     "Pier will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.",
-  "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.":
-    "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.",
+  "Local-only deletion removes this collection from this device. Any copy in your community account remains unchanged; its current status has not been verified.": "Local-only deletion removes this collection from this device. Any copy in your community account remains unchanged; its current status has not been verified.",
   "Retry account check": "Retry account check",
   "The account collection data could not be read safely.":
     "The account collection data could not be read safely.",
-  "The Harbor account changed while reading its collections.":
-    "The Harbor account changed while reading its collections.",
-  "The Harbor account collections could not be read.":
-    "The Harbor account collections could not be read.",
-  "The Harbor account could not be verified.": "The Harbor account could not be verified.",
+  "The community account changed while reading its collections.": "The community account changed while reading its collections.",
+  "The community account collections could not be read.": "The community account collections could not be read.",
+  "The community account could not be verified.": "The community account could not be verified.",
   "The server did not confirm access to your complete account collections.":
     "The server did not confirm access to your complete account collections.",
-  "Your Harbor account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.":
-    "Your Harbor account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.",
+  "Your community account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.": "Your community account copy could not be checked. Nothing was deleted. You can retry, or delete only the local copy and leave any account copy unchanged.",
   "Updated: {providers}.": "Updated: {providers}.",
   "No changes were made.": "No changes were made.",
   "Pier watchlist cache": "Pier watchlist cache",
@@ -199,10 +195,8 @@ const contextActionsFallback: Record<string, string> = {
   "Your profile items could not be read safely. No changes were made.":
     "Your profile items could not be read safely. No changes were made.",
   "Sign in to publish your collections.": "Sign in to publish your collections.",
-  "The active profile or Harbor account changed. Reopen the collection action.":
-    "The active profile or Harbor account changed. Reopen the collection action.",
-  "The Harbor account changed. Reopen the collection action.":
-    "The Harbor account changed. Reopen the collection action.",
+  "The active profile or community account changed. Reopen the collection action.": "The active profile or community account changed. Reopen the collection action.",
+  "The community account changed. Reopen the collection action.": "The community account changed. Reopen the collection action.",
   "The server response did not confirm the requested collections. Your local collections were kept; refresh the published collection before retrying.":
     "The server response did not confirm the requested collections. Your local collections were kept; refresh the published collection before retrying.",
   "The server accepted the collection changes, but the local profile or account changed. Reopen the collection to reconcile its state.":
@@ -397,9 +391,8 @@ const contextActionsFallback: Record<string, string> = {
   "Save image…": "Save image…",
   "Shared copies on your profile are preserved.": "Shared copies on your profile are preserved.",
   "Sign in and reopen the share dialog.": "Sign in and reopen the share dialog.",
-  "Sign in to Harbor to add items to your profile.":
-    "Sign in to Harbor to add items to your profile.",
-  "Sign in to Harbor to open your profile.": "Sign in to Harbor to open your profile.",
+  "Sign in to the community to add items to your profile.": "Sign in to the community to add items to your profile.",
+  "Sign in to the community to open your profile.": "Sign in to the community to open your profile.",
   "Sign in to perform this action.": "Sign in to perform this action.",
   "Simkl did not confirm plan-to-watch status.": "Simkl did not confirm plan-to-watch status.",
   "Simkl disconnected.": "Simkl disconnected.",
@@ -416,8 +409,7 @@ const contextActionsFallback: Record<string, string> = {
   "The active profile could not be read.": "The active profile could not be read.",
   "The active profile or account changed. Reopen the comment menu.":
     "The active profile or account changed. Reopen the comment menu.",
-  "The active profile or Harbor account changed. Reopen the share dialog.":
-    "The active profile or Harbor account changed. Reopen the share dialog.",
+  "The active profile or community account changed. Reopen the share dialog.": "The active profile or community account changed. Reopen the share dialog.",
   "The active profile or Stremio account changed. Reopen the menu.":
     "The active profile or Stremio account changed. Reopen the menu.",
   "The browser could not copy this image.": "The browser could not copy this image.",
@@ -441,8 +433,7 @@ const contextActionsFallback: Record<string, string> = {
     "The downloaded file is missing or no longer exists.",
   "The episode identity is invalid.": "The episode identity is invalid.",
   "The friend request is no longer available.": "The friend request is no longer available.",
-  "The Harbor account changed. Reopen the delete confirmation.":
-    "The Harbor account changed. Reopen the delete confirmation.",
+  "The community account changed. Reopen the delete confirmation.": "The community account changed. Reopen the delete confirmation.",
   "The image content does not match its reported format.":
     "The image content does not match its reported format.",
   "The image is too large (maximum 32 MB).": "The image is too large (maximum 32 MB).",

@@ -19,8 +19,10 @@ import {
   catalogEpisodeStreamId,
   preferredAnimeImdbStreamId,
   unverifiedAnimeSeasonId,
+  withListedVideoId,
 } from "./stream-ids";
 import type { Stream } from "./types";
+import { youtubeIdFrom } from "./youtube";
 
 function runtimeMinutes(runtime: string | number | undefined): number | undefined {
   if (runtime == null) return undefined;
@@ -81,7 +83,6 @@ export function buildEpisodePipelineInput(params: {
 }): PipelineInput {
   const {
     meta,
-    episode,
     imdbId,
     streamIds,
     addons,
@@ -91,6 +92,7 @@ export function buildEpisodePipelineInput(params: {
     filterDisabled,
     animeTitles,
   } = params;
+  const episode = withListedVideoId(meta, params.episode);
   const originBases = addonBasesForOrigin(addons, meta.addonOrigin);
   // An item that names the plugin that listed it is that plugin's to answer, even where plugins
   // are otherwise kept out: this is the item's own source being resolved, not plugins being
@@ -235,7 +237,11 @@ export function buildEpisodePipelineInput(params: {
       expectedSeason: effSeason ?? null,
       expectedEpisode: effEpisode ?? null,
       strict: strictMode,
-      disabled: filterDisabled || addonNative || embedded.length > 0,
+      disabled:
+        filterDisabled ||
+        addonNative ||
+        embedded.length > 0 ||
+        youtubeIdFrom(episode?.videoId ?? meta.id) != null,
       preferredLanguages: settings.preferredLanguages,
       preferredAudioLangs: settings.preferredAudioLangs,
       requirePreferredLanguage: strictMode && settings.requirePreferredLanguage,

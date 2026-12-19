@@ -14,12 +14,13 @@ import {
   type MangaFilter,
   type MangaListing,
 } from "@/lib/manga/directory";
-import { continueReading, linkedListing } from "@/lib/manga/reading-links";
+import { useReadingSide } from "@/lib/manga/comics/use-comics";
+import { continueReading, linkOf } from "@/lib/manga/reading-links";
+import { onShelf } from "@/lib/manga/sources";
 import { surpriseManga } from "@/lib/manga/use-manga-catalogue";
 import { RECOMMENDED_EXTENSIONS } from "@/lib/manga/seanime/recommended";
 import { useMangaFavorites } from "@/lib/manga-favorites";
 import { CONTINUE_READING_LIMIT, useMangaProgressList } from "@/lib/manga-progress";
-import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { observe } from "@/lib/visibility";
 import { BP_POSTER_COLUMNS, BpGrid } from "../bp-grid";
 import { useBpNoTitle } from "../bp-focus-meta";
@@ -29,62 +30,18 @@ import { BpLibraryFilters, type BpFilterGroup } from "../bp-library-filters";
 import { BP_ROW_TITLE } from "../bp-row-header";
 import { BP_STUDIO_GAP, BpCoversLoading } from "../extensions/bp-room";
 import { BpsButton, BpsButtonRow, BpsEmptyState, useBpStudio } from "../studio";
+import { BpComics } from "./bp-comics";
 import { BpMangaCard, BpMangaRow } from "./bp-manga-card";
-import { bpMangaFacts } from "./bp-manga-facts";
+import { BpMangaHeader, BpSideChips } from "./bp-manga-header";
 import {
   focusBpManga,
   useBpMangaBrowse,
   useBpMangaLists,
   useBpMangaPicks,
   useBpMangaSourceList,
-  useFocusedBpManga,
 } from "./use-bp-manga";
 
 const ICON = { size: 18, strokeWidth: 2.2 } as const;
-
-function BpMangaHeader() {
-  const t = useBpT();
-  const studio = useBpStudio();
-  const listing = useFocusedBpManga();
-  const art = useProxiedImageSrc(listing?.banner ?? listing?.cover);
-  return (
-    <header className="relative h-[clamp(128px,25vh,300px)] shrink-0 px-[var(--bp-gutter)]">
-      {studio && !listing && <h1 className="bp-page-title">{t("Manga")}</h1>}
-      {listing && (
-        <div
-          key={listing.key}
-          className="[animation:bp-fade_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
-        >
-          {art && (
-            <span
-              aria-hidden
-              className="pointer-events-none absolute bottom-0 end-0 top-[calc(var(--bp-page-top)*-1)] w-[62%] bg-cover bg-center opacity-45"
-              style={{
-                backgroundImage: `url("${art}")`,
-                WebkitMaskImage:
-                  "linear-gradient(to left, #000 20%, transparent), linear-gradient(to top, transparent, #000 45%)",
-                WebkitMaskComposite: "source-in",
-              }}
-            />
-          )}
-          <div className="relative flex max-w-[min(62ch,56vw)] flex-col gap-[clamp(4px,0.7vh,10px)]">
-            <h1 className="line-clamp-2 font-display text-[clamp(22px,4vh,54px)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
-              {listing.title}
-            </h1>
-            <p className="truncate text-[clamp(13px,1.7vh,20px)] font-semibold text-ink-muted [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)] [[data-bp-studio]_&]:font-medium">
-              {bpMangaFacts(listing, t)}
-            </p>
-            {listing.synopsis && (
-              <p className="line-clamp-3 text-[clamp(13px,1.7vh,20px)] leading-[1.45] text-ink-subtle [[data-bp-studio]_&]:line-clamp-2 [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)] [[data-bp-studio]_&]:text-ink-muted">
-                {listing.synopsis}
-              </p>
-            )}
-          </div>
-        </div>
-      )}
-    </header>
-  );
-}
 
 function BpMangaFilters({
   filter,
@@ -146,11 +103,16 @@ function BpMangaFilters({
 }
 
 export function BpManga() {
+  return useReadingSide() === "comics" ? <BpComics /> : <BpMangaSide />;
+}
+
+function BpMangaSide() {
   useBpNoTitle();
   const t = useBpT();
   const studio = useBpStudio();
   const browse = useBpMangaBrowse();
-  const { any, ready } = useBpMangaSourceList();
+  const { any, ready, sources } = useBpMangaSourceList();
+  const held = sources.map((source) => source.id).join("|");
   const progress = useMangaProgressList();
   const favorites = useMangaFavorites();
   const { reading, planned } = useBpMangaLists();
@@ -167,16 +129,21 @@ export function BpManga() {
   );
 
   const reads = useMemo(
-    () => continueReading(progress).slice(0, CONTINUE_READING_LIMIT),
-    [progress],
+    () =>
+      continueReading(
+        progress.filter((entry) => onShelf("manga", entry.id, entry.sourceId)),
+      ).slice(0, CONTINUE_READING_LIMIT),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [progress, held],
   );
   const following = useMemo(
     () =>
       [...favorites.items.values()]
+        .filter((fav) => onShelf("manga", fav.id, fav.sourceId))
         .sort((a, b) => b.addedAt - a.addedAt)
         .map(
           (fav): MangaListing =>
-            linkedListing(fav.id) ?? {
+            linkOf(fav) ?? {
               key: `s:${fav.id}`,
               id: 0,
               title: fav.title,
@@ -185,7 +152,8 @@ export function BpManga() {
               genres: [],
             },
         ),
-    [favorites.items],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [favorites.items, held],
   );
   // Titles being read on AniList count as followed, without being listed twice.
   const followed = useMemo(() => {
@@ -246,7 +214,7 @@ export function BpManga() {
 
   return (
     <div className="relative flex h-full flex-col pt-[var(--bp-page-top)]">
-      <BpMangaHeader />
+      <BpMangaHeader title={t("Manga")} />
       <div
         data-bp-scroll-y
         className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-[var(--bp-gutter)] pb-[var(--bp-hint-h)] pt-[14px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -260,6 +228,7 @@ export function BpManga() {
         >
           <div data-bp-rail-row={row()}>
             <BpChipRow>
+              <BpSideChips side="manga" />
               <BpChip
                 label={t("Search")}
                 icon={<Search {...ICON} />}

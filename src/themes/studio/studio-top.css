@@ -76,6 +76,32 @@
   margin-inline: -10px 8px;
 }
 
+/* Windows keeps its window buttons in the corner, so there the two come before them. */
+:root[data-os="windows"] [data-studio-topbar="words"] [data-studio-topnav="end"] {
+  margin-inline: auto 0;
+}
+:root[data-os="windows"] [data-studio-topbar="words"] [data-topbar-end] {
+  order: 2;
+  margin-inline-start: 0;
+}
+
+/* Everything moves down by the title bar (chrome/hybrid-title-bar.tsx) while it is there. */
+:root[data-theme-layout="studio"][data-title-bar] {
+  --studio-bar-h: 80px;
+  --studio-page-top: 92px;
+}
+:root[data-theme-layout="studio"][data-title-bar][data-studio-top]:not([data-kid-menu]) {
+  --studio-bar-h: 92px;
+  --studio-page-top: 108px;
+}
+:root[data-theme-layout="studio"][data-title-bar] [data-studio-topbar] {
+  height: calc(var(--studio-bar-h) - 36px);
+}
+:root[data-theme-layout="studio"][data-title-bar]
+  :is([data-studio-menu-panel][data-studio-rail], [data-rail-show]) {
+  margin-top: 36px;
+}
+
 [data-studio-topnav] {
   position: relative;
   display: flex;

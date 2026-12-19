@@ -337,7 +337,7 @@ const coverage: Record<string, string> = {
   "Japan's top science-fiction comic honor":
     "La plus haute distinction japonaise pour la bande dessinée de science-fiction",
   Japanese: "Japonais",
-  "Join Harbor": "Rejoindre Harbor",
+  "Join the community": "Rejoindre la communauté",
   "Jump back in": "Reprendre",
   "Just the bonus portion": "Uniquement la partie bonus",
   Keep: "Conserver",
@@ -647,13 +647,12 @@ const coverage: Record<string, string> = {
   Shown: "Affiché",
   "Shown on the card and at the top of the page.": "Affiché sur la fiche et en haut de la page.",
   Shows: "Séries",
-  "Sign in to Harbor to check availability.":
-    "Connectez-vous à Harbor pour vérifier la disponibilité.",
+  "Sign in to the community to check availability.": "Connectez-vous à la communauté pour vérifier la disponibilité.",
   "Sign in to pick up where you left off.":
     "Connectez-vous pour reprendre là où vous vous étiez arrêté.",
   "Sign in to upload a custom image.": "Connectez-vous pour importer une image personnalisée.",
   "Signed in as {username}": "Connecté en tant que {username}",
-  "Signed in to your Harbor account": "Connecté à votre compte Harbor",
+  "Signed in to your community account": "Connecté à votre compte communautaire",
   Silent: "Silencieux",
   SIMKL: "SIMKL",
   Size: "Taille",
@@ -906,8 +905,7 @@ const coverage: Record<string, string> = {
     "Tout le reste, via votre propre serveur (Suwayomi)",
   "Expand {title} image": "Agrandir l’image de {title}",
   "Getting manga sources into Pier": "Ajouter des sources de mangas à Pier",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Pier comprend aussi un environnement expérimental pour les plugins. Pour développer un plugin de source, consultez {path} dans le dépôt de Harbor. N’installez que des plugins provenant de dépôts auxquels vous faites confiance.",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "Pier comprend aussi un environnement expérimental pour les plugins. Pour développer un plugin de source, consultez {path} dans le dépôt de Pier. N’installez que des plugins provenant de dépôts auxquels vous faites confiance.",
   "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
     "Pier ne fournit ni mangas ni extracteurs de contenu. C’est un lecteur : vous ajoutez vos propres sources, et leur contenu relève de leurs responsables, pas de Pier. Il existe deux façons d’ajouter des sources.",
   "Import failed": "Échec de l’importation",
@@ -951,8 +949,7 @@ const coverage: Record<string, string> = {
   heard: "entendu",
   of: "sur",
   orig: "orig.",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "Ouvre immédiatement le profil Harbor de l’utilisateur connecté dès que son identifiant est chargé. Renvoie true lorsque la navigation démarre, et false dans le cas contraire.",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "Ouvre immédiatement le profil de la communauté de l’utilisateur connecté dès que son identifiant est chargé. Renvoie true lorsque la navigation démarre, et false dans le cas contraire.",
   "AI search failed.": "Échec de la recherche par IA.",
   "Add a debrid provider in Settings first.":
     "Ajoutez d’abord un fournisseur de débridage dans les Paramètres.",

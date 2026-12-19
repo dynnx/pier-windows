@@ -196,8 +196,7 @@ const used: Record<string, string> = {
   "Showing last synced ranking": "Mostrando a última classificação sincronizada",
   "Shows a small green dot on the player's subtitle button while a subtitle track is active. Turn it off if you would rather keep the controls clean.":
     "Mostra um pequeno ponto verde no botão de legendas do player enquanto uma faixa de legenda está ativa. Desative se preferir deixar os controles mais limpos.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "Entre na sua conta Harbor primeiro. As avaliações importadas são salvas no seu perfil.",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "Entre na sua conta da comunidade primeiro. As avaliações importadas são salvas no seu perfil.",
   "Skip ad": "Pular anúncio",
   "Skipped, not rated or not supported": "Ignorados, sem avaliação ou sem suporte",
   "Something went wrong reaching the ranking feed.":
@@ -251,7 +250,7 @@ const used: Record<string, string> = {
   "You were mentioned": "Você foi mencionado",
   "Your Lists": "Suas Listas",
   "Your MAL Lists": "Suas Listas do MAL",
-  "Your handle across Harbor.": "Seu identificador em todo o Harbor.",
+  "Your handle across Pier.": "Seu identificador em todo o Pier.",
   "acclaimed titles": "títulos aclamados",
   "and {count} more": "e mais {count}",
   "and {n} more": "e mais {n}",

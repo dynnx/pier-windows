@@ -194,8 +194,7 @@ const used: Record<string, string> = {
   "Showing last synced ranking": "عرض آخر ترتيب متزامن",
   "Shows a small green dot on the player's subtitle button while a subtitle track is active. Turn it off if you would rather keep the controls clean.":
     "يعرض نقطة خضراء صغيرة على زر الترجمة في المشغّل أثناء تفعيل مسار ترجمة. عطّله إذا كنت تفضّل إبقاء عناصر التحكّم نظيفة.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "سجّل الدخول إلى حسابك في Harbor أولًا. تُحفظ التقييمات المستوردة في ملفك الشخصي.",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "سجّل الدخول إلى حسابك في المجتمع أولًا. تُحفظ التقييمات المستوردة في ملفك الشخصي.",
   "Skip ad": "تخطي الإعلان",
   "Skipped, not rated or not supported": "تم التخطي، غير مقيَّم أو غير مدعوم",
   "Something went wrong reaching the ranking feed.": "حدث خطأ أثناء الوصول إلى موجز الترتيب.",
@@ -246,7 +245,7 @@ const used: Record<string, string> = {
   "You were mentioned": "تمت الإشارة إليك",
   "Your Lists": "قوائمك",
   "Your MAL Lists": "قوائمك في MAL",
-  "Your handle across Harbor.": "معرّفك عبر Harbor.",
+  "Your handle across Pier.": "معرّفك عبر Pier.",
   "acclaimed titles": "عنوان نال إشادة",
   "and {count} more": "و{count} آخرين",
   "and {n} more": "و{n} أخرى",

@@ -233,6 +233,12 @@ fn check_one(
         return Some("known-fake-group".to_string());
     }
 
+    // The add-on was asked for this very title and answers with YouTube's own video, whose name
+    // follows no release rules.
+    if s.stream.yt_id.is_some() && s.stream.info_hash.is_none() {
+        return None;
+    }
+
     if let Some(sz) = s.size {
         if sz < TINY_STUB_FLOOR {
             return Some("size-stub".to_string());
@@ -777,6 +783,26 @@ mod tests {
         let result = apply_trust(vec![s], &opts_strict());
         assert_eq!(result.keep.len(), 1);
         assert!(result.rejected.is_empty());
+    }
+
+    #[test]
+    fn keeps_a_youtube_row_whatever_it_is_called() {
+        let mut s = base_stream();
+        s.stream.info_hash = None;
+        s.stream.yt_id = Some("aqz-KE-bpKQ".into());
+        s.stream.name = Some("1080p".into());
+        s.parsed_title = "1080p".into();
+        s.year = None;
+        s.episode = Some(9);
+        s.size = Some(50 * MIB);
+        for kind in ["movie", "series"] {
+            let mut opts = opts_strict();
+            opts.kind = Some(kind.into());
+            opts.expected_title = Some("Big Buck Bunny".into());
+            opts.expected_season = Some(1);
+            opts.expected_episode = Some(1);
+            assert_eq!(apply_trust(vec![s.clone()], &opts).keep.len(), 1);
+        }
     }
 
     #[test]

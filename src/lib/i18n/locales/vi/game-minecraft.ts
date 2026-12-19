@@ -42,7 +42,7 @@ export default {
   "games.minecraft.lifecycle.settings": "Bao gồm điều khiển và danh sách máy chủ",
   "games.minecraft.lifecycle.exportNote": "Tạo tệp .mrpack di động chứa mod và cấu hình của bạn.",
   "games.minecraft.lifecycle.privateNote":
-    "Không bao gồm dữ liệu tài khoản Harbor, tệp chạy và nhật ký. Kiểm tra cấu hình mod trước khi chia sẻ.",
+    "Không bao gồm dữ liệu tài khoản Pier, tệp chạy và nhật ký. Kiểm tra cấu hình mod trước khi chia sẻ.",
   "games.minecraft.lifecycle.included": "Tệp đi kèm",
   "games.minecraft.lifecycle.referenced": "Tham chiếu tải xuống",
   "games.minecraft.lifecycle.referenceNote":

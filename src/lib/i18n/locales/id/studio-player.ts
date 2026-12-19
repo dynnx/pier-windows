@@ -43,8 +43,8 @@ const studioPlayer: Record<string, string> = {
     "Terjemahan, pencarian kata, dan kartu saat menonton",
   "{n}% downloaded": "{n}% diunduh",
   "Step for {name}": "Langkah untuk {name}",
-  "Shaders don't work on the server. Use Pier on your Mac for them.":
-    "Shader tidak berfungsi di server. Gunakan Pier di Mac Anda.",
+  "Shaders don't work on the server. Use them in the Pier app.":
+    "Shader tidak berfungsi di server. Gunakan di aplikasi Pier.",
   "Shaders need the libmpv engine. Change it under Engine.":
     "Shader memerlukan mesin libmpv. Ubah di bagian Mesin.",
 };

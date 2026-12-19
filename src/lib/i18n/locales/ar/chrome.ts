@@ -58,9 +58,9 @@ const chrome: Record<string, string> = {
   "profile.switch": "تبديل الملف الشخصي",
   "profile.primary": "أساسي",
   "profile.signedIn": "تم تسجيل الدخول إلى Stremio",
-  "Signed in to Harbor": "تم تسجيل الدخول إلى Harbor",
-  "Signed out of Harbor": "تم تسجيل الخروج من Harbor",
-  "Sign out of Harbor": "تسجيل الخروج من Harbor",
+  "Signed in to the community": "تم تسجيل الدخول إلى المجتمع",
+  "Signed out of the community": "تم تسجيل الخروج من المجتمع",
+  "Sign out of the community": "تسجيل الخروج من المجتمع",
   "profile.fallback": "ملف شخصي",
 
   "welcome.title": "مرحبًا بك في Pier",

@@ -1,0 +1,26 @@
+const mangaImport: Record<string, string> = {
+  "Import from another app": "الاستيراد من تطبيق آخر",
+  "Choose backup": "اختيار النسخة",
+  "Brings over the manga you follow and the chapter you reached in each.": "ينقل المانجا التي تتابعها والفصل الذي وصلت إليه في كل منها.",
+  "Works with Mihon, Tachiyomi and the apps based on them, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi and Tachimanga.": "يعمل مع Mihon وTachiyomi والتطبيقات المبنية عليهما وSuwayomi وAidoku وPaperback وKotatsu وMangayomi وTachimanga.",
+  "Make a backup in the other app, then choose that file here. What is already in your library stays as it is.": "أنشئ نسخة احتياطية في التطبيق الآخر ثم اختر الملف هنا. ما هو موجود في مكتبتك يبقى كما هو.",
+  "Finding your manga: {done} of {total}": "البحث عن المانجا: {done} من {total}",
+  "Reading the backup": "قراءة النسخة الاحتياطية",
+  "A big library takes a few minutes. Keep Pier open.": "المكتبة الكبيرة تستغرق بضع دقائق. أبقِ Pier مفتوحًا.",
+  "Added to your library": "أضيف إلى مكتبتك",
+  "Already in your library": "موجود في مكتبتك من قبل",
+  "Reading places brought over": "مواضع القراءة المنقولة",
+  "Kotatsu only saves how far you are in percent, so each chapter is a close guess.": "يحفظ Kotatsu تقدمك كنسبة مئوية فقط، لذا فالفصل تقدير قريب.",
+  "Categories are not brought over.": "لا تُنقل التصنيفات.",
+  "Not found. You can still search for these.": "لم يُعثر عليها. ما زال بإمكانك البحث عنها.",
+  "Adult titles and novels, which Pier does not list with manga.": "أعمال للبالغين وروايات لا يعرضها Pier مع المانجا.",
+  "Pier does not know this file. Choose a backup made by one of the apps above.": "لا يتعرف Pier على هذا الملف. اختر نسخة من أحد التطبيقات أعلاه.",
+  "This backup is damaged. Make a new one and try again.": "هذه النسخة تالفة. أنشئ نسخة جديدة وحاول مجددًا.",
+  "This backup has a password. Make one without a password and try again.": "هذه النسخة محمية بكلمة مرور. أنشئ نسخة بلا كلمة مرور وحاول مجددًا.",
+  "This file is too big to be a library backup.": "هذا الملف أكبر من أن يكون نسخة مكتبة.",
+  "There is no manga in this backup.": "لا توجد مانجا في هذه النسخة.",
+  "The import did not finish, so nothing was added. Check your connection and try again.": "لم يكتمل الاستيراد ولم يُضف شيء. تحقق من الاتصال وحاول مجددًا.",
+  "Your library is saved. Add a manga source to start reading.": "حُفظت مكتبتك. أضف مصدر مانجا لبدء القراءة.",
+};
+
+export default mangaImport;

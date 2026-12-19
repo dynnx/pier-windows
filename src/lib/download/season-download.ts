@@ -10,7 +10,7 @@ import { matchEpisodeFileIndex } from "@/lib/streams/episode-file";
 import type { ScoredStream } from "@/lib/streams/types";
 import type { PlayEpisode } from "@/lib/view";
 import { isVideoFile } from "@/lib/local-library";
-import { localTorrentAllowed, trackersFromSources } from "@/lib/torrent/stremio-stream";
+import { localTorrentAllowed, mayGoDirect, trackersFromSources } from "@/lib/torrent/stremio-stream";
 import {
   torrentEngineAdd,
   torrentEngineSelectSet,
@@ -189,8 +189,8 @@ export async function downloadSeasonFromPack({
   const result: SeasonDownloadResult = { total: targets.length, queued: 0, failed: 0 };
   if (targets.length === 0 || signal.aborted) return result;
 
-  // P2P path: one torrent, one atomic multi-file selection.
-  if (stream.infoHash && localTorrentAllowed()) {
+  // P2P path: one torrent, one atomic multi-file selection. Debrid goes first when there is one.
+  if (stream.infoHash && debrids.length === 0 && localTorrentAllowed()) {
     const viaEngine = await downloadPackViaEngine(meta, targets, stream, streamLabel, signal).catch(
       () => null,
     );
@@ -212,14 +212,14 @@ export async function downloadSeasonFromPack({
           true,
           false,
           { season: ep.season ?? null, episode: ep.episode ?? null },
-          true,
+          debrids.length === 0,
           true,
           selectionContextForMetaType(meta.type, packStream, {
             season: ep.season ?? null,
             episode: ep.episode ?? null,
           }),
         ).catch(() => null);
-        if (!resolved?.ok || signal.aborted) {
+        if (!resolved?.ok || resolved.via === "youtube" || signal.aborted) {
           if (!signal.aborted) result.failed += 1;
           return;
         }
@@ -242,6 +242,20 @@ export async function downloadSeasonFromPack({
       }),
     ),
   );
+  // Nothing on debrid: the whole pack straight from the torrent, if that was agreed to.
+  if (
+    stream.infoHash &&
+    debrids.length > 0 &&
+    result.queued === 0 &&
+    !signal.aborted &&
+    mayGoDirect(debrids) &&
+    localTorrentAllowed()
+  ) {
+    const viaEngine = await downloadPackViaEngine(meta, targets, stream, streamLabel, signal).catch(
+      () => null,
+    );
+    if (viaEngine) return viaEngine;
+  }
   return result;
 }
 

@@ -19,7 +19,7 @@ import { useRuntime } from "../runtime";
 import { isPageScroller, pageScrollTop } from "../nav-scroll";
 import { MidnightAccountMenu } from "./MidnightAccountMenu";
 import { ParentalPinModal } from "@/components/parental-pin-modal";
-import { close, minimize, toggleMaximize, useMaximized } from "@/lib/window";
+import { close, minimize, toggleMaximize, useMaximized, windowButton } from "@/lib/window";
 import {
   useAvailableNavItems,
   applyNavCustomization,
@@ -474,7 +474,7 @@ export function MidnightTopNav() {
                     />
                   </WinBtn>
                   <WinBtn
-                    onClick={() => void toggleMaximize()}
+                    onClick={toggleMaximize}
                     label={maxed ? t("chrome.restore") : t("chrome.maximize")}
                   >
                     {maxed ? (
@@ -603,6 +603,7 @@ function WinBtn({
     <button
       type="button"
       onClick={onClick}
+      data-window-button={windowButton(onClick)}
       aria-label={label}
       title={label}
       className={`flex h-8 w-8 items-center justify-center rounded-full text-ink-muted transition-colors ${

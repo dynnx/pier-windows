@@ -38,8 +38,7 @@ const social: Record<string, string> = {
   "with a WebSocket upgrade: opens a Watch Together room. State is held in a Durable Object, no persistence beyond the active session.":
     "通过 WebSocket 升级打开“一起看”房间。状态保存在 Durable Object 中，仅在活动会话期间保留。",
   "Use community corrections": "使用社区修正",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "留空则使用 Harbor 自有的社区服务器。也可输入 URL，改用你自己的服务器。无论选择哪种方式，下方的隐私模式都会阻止一切连接。",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "留空则使用社区服务器。也可输入 URL，改用你自己的服务器。无论选择哪种方式，下方的隐私模式都会阻止一切连接。",
   "Never contact the community server in either direction. Nothing is looked up and nothing is contributed from this device.":
     "绝不以任何方式连接社区服务器。此设备不会查询或贡献任何内容。",
   "Downloaded from community": "从社区下载",
@@ -97,8 +96,7 @@ const social: Record<string, string> = {
   "Room code": "房间码",
   "Copy room code": "复制房间码",
   "Leave room": "离开房间",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "重新部署即可获取最新的“一起看”修复。Harbor 的公共中继会自动更新。",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.": "重新部署即可获取最新的“一起看”修复。社区的公共中继会自动更新。",
   "Start a room first.": "请先创建房间。",
   "Once you're in a room you can copy a link that joins anyone instantly: it sets the relay URL and the room code in one click.":
     "进入房间后，您可以复制一个链接，让任何人立即加入：只需点击一次，即可同时设置中继 URL 和房间码。",
@@ -151,11 +149,10 @@ const social: Record<string, string> = {
   "Browse community themes": "浏览社区主题",
   "Can post, moderate and invite": "可以发帖、管理和邀请成员",
   "Community collections are unavailable right now.": "社区合集当前不可用。",
-  "Fresh looks shared by the Harbor community": "Harbor 社区分享的全新外观",
-  "Harbor's own community server": "Harbor 自有社区服务器",
+  "Fresh looks shared by the community": "社区分享的全新外观",
+  "Shared community server": "共享社区服务器",
   "How Watch Together and the window buttons are drawn.": "“一起看”和窗口按钮的显示方式。",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "留空即可使用 Harbor 自有的社区服务器，也可以输入你自行运行的服务器地址。",
+  "Leave this blank to use the shared community server, or enter the address of a server you run yourself.": "留空即可使用社区服务器，也可以输入你自行运行的服务器地址。",
   "Paste a wss:// URL that a friend or your community shared with you.":
     "粘贴朋友或社区与你分享的 wss:// URL。",
   "Paste any YouTube link. Watch, share, shorts or embed all work.":
@@ -199,7 +196,7 @@ const social: Record<string, string> = {
   "Follow them out?": "要一起退出吗？",
   "Stay in party": "留在派对中",
   "{staff} requested your diagnostics": "{staff} 请求获取你的诊断信息",
-  "Harbor Staff": "Harbor 工作人员",
+  "Staff": "社区工作人员",
   "Share watch activity": "分享观看动态",
   "Needs Share watch activity on and a public profile.": "需要开启“分享观看动态”并公开个人资料。",
   "Share live watching status": "分享实时观看状态",
@@ -233,7 +230,7 @@ const social: Record<string, string> = {
     "TMDB 会确认密钥已创建。点击其提供的链接，即可查看 API 密钥详情。",
   "Community index": "社区指数",
   "Ranked by the {site} community from their public index.": "根据{site}社区的公开指数排名。",
-  "Verified Harbor Staff": "已认证的 Harbor 员工",
+  "Verified staff": "已认证的社区员工",
   "Share diagnostics": "分享诊断信息",
   "Sorry, Pier crashed the last time it was running. You can review the details and choose whether to send a report.":
     "抱歉，Pier 上次运行时崩溃了。你可以查看详情并选择是否发送报告。",

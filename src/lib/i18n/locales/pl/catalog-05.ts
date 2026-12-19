@@ -86,8 +86,7 @@ const catalog05: Record<string, string> = {
   "Everything here is already in your account.": "Wszystko tutaj znajduje się już na Twoim koncie.",
   "Everything here took effect straight away, and it is saved on this device.":
     "Wszystkie zmiany zostały zastosowane od razu i zapisane na tym urządzeniu.",
-  "Everything on this page is written to your Harbor account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.":
-    "Wszystkie ustawienia na tej stronie są zapisywane na koncie Harbor. Telewizor odczyta je przy następnym połączeniu, więc możesz skonfigurować wszystko tutaj bez używania pilota.",
+  "Everything on this page is written to your community account. Your TV reads it on its next check-in, so you can set the whole thing up from here and never touch the remote.": "Wszystkie ustawienia na tej stronie są zapisywane na koncie społeczności. Telewizor odczyta je przy następnym połączeniu, więc możesz skonfigurować wszystko tutaj bez używania pilota.",
   "Everything on this page of {genre} is hidden by your anime filter.":
     "Filtr anime ukrywa wszystkie tytuły z gatunku {genre} na tej stronie.",
   "Everything originally in {name}: movies and series across every genre, era, and hidden gems.":
@@ -95,8 +94,7 @@ const catalog05: Record<string, string> = {
   "Everything releasing in the current month from TMDB.":
     "Wszystkie premiery z bieżącego miesiąca w TMDB.",
   "Everything releasing this month from TMDB": "Wszystkie premiery tego miesiąca z TMDB",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "Wszystko, co tutaj zapisujesz, pozostaje w tej przeglądarce: dane logowania do Stremio, klucze API, postęp oglądania, pamięć podręczna wyboru i odrzucone wskazówki. Serwery Harbor nigdy nie otrzymują tych danych. Wyczyszczenie danych przeglądarki spowoduje ich usunięcie.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "Wszystko, co tutaj zapisujesz, pozostaje w tej przeglądarce: dane logowania do Stremio, klucze API, postęp oglądania, pamięć podręczna wyboru i odrzucone wskazówki. Serwery Pier nigdy nie otrzymują tych danych. Wyczyszczenie danych przeglądarki spowoduje ich usunięcie.",
   "Everything your addons offer, shown as posters. Scroll, search, or filter to what you want.":
     "Wszystko, co oferują Twoje dodatki, przedstawione w formie plakatów. Przewijaj, wyszukuj lub filtruj, aby znaleźć to, czego szukasz.",
   Excellence: "Doskonałość",
@@ -484,7 +482,7 @@ const catalog05: Record<string, string> = {
   "Frequent Collaborators": "Najczęstsi współpracownicy",
   "Fresh from the community": "Nowości od społeczności",
   "Fresh from the studio": "Prosto ze studia",
-  "Fresh looks shared by the Harbor community": "Nowe motywy udostępnione przez społeczność Harbor",
+  "Fresh looks shared by the community": "Nowe motywy udostępnione przez społeczność społeczności",
   "Fresh on TV": "Nowości w telewizji",
   "Fresh tomato for 60%+, splat for under.":
     "Świeży pomidor przy 60% lub więcej, rozgnieciony poniżej tej wartości.",
@@ -739,7 +737,7 @@ const catalog05: Record<string, string> = {
   "Pier Relay docs": "Dokumentacja Pier Relay",
   "Pier Shipyard did not finish updating Pier. Nothing was changed.":
     "Pier Shipyard nie ukończył aktualizacji Pier. Nie wprowadzono żadnych zmian.",
-  "Harbor Staff": "Zespół Harbor",
+  "Staff": "Zespół społeczności",
   "Pier Voyages": "Pier Voyages",
 };
 

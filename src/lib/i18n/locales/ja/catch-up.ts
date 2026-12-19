@@ -1,5 +1,13 @@
 // Words from many screens that had no translation yet, caught up on 2026-12-18.
 const catchUp: Record<string, string> = {
+  "Close Harbor and reopen Pier to bring over your profiles and sign-ins.":
+    "プロフィールとサインイン情報を引き継ぐには、Harbor を閉じてから Pier を開き直してください。",
+  "Close Harbor and reopen Pier to bring over the rest of your sign-ins and settings.":
+    "残りのサインイン情報と設定を引き継ぐには、Harbor を閉じてから Pier を開き直してください。",
+  "If it does not show up, allow Pier on private networks in Windows Firewall.":
+    "表示されない場合は、Windows ファイアウォールでプライベート ネットワークの Pier を許可してください。",
+  "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.":
+    "この PC の別のアプリがポート {WEB_PORT} を使用しているため、ほかのデバイスから Pier を開けません。そのアプリを閉じてから、もう一度確認してください。",
   "open Pier": "Pierを開く",
   "Pier is locked": "Pierはロックされています",
   Unlock: "ロックを解除",
@@ -53,8 +61,11 @@ const catchUp: Record<string, string> = {
   "Lock Pier": "Pierをロック",
   "Asks for Touch ID, your password or your profile's PIN when Pier opens.":
     "Pierを開くときに、Touch ID、パスワード、またはプロフィールのPINを求めます。",
-  "Asks for your profile's PIN when Pier opens.":
-    "Pierを開くときに、プロフィールのPINを求めます。",
+  "Asks for Windows Hello or your profile's PIN when Pier opens.":
+    "Pierを開くときに、Windows HelloまたはプロフィールのPINを求めます。",
+  "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.":
+    "ウィンドウとタスクバーのアイコンはすぐに変わります。ショートカットとピン留めしたアイコンは元のままです。",
+  "Asks for your profile's PIN when Pier opens.": "Pierを開くときに、プロフィールのPINを求めます。",
   "Give your profile a PIN first.": "先にプロフィールのPINを設定してください。",
   "Live TV watch history": "ライブTVの視聴履歴",
   "The channels under Recent and Most watched. Favorites and pins stay.":
@@ -156,7 +167,7 @@ const catchUp: Record<string, string> = {
     "偽物、不一致、または制限外のため、{n}件のソースを非表示にしました",
   "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.":
     "ブラウザー版のPierは、単独ではトレントを開けません。設定でTorBoxなどのdebridサービスを追加するか、別のソースを選んでください。",
-  "Harbor community": "Harborコミュニティ",
+  "Community": "コミュニティ",
   "Enter this code at github.com/login/device":
     "このコードを github.com/login/device で入力してください",
   "Copy code and open GitHub": "コードをコピーしてGitHubを開く",
@@ -166,13 +177,27 @@ const catchUp: Record<string, string> = {
     "各デバイスで一度サインインすると、プロフィール、設定、テーマ、チーム、リストがすべてのデバイスで同じになります。",
   "Everything is kept in a secret gist of your own GitHub account.":
     "すべて、ご自身のGitHubアカウントのシークレットgistに保存されます。",
-  "The original Harbor's own sign-in, only for public profiles and shared themes.":
-    "元のHarborのサインインです。公開プロフィールと共有テーマにのみ使います。",
+  "Only for public profiles and shared themes. This sign-in is run by harborcommunity.site and is separate from your Pier account.": "公開プロフィールと共有テーマ専用です。このサインインは harborcommunity.site が運営しており、Pierアカウントとは別のものです。",
   "Some recordings could not be moved to the Trash.": "一部の録画をゴミ箱に移動できませんでした。",
   "Move {n} to the Trash": "{n}件をゴミ箱に移動",
   "Move to the Trash": "ゴミ箱に移動",
-  "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.":
-    "リレーは任意です。「一緒に見る」はリレーなしで使えます。「一緒に聴く」には必要ですが、設定していない場合はHarborのリレーを使います。",
+  "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.": "リレーは任意です。「一緒に見る」はリレーなしで使えます。「一緒に聴く」には必要ですが、設定していない場合はコミュニティのリレーを使います。",
+  "Some recordings could not be moved to the Recycle Bin.":
+    "一部の録画をごみ箱に移動できませんでした。",
+  "Move {n} to the Recycle Bin": "{n}件をごみ箱に移動",
+  "Move to the Recycle Bin": "ごみ箱に移動",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here: Windows has no AirPlay. Use a Chromecast, Roku or DLNA TV, or Pier on the Apple TV.":
+    "コードの入力が必要なApple TVやAirPlay 2対応テレビは、ここには表示されません。WindowsにはAirPlayがないためです。Chromecast、Roku、DLNA対応のテレビか、Apple TVのPierを使ってください。",
+  "This PC can't make subtitles from the sound.": "このPCでは音声から字幕を作成できません。",
+  "This PC can't turn {language} speech into text.": "このPCでは{language}の音声をテキストに変換できません。",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "音声から字幕を書き起こすには、Whisperの音声認識ファイルが必要です。全言語共通で、約{size} MBのダウンロードは1回だけです。音声はこのPC上でテキストに変換され、ほかへ送信されることはありません。今すぐダウンロードしますか？",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "動画に字幕がないとき、話されている内容から字幕を作成するかどうかをSublingが確認します。Sublingの字幕メニューからいつでも自分で開始できます。音声がこのPCの外に出ることはありません。",
+  "Delete the speech files ({size} MB)": "音声認識ファイルを削除（{size} MB）",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "現在、字幕を作成中です。先に停止してから、ファイルを削除してください。",
+  "The speech files couldn't be deleted.": "音声認識ファイルを削除できませんでした。",
 };
 
 export default catchUp;

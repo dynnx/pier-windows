@@ -59,6 +59,8 @@ struct HlsSession {
     target_duration: AtomicU32,
     /// FFmpeg is suspended because it ran too far ahead of the receiver.
     held: AtomicBool,
+    /// The processor-only version of the conversion, used once if the graphics card fails at the start.
+    software: Mutex<Option<CastJob>>,
 }
 
 fn touch(session: &HlsSession) {
@@ -131,6 +133,7 @@ impl HlsState {
                 CONVERTED_TARGET_SEC
             }),
             held: AtomicBool::new(false),
+            software: Mutex::new(job.on_processor()),
         });
         spawn_lead_guard(Arc::downgrade(&session));
         self.sessions.write().await.insert(id.clone(), session);
@@ -549,9 +552,32 @@ fn spawn_lead_guard(session: Weak<HlsSession>) {
 /// True once FFmpeg has exited without producing what a receiver is waiting for.
 async fn transcode_failed(session: &HlsSession) -> bool {
     let mut guard = session.process.lock().await;
-    match guard.as_mut().map(|child| child.try_wait()) {
+    let failed = match guard.as_mut().map(|child| child.try_wait()) {
         Some(Ok(Some(status))) => !status.success(),
         _ => false,
+    };
+    if !failed {
+        return false;
+    }
+    // Only before the first segment: after it, starting over would repeat what was played.
+    let playlist = tokio::fs::read_to_string(session.temp_dir.join("playlist.m3u8")).await.unwrap_or_default();
+    if playlist.contains("#EXTINF") {
+        return true;
+    }
+    let Some(job) = session.software.lock().await.take() else {
+        return true;
+    };
+    eprintln!("[cast-hls] conversion on the graphics card failed, using the processor");
+    job.note_on_processor();
+    match spawn_continuous_ffmpeg(&job, &session.temp_dir).await {
+        Ok(child) => {
+            *guard = Some(child);
+            false
+        }
+        Err(error) => {
+            eprintln!("[cast-hls] {error}");
+            true
+        }
     }
 }
 
@@ -951,6 +977,26 @@ mod live_hls_tests {
             assert_eq!(streams.iter().any(|s| s["codec_type"] == "audio"), has_audio, "{name}: {streams:?}");
             state.stop_session(&id).await;
         }
+        // An encoder that refuses to start: the same session goes on with the processor.
+        let source = silent.to_string_lossy().to_string();
+        let probe = crate::cast_transcode::probe(&source, &HashMap::new()).await.expect("probe");
+        let options = CastOptions { force_conversion: true, ..Default::default() };
+        let gpu = crate::cast_transcode::FfmpegCaps { amf: true, ..caps.clone() };
+        let gpu = crate::cast_transcode::FfmpegCaps { nvenc: false, qsv: false, ..gpu };
+        let mut plan = build_plan(
+            &PlanInput { probe: Some(&probe), options: &options, audio_ordinal: 0, burn_sub: None, burn_bitmap: None, force_video_encode: true, limits: DeviceLimits::default() },
+            &gpu,
+        );
+        for arg in plan.output.iter_mut().filter(|arg| *arg == "h264_amf") {
+            *arg = "no_such_encoder".into();
+        }
+        let stats = crate::cast_transcode::SharedStats::default();
+        let job = CastJob { url: source, headers: HashMap::new(), seek_sec: 0.0, fast_seek: false, plan, stats: stats.clone(), duration_sec: None };
+        let id = state.register_job(job).await.expect("register");
+        let variant = get(&client, &format!("http://127.0.0.1:{port}/cast/hls/{id}/variant.m3u8")).await;
+        assert!(variant.contains("#EXTINF"), "the processor did not take over: {variant}");
+        assert!(stats.lock().unwrap().on_processor);
+        state.stop_session(&id).await;
         // The fMP4 init file lands in the session folder, never in the working directory.
         assert!(!std::env::current_dir().unwrap().join(FMP4_INIT).exists());
         let _ = std::fs::remove_dir_all(dir);
@@ -975,6 +1021,7 @@ mod tests {
             pruned_below: AtomicU32::new(0),
             target_duration: AtomicU32::new(CONVERTED_TARGET_SEC),
             held: AtomicBool::new(false),
+            software: Mutex::new(None),
         })
     }
 

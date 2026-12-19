@@ -144,7 +144,7 @@ export function LibraryBrowser({
                 {featured.length > 0 && (
                   <BrowserSection
                     title="Featured"
-                    subtitle="Hand-picked reskins from the Harbor crew."
+                    subtitle="Hand-picked reskins from the community."
                   >
                     <BrowserGrid
                       entries={featured}

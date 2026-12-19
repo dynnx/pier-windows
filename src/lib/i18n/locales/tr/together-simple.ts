@@ -17,7 +17,7 @@ const togetherSimple: Record<string, string> = {
     "Odalar hiçbir şey ayarlamadan çalışır. Kendi aktarıcın yalnızca ağın odaları engelliyorsa ya da bir arkadaşında eski bir Pier varsa işe yarar.",
   "Use my own relay": "Kendi aktarıcımı kullan",
   "Set up a relay": "Aktarıcı kur",
-  "Invite Harbor friends": "Harbor arkadaşlarını davet et",
+  "Invite friends": "Topluluk arkadaşlarını davet et",
   "Room options": "Oda seçenekleri",
   "Send a friend the code or the link.": "Bir arkadaşına kodu ya da bağlantıyı gönder.",
   "Room open": "Oda açık",

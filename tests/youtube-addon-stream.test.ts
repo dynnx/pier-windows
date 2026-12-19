@@ -11,6 +11,9 @@ function resolver(invoke: (...args: any[]) => Promise<unknown>) {
   new Function("require", "exports", output)((name: string) => {
     if (name === "@tauri-apps/api/core") return { invoke };
     if (name === "./stream-subtitles") return { streamSubtitles: () => [] };
+    if (name === "@/lib/platform") return { isAndroid: () => false, isWeb: () => false };
+    if (name === "@/lib/player/youtube-frame") return { youtubeFrameWorks: () => false, youtubeFrameId: () => null };
+    if (name === "@/lib/torrent/stremio-stream") return { mayGoDirect: () => true };
     return {};
   }, api);
   return api.resolveStream;

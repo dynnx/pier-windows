@@ -61,6 +61,7 @@ import {
 import { ebookChapterCacheGet, ebookChapterCachePut, ebookHasCachedTranslations } from "./cache";
 import { PluginWorker } from "@/lib/manga/plugins/worker-host";
 import type { InstalledPlugin } from "@/lib/manga/plugins/types";
+import { isSavedUrl, savedFileAddress } from "@/lib/server/saved";
 import { harborEbookSource } from "./harbor-ebook";
 import { LNREADER_CALL_MS, LNREADER_HTTP_POLICY, lnreaderSource } from "./lnreader";
 import {
@@ -73,6 +74,7 @@ import { migrateEBookChapterLocations, savedEBookChapters } from "./reader-state
 import { pdfBookInfo, pdfPageContent, pdfPageCount, registerPdfDownload } from "./pdf";
 import { fileKind, serverShelf, type ServerBook, type ServerBookFile } from "./own-server-books";
 import { ownServer } from "@/lib/own-servers/store";
+import { DOWNLOADED_BOOKS } from "./downloaded-book";
 import { applyLocalEBookDetails } from "./local-details";
 import { createAsyncIndexCache, inSearchOrder, withSearchDeadline } from "./search-performance";
 import { filterEBookMatches } from "./search-rank";
@@ -367,9 +369,14 @@ async function localPackage(path: string): Promise<EpubBook> {
     localEpubs.set(path, pending);
   }
   if (!pending) {
-    pending = import("@tauri-apps/plugin-fs")
-      .then(({ readFile }) => readFile(path))
-      .then((bytes) => parseEpub(bytes.slice().buffer));
+    pending = (
+      isSavedUrl(path)
+        ? fetch(savedFileAddress(path)).then(async (answer) => {
+            if (!answer.ok) throw new Error("The downloaded file is missing or no longer exists.");
+            return new Uint8Array(await answer.arrayBuffer());
+          })
+        : import("@tauri-apps/plugin-fs").then(({ readFile }) => readFile(path))
+    ).then((bytes) => parseEpub(bytes.slice().buffer));
     localEpubs.set(path, pending);
     pending.catch(() => localEpubs.delete(path));
     pending.then(
@@ -809,10 +816,17 @@ function ownServerProvider(source: EBookSource): Provider | null {
   return provider;
 }
 
-function localProvider(source: EBookSource): Provider {
+type LocalBook = { title: string; paths: string[] };
+
+function localProvider(
+  source: EBookSource,
+  lookup?: (id: string) => Promise<LocalBook | undefined>,
+): Provider {
   const provider = { id: source.id, name: source.name, iconUrl: source.iconUrl } as Provider;
   const find = async (id: string) =>
-    localBooks.peek(source.id)?.get(id) ?? (await indexedLocalBooks(source)).get(id);
+    lookup
+      ? lookup(id)
+      : (localBooks.peek(source.id)?.get(id) ?? (await indexedLocalBooks(source)).get(id));
   const summary = (id: string, book: { title: string; paths: string[] }): EBook =>
     applyLocalEBookDetails({
       id: routeId(provider.id, id),
@@ -970,6 +984,18 @@ function localProvider(source: EBookSource): Provider {
     return epubChapterLocationSources(chapters, packages);
   };
   return provider;
+}
+
+/** The books saved in Downloads, each by its download. */
+function downloadedProvider(): Provider {
+  return localProvider(
+    { id: DOWNLOADED_BOOKS, name: "Downloads", kind: "local", location: "" },
+    async (id) => {
+      const { completedDownloadById } = await import("@/lib/download/downloads-store");
+      const item = await completedDownloadById(id);
+      return item.kind === "ebook" ? { title: item.title, paths: [item.path] } : undefined;
+    },
+  );
 }
 
 async function epubChapterLocationSources(
@@ -1196,7 +1222,7 @@ async function providers(background = false): Promise<Provider[]> {
   return [
     ...listEBookSources()
       .filter((source) => source.kind === "local")
-      .map(localProvider),
+      .map((source) => localProvider(source)),
     ...listEBookSources()
       .filter(
         (source): source is EBookSource & { config: EBookHtmlSourceConfig } =>
@@ -1231,6 +1257,8 @@ async function providerFor(
 ): Promise<{ provider: Provider; itemId: string } | null> {
   const parts = routeParts(route);
   if (!parts) return null;
+  if (parts.providerId === DOWNLOADED_BOOKS)
+    return { provider: downloadedProvider(), itemId: parts.itemId };
   const provider = (await providers(background)).find((item) => item.id === parts.providerId);
   return provider ? { provider, itemId: parts.itemId } : null;
 }

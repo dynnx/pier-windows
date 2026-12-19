@@ -352,7 +352,8 @@ const appFill: Record<string, string> = {
   "Pier Shipyard did not finish updating Pier. Nothing was changed.":
     "Pier Shipyard konnte die Aktualisierung von Pier nicht abschließen. Es wurde nichts geändert.",
   "Pier Voyages": "Pier-Reisen",
-  "Harbor account": "Harbor-Konto",
+  "Community account": "Community-Konto",
+  "Pier account": "Pier-Konto",
   "Pier checks a few times a day while it's open and lets you know here.":
     "Pier prüft mehrmals täglich, solange es geöffnet ist, und benachrichtigt dich hier.",
   "Pier couldn't analyze the audio for this source. Try again or adjust it manually.":
@@ -893,8 +894,7 @@ const appFill: Record<string, string> = {
     "Dieser Untertitel enthält nicht genügend lesbare Dialogzeilen, um sein Timing zu messen.",
   "There wasn't enough matching dialogue to make a safe correction.":
     "Es gab nicht genügend übereinstimmende Dialogstellen für eine zuverlässige Korrektur.",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "Diese Avatare sind Originale von Harbor. Importierte Pakete werden nur auf diesem Gerät gespeichert: Du entscheidest, was sie enthalten, und bist für diese Inhalte verantwortlich.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "Diese Avatare sind Originale von Pier. Importierte Pakete werden nur auf diesem Gerät gespeichert: Du entscheidest, was sie enthalten, und bist für diese Inhalte verantwortlich.",
   "This channel isn't responding": "Dieser Kanal reagiert nicht",
   "This doesn't look like a Pier plugin repo. Pier expects a JSON file shaped { name, plugins: [ ... ] }.":
     "Dies scheint kein Pier-Plugin-Repository zu sein. Pier erwartet eine JSON-Datei im Format { name, plugins: [ ... ] }.",
@@ -1034,8 +1034,7 @@ const appFill: Record<string, string> = {
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "Deine Freunde haben noch nichts geteilt. Das Teilen von Aktivitäten ist standardmäßig deaktiviert.",
   "Your groups": "Deine Gruppen",
-  "Your handle across Harbor, and your verified status.":
-    "Dein Benutzername in Harbor und dein Verifizierungsstatus.",
+  "Your handle across Pier, and your verified status.": "Dein Benutzername in Pier und dein Verifizierungsstatus.",
   "Your queue": "Deine Warteschlange",
   "Your queue is empty. Add movies or shows and they'll play back-to-back here.":
     "Deine Warteschlange ist leer. Füge Filme oder Serien hinzu, damit sie hier nacheinander wiedergegeben werden.",

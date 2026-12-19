@@ -12,11 +12,13 @@ import {
   mangayomiSourcesSync,
   subscribeMangayomiSources,
 } from "@/lib/manga/sources/mangayomi/store";
+import type { CommunityKind } from "@/lib/addons-store/community-lists";
 import { confirmStranger } from "@/lib/plugins/trust";
 import { CARD, INPUT } from "./shared";
 import { ExtensionLink } from "./extension-link";
 import { RepoCard } from "./extensions/repo-card";
 import { useT } from "@/lib/i18n";
+import { CommunityBrowser } from "@/views/addons/community/community-browser";
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
@@ -50,7 +52,9 @@ function Explainer() {
   );
 }
 
-export function ExtensionsSection() {
+const READING: CommunityKind[] = ["manga", "comics"];
+
+export function ExtensionsSection({ start }: { start: "manga" | "comics" }) {
   const t = useT();
   const [, setTick] = useState(0);
   useEffect(() => {
@@ -105,6 +109,7 @@ export function ExtensionsSection() {
   return (
     <div className="flex flex-col gap-3">
       <SectionLabel>{t("Extensions")}</SectionLabel>
+      <CommunityBrowser place="manga" kinds={READING} start={start} className="my-3 px-1" />
       <Explainer />
       <ExtensionLink />
 

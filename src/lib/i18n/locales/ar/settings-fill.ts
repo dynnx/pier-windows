@@ -1,6 +1,5 @@
 const settingsFill: Record<string, string> = {
-  "Your avatar, name, and handle across Harbor.":
-    "صورتك الرمزية واسمك ومُعرِّفك في جميع أنحاء Harbor.",
+  "Your avatar, name, and handle across Pier.": "صورتك الرمزية واسمك ومُعرِّفك في جميع أنحاء Pier.",
   'Adds an "Ask AI" button to search, so you can type things like a plain-language request.':
     'يضيف زر "اسأل الذكاء الاصطناعي" إلى البحث، لتكتب طلبك بلغة بسيطة ومباشرة.',
   "Get a key at": "احصل على مفتاح من",
@@ -46,8 +45,7 @@ const settingsFill: Record<string, string> = {
     "يتحقّق أولًا من قاعدة البيانات المشتركة. وعندما تكون هذه الترجمة بالتحديد قد تمّت مزامنتها من قِبل شخص آخر، تنضبط ترجمتك في مكانها دون أي تحليل.",
   "Community sync server": "خادم مزامنة المجتمع",
   "https://sync.harborcommunity.site": "https://sync.harborcommunity.site",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "اتركه فارغًا لاستخدام خادم المجتمع الخاص بـ Harbor. أدخِل عنوان URL للإشارة إلى خادمك الخاص بدلًا من ذلك. ويوقف الوضع الخاص أدناه كل اتصال في كلتا الحالتين.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "اتركه فارغًا لاستخدام خادم المجتمع. أدخِل عنوان URL للإشارة إلى خادمك الخاص بدلًا من ذلك. ويوقف الوضع الخاص أدناه كل اتصال في كلتا الحالتين.",
   "Private mode": "الوضع الخاص",
   "Never contact the community server in either direction. Nothing is looked up and nothing is contributed from this device.":
     "لا يتّصل بخادم المجتمع في أيّ اتجاه على الإطلاق. لا يُجرى أي استعلام ولا تُرسَل أي مساهمة من هذا الجهاز.",
@@ -310,7 +308,7 @@ const settingsFill: Record<string, string> = {
   "Hide this": "إخفاء",
   "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
     "يشمل Comet وMediaFusion وAIOStreams وStremThru وJackettio وغيرها، إضافةً إلى حسابَي TorBox وUsenet. بلا Docker، بلا خادم، بلا إعدادات.",
-  "Support Harbor": "ادعم Harbor",
+  "Support Pier": "ادعم Pier",
   "Who keeps this running": "من يُبقي هذا يعمل",
   "Pier's backend runs on ElfHosted. They took it on without being asked, and Pier has never charged for anything.":
     "تعمل البنية الخلفية لـ Pier على ElfHosted. تكفّلوا بها دون أن يُطلب منهم، ولم يتقاضَ Pier يومًا مقابلًا عن أي شيء.",
@@ -318,9 +316,8 @@ const settingsFill: Record<string, string> = {
     "إذا أردت إنفاق مالك في مكان ما وأنت تستخدم Pier، فاشتراك ElfHosted هو الأجدى. تحصل على نسخة مُدارة، وتبقى الخوادم التي يعتمد عليها Pier مدفوعة.",
   "Browse ElfHosted": "تصفّح ElfHosted",
   "One-off donation": "تبرّع لمرة واحدة",
-  "Donating to Harbor": "التبرّع لـ Harbor",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "باختصار: لا تفعل. لا يقبل Harbor التبرّعات ولا يأخذ أي حصة مما في هذه الصفحة.",
+  "Donating to Pier": "التبرّع لـ Pier",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "باختصار: لا تفعل. لا يقبل Pier التبرّعات ولا يأخذ أي حصة مما في هذه الصفحة.",
   "People have offered plenty of times and the answer has stayed no. If you were going to send something, send it to ElfHosted above so the infrastructure stays up, or to one of the charities below. Both do more good than paying me would.":
     "عرض الناس ذلك مرارًا وظلّت الإجابة لا. إن كنت ستُرسل شيئًا، فأرسله إلى ElfHosted أعلاه لتبقى البنية التحتية قائمة، أو إلى إحدى الجمعيات أدناه. كلاهما أنفع من أن تدفع لي.",
   "If you would rather give it away": "إن كنت تفضّل التبرّع به",
@@ -350,7 +347,7 @@ const settingsFill: Record<string, string> = {
   "Month to month, cancel anytime, and you can try the whole thing for $1 for a week.":
     "شهرياً، وتلغي في أي وقت، ويمكنك تجربة كل ذلك مقابل 1$ لمدة أسبوع.",
   "See what you get": "شاهد ما ستحصل عليه",
-  "Short version: don't. Harbor takes no donations.": "باختصار: لا تفعل. Harbor لا يقبل التبرعات.",
+  "Short version: don't. Pier takes no donations.": "باختصار: لا تفعل. Pier لا يقبل التبرعات.",
   "If you were going to send something, send it to ElfHosted above so the servers stay paid for, or to one of the charities below. Both do more good with it.":
     "إن كنت تنوي إرسال شيء، فأرسله إلى ElfHosted أعلاه لإبقاء الخوادم مدفوعة، أو إلى إحدى الجمعيات الخيرية أدناه. كلاهما يصنع خيراً أكبر به.",
   "Badges for giving": "شارات مقابل العطاء",
@@ -380,8 +377,7 @@ const settingsFill: Record<string, string> = {
   "Pier speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
     "يتحدث Pier بروتوكول إضافات Stremio، وتنمو منظومة الإضافات بأكملها من عملهم. يُموَّل Stremio من مجتمعه، ومن يساهم يحصل على وصول مبكر إلى الميزات التجريبية. وإن كان بمقدورك، فأرسل لهم شيئاً أيضاً.",
   "Support Stremio": "دعم Stremio",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "يحصل داعمو Stremio على شارة خاصة في ملفهم الشخصي على Harbor.",
+  "Stremio Supporters get a special badge on their profile.": "يحصل داعمو Stremio على شارة خاصة في ملفهم الشخصي على المجتمع.",
   "Your own private {name}, bundled with Debridge": "نسختك الخاصة من {name}، مع Debridge",
   "Who keeps the lights on, what Pier is built on, and where to put money if you want to.":
     "من يُبقي الخوادم تعمل، وعلى ماذا بُني Pier، وأين تضع أموالك إن أردت.",

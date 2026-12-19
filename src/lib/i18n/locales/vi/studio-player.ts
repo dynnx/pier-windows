@@ -43,8 +43,8 @@ const studioPlayer: Record<string, string> = {
     "Bản dịch, tra từ và thẻ học trong khi xem",
   "{n}% downloaded": "Đã tải {n}%",
   "Step for {name}": "Bước cho {name}",
-  "Shaders don't work on the server. Use Pier on your Mac for them.":
-    "Shader không hoạt động trên máy chủ. Hãy dùng Pier trên máy Mac.",
+  "Shaders don't work on the server. Use them in the Pier app.":
+    "Shader không hoạt động trên máy chủ. Hãy dùng chúng trong ứng dụng Pier.",
   "Shaders need the libmpv engine. Change it under Engine.":
     "Shader cần công cụ libmpv. Hãy đổi trong mục Công cụ.",
 };

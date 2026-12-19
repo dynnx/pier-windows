@@ -1,6 +1,5 @@
 const settingsFill: Record<string, string> = {
-  "Your avatar, name, and handle across Harbor.":
-    "Ảnh đại diện, tên và tên người dùng của bạn trên Harbor.",
+  "Your avatar, name, and handle across Pier.": "Ảnh đại diện, tên và tên người dùng của bạn trên Pier.",
   'Adds an "Ask AI" button to search, so you can type things like a plain-language request.':
     'Thêm nút "Hỏi AI" vào phần tìm kiếm để bạn có thể nhập yêu cầu bằng ngôn ngữ tự nhiên.',
   "Get a key at": "Lấy khóa tại",
@@ -41,8 +40,7 @@ const settingsFill: Record<string, string> = {
     "Kiểm tra cơ sở dữ liệu dùng chung trước. Nếu phụ đề chính xác này đã được người khác đồng bộ, phụ đề của bạn sẽ khớp ngay mà không cần phân tích.",
   "Community sync server": "Máy chủ đồng bộ cộng đồng",
   "https://sync.harborcommunity.site": "https://sync.harborcommunity.site",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Để trống để dùng máy chủ cộng đồng của Harbor. Nhập URL nếu muốn dùng máy chủ riêng. Chế độ riêng tư bên dưới sẽ chặn mọi kết nối trong cả hai trường hợp.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "Để trống để dùng máy chủ cộng đồng. Nhập URL nếu muốn dùng máy chủ riêng. Chế độ riêng tư bên dưới sẽ chặn mọi kết nối trong cả hai trường hợp.",
   "Private mode": "Chế độ riêng tư",
   "Never contact the community server in either direction. Nothing is looked up and nothing is contributed from this device.":
     "Không bao giờ liên hệ với máy chủ cộng đồng theo bất kỳ chiều nào. Thiết bị này sẽ không tra cứu hay đóng góp bất kỳ dữ liệu nào.",
@@ -305,7 +303,7 @@ const settingsFill: Record<string, string> = {
   "Hide this": "Ẩn mục này",
   "Includes Comet, MediaFusion, AIOStreams, StremThru, Jackettio and more, plus TorBox and Usenet accounts. No Docker, no server, no config.":
     "Bao gồm Comet, MediaFusion, AIOStreams, StremThru, Jackettio và nhiều tiện ích khác, cùng tài khoản TorBox và Usenet. Không cần Docker, máy chủ hay cấu hình.",
-  "Support Harbor": "Hỗ trợ Harbor",
+  "Support Pier": "Hỗ trợ Pier",
   "Who keeps this running": "Ai duy trì dịch vụ này",
   "Pier's backend runs on ElfHosted. They took it on without being asked, and Pier has never charged for anything.":
     "Hệ thống backend của Pier chạy trên ElfHosted. Họ đã chủ động đảm nhận việc này mà không cần ai đề nghị, còn Pier chưa bao giờ thu phí bất kỳ thứ gì.",
@@ -313,9 +311,8 @@ const settingsFill: Record<string, string> = {
     "Nếu muốn đóng góp tài chính và đang dùng Pier, đăng ký ElfHosted là cách hữu ích nhất. Bạn nhận được một phiên bản được quản lý, đồng thời chi phí cho các máy chủ mà Pier phụ thuộc vào vẫn được duy trì.",
   "Browse ElfHosted": "Khám phá ElfHosted",
   "One-off donation": "Quyên góp một lần",
-  "Donating to Harbor": "Quyên góp cho Harbor",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "Nói ngắn gọn: đừng. Harbor không nhận quyên góp và cũng không hưởng phần trăm từ bất kỳ thứ gì trên trang này.",
+  "Donating to Pier": "Quyên góp cho Pier",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "Nói ngắn gọn: đừng. Pier không nhận quyên góp và cũng không hưởng phần trăm từ bất kỳ thứ gì trên trang này.",
   "People have offered plenty of times and the answer has stayed no. If you were going to send something, send it to ElfHosted above so the infrastructure stays up, or to one of the charities below. Both do more good than paying me would.":
     "Nhiều người đã đề nghị không ít lần và câu trả lời vẫn luôn là không. Nếu định gửi tiền, hãy gửi cho ElfHosted ở trên để duy trì cơ sở hạ tầng, hoặc cho một trong các tổ chức từ thiện bên dưới. Cả hai lựa chọn đều có ích hơn việc trả tiền cho tôi.",
   "If you would rather give it away": "Nếu bạn muốn dành khoản đó để quyên góp",
@@ -345,8 +342,7 @@ const settingsFill: Record<string, string> = {
   "Month to month, cancel anytime, and you can try the whole thing for $1 for a week.":
     "Thanh toán theo tháng, hủy bất cứ lúc nào và dùng thử toàn bộ trong một tuần với giá $1.",
   "See what you get": "Xem quyền lợi",
-  "Short version: don't. Harbor takes no donations.":
-    "Nói ngắn gọn: đừng. Harbor không nhận quyên góp.",
+  "Short version: don't. Pier takes no donations.": "Nói ngắn gọn: đừng. Pier không nhận quyên góp.",
   "If you were going to send something, send it to ElfHosted above so the servers stay paid for, or to one of the charities below. Both do more good with it.":
     "Nếu định gửi tiền, hãy gửi cho ElfHosted ở trên để duy trì kinh phí máy chủ, hoặc cho một trong các tổ chức từ thiện bên dưới. Cả hai lựa chọn đều giúp số tiền đó tạo ra nhiều giá trị hơn.",
   "Badges for giving": "Huy hiệu đóng góp",
@@ -377,8 +373,7 @@ const settingsFill: Record<string, string> = {
   "Pier speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
     "Pier sử dụng giao thức tiện ích bổ sung của Stremio, và toàn bộ hệ sinh thái tiện ích bổ sung phát triển từ công trình của họ. Stremio được cộng đồng tài trợ, còn những người ủng hộ đóng góp sẽ được truy cập sớm các tính năng thử nghiệm. Nếu có khả năng, hãy ủng hộ họ một phần.",
   "Support Stremio": "Ủng hộ Stremio",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Người ủng hộ Stremio nhận được huy hiệu đặc biệt trên hồ sơ Harbor.",
+  "Stremio Supporters get a special badge on their profile.": "Người ủng hộ Stremio nhận được huy hiệu đặc biệt trên hồ sơ cộng đồng.",
   "Your own private {name}, bundled with Debridge": "{name} riêng tư của bạn, đi kèm Debridge",
   "Who keeps the lights on, what Pier is built on, and where to put money if you want to.":
     "Ai duy trì hệ thống hoạt động, Pier được xây dựng trên nền tảng nào và nên đóng góp vào đâu nếu bạn muốn.",

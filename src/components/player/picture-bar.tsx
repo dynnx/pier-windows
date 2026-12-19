@@ -2,7 +2,7 @@ import { RotateCcw, X } from "lucide-react";
 import { useEffect } from "react";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
-import { PICTURE_DIALS, closePictureBar, usePictureBarOpen } from "@/lib/player/picture-bar";
+import { pictureDials, closePictureBar, usePictureBarOpen } from "@/lib/player/picture-bar";
 
 const IDLE_MS = 12000;
 
@@ -11,6 +11,7 @@ export function PictureBar() {
   const open = usePictureBarOpen();
   const { settings, update } = useSettings();
   const tweaks = settings.mpvTweaks ?? {};
+  const dials = pictureDials();
 
   useEffect(() => {
     if (!open) return;
@@ -56,11 +57,11 @@ export function PictureBar() {
 
   const resetAll = () => {
     const next = { ...tweaks };
-    for (const d of PICTURE_DIALS) delete next[d.key];
+    for (const d of dials) delete next[d.key];
     update({ mpvTweaks: next });
   };
 
-  const anyActive = PICTURE_DIALS.some((d) => valueOf(d.key) !== 0);
+  const anyActive = dials.some((d) => valueOf(d.key) !== 0);
 
   return (
     <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex justify-center px-7 pt-[68px] animate-in fade-in slide-in-from-top-2 duration-200">
@@ -69,7 +70,7 @@ export function PictureBar() {
         aria-label={t("Picture adjustments")}
         className="pointer-events-auto flex max-w-[calc(100vw-56px)] flex-wrap items-center justify-center gap-4 rounded-md bg-elevated px-4 py-3 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]"
       >
-        {PICTURE_DIALS.map((dial) => {
+        {dials.map((dial) => {
           const value = valueOf(dial.key);
           return (
             <label key={dial.key} className="flex min-w-[168px] flex-col gap-1.5">
@@ -81,7 +82,7 @@ export function PictureBar() {
                 type="range"
                 min={dial.min}
                 max={dial.max}
-                step={1}
+                step={dial.step}
                 value={value}
                 onChange={(e) => setValue(dial.key, Number(e.target.value))}
                 onDoubleClick={() => setValue(dial.key, 0)}

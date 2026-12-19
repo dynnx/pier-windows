@@ -1,6 +1,7 @@
 import { controlCommand, type LinkControl } from "./control";
 import { publicArtwork, stateAnswer, type LinkMonitor } from "./monitor";
 import type { LinkPairing } from "./pairing";
+import { readSentExtensions, type InstallAnswer, type SentExtensions } from "./phone-extensions";
 import { SYNC_BODY_MAX } from "./sync";
 import {
   answer,
@@ -35,7 +36,7 @@ export type LinkRouterDeps = {
   manga: {
     sync: (body: Record<string, unknown>) => Record<string, unknown>;
     open: (body: Record<string, unknown>) => boolean;
-    install: (addresses: string[]) => Promise<Record<string, unknown>>;
+    install: (sent: SentExtensions) => Promise<InstallAnswer>;
   };
   /** Merges what a phone holds with what is held here. */
   sync: (body: Record<string, unknown>, device: LinkDevice) => LinkAnswer;
@@ -170,11 +171,10 @@ export function createLinkRouter(deps: LinkRouterDeps) {
       return deps.manga.open(body)
         ? answer({ accepted: true }, 202)
         : refuse(400, "invalid", `The ${place} can't look that title up.`);
-    const urls = (Array.isArray(body.urls) ? body.urls : []).flatMap(
-      (url) => cleanText(url, 1000) ?? [],
-    );
-    if (urls.length === 0) return refuse(400, "invalid", "There is nothing to install.");
-    return answer(await deps.manga.install(urls.slice(0, 12)));
+    const sent = readSentExtensions(body);
+    if (sent.urls.length + sent.addons.length === 0)
+      return refuse(400, "invalid", "There is nothing to install.");
+    return answer(await deps.manga.install(sent));
   };
 
   const syncRefused = (request: LinkRequest, device: LinkDevice): LinkAnswer | null => {

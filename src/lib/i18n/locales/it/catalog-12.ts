@@ -186,8 +186,7 @@ const catalog12: Record<string, string> = {
   "Theme is missing a name.": "Manca il nome del tema.",
   "This file isn't a Pier theme.": "Questo file non è un tema Pier.",
   "This file isn't a readable theme.": "Questo file non è un tema leggibile.",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "Questo link porta a un sito esterno che Pier non controlla né garantisce. Controlla tre volte l'indirizzo prima di continuare e non inserire mai la password di Harbor al di fuori di Pier.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "Questo link porta a un sito esterno che Pier non controlla né garantisce. Controlla tre volte l'indirizzo prima di continuare e non inserire mai la password di Pier al di fuori di Pier.",
   "This theme file is missing a name.": "In questo file del tema manca il nome.",
   "This theme file is missing its colors.": "In questo file del tema mancano i colori.",
   "This theme is missing a color ({color}).": "Nel tema manca un colore ({color}).",

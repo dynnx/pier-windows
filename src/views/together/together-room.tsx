@@ -31,7 +31,7 @@ export function TogetherRoom({ room }: { room: string }) {
       <TogetherChat />
       <div className="flex flex-col">
         {!simple && settings.togetherRelayUrl && (
-          <More title={t("Invite Harbor friends")}>
+          <More title={t("Invite friends")}>
             <FriendInvitePicker
               room={room}
               relayUrl={settings.togetherRelayUrl}

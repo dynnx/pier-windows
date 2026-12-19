@@ -42,7 +42,7 @@ export default {
   "games.minecraft.lifecycle.settings": "Включить управление и список серверов",
   "games.minecraft.lifecycle.exportNote": "Создай переносимый файл .mrpack с модами и настройками.",
   "games.minecraft.lifecycle.privateNote":
-    "Данные аккаунта Harbor, файлы запуска и журналы исключены. Проверь настройки модов перед публикацией.",
+    "Данные аккаунта Pier, файлы запуска и журналы исключены. Проверь настройки модов перед публикацией.",
   "games.minecraft.lifecycle.included": "Включённые файлы",
   "games.minecraft.lifecycle.referenced": "Ссылки на загрузку",
   "games.minecraft.lifecycle.referenceNote":

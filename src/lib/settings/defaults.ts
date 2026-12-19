@@ -476,6 +476,7 @@ export const DEFAULT: Settings = {
   mpvDeinterlace: "auto",
   matchDisplayRate: false,
   holdSpeedRate: 2,
+  touchGestures: true,
   volumeBoostMax: 2,
   mpvTweaks: {},
   playerSvp: false,

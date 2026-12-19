@@ -1,3 +1,5 @@
+import { windowsTexts } from "../../windows";
+
 // Apple Music, played through the Music app.
 const appleMusic: Record<string, string> = {
   "music.appleMusic.title": "Apple Musicライブラリ",
@@ -33,6 +35,41 @@ const appleMusic: Record<string, string> = {
   "music.appleMusic.row.artist-albums": "アルバム",
   "music.cast.appleMusic":
     "Apple Musicは「ミュージック」アプリ内で再生されるため、Pierからは送信できません。「ミュージック」のAirPlayを使用してください。",
+  "music.appleMusic.appOnly":
+    "PierはApple Musicアプリで再生中の曲を表示して操作できます。Windowsでは、そのライブラリを読み取ったり曲を開始したりすることはできません。それには、音楽がWindows用iTunesに入っている必要があります。",
+  "music.appleMusic.itunesEmpty":
+    "iTunesに曲がありません。Apple Musicアプリを使っている場合、ライブラリはそちらに移動しており、Pierからは読み取れません。",
+  "music.appleMusic.app.title": "Apple Musicアプリで再生中",
+  "music.appleMusic.app.nothing": "Apple Musicアプリでは何も再生されていません。",
+  "music.appleMusic.app.failed":
+    "Apple Musicアプリで実行できませんでした。もう一度お試しください。",
+  "music.appleMusic.app.open": "Apple Musicを開く",
 };
 
-export default appleMusic;
+/** iTunes takes the place of the Music app there. */
+export const onWindows: Record<string, string> = {
+  "music.appleMusic.intro":
+    "このPCのiTunesにあるプレイリスト、曲、アルバムを表示して再生できます。読み取るためにPierがiTunesを開きます。",
+  "music.appleMusic.audio":
+    "Apple MusicはiTunesで再生されるため、Pierのイコライザ、クロスフェード、スピーカー、ダウンロードは適用されません。",
+  "music.appleMusic.empty":
+    "iTunesライブラリにはまだ何もありません。iTunesで曲やプレイリストを追加してから更新してください。",
+  "music.appleMusic.connecting":
+    "iTunesライブラリを読み取っています。大きい場合は数分かかることがあります。",
+  "music.appleMusic.missing":
+    "このPCにiTunesが見つかりません。PierはWindows用iTunesを使ってApple Musicライブラリを読み取り、再生します。",
+  "music.appleMusic.unreachable":
+    "iTunesに接続できませんでした。iTunesを開いて、もう一度お試しください。",
+  "music.appleMusic.timeout":
+    "iTunesの応答に時間がかかりすぎました。メッセージが表示されていないか確認して、もう一度お試しください。",
+  "music.appleMusic.failed": "iTunesで実行できませんでした。もう一度お試しください。",
+  "music.appleMusic.gone":
+    "この曲はiTunesライブラリにもうありません。Apple Musicを更新してください。",
+  "music.appleMusic.wontStart":
+    "iTunesがこの曲を開始しませんでした。iTunesを開き、サインインしていること、登録が有効なこと、曲が再生できることを確認してください。",
+  "music.appleMusic.outside": "Apple MusicはiTunes内で再生されるため、ここでは使用できません。",
+  "music.cast.appleMusic":
+    "Apple MusicはiTunes内で再生されるため、Pierからは送信できません。iTunesのAirPlayを使用してください。",
+};
+
+export default { ...appleMusic, ...windowsTexts(onWindows) };

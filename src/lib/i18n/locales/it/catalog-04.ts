@@ -96,13 +96,14 @@ const catalog04: Record<string, string> = {
   "Pier Relay": "Pier Relay",
   "Pier Shipyard did not finish updating Pier. Nothing was changed.":
     "La Configurazione di Pier non ha completato l'aggiornamento di Pier. Non è stato modificato nulla.",
-  "Harbor Staff": "Staff di Harbor",
+  "Staff": "Staff della community",
   "Pier Voyages": "Viaggi di Pier",
   "Pier accepted that but returned no session. Try again.":
     "Pier ha accettato la richiesta, ma non ha restituito alcuna sessione. Riprova.",
-  "Harbor account": "Account Harbor",
-  "Harbor account linked as {name}": "Account Harbor collegato come {name}",
-  "Harbor account signed in": "Accesso all'account Harbor effettuato",
+  "Community account": "Account della community",
+  "Pier account": "Account Pier",
+  "Community account linked as {name}": "Account della community collegato come {name}",
+  "Community account signed in": "Accesso all'account della community effettuato",
   "Pier asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "Pier richiede agli Add-on titoli e descrizioni in questa lingua. I menu TV restano in inglese.",
   "Pier cannot find this TV's network address, so the phone hand-off is unavailable here.":
@@ -224,8 +225,7 @@ const catalog04: Record<string, string> = {
     "Pier include il motore, non i siti. Scrivi una breve configurazione JSON che descriva un sito tramite selettori CSS e Pier la userà per leggerlo. Non è incluso alcun sito: usalo solo con siti che hai il diritto di consultare.",
   "Pier shows your AniList lists on the Anime page and keeps your progress in sync.":
     "Pier mostra le tue liste AniList nella pagina Anime e mantiene sincronizzati i tuoi progressi.",
-  "Harbor signed you up but returned no session. Try signing in instead.":
-    "Harbor ha creato il tuo account, ma non ha restituito alcuna sessione. Prova ad accedere.",
+  "Pier signed you up but returned no session. Try signing in instead.": "Pier ha creato il tuo account, ma non ha restituito alcuna sessione. Prova ad accedere.",
   "Pier snippet": "Snippet Pier",
   "Pier speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.":
     "Pier usa il protocollo degli Add-on di Stremio e l'intero ecosistema di Add-on nasce dal suo lavoro. Stremio è finanziato dalla sua community e chi contribuisce ottiene l'accesso anticipato alle funzionalità sperimentali. Se puoi permettertelo, sostieni anche Stremio.",
@@ -275,17 +275,15 @@ const catalog04: Record<string, string> = {
     "Il programma di installazione interno di Pier anima l'installazione del manifest senza farti perdere il contesto. Tutto ciò che Pier installa viene anche sincronizzato con il tuo account Stremio, così l'app ufficiale resta la raccolta di riferimento. Disattiva questa opzione per rendere Stremio l'unico gestore dei link stremio://; Pier continuerà comunque a installare ciò che avvii dall'app (Configura e installa, incolla, trascina).",
   "Pier's native player chrome.": "I controlli nativi del player di Pier.",
   "Pier's own bar": "La barra di Pier",
-  "Harbor's own community server": "Il server della community di Harbor",
+  "Shared community server": "Server condiviso della community",
   "Pier's own menus and labels. Subtitle languages come later, and you can change both in Settings.":
     "Menu ed etichette di Pier. Le lingue dei Sottotitoli vengono impostate dopo e puoi modificare entrambe le opzioni nelle Impostazioni.",
   "Pier's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "Il player di Pier applica direttamente l'interpolazione, integrandola nella normale riproduzione, e avvia SVP Manager nell'area di notifica per la licenza. Riavvia la riproduzione per applicarla. Se lo schermo diventa nero o il video non si avvia, disattiva questa opzione.",
-  "Harbor's public relay": "Il relay pubblico di Harbor",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Il relay pubblico di Harbor non supporta ancora il protocollo più recente.",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "Il relay pubblico di Harbor si aggiorna automaticamente; non devi fare nulla.",
-  "Harbor, from a public domain frame": "Harbor, da un fotogramma di pubblico dominio",
+  "The public relay": "Il relay pubblico della community",
+  "The public relay has not rolled out the latest protocol yet.": "Il relay pubblico della community non supporta ancora il protocollo più recente.",
+  "The public relay updates automatically; nothing to do.": "Il relay pubblico della community si aggiorna automaticamente; non devi fare nulla.",
+  "From a public domain frame": "Da un fotogramma di pubblico dominio",
   "Pier apps on your network": "Installazioni di Pier sulla tua rete",
   "Hard Boiled": "Hard Boiled",
   "Hard outline": "Contorno netto",
@@ -337,7 +335,7 @@ const catalog04: Record<string, string> = {
   Help: "Aiuto",
   "Help & feedback": "Aiuto e feedback",
   "Help & support": "Aiuto e assistenza",
-  "Help translate Harbor": "Aiuta a tradurre Harbor",
+  "Help translate Pier": "Aiuta a tradurre Pier",
   "Here for the late-night sci-fi": "Qui per la fantascienza a tarda notte",
   Hero: "Hero",
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails.":
@@ -454,8 +452,7 @@ const catalog04: Record<string, string> = {
   History: "Storia",
   "History Buff": "Appassionato di storia",
   Hit: "Successo",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "Hai raggiunto la quota giornaliera? Usa il relay pubblico di Harbor oppure ospitane uno tuo.",
+  "Hit your daily quota? Use the public relay, or host your own.": "Hai raggiunto la quota giornaliera? Usa il relay pubblico della community oppure ospitane uno tuo.",
   Hits: "Successi",
   "Hitting Play jumps straight into playback with the best stream Pier finds.":
     "Premendo Riproduci, la riproduzione parte subito con il miglior stream trovato da Pier.",
@@ -913,7 +910,7 @@ const catalog04: Record<string, string> = {
   "Jina API key (optional)": "Chiave API Jina (facoltativa)",
   "Jina Reader": "Jina Reader",
   Join: "Partecipa",
-  "Join Harbor": "Unisciti a Harbor",
+  "Join the community": "Unisciti alla community",
   "Join group": "Unisciti al gruppo",
   "Join the same network your TV is on, not the guest one.":
     "Connettiti alla stessa rete della TV, non alla rete ospiti.",
@@ -1100,8 +1097,7 @@ const catalog04: Record<string, string> = {
   "Leave Big Picture": "Esci da Big Picture",
   "Leave Big Picture and open settings": "Esci da Big Picture e apri le Impostazioni",
   "Leave a comment. No links.": "Lascia un commento. Niente link.",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Lascia vuoto per usare il server della community di Harbor. In alternativa, inserisci un URL per usare il tuo server. La modalità privata qui sotto impedisce ogni contatto in entrambi i casi.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "Lascia vuoto per usare il server della community. In alternativa, inserisci un URL per usare il tuo server. La modalità privata qui sotto impedisce ogni contatto in entrambi i casi.",
   "Leave everything below it alone. Scroll down, click {b1}, then {b2}. Copy the long string it shows you (you only see it once) and bring it back here.":
     "Lascia invariato tutto ciò che trovi sotto. Scorri verso il basso, fai clic su {b1}, poi su {b2}. Copia la lunga stringa visualizzata, che vedrai una sola volta, e riportala qui.",
   "Leave group": "Abbandona il gruppo",
@@ -1112,8 +1108,7 @@ const catalog04: Record<string, string> = {
     "Lascia ben visibile l'episodio a cui sei arrivato e sfoca solo quelli successivi.",
   "Leave the show?": "Abbandonare la serie?",
   "Leave the video": "Esci dal video",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "Lascia vuoto per usare il server della community di Harbor oppure inserisci l'indirizzo di un server gestito da te.",
+  "Leave this blank to use the shared community server, or enter the address of a server you run yourself.": "Lascia vuoto per usare il server della community oppure inserisci l'indirizzo di un server gestito da te.",
   "Leave what you're watching?": "Vuoi interrompere la visione?",
   Left: "Sinistra",
   "Left edge": "Bordo sinistro",
@@ -1190,7 +1185,7 @@ const catalog04: Record<string, string> = {
   "Link copied": "Link copiato",
   "Linked as {username}": "Collegato come {username}",
   "Linked to a real Stremio account.": "Collegato a un vero account Stremio.",
-  "Linked to your Harbor account.": "Collegato al tuo account Harbor.",
+  "Linked to your community account.": "Collegato al tuo account della community.",
   "Links are not allowed in comments": "I link non sono consentiti nei commenti",
   "Links open in a new tab automatically.": "I link si aprono automaticamente in una nuova scheda.",
   "Liquid Glass": "Liquid Glass",

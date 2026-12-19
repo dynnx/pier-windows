@@ -5,7 +5,9 @@ export const APPLE_MUSIC = "applemusic";
 export const APPLE_MUSIC_COVERS_EVENT = "music://apple-music-covers";
 
 const ERROR_PREFIX = "music.appleMusic.";
-const SETUP_ERRORS = ["permission", "missing", "notConnected"].map((key) => ERROR_PREFIX + key);
+const SETUP_ERRORS = ["permission", "missing", "appOnly", "itunesEmpty", "notConnected"].map(
+  (key) => ERROR_PREFIX + key,
+);
 
 /** The Music app decodes these songs itself, so nothing that needs the audio can work on them. */
 export function isAppleMusicTrack(track: Pick<MusicTrack, "connectorId"> | null | undefined) {
@@ -21,3 +23,23 @@ export function isAppleMusicError(message: string | null | undefined): boolean {
 export function needsAppleMusicSetup(message: string | null | undefined): boolean {
   return SETUP_ERRORS.includes(message ?? "");
 }
+
+/** What the Apple Music app for Windows tells the system about the song it plays. */
+export type AppleAppSong = {
+  key: string;
+  title: string;
+  artist: string;
+  album: string;
+  /** Null as well when the song is the one already asked about. */
+  artwork: string | null;
+  playing: boolean;
+  position: number;
+  duration: number;
+  canToggle: boolean;
+  canNext: boolean;
+  canPrevious: boolean;
+  canSeek: boolean;
+  volume: number | null;
+};
+
+export type AppleApp = { installed: boolean; now?: AppleAppSong | null };

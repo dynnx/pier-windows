@@ -113,8 +113,7 @@ const appFill: Record<string, string> = {
     "Корабль уходит в море. Спасибо за просмотр в Pier, а теперь пора слушаться взрослых.",
   "Use your Pier color": "Использовать ваш цвет Pier",
   "{n} in your library": "{n} в вашей библиотеке",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "Эти аватары созданы для Harbor. Импортированные наборы хранятся только на этом устройстве: вы сами решаете, что в них попадёт, и отвечаете за это содержимое.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "Эти аватары созданы для Pier. Импортированные наборы хранятся только на этом устройстве: вы сами решаете, что в них попадёт, и отвечаете за это содержимое.",
   "Import images": "Импорт изображений",
   "Pick one or many images. They collect in an Uploads set in your library. PNG, JPG, WebP, and GIF all work.":
     "Выберите одно или несколько изображений. Они попадут в набор «Загруженные» в вашей библиотеке. Подходят PNG, JPG, WebP и GIF.",
@@ -585,9 +584,9 @@ const appFill: Record<string, string> = {
   "Season {n} has started": "Сезон {n} начался",
   "S{s} E{e} is out now": "S{s} E{e} уже вышла",
   "{n} new episodes are out": "Вышло новых серий: {n}",
-  "Harbor account": "Аккаунт Harbor",
-  "Your handle across Harbor, and your verified status.":
-    "Ваш ник в Harbor и статус подтверждения.",
+  "Community account": "Аккаунт сообщества",
+  "Pier account": "Аккаунт Pier",
+  "Your handle across Pier, and your verified status.": "Ваш ник в Pier и статус подтверждения.",
   Titles: "Названия",
   "No titles found in this collection.": "В этой коллекции нет названий.",
   ID: "ID",

@@ -407,7 +407,7 @@ const wiringSweep2: Record<string, string> = {
   "New badge unlocked": "Novo emblema desbloqueado",
   "Congrats! Tap to view your badges.": "Parabéns! Toque para ver os seus emblemas.",
   "{staff} requested your diagnostics": "{staff} solicitou seus dados de diagnóstico",
-  "Harbor Staff": "Equipe da Harbor",
+  "Staff": "Equipe da comunidade",
   "New profile comment": "Novo comentário no perfil",
   "The eBook download was canceled.": "O download do eBook foi cancelado.",
   "Pier eBook": "eBook da Pier",

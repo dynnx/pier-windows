@@ -20,6 +20,9 @@ import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
 import { PLAYBACK_RATE_MAX, PLAYBACK_RATE_MIN } from "@/lib/seek-step";
 import { harborServer } from "@/lib/server/info";
+import { isWindowsDesktop } from "@/lib/platform";
+import { isRtxHdrBlocked, isRtxVsrBlocked } from "@/lib/player/rtx-video-policy";
+import { isSvpActiveForMedia } from "@/lib/player/svp-policy";
 import { togglePictureBar } from "@/lib/player/picture-bar";
 import { ANIME4K_MODES } from "@/lib/player/anime4k-modes";
 import { CROP_PRESETS } from "@/views/player/hooks/use-video-fill";
@@ -107,6 +110,11 @@ export function StudioSettingsMenu({
   // The browser plays the video itself there, with nowhere to put a shader.
   const onServer = harborServer() !== null;
   const shadersWork = mpv && !!ctx.onAnime4kMode;
+  // NVIDIA's own picture features, which mpv reaches only on Windows.
+  const rtx = mpv && isWindowsDesktop();
+  const svp = rtx && isSvpActiveForMedia(settings, ctx.meta);
+  const rtxVsrBlocked = isRtxVsrBlocked(svp);
+  const rtxHdrBlocked = isRtxHdrBlocked(settings.playerHdrToSdr, svp);
 
   const toggle = () => {
     if (!menu.open) setPage("root");
@@ -269,6 +277,22 @@ export function StudioSettingsMenu({
               label={t("Picture adjustments")}
               onSelect={run(togglePictureBar)}
             />
+            {rtx && (
+              <>
+                <MenuRow
+                  label={t("RTX Video Super Resolution")}
+                  checked={settings.playerRtxVsr && !rtxVsrBlocked}
+                  disabled={rtxVsrBlocked}
+                  onSelect={() => update({ playerRtxVsr: !settings.playerRtxVsr })}
+                />
+                <MenuRow
+                  label={t("RTX Video HDR")}
+                  checked={settings.playerRtxHdr && !rtxHdrBlocked}
+                  disabled={rtxHdrBlocked}
+                  onSelect={() => update({ playerRtxHdr: !settings.playerRtxHdr })}
+                />
+              </>
+            )}
           </>
         );
       case "skip":
@@ -361,7 +385,7 @@ export function StudioSettingsMenu({
               <p className="px-2.5 pb-2.5 pt-1 text-[15px] leading-snug text-[#f2f2f2]">
                 {onServer
                   ? t(
-                      "Shaders don't work on the server. Use Pier on your Mac for them.",
+                      "Shaders don't work on the server. Use them in the Pier app.",
                     )
                   : t(
                       "Shaders need the libmpv engine. Change it under Engine.",
@@ -515,7 +539,7 @@ export function StudioSettingsMenu({
               chevron
               onSelect={run(() => onOpenPreferences("subtitles"))}
             />
-            {mpv && (
+            {(mpv || onServer) && (
               <MenuRow
                 icon={<Video />}
                 label={t("Video")}
@@ -541,13 +565,15 @@ export function StudioSettingsMenu({
                 onSelect={() => setPage("sleep")}
               />
             )}
-            <MenuRow
-              icon={<Cpu />}
-              label={t("Engine")}
-              value={engineName}
-              chevron
-              onSelect={() => setPage("engine")}
-            />
+            {!onServer && (
+              <MenuRow
+                icon={<Cpu />}
+                label={t("Engine")}
+                value={engineName}
+                chevron
+                onSelect={() => setPage("engine")}
+              />
+            )}
             {!ctx.isLiveChannel || shadersWork ? (
               <MenuRow
                 icon={<Sparkles />}

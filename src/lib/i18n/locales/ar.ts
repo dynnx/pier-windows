@@ -163,7 +163,7 @@ const ar: Record<string, string> = {
   ...gameHub,
   ...floatingPlayer,
   ...gameAntiCheat,
-  "Translations": "الترجمات",
+  Translations: "الترجمات",
   "Translating…": "جارٍ الترجمة…",
   "Showing {lang}": "عرض {lang}",
   "Show all": "عرض الكل",
@@ -511,6 +511,7 @@ const ar: Record<string, string> = {
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
+  ...mangaImport,
   ...bpSettingsLook,
   ...menuPosition,
   ...studioShell,
@@ -523,6 +524,7 @@ const ar: Record<string, string> = {
   ...appleMusic,
   ...studioLivetv,
   ...studioPlayer,
+  ...serverPlayer,
   ...studioReader,
   ...studioNotify,
   ...studioDownloads,
@@ -530,9 +532,13 @@ const ar: Record<string, string> = {
   ...studioPlugins,
   ...addonsPage,
   ...catchUp,
+  ...homeTiles,
   ...studioSettings,
   ...studioHarborExtras,
   ...studioGames,
+  ...worksWith,
+  ...community,
+  ...youtubePlayer,
 };
 
 export default ar;
@@ -554,6 +560,7 @@ import studioMusic from "./ar/studio-music";
 import appleMusic from "./ar/apple-music";
 import studioLivetv from "./ar/studio-livetv";
 import studioPlayer from "./ar/studio-player";
+import serverPlayer from "./ar/server-player";
 import studioReader from "./ar/studio-reader";
 import studioNotify from "./ar/studio-notify";
 import studioDownloads from "./ar/studio-downloads";
@@ -561,10 +568,15 @@ import studioAssistant from "./ar/studio-assistant";
 import studioPlugins from "./ar/studio-plugins";
 import addonsPage from "./ar/addons-page";
 import catchUp from "./ar/catch-up";
+import homeTiles from "./ar/home-tiles";
 import studioSettings from "./ar/studio-settings";
 import studioHarborExtras from "./ar/studio-harbor-extras";
 import studioGames from "./ar/studio-games";
 import googleTvStudio from "./ar/google-tv-studio";
 import googleTvAddons from "./ar/google-tv-addons";
 import togetherSimple from "./ar/together-simple";
+import mangaImport from "./ar/manga-import";
 import bpSettingsLook from "./ar/bp-settings-look";
+import worksWith from "./ar/works-with";
+import community from "./ar/community";
+import youtubePlayer from "./ar/youtube-player";

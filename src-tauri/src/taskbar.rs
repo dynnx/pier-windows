@@ -1,14 +1,14 @@
 #![cfg(target_os = "windows")]
 
 use std::sync::atomic::{AtomicBool, AtomicIsize, AtomicU32, Ordering};
-use std::sync::OnceLock;
+use std::sync::{Mutex, OnceLock};
 use tauri::{AppHandle, Emitter, Manager};
 use windows::core::PCWSTR;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows::Win32::System::Com::{CoCreateInstance, CLSCTX_ALL};
 use windows::Win32::UI::Shell::{
     DefSubclassProc, ITaskbarList3, SetWindowSubclass, TaskbarList, THUMBBUTTON, THUMBBUTTONMASK,
-    THBF_ENABLED, THBN_CLICKED, THB_FLAGS, THB_ICON, THB_TOOLTIP,
+    THBF_DISABLED, THBF_ENABLED, THBF_HIDDEN, THBN_CLICKED, THB_FLAGS, THB_ICON, THB_TOOLTIP,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     CreateIconFromResourceEx, DestroyIcon, GetSystemMetrics, PostMessageW, RegisterWindowMessageW,
@@ -19,7 +19,6 @@ use windows::Win32::UI::WindowsAndMessaging::{
 const SUBCLASS_ID: usize = 0x4842_5442;
 const WM_SYNC: u32 = WM_APP + 0x42;
 const WM_ART: u32 = WM_APP + 0x43;
-const NEVER_APPLIED: u32 = u32::MAX;
 pub const EVENT: &str = "harbor://taskbar-button";
 
 const ID_FAV: u32 = 1;
@@ -48,12 +47,31 @@ static BUTTON_CREATED_MSG: AtomicU32 = AtomicU32::new(0);
 static WANT_PLAYING: AtomicBool = AtomicBool::new(false);
 static WANT_LIKED: AtomicBool = AtomicBool::new(false);
 static WANT_MUTED: AtomicBool = AtomicBool::new(false);
-static APPLIED: AtomicU32 = AtomicU32::new(NEVER_APPLIED);
+/// While a video is open the buttons are its own; the music's come back after it.
+static VIDEO: Mutex<Option<Video>> = Mutex::new(None);
+static APPLIED: Mutex<Option<Shown>> = Mutex::new(None);
 static NEXT_SMALL: AtomicIsize = AtomicIsize::new(-1);
 static NEXT_BIG: AtomicIsize = AtomicIsize::new(-1);
 static OWNED_SMALL: AtomicIsize = AtomicIsize::new(0);
 static OWNED_BIG: AtomicIsize = AtomicIsize::new(0);
 static ART_REQUEST: AtomicU32 = AtomicU32::new(0);
+
+#[derive(Clone, Copy, PartialEq)]
+pub struct Video {
+    pub playing: bool,
+    pub previous: bool,
+    pub next: bool,
+    pub jumps: bool,
+    pub step: u32,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+struct Shown {
+    playing: bool,
+    liked: bool,
+    muted: bool,
+    video: Option<Video>,
+}
 
 struct Bar(ITaskbarList3);
 unsafe impl Send for Bar {}
@@ -117,15 +135,17 @@ fn button(id: u32, ico: HICON, tip: &str) -> THUMBBUTTON {
     }
 }
 
-fn buttons(playing: bool, liked: bool, muted: bool) -> [THUMBBUTTON; 7] {
+fn buttons(shown: Shown) -> [THUMBBUTTON; 7] {
     let ico = icons();
-    [
+    let Shown { playing, liked, muted, video } = shown;
+    let step = video.map_or(30, |video| video.step);
+    let mut set = [
         button(
             ID_FAV,
             if liked { ico.0[0] } else { ico.0[9] },
             if liked { "Remove from liked" } else { "Like" },
         ),
-        button(ID_BACK, ico.0[1], "Back 30 seconds"),
+        button(ID_BACK, ico.0[1], &format!("Back {step} seconds")),
         button(ID_PREV, ico.0[2], "Previous"),
         button(
             ID_TOGGLE,
@@ -133,13 +153,25 @@ fn buttons(playing: bool, liked: bool, muted: bool) -> [THUMBBUTTON; 7] {
             if playing { "Pause" } else { "Play" },
         ),
         button(ID_NEXT, ico.0[5], "Next"),
-        button(ID_FWD, ico.0[6], "Forward 30 seconds"),
+        button(ID_FWD, ico.0[6], &format!("Forward {step} seconds")),
         button(
             ID_MUTE,
             if muted { ico.0[7] } else { ico.0[8] },
             if muted { "Unmute" } else { "Mute" },
         ),
-    ]
+    ];
+    if let Some(video) = video {
+        for one in &mut set {
+            one.dwFlags = match one.iId {
+                ID_FAV | ID_MUTE => THBF_HIDDEN,
+                ID_PREV if !video.previous => THBF_DISABLED,
+                ID_NEXT if !video.next => THBF_DISABLED,
+                ID_BACK | ID_FWD if !video.jumps => THBF_DISABLED,
+                _ => THBF_ENABLED,
+            };
+        }
+    }
+    set
 }
 
 fn apply() {
@@ -151,23 +183,28 @@ fn apply() {
         return;
     }
     let hwnd = HWND(raw as *mut std::ffi::c_void);
-    let playing = WANT_PLAYING.load(Ordering::Relaxed);
-    let liked = WANT_LIKED.load(Ordering::Relaxed);
-    let muted = WANT_MUTED.load(Ordering::Relaxed);
-    let stamp = u32::from(playing) | (u32::from(liked) << 1) | (u32::from(muted) << 2);
+    let video = *VIDEO.lock().unwrap_or_else(|e| e.into_inner());
+    let shown = Shown {
+        playing: video.map_or_else(|| WANT_PLAYING.load(Ordering::Relaxed), |video| video.playing),
+        liked: WANT_LIKED.load(Ordering::Relaxed),
+        muted: WANT_MUTED.load(Ordering::Relaxed),
+        video,
+    };
     let added = ADDED.load(Ordering::Relaxed);
-    if added && APPLIED.load(Ordering::Relaxed) == stamp {
+    // Never held during the calls below: they may let another message in here first.
+    let applied = || APPLIED.lock().unwrap_or_else(|e| e.into_inner());
+    if added && *applied() == Some(shown) {
         return;
     }
-    let set = buttons(playing, liked, muted);
+    let set = buttons(shown);
     unsafe {
         if added {
             if bar.0.ThumbBarUpdateButtons(hwnd, &set).is_ok() {
-                APPLIED.store(stamp, Ordering::Relaxed);
+                *applied() = Some(shown);
             }
         } else if bar.0.ThumbBarAddButtons(hwnd, &set).is_ok() {
             ADDED.store(true, Ordering::Relaxed);
-            APPLIED.store(stamp, Ordering::Relaxed);
+            *applied() = Some(shown);
         }
     }
 }
@@ -191,7 +228,7 @@ unsafe extern "system" fn subclass_proc(
     let created = BUTTON_CREATED_MSG.load(Ordering::Relaxed);
     if created != 0 && msg == created {
         ADDED.store(false, Ordering::Relaxed);
-        APPLIED.store(NEVER_APPLIED, Ordering::Relaxed);
+        *APPLIED.lock().unwrap_or_else(|e| e.into_inner()) = None;
         apply();
     }
     if msg == WM_COMMAND {
@@ -250,6 +287,15 @@ pub fn update(playing: bool, liked: bool, muted: bool) {
     WANT_PLAYING.store(playing, Ordering::Relaxed);
     WANT_LIKED.store(liked, Ordering::Relaxed);
     WANT_MUTED.store(muted, Ordering::Relaxed);
+    ask_to_apply();
+}
+
+pub fn set_video(video: Option<Video>) {
+    *VIDEO.lock().unwrap_or_else(|e| e.into_inner()) = video;
+    ask_to_apply();
+}
+
+fn ask_to_apply() {
     let raw = HWND_RAW.load(Ordering::Relaxed);
     if raw == 0 {
         return;
@@ -341,11 +387,15 @@ fn post_art(small: Option<HICON>, big: Option<HICON>) {
     if raw == 0 {
         return;
     }
-    if let Some(icon) = small {
-        NEXT_SMALL.store(icon.0 as isize, Ordering::Relaxed);
-    }
-    if let Some(icon) = big {
-        NEXT_BIG.store(icon.0 as isize, Ordering::Relaxed);
+    for (slot, icon) in [(&NEXT_SMALL, small), (&NEXT_BIG, big)] {
+        let Some(icon) = icon else { continue };
+        // One that was never shown is nobody's any more.
+        let skipped = slot.swap(icon.0 as isize, Ordering::Relaxed);
+        if skipped != -1 && skipped != 0 {
+            unsafe {
+                let _ = DestroyIcon(HICON(skipped as *mut std::ffi::c_void));
+            }
+        }
     }
     unsafe {
         let _ = PostMessageW(
@@ -365,6 +415,47 @@ fn icon_sizes() -> (u32, u32) {
         )
     };
     (small.max(32), big.max(64))
+}
+
+fn show_icons(small: Option<HICON>, big: Option<HICON>) -> Result<(), String> {
+    if HWND_RAW.load(Ordering::Relaxed) != 0 && small.is_some() && big.is_some() {
+        post_art(small, big);
+        return Ok(());
+    }
+    for icon in [small, big].into_iter().flatten() {
+        unsafe {
+            let _ = DestroyIcon(icon);
+        }
+    }
+    Err("failed to set app icon: Windows did not take it".into())
+}
+
+/// The title bar's and the taskbar's icon, drawn by `draw` at the sizes Windows asks for.
+pub fn set_icons(draw: impl Fn(u32) -> Option<image::RgbaImage>) -> Result<(), String> {
+    let (small_px, big_px) = icon_sizes();
+    let make = |side| draw(side).and_then(|icon| hicon_from_rgba(icon.as_raw(), side));
+    show_icons(make(small_px), make(big_px))
+}
+
+/// Harbor's own icon again, from the program file (tauri-build gives it the number 32512).
+pub fn reset_icons() -> Result<(), String> {
+    use windows::Win32::System::LibraryLoader::GetModuleHandleW;
+    use windows::Win32::UI::WindowsAndMessaging::{LoadImageW, IMAGE_ICON};
+    let (small_px, big_px) = icon_sizes();
+    let load = |side: u32| unsafe {
+        let module = GetModuleHandleW(None).ok()?;
+        LoadImageW(
+            Some(module.into()),
+            PCWSTR(32512 as *const u16),
+            IMAGE_ICON,
+            side as i32,
+            side as i32,
+            LR_DEFAULTCOLOR,
+        )
+        .ok()
+        .map(|handle| HICON(handle.0))
+    };
+    show_icons(load(small_px), load(big_px))
 }
 
 pub fn set_artwork(url: Option<String>, app_icon: bool) {

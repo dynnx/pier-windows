@@ -1,4 +1,4 @@
-mod apple_music;
+pub mod apple_music;
 mod audio;
 mod catalog_commands;
 mod commands;
@@ -170,7 +170,7 @@ impl MusicState {
             )))
             .expect("register Spotify connector");
         let apple_music = Arc::new(apple_music::AppleMusic::new());
-        if cfg!(target_os = "macos") {
+        if cfg!(any(target_os = "macos", windows)) {
             registry
                 .register(Box::new(
                     apple_music::connector::AppleMusicConnector::new(apple_music.clone()),

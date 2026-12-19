@@ -51,6 +51,7 @@ export type StudioSearchType =
   | "people"
   | "sports"
   | "manga"
+  | "comics"
   | "ebooks"
   | "album"
   | "artist"
@@ -58,7 +59,7 @@ export type StudioSearchType =
 
 const GROUP_TYPES: Record<Exclude<StudioSearchGroup, "all">, StudioSearchType[]> = {
   watch: ["movies", "shows", "anime", "live", "people", "sports"],
-  read: ["manga", "ebooks"],
+  read: ["manga", "comics", "ebooks"],
   listen: ["album", "artist", "track"],
 };
 
@@ -70,6 +71,7 @@ const TYPE_LABEL: Record<StudioSearchType, string> = {
   people: "People",
   sports: "Sports",
   manga: "Manga",
+  comics: "Comics",
   ebooks: "eBooks",
   album: "Albums",
   artist: "Artists",
@@ -115,6 +117,8 @@ export function countForType(results: SearchResults | null, type: StudioSearchTy
       return results.sports.length;
     case "manga":
       return results.manga.length;
+    case "comics":
+      return results.comics.length;
     case "ebooks":
       return results.ebooks.length;
     default:
@@ -586,6 +590,21 @@ export function StudioSearchResults({
             title={m.title}
             subtitle={[m.year, m.author].filter(Boolean).join(" · ") || undefined}
             image={m.cover}
+            onOpen={() => {
+              commit();
+              openManga(m.id);
+            }}
+          />
+        ))}
+      </ResultSection>
+      <ResultSection title={t("Comics")} count={show("comics") ? results.comics.length : 0}>
+        {(show("comics") ? results.comics : []).map((m) => (
+          <StudioSourceCard
+            key={m.id}
+            title={m.title}
+            subtitle={[m.year, m.author].filter(Boolean).join(" · ") || undefined}
+            image={m.cover}
+            source={t(m.sourceName)}
             onOpen={() => {
               commit();
               openManga(m.id);

@@ -195,7 +195,7 @@ function persistSession(key: string, next: Session): void {
   } catch {
     /* A blocked or unavailable store is also a failed sign-in. */
   }
-  throw new Error("Could not save your Harbor sign-in on this device. Free some storage and try again.");
+  throw new Error("Could not save your community sign-in on this device. Free some storage and try again.");
 }
 
 function setSession(next: Session | null): void {

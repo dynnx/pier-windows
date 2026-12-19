@@ -475,7 +475,7 @@ const wired: Record<string, string> = {
   "Pier Reader": "قارئ Pier",
   "Pier Relay Documentation": "وثائق Pier Relay",
   "Pier Relay docs": "وثائق Pier Relay",
-  "Harbor Staff": "فريق Harbor",
+  "Staff": "فريق المجتمع",
   "Pier blocks suspicious files and mismatched releases by default. For older shows and unusual titles this is sometimes too tight.":
     "يحظر Pier افتراضيًا الملفات المشبوهة والإصدارات غير المطابقة. وقد تكون هذه القيود صارمة أحيانًا مع الأعمال القديمة والعناوين غير المألوفة.",
   "Pier can open only HTTP or HTTPS destinations.":
@@ -509,7 +509,7 @@ const wired: Record<string, string> = {
   "Pier uses ffmpeg to convert streams into formats TVs can play. It's a one-time install and Pier will pick it up automatically.":
     "يستخدم Pier أداة ffmpeg لتحويل البث إلى تنسيقات يمكن لأجهزة التلفزيون تشغيلها. لا يلزم تثبيتها إلا مرة واحدة، وسيكتشفها Pier تلقائيًا.",
   "Pier's temporary viewer requires HTTPS.": "يتطلب عارض Pier المؤقت HTTPS.",
-  "Harbor, from a public domain frame": "Harbor، من إطار ضمن الملكية العامة",
+  "From a public domain frame": "من إطار ضمن الملكية العامة",
   "Have a file?": "لديك ملف؟",
   "Have a token from another device?": "لديك رمز مميز من جهاز آخر؟",
   "Help & feedback": "المساعدة والملاحظات",
@@ -957,7 +957,7 @@ const wired: Record<string, string> = {
   "Rate this pack": "قيّم هذه الحزمة",
   "Rate this theme": "قيّم هذا المظهر",
   "Rate {count} stars": "قيّم بـ {count} نجوم",
-  "Re-sync from your Harbor profile picture": "أعِد المزامنة من صورة ملفك الشخصي في Harbor",
+  "Re-sync from your profile picture": "أعِد المزامنة من صورة ملفك الشخصي في المجتمع",
   "Re-test": "أعِد الاختبار",
   "Reach HTTP sources with harbor.http(url, opts), binary gRPC sources with harbor.grpc(url, protobufBytes, opts), and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
     "صِل إلى مصادر HTTP باستخدام harbor.http(url, opts)، ومصادر gRPC الثنائية باستخدام harbor.grpc(url, protobufBytes, opts)، وحلّل HTML باستخدام harbor.parseHtml(html). لا تتوفر fetch أو DOM أو مساحة تخزين في البيئة المعزولة.",
@@ -1106,10 +1106,9 @@ const wired: Record<string, string> = {
   "Sending to {provider}": "جارٍ الإرسال إلى {provider}",
   "Sends only the chapter you open to DeepSeek. Volumes, chapters, and metadata stay unchanged.":
     "يرسل إلى DeepSeek الفصل الذي تفتحه فقط. تظل المجلدات والفصول والبيانات الوصفية دون تغيير.",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "يرسل السياق أعلاه مباشرةً إلى فريق Harbor. لا تُرسل أي مفاتيح أو بيانات للمكتبة.",
+  "Sends the context above straight to the team. No keys or library data.": "يرسل السياق أعلاه مباشرةً إلى فريق المجتمع. لا تُرسل أي مفاتيح أو بيانات للمكتبة.",
   "Sent. Thanks for the help!": "تم الإرسال. شكرًا لمساعدتك!",
-  "Set a Harbor profile picture first": "عيّن صورة ملف شخصي في Harbor أولًا",
+  "Set a profile picture first": "عيّن صورة ملف شخصي في المجتمع أولًا",
   "Set as a backdrop": "تعيين كخلفية",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
     "عيّنها على <html>. استخدمها لحصر الأنماط في اختيار محدد للتخطيط أو البطاقة أو الزر.",
@@ -1157,8 +1156,7 @@ const wired: Record<string, string> = {
   "Show them anyway": "إظهارها على أي حال",
   "Show translation": "إظهار الترجمة",
   "Show up to 6 of your lists on your profile": "إظهار ما يصل إلى 6 من قوائمك في ملفك الشخصي",
-  "Show your Harbor profile picture on the community":
-    "إظهار صورة ملفك الشخصي في Harbor داخل المجتمع",
+  "Show your profile picture on the community": "إظهار صورة ملفك الشخصي في المجتمع داخل المجتمع",
   "Show {name}": "إظهار {name}",
   "Showing {shown} of {total}. Refine the search to see more.":
     "يُعرض {shown} من {total}. حسّن البحث لرؤية المزيد.",
@@ -1308,8 +1306,7 @@ const wired: Record<string, string> = {
     "يعرض هذا التخطيط الأيقونات فقط، لذا لا تظهر التسميات.",
   "This layout shows icons only, so renaming is off here. Reorder and hide still apply.":
     "يعرض هذا التخطيط الأيقونات فقط، لذا لا تتوفر إعادة التسمية هنا. يظل بإمكانك إعادة الترتيب والإخفاء.",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "ينقلك هذا الرابط إلى موقع خارجي لا يتحكم فيه Pier ولا يضمنه. تحقّق من العنوان بعناية قبل المتابعة، ولا تُدخل كلمة مرور Harbor في أي مكان سوى Pier.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "ينقلك هذا الرابط إلى موقع خارجي لا يتحكم فيه Pier ولا يضمنه. تحقّق من العنوان بعناية قبل المتابعة، ولا تُدخل كلمة مرور Pier في أي مكان سوى Pier.",
   "This playlist hasn't been loaded yet, or it has no channels.":
     "لم تُحمّل قائمة التشغيل هذه بعد، أو لا تحتوي على قنوات.",
   "This repository lists no eBook extensions.": "لا يتضمن هذا المستودع أي إضافات للكتب الإلكترونية.",
@@ -1395,7 +1392,7 @@ const wired: Record<string, string> = {
   "Uses up to 150 MB": "يستخدم ما يصل إلى 150 MB",
   VS: "ضد",
   "Venice Film Festival": "مهرجان البندقية السينمائي",
-  "Verified Harbor Staff": "موظفو Harbor الموثّقون",
+  "Verified staff": "موظفو المجتمع الموثّقون",
   Versions: "الإصدارات",
   "Versions ({count})": "الإصدارات ({count})",
   Video: "فيديو",

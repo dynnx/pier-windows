@@ -220,7 +220,7 @@ const coverage: Record<string, string> = {
   "Interface sounds": "Arayüz sesleri",
   Interrupted: "Kesintiye uğradı",
   Invert: "Ters çevir",
-  "Join Harbor": "Harbor'a katıl",
+  "Join the community": "Topluluğa katıl",
   "Jump back in": "Kaldığınız yerden devam edin",
   Keep: "Koru",
   "Keep the clock on screen when the player is not fullscreen.":
@@ -457,12 +457,11 @@ const coverage: Record<string, string> = {
   Shown: "Gösteriliyor",
   "Shown on the card and at the top of the page.": "Kartta ve sayfanın üst kısmında gösterilir.",
   Shows: "Diziler",
-  "Sign in to Harbor to check availability.":
-    "Kullanılabilirliği kontrol etmek için Harbor'da oturum açın.",
+  "Sign in to the community to check availability.": "Kullanılabilirliği kontrol etmek için toplulukta oturum açın.",
   "Sign in to pick up where you left off.": "Kaldığınız yerden devam etmek için oturum açın.",
   "Sign in to upload a custom image.": "Özel bir görsel yüklemek için oturum açın.",
   "Signed in as {username}": "{username} olarak oturum açıldı",
-  "Signed in to your Harbor account": "Harbor hesabınızda oturum açıldı",
+  "Signed in to your community account": "Topluluk hesabınızda oturum açıldı",
   Silent: "Sessiz",
   Size: "Boyut",
   "Skip the launch": "Açılışı atla",
@@ -682,8 +681,7 @@ const coverage: Record<string, string> = {
     "Diğer her şey, kendi sunucunuz (Suwayomi) üzerinden",
   "Expand {title} image": "{title} görselini büyüt",
   "Getting manga sources into Pier": "Pier'e manga kaynağı ekleme",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Pier ayrıca deneysel bir eklenti çalışma zamanı sunar. Bir kaynak eklentisi yazmak istiyorsanız Harbor deposundaki {path} yoluna bakın. Yalnızca güvendiğiniz depolardan eklenti kurun.",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "Pier ayrıca deneysel bir eklenti çalışma zamanı sunar. Bir kaynak eklentisi yazmak istiyorsanız Pier deposundaki {path} yoluna bakın. Yalnızca güvendiğiniz depolardan eklenti kurun.",
   "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
     "Pier, manga veya kazıyıcı içermez; yalnızca bir okuyucudur. Kaynakları siz sağlarsınız ve bu kaynakların içeriği Pier'e değil, onları işletenlere aittir. Kaynak eklemenin iki yolu vardır.",
   "Import failed": "İçe aktarma başarısız oldu",
@@ -725,8 +723,7 @@ const coverage: Record<string, string> = {
   heard: "duyulan",
   of: "/",
   orig: "orij.",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "Oturum açmış kullanıcının kendi Harbor profilini, kullanıcı adı yüklendiği anda hemen açar. Gezinme başladığında true, diğer durumlarda false döndürür.",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "Oturum açmış kullanıcının kendi topluluk profilini, kullanıcı adı yüklendiği anda hemen açar. Gezinme başladığında true, diğer durumlarda false döndürür.",
   "AI search failed.": "Yapay zekâ araması başarısız oldu.",
   "Add a debrid provider in Settings first.": "Önce Ayarlar'dan bir debrid sağlayıcısı ekleyin.",
   "Cancelled.": "İptal edildi.",

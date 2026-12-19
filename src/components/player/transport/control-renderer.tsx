@@ -597,7 +597,8 @@ export function renderControl(id: PlayerControlId, ctx: ControlContext): ReactNo
       );
     }
     case "aspect-menu": {
-      if (ctx.tight || ctx.engine === "html5" || !ctx.onCropMode) return null;
+      if (ctx.tight || !ctx.onCropMode) return null;
+      if (ctx.engine === "html5" && !harborServer()) return null;
       return (
         <AspectMenu
           mode={ctx.cropMode ?? "fit"}

@@ -1,3 +1,4 @@
+import { textForPc } from "@/lib/platform";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import {
   Download,
@@ -580,7 +581,7 @@ export function MinecraftSkinStudio({
               ))}
             </div>
           </div>
-          <p className="mc-skin-edit-hint">{t("games.minecraft.editHint")}</p>
+          <p className="mc-skin-edit-hint">{textForPc(t("games.minecraft.editHint"))}</p>
         </div>
       </div>
       <section className="mc-skin-library">

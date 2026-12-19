@@ -134,7 +134,7 @@ export function MinecraftAccountDialog({
   const openMicrosoft = async () => {
     setLinkError(false);
     try {
-      const { openUrl } = await import("@tauri-apps/plugin-opener");
+      const { openUrl } = await import("@/lib/open-link");
       await openUrl("https://microsoft.com/devicelogin");
     } catch {
       setLinkError(true);

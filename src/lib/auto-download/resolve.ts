@@ -7,6 +7,7 @@ import type { EpisodeHint } from "@/lib/streams/episode-file";
 import { runPipeline } from "@/lib/streams/pipeline";
 import { resolveStream } from "@/lib/streams/resolve";
 import { buildStreamIdsWithIdentity } from "@/lib/streams/anime-identity";
+import { withListedVideoId } from "@/lib/streams/stream-ids";
 import type { Resolution, ScoredStream } from "@/lib/streams/types";
 import type { PlayEpisode } from "@/lib/view";
 import { readSettings } from "./context";
@@ -95,9 +96,10 @@ function labelFor(s: ScoredStream): string {
 /** Runs the stream pipeline and returns the candidates a download may use, best first. */
 export async function rankDownloadCandidates(
   meta: Meta,
-  episode: PlayEpisode | undefined,
+  wanted: PlayEpisode | undefined,
   opts: ResolveOptions,
 ): Promise<ScoredStream[]> {
+  const episode = withListedVideoId(meta, wanted);
   const imdbId = meta.id.startsWith("tt") ? meta.id : opts.imdbId;
   const streamIds = await buildStreamIdsWithIdentity(
     meta.id,
@@ -182,7 +184,7 @@ export async function resolveBestDownload(
       false,
       selectionContextForMetaType(meta.type, pick, hint),
     );
-    if (r.ok && r.data.url) return pickOf(pick, r.data.url, r.data.headers);
+    if (r.ok && r.data.url && r.via !== "youtube") return pickOf(pick, r.data.url, r.data.headers);
   }
 
   if (!opts.allowP2p) return null;
@@ -203,7 +205,7 @@ export async function resolveBestDownload(
       false,
       selectionContextForMetaType(meta.type, pick, hint),
     );
-    if (r.ok && r.data.url) return pickOf(pick, r.data.url, r.data.headers);
+    if (r.ok && r.data.url && r.via !== "youtube") return pickOf(pick, r.data.url, r.data.headers);
   }
   return null;
 }

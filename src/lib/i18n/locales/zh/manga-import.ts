@@ -1,0 +1,26 @@
+const mangaImport: Record<string, string> = {
+  "Import from another app": "从其他应用导入",
+  "Choose backup": "选择备份",
+  "Brings over the manga you follow and the chapter you reached in each.": "带来你关注的漫画以及每部读到的章节。",
+  "Works with Mihon, Tachiyomi and the apps based on them, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi and Tachimanga.": "支持 Mihon、Tachiyomi 及其衍生应用、Suwayomi、Aidoku、Paperback、Kotatsu、Mangayomi 和 Tachimanga。",
+  "Make a backup in the other app, then choose that file here. What is already in your library stays as it is.": "在其他应用中创建备份，然后在这里选择该文件。书库里已有的内容保持不变。",
+  "Finding your manga: {done} of {total}": "正在查找你的漫画:{done} / {total}",
+  "Reading the backup": "正在读取备份",
+  "A big library takes a few minutes. Keep Pier open.": "书库较大时需要几分钟。请保持 Pier 打开。",
+  "Added to your library": "已添加到书库",
+  "Already in your library": "书库中已有",
+  "Reading places brought over": "带来的阅读位置",
+  "Kotatsu only saves how far you are in percent, so each chapter is a close guess.": "Kotatsu 只按百分比保存进度，因此章节是接近的估算。",
+  "Categories are not brought over.": "不会带来分类。",
+  "Not found. You can still search for these.": "未找到。你仍可以自己搜索。",
+  "Adult titles and novels, which Pier does not list with manga.": "成人作品和小说，Pier 不会将其列入漫画。",
+  "Pier does not know this file. Choose a backup made by one of the apps above.": "Pier 无法识别此文件。请选择由上述应用创建的备份。",
+  "This backup is damaged. Make a new one and try again.": "此备份已损坏。请重新创建后再试。",
+  "This backup has a password. Make one without a password and try again.": "此备份有密码。请创建不带密码的备份后再试。",
+  "This file is too big to be a library backup.": "此文件过大，不像是书库备份。",
+  "There is no manga in this backup.": "此备份中没有漫画。",
+  "The import did not finish, so nothing was added. Check your connection and try again.": "导入未完成，没有添加任何内容。请检查网络连接后再试。",
+  "Your library is saved. Add a manga source to start reading.": "书库已保存。添加漫画来源即可开始阅读。",
+};
+
+export default mangaImport;

@@ -112,7 +112,7 @@ const settingsFill: Record<string, string> = {
     "Defiende la privacidad, la libertad de expresión y el internet abierto, tanto en los tribunales como mediante el código.",
   "Display the local time when the current video is expected to end.":
     "Mostrar la hora local estimada de finalización del video actual.",
-  "Donating to Harbor": "Donar a Harbor",
+  "Donating to Pier": "Donar a Pier",
   "Download the desktop app to use shaders.":
     "Descarga la aplicación de escritorio para usar shaders.",
   "Downloaded from community": "Descargado de la comunidad",
@@ -237,8 +237,7 @@ const settingsFill: Record<string, string> = {
     "Mantiene viva la memoria de la web. Pier sería más pobre sin ella.",
   "Keeps watching through playback and gently re-nudges the timing if the subtitle slips out of sync partway through.":
     "Sigue supervisando durante la reproducción y reajusta suavemente la sincronización si los subtítulos se desincronizan a mitad del contenido.",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Déjalo en blanco para usar el servidor comunitario de Harbor. También puedes ingresar una URL para usar tu propio servidor. El modo privado de abajo impide cualquier conexión en ambos casos.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "Déjalo en blanco para usar el servidor de la comunidad. También puedes ingresar una URL para usar tu propio servidor. El modo privado de abajo impide cualquier conexión en ambos casos.",
   "Let structural tiers auto-apply": "Aplicar automáticamente los niveles estructurales",
   "Liquid glass": "Cristal líquido",
   "Liquid Glass": "Cristal líquido",
@@ -357,10 +356,8 @@ const settingsFill: Record<string, string> = {
   Setup: "Configuración",
   "Setup QR code": "Código QR de configuración",
   "Short seek (Shift + arrows)": "Salto corto (Shift + flechas)",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "En resumen: no lo hagas. Harbor no acepta donaciones ni recibe ninguna comisión por lo que aparece en esta página.",
-  "Short version: don't. Harbor takes no donations.":
-    "En resumen: no lo hagas. Harbor no acepta donaciones.",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "En resumen: no lo hagas. Pier no acepta donaciones ni recibe ninguna comisión por lo que aparece en esta página.",
+  "Short version: don't. Pier takes no donations.": "En resumen: no lo hagas. Pier no acepta donaciones.",
   "Show a second subtitle in another language at the same time. Handy when you are learning a language: keep the one you are learning as your main subtitle, and put your own language here.":
     "Muestra simultáneamente un segundo subtítulo en otro idioma. Es útil si estás aprendiendo un idioma: deja el idioma que aprendes como subtítulo principal y el tuyo aquí.",
   "Show estimated finish time": "Mostrar hora estimada de finalización",
@@ -381,8 +378,7 @@ const settingsFill: Record<string, string> = {
   "Storage overview": "Resumen del almacenamiento",
   "Stream picker cache": "Caché del selector de fuentes",
   "Stream priority": "Prioridad de fuentes",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Los colaboradores de Stremio reciben una insignia especial en su perfil de Harbor.",
+  "Stremio Supporters get a special badge on their profile.": "Los colaboradores de Stremio reciben una insignia especial en su perfil de la comunidad.",
   SUBDL: "SUBDL",
   Subsource: "Subsource",
   "Subtitle addons": "Complementos de subtítulos",
@@ -390,7 +386,7 @@ const settingsFill: Record<string, string> = {
   "Subtitle sources": "Fuentes de subtítulos",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
     "Apoya a ElfHosted o Stremio, o dona a cualquiera de las organizaciones benéficas de abajo, y la insignia aparecerá en tu perfil.",
-  "Support Harbor": "Apoyar a Harbor",
+  "Support Pier": "Apoyar a Pier",
   "Support Stremio": "Apoyar a Stremio",
   "Sure?": "¿Seguro?",
   "SVP's files are here but its VapourSynth engine won't load ({err}). This usually means a stale VapourSynth entry or a missing Microsoft VC++ runtime. Reinstall SVP, or install the latest \"Visual C++ Redistributable (x64)\" from Microsoft, then reopen Pier.":
@@ -463,7 +459,7 @@ const settingsFill: Record<string, string> = {
   "X-Ray needs a TMDB key": "X-Ray necesita una clave de TMDB",
   "X-Ray reads the cast and their photos from TMDB. Without a TMDB key there is no cast to match against. Add your free key under Library & metadata.":
     "X-Ray obtiene de TMDB el reparto y sus fotos. Sin una clave de TMDB, no hay un reparto con el cual comparar. Agrega tu clave gratuita en Biblioteca y metadatos.",
-  "Your avatar, name, and handle across Harbor.": "Tu avatar, nombre e identificador en Harbor.",
+  "Your avatar, name, and handle across Pier.": "Tu avatar, nombre e identificador en Pier.",
   "Your own private {name}, bundled with Debridge":
     "Tu instancia privada de {name}, incluida con Debridge",
   "Your Stremio library": "Tu biblioteca de Stremio",

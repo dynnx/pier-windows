@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from "react";
-import { FolderOpen, ListX, Pause, Play, RotateCcw, Trash2, X } from "lucide-react";
+import { BookOpen, FolderOpen, ListX, Pause, Play, RotateCcw, Trash2, X } from "lucide-react";
 import { UiIcon } from "@/components/ui-icon";
 import { executeContextAction, type ContextAction } from "@/lib/context-actions";
 import { alertDialog } from "@/lib/dialog";
@@ -12,12 +12,14 @@ import {
   downloadCapabilities,
   revealDownload,
   runDownloadBatch,
+  SHOW_FILE_LABEL,
   subscribeDownloads,
   type DownloadBatchAction,
   type DownloadDeleteOptions,
   type DownloadFileScope,
 } from "@/lib/download/downloads-store";
 import { downloadPlayerSrc } from "@/lib/download/player-src";
+import { downloadedBookRoute } from "@/lib/ebook/downloaded-book";
 import { useT } from "@/lib/i18n";
 import { readResumeMs } from "@/lib/resume";
 import { useView } from "@/lib/view";
@@ -137,6 +139,11 @@ export function useDownloadActions() {
     });
   };
 
+  const read = async (id: string) => {
+    await completedDownloadById(id);
+    latest.current.view.openEBook(downloadedBookRoute(id));
+  };
+
   const actions = (id: string): ContextAction[] => {
     const item = downloadById(id);
     const caps = downloadCapabilities(id);
@@ -162,10 +169,18 @@ export function useDownloadActions() {
         group: "play",
       });
     }
+    if (caps.read)
+      rows.push({
+        id: `download:${id}:read`,
+        label: t("Read now"),
+        icon: <BookOpen size={14} />,
+        run: () => read(id),
+        group: "play",
+      });
     if (caps.reveal)
       rows.push({
         id: `download:${id}:reveal`,
-        label: t("Show in folder"),
+        label: t(SHOW_FILE_LABEL),
         icon: <FolderOpen size={14} />,
         run: () => revealDownload(id),
         group: "file",
@@ -239,5 +254,5 @@ export function useDownloadActions() {
     });
   };
 
-  return { actions, batchActions, play };
+  return { actions, batchActions, play, read };
 }

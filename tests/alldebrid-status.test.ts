@@ -28,6 +28,21 @@ function fixture(magnets: unknown) {
         else if (parsed.pathname.endsWith("/magnet/status")) data = { magnets };
         else if (parsed.pathname.endsWith("/link/unlock")) {
           data = { link: parsed.searchParams.get("link"), filename: "Show.mkv", filesize: 200 };
+        } else if (parsed.pathname.endsWith("/magnet/delete")) data = { message: "deleted" };
+        else if (parsed.pathname.endsWith("/magnet/files")) {
+          data = {
+            magnets: [
+              {
+                id: "42",
+                files: [
+                  {
+                    n: "Show",
+                    e: links.map((l) => ({ n: l.filename, s: l.size, l: l.link })),
+                  },
+                ],
+              },
+            ],
+          };
         } else throw new Error(`Unexpected fixture path: ${parsed.pathname}`);
         return { ok: true, status: 200, json: async () => ({ status: "success", data }) };
       },
@@ -99,7 +114,7 @@ test("terminal status for the requested magnet is returned without polling", asy
   );
   assert.equal(result.ok, false);
   assert.equal(result.code, "status-5");
-  assert.equal(f.requests.length, 2);
+  assert.equal(f.requests.filter((r) => r.pathname.endsWith("/magnet/status")).length, 1);
 });
 
 test("a missing requested ID never unlocks a different ready magnet", async () => {
@@ -251,4 +266,31 @@ test("a missing episode is reported instead of unlocking the largest file", asyn
     f.requests.some((url) => url.pathname.endsWith("/link/unlock")),
     false,
   );
+});
+
+const play = (f: ReturnType<typeof fixture>, signal = new AbortController().signal) =>
+  f.client.playableUrl("fixture-hash", undefined, signal);
+const deletes = (f: ReturnType<typeof fixture>) =>
+  f.requests.filter((r) => r.pathname.endsWith("/magnet/delete")).length;
+
+test("a torrent AllDebrid doesn't have is taken off the account again", async () => {
+  const f = fixture([{ id: 42, statusCode: 1, downloaded: 0 }]);
+  const result = await play(f);
+  assert.equal(result.code, "not-cached");
+  assert.equal(deletes(f), 1);
+});
+
+test("a torrent that was already downloading stays on the account", async () => {
+  const f = fixture([{ id: 42, statusCode: 1, downloaded: 5_000 }]);
+  const result = await play(f);
+  assert.equal(result.code, "not-cached");
+  assert.equal(deletes(f), 0);
+});
+
+test("a ready torrent stays, and its file list is asked for when the links are left out", async () => {
+  const f = fixture([{ id: 42, statusCode: 4 }]);
+  const result = await play(f);
+  assert.equal(result.ok, true);
+  assert.equal(result.data.url, links[0].link);
+  assert.equal(deletes(f), 0);
 });

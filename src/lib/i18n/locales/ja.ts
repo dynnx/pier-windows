@@ -153,7 +153,7 @@ const ja: Record<string, string> = {
   ...gameHub,
   ...floatingPlayer,
   ...gameAntiCheat,
-  "Translations": "翻訳",
+  Translations: "翻訳",
   "Translating…": "翻訳中…",
   "Showing {lang}": "{lang}を表示中",
   "Show all": "すべて表示",
@@ -497,6 +497,7 @@ const ja: Record<string, string> = {
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
+  ...mangaImport,
   ...bpSettingsLook,
   ...menuPosition,
   ...studioShell,
@@ -509,6 +510,7 @@ const ja: Record<string, string> = {
   ...appleMusic,
   ...studioLivetv,
   ...studioPlayer,
+  ...serverPlayer,
   ...studioReader,
   ...studioNotify,
   ...studioDownloads,
@@ -516,9 +518,13 @@ const ja: Record<string, string> = {
   ...studioPlugins,
   ...addonsPage,
   ...catchUp,
+  ...homeTiles,
   ...studioSettings,
   ...studioHarborExtras,
   ...studioGames,
+  ...worksWith,
+  ...community,
+  ...youtubePlayer,
 };
 
 export default ja;
@@ -540,6 +546,7 @@ import studioMusic from "./ja/studio-music";
 import appleMusic from "./ja/apple-music";
 import studioLivetv from "./ja/studio-livetv";
 import studioPlayer from "./ja/studio-player";
+import serverPlayer from "./ja/server-player";
 import studioReader from "./ja/studio-reader";
 import studioNotify from "./ja/studio-notify";
 import studioDownloads from "./ja/studio-downloads";
@@ -547,10 +554,15 @@ import studioAssistant from "./ja/studio-assistant";
 import studioPlugins from "./ja/studio-plugins";
 import addonsPage from "./ja/addons-page";
 import catchUp from "./ja/catch-up";
+import homeTiles from "./ja/home-tiles";
 import studioSettings from "./ja/studio-settings";
 import studioHarborExtras from "./ja/studio-harbor-extras";
 import studioGames from "./ja/studio-games";
 import googleTvStudio from "./ja/google-tv-studio";
 import googleTvAddons from "./ja/google-tv-addons";
 import togetherSimple from "./ja/together-simple";
+import mangaImport from "./ja/manga-import";
 import bpSettingsLook from "./ja/bp-settings-look";
+import worksWith from "./ja/works-with";
+import community from "./ja/community";
+import youtubePlayer from "./ja/youtube-player";

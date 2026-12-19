@@ -1,5 +1,13 @@
 // Words from many screens that had no translation yet, caught up on 2026-12-18.
 const catchUp: Record<string, string> = {
+  "Close Harbor and reopen Pier to bring over your profiles and sign-ins.":
+    "Chiudi Harbor e riapri Pier per importare i tuoi profili e accessi.",
+  "Close Harbor and reopen Pier to bring over the rest of your sign-ins and settings.":
+    "Chiudi Harbor e riapri Pier per importare il resto dei tuoi accessi e delle impostazioni.",
+  "If it does not show up, allow Pier on private networks in Windows Firewall.":
+    "Se non compare, consenti Pier sulle reti private in Windows Firewall.",
+  "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.":
+    "Un'altra app su questo PC usa la porta {WEB_PORT}, quindi Pier non può essere aperto da altri dispositivi. Chiudila e controlla di nuovo.",
   "open Pier": "aprire Pier",
   "Pier is locked": "Pier è bloccato",
   Unlock: "Sblocca",
@@ -53,6 +61,10 @@ const catchUp: Record<string, string> = {
   "Lock Pier": "Blocca Pier",
   "Asks for Touch ID, your password or your profile's PIN when Pier opens.":
     "Chiede Touch ID, la tua password o il PIN del tuo profilo all'apertura di Pier.",
+  "Asks for Windows Hello or your profile's PIN when Pier opens.":
+    "Chiede Windows Hello o il PIN del tuo profilo all'apertura di Pier.",
+  "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.":
+    "L'icona della finestra e della barra delle applicazioni cambia subito. I collegamenti e le icone aggiunte alla barra mantengono quella solita.",
   "Asks for your profile's PIN when Pier opens.":
     "Chiede il PIN del tuo profilo all'apertura di Pier.",
   "Give your profile a PIN first.": "Prima imposta un PIN per il tuo profilo.",
@@ -158,7 +170,7 @@ const catchUp: Record<string, string> = {
     "{n} fonti nascoste perché false, non corrispondenti o fuori dai tuoi limiti",
   "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.":
     "Pier in un browser non può aprire i torrent da solo. Aggiungi TorBox o un altro servizio debrid nelle Impostazioni, oppure scegli un'altra fonte.",
-  "Harbor community": "Comunità di Harbor",
+  "Community": "Comunità",
   "Enter this code at github.com/login/device":
     "Inserisci questo codice su github.com/login/device",
   "Copy code and open GitHub": "Copia il codice e apri GitHub",
@@ -168,14 +180,30 @@ const catchUp: Record<string, string> = {
     "Accedi una volta su ogni dispositivo e i tuoi profili, impostazioni, temi, squadre ed elenchi resteranno uguali su tutti.",
   "Everything is kept in a secret gist of your own GitHub account.":
     "Tutto è conservato in un gist segreto del tuo account GitHub.",
-  "The original Harbor's own sign-in, only for public profiles and shared themes.":
-    "L'accesso dell'Harbor originale, solo per profili pubblici e temi condivisi.",
+  "Only for public profiles and shared themes. This sign-in is run by harborcommunity.site and is separate from your Pier account.": "Solo per profili pubblici e temi condivisi. Questo accesso è gestito da harborcommunity.site ed è separato dal tuo account Pier.",
   "Some recordings could not be moved to the Trash.":
     "Non è stato possibile spostare alcune registrazioni nel Cestino.",
   "Move {n} to the Trash": "Sposta {n} nel Cestino",
   "Move to the Trash": "Sposta nel Cestino",
-  "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.":
-    "Il relay è facoltativo: Guarda insieme funziona anche senza. Ascoltare insieme ne richiede uno e usa quello di Harbor se non ne hai.",
+  "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.": "Il relay è facoltativo: Guarda insieme funziona anche senza. Ascoltare insieme ne richiede uno e usa quello della community se non ne hai.",
+  "Some recordings could not be moved to the Recycle Bin.":
+    "Non è stato possibile spostare alcune registrazioni nel Cestino.",
+  "Move {n} to the Recycle Bin": "Sposta {n} nel Cestino",
+  "Move to the Recycle Bin": "Sposta nel Cestino",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here: Windows has no AirPlay. Use a Chromecast, Roku or DLNA TV, or Pier on the Apple TV.":
+    "Le Apple TV e i televisori AirPlay 2 che chiedono un codice non compaiono qui: Windows non ha AirPlay. Usa un televisore Chromecast, Roku o DLNA, oppure Pier sull'Apple TV.",
+  "This PC can't make subtitles from the sound.":
+    "Questo PC non può creare sottotitoli dall'audio.",
+  "This PC can't turn {language} speech into text.":
+    "Questo PC non può trasformare in testo il parlato in {language}.",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "Per scrivere i sottotitoli dall'audio, Pier ha bisogno dei file vocali di Whisper. È un solo download di circa {size} MB per tutte le lingue. L'audio viene trasformato in testo su questo PC e non va da nessun'altra parte. Scaricarli ora?",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "Quando un video non ha sottotitoli, Subling chiede se scriverli da ciò che viene detto. Puoi sempre avviarlo tu dal menu dei sottotitoli di Subling. L'audio non lascia mai questo PC.",
+  "Delete the speech files ({size} MB)": "Elimina i file vocali ({size} MB)",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "In questo momento si stanno creando dei sottotitoli. Prima interrompi, poi elimina i file.",
+  "The speech files couldn't be deleted.": "Impossibile eliminare i file vocali.",
 };
 
 export default catchUp;

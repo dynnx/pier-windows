@@ -28,8 +28,8 @@ const settings: Record<string, string> = {
   "Most common cause: this account is at its max simultaneous connections. Close other devices and players using these credentials.":
     "最常见的原因是此账号已达到最大同时连接数。请关闭其他正在使用这些凭据的设备和播放器。",
   profile: "个人资料",
-  "Create Harbor account": "创建 Harbor 账户",
-  "Sign out of Harbor account": "退出 Harbor 账户",
+  "Create community account": "创建社区账户",
+  "Sign out of the community account": "退出社区账户",
   "Settings for this profile (shared or independent)": "此个人资料的设置（共享或独立）",
   "Home style (Pier curated / Classic Stremio)": "首页样式（Pier 精选 / 经典 Stremio）",
   "Show an on-disk badge on cards": "在卡片上显示本地文件徽章",
@@ -206,8 +206,7 @@ const settings: Record<string, string> = {
     "要获得慈善徽章，请将捐款收据或发票转发至",
   "with your @handle in the body so we can match it to your account.":
     "并在正文中注明你的 @handle，以便我们与你的账号匹配。",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Stremio 支持者会在 Harbor 个人资料中获得专属徽章。",
+  "Stremio Supporters get a special badge on their profile.": "Stremio 支持者会在社区个人资料中获得专属徽章。",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
     "支持 ElfHosted 或 Stremio，或向下方任一慈善机构捐款，徽章就会显示在你的个人资料中。",
   "Clock style": "时钟样式",
@@ -221,9 +220,8 @@ const settings: Record<string, string> = {
     "选择个人资料中显示的内容及其顺序。",
   "Show a Minecraft card on your profile. Leave the username blank to hide it.":
     "在个人资料中显示 Minecraft 卡片。将用户名留空即可隐藏。",
-  "Ratings need a Harbor account": "评分需要 Harbor 账号",
-  "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "你的 Harbor 账号与 Stremio 登录账号相互独立。可免费创建账号，或前往“设置”登录。",
+  "Ratings need a community account": "评分需要社区账号",
+  "Your community account is separate from your Stremio sign in. Create one free or sign in from Settings.": "你的社区账号与 Stremio 登录账号相互独立。可免费创建账号，或前往“设置”登录。",
   "Open account settings": "打开账号设置",
   "Your review contains language that is not allowed": "你的短评包含不允许使用的语言",
   "Choose which stats show in the row at the top of your profile":
@@ -275,7 +273,8 @@ const settings: Record<string, string> = {
   "View my profile": "查看我的个人资料",
   "Heads up: most IPTV providers cap how many streams an account can run at the same time. If other devices or players are using these credentials, close them and try again.":
     "请注意：大多数 IPTV 提供商会限制同一账号的并发播放数量。如果其他设备或播放器正在使用这些登录凭据，请将其关闭后重试。",
-  "Harbor account": "Harbor 账号",
+  "Community account": "社区账号",
+  "Pier account": "Pier 账号",
   "Everything here is already in your account.": "这里的所有内容都已在你的账号中。",
   "Moved 1 addon to your Stremio account. It now syncs everywhere you sign in.":
     "已将 1 个插件移至你的 Stremio 账号。现在，该插件会在你登录的所有设备上同步。",
@@ -403,7 +402,7 @@ const settings: Record<string, string> = {
   "User-made badge packs from the community store": "来自社区商店的用户自制徽章包",
   "You earned a new badge": "你获得了一枚新徽章",
   "You earned the {name} badge": "你获得了「{name}」徽章",
-  "A Harbor account": "一个 Harbor 账号",
+  "A community account": "一个社区账号",
   "A public profile with your stats, lists, badges, and custom styling.":
     "公开展示你的统计数据、列表、徽章和自定义样式的个人资料。",
   "Add a TMDB key in Settings to fill this page with curated series rows.":
@@ -418,7 +417,7 @@ const settings: Record<string, string> = {
   "Copy my settings to the TV": "将我的设置复制到电视",
   "Copy the settings you already tuned here onto the TV in one go. It overwrites the matching TV rows and leaves everything else alone.":
     "一次性将你已在此调好的设置复制到电视。此操作会覆盖电视端对应的设置项，其他设置保持不变。",
-  "Create a Harbor account": "创建 Harbor 账号",
+  "Create a community account": "创建社区账号",
   "Create your account": "创建账号",
   "Custom regex badge rules": "自定义正则表达式徽章规则",
   "Deletes the Worker from your Cloudflare account. Rooms in progress end immediately.":
@@ -431,8 +430,8 @@ const settings: Record<string, string> = {
   "Every Pier that announces itself on this network appears here as it answers, with the theme it is wearing.":
     "此网络中所有广播自身信息的 Pier 都会在响应时显示于此，并附带其当前使用的主题。",
   "Finish creating my account": "完成账号创建",
-  "Harbor account linked as {name}": "Harbor 账号已关联为 {name}",
-  "Harbor account signed in": "已登录 Harbor 账号",
+  "Community account linked as {name}": "社区账号已关联为 {name}",
+  "Community account signed in": "已登录社区账号",
   "Pier asks your addons for titles and descriptions in this language. The TV menus stay in English.":
     "Pier 会以此语言向你的插件请求片名和描述。电视端菜单仍为英文。",
   "Pier creates a Cloudflare Worker on your own free account and saves the URL.":
@@ -459,8 +458,8 @@ const settings: Record<string, string> = {
   LANGUAGE: "语言",
   "Language for titles": "标题语言",
   "Let the TV keep its own theme": "让电视保留自己的主题",
-  "Linked to your Harbor account.": "已关联到你的 Harbor 账号。",
-  "No Harbor account yet": "还没有 Harbor 账号",
+  "Linked to your community account.": "已关联到你的社区账号。",
+  "No community account yet": "还没有社区账号",
   "No files from your computer yet. Add a folder in Settings.":
     "您的电脑上还没有文件。请在“设置”中添加文件夹。",
   "No language matches that search.": "没有与该搜索匹配的语言。",
@@ -486,8 +485,7 @@ const settings: Record<string, string> = {
   "Settings, lists and progress follow you between machines.":
     "设置、列表和进度会在不同设备间同步。",
   "Show an on disk badge on cards": "在卡片上显示“已存储到磁盘”徽章",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
-    "正在登录你的 Harbor 账户。你的个人资料稍后就会显示。",
+  "Signing in to your community account. Your profiles will appear in a moment.": "正在登录你的社区账户。你的个人资料稍后就会显示。",
   "Skip Who's watching and always start as this profile.": "跳过“谁在观看”，始终以此个人资料启动。",
   "Sound profile": "声音配置",
   "Sound style": "声音风格",
@@ -517,11 +515,10 @@ const settings: Record<string, string> = {
   "When you open a profile": "打开个人资料时",
   "Who watches on the TV. The roster already syncs from your account, so add people here on the computer and they appear on the TV.":
     "在电视上观看的用户。成员名单已从你的账户同步，因此在电脑上添加用户后，他们也会出现在电视上。",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "你尚未登录 Harbor 账号，因此此处的任何内容都无法发送到电视。",
+  "You are not signed in to a community account, so nothing here can reach the TV.": "你尚未登录社区账号，因此此处的任何内容都无法发送到电视。",
   "Your Pier account": "你的 Pier 账号",
-  "Your Harbor account": "你的 Harbor 账号",
-  "Your Harbor account is signed in on the TV.": "你的 Harbor 账号已在电视上登录。",
+  "Your community account": "你的社区账号",
+  "Your community account is signed in on the TV.": "你的社区账号已在电视上登录。",
   "Your handle, your themes, your settings. Signed in once, waiting on the next machine you open.":
     "你的用户名、主题和设置。登录一次，即可同步至你接下来打开的设备。",
   "Your themes, lists, and profile follow you to any device.":
@@ -533,7 +530,7 @@ const settings: Record<string, string> = {
   "None of your addons returned a downloadable package for {season}. Refresh the sources or check your source settings.":
     "你的插件均未返回 {season} 的可下载资源包。请刷新来源或检查来源设置。",
   "Prove you own a real Stremio account.": "证明你拥有真实的 Stremio 账号。",
-  "Signed in to your Harbor account": "已登录你的 Harbor 账号",
+  "Signed in to your community account": "已登录你的社区账号",
   "Source settings": "来源设置",
   "The 20-character key from when you created your account. Paste it or type each block.":
     "这是创建账号时获得的 20 个字符密钥。请粘贴密钥或逐段输入。",
@@ -617,8 +614,8 @@ const settings: Record<string, string> = {
     "这是你唯一一次看到它。如果忘记密码，此代码是重新登录账号的唯一途径。请将它妥善保存在安全的位置。",
   "Theme author. Your published themes are tied to this account.":
     "主题作者。你发布的主题将与此账号关联。",
-  "Set a Harbor profile picture first": "请先设置 Harbor 头像",
-  "Show your Harbor profile picture on the community": "在社区中显示你的 Harbor 头像",
+  "Set a profile picture first": "请先设置社区头像",
+  "Show your profile picture on the community": "在社区中显示你的社区头像",
   "Your badge pack": "你的徽章包",
   "Badge pack": "徽章包",
   "Want a badge that moves? Drop in a GIF up to 8 MB. Pier shrinks it down and converts it to a lightweight animated format so it stays crisp and loads fast. Keep it small and looping.":

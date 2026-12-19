@@ -50,8 +50,7 @@ const identityAudit: Record<string, string> = {
   heard: "terdengar",
   of: "dari",
   orig: "asli",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "Segera buka profil Harbor milik pengguna yang sedang masuk setelah handle-nya dimuat. Mengembalikan true saat navigasi dimulai dan false jika tidak.",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "Segera buka profil komunitas milik pengguna yang sedang masuk setelah handle-nya dimuat. Mengembalikan true saat navigasi dimulai dan false jika tidak.",
   "AI search failed.": "Pencarian AI gagal.",
   "Add a debrid provider in Settings first.":
     "Tambahkan penyedia debrid di Pengaturan terlebih dahulu.",

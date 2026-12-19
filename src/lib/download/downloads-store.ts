@@ -5,9 +5,21 @@ import { useSyncExternalStore } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import type { PlayEpisode, PlayerStreamRef } from "@/lib/view";
 import { pickCompletedTorrentDownload } from "./completed-torrent-match";
-import { buildDefaultFilename, sanitizeName } from "./filename";
+import { avoidReservedName, buildDefaultFilename, sanitizeName } from "./filename";
 import { startDownload, type DownloadHandle } from "./video-download";
 import { isWindowsDesktop } from "@/lib/platform";
+import {
+  addSaved,
+  changeSaved,
+  downloadToDevice,
+  isSavedUrl,
+  savedFileAddress,
+  savedItems,
+  savesOnServer,
+  subscribeSaved,
+} from "@/lib/server/saved";
+import { streamNeeds } from "@/lib/server/streams";
+import { fromSaved, type SavedExtra } from "./saved-download";
 import {
   localEngineStreamRef,
   pauseTorrentUsage,
@@ -79,6 +91,8 @@ export type ManagedDownloadArgs = {
   author?: string | null;
   publishedYear?: number | null;
   summary?: string | null;
+  /** The row goes when this is done, because the server then has a row of its own for it. */
+  endsOnServer?: boolean;
   run: ManagedDownloadRunner;
 };
 
@@ -109,12 +123,19 @@ let snapshot: DownloadItem[] = [];
 
 const PERSIST_KEY = "harbor.downloads.v1";
 
+/** On Pier Server the files are on the server, and so is the list of them. */
+const isSaved = (item: DownloadItem | undefined): boolean => isSavedUrl(item?.path);
+
+/** What the button that shows a finished file says. */
+export const SHOW_FILE_LABEL = savesOnServer() ? "Download to this device" : "Show in folder";
+
 function writeItems(next: DownloadItem[]) {
   const durable = next.map((d) => ({ ...d, bytesPerSec: 0 }));
   localStorage.setItem(PERSIST_KEY, JSON.stringify(durable));
 }
 
 function persist() {
+  if (savesOnServer()) return;
   try {
     writeItems([...items.values()]);
   } catch {
@@ -145,7 +166,17 @@ function hydrate() {
   }
 }
 
-hydrate();
+function followServer() {
+  for (const [id, item] of items) if (isSaved(item)) items.delete(id);
+  for (const saved of savedItems())
+    if (saved.kind !== "manga") items.set(saved.id, fromSaved(saved));
+  rebuild();
+}
+
+if (savesOnServer()) {
+  subscribeSaved(followServer);
+  followServer();
+} else hydrate();
 
 function patch(id: string, next: Partial<DownloadItem>) {
   const cur = items.get(id);
@@ -256,7 +287,7 @@ export async function completedTorrentDownloadFor(
     fileIdx,
     hint,
   );
-  if (!match) return null;
+  if (!match || isSaved(match)) return match;
   return (await exists(match.path).catch(() => false)) ? match : null;
 }
 
@@ -273,7 +304,7 @@ export async function completedDownloadFor(
     })
     .sort((a, b) => b.startedAt - a.startedAt);
   for (const item of candidates) {
-    if (await exists(item.path).catch(() => false)) return item;
+    if (isSaved(item) || (await exists(item.path).catch(() => false))) return item;
   }
   return null;
 }
@@ -295,8 +326,41 @@ export function activeDownloadFor(
   return null;
 }
 
+const episodeLine = (meta: Meta, episode?: PlayEpisode): string | null =>
+  episode
+    ? `S${episode.imdbSeason ?? episode.season} · E${String(episode.imdbEpisode ?? episode.episode).padStart(2, "0")}${episode.name ? ` · ${episode.name}` : ""}`
+    : (meta.releaseInfo ?? null);
+
+async function saveOnServer(args: EnqueueArgs): Promise<string> {
+  const { meta, episode, url } = args;
+  if (isSavedUrl(url)) throw new Error("This is already saved on the server.");
+  const torrent = localEngineStreamRef(url);
+  const needs = streamNeeds(url);
+  const extra: SavedExtra = {
+    sourceRef: args.sourceRef ?? null,
+    torrentInfoHash: torrent?.infoHash ?? null,
+    torrentFileIdx: torrent?.fileIdx ?? null,
+  };
+  const saved = await addSaved({
+    kind: "video",
+    metaId: meta.id,
+    title: meta.name ?? "Download",
+    subtitle: episodeLine(meta, episode),
+    poster: meta.poster ?? null,
+    season: episode?.season ?? null,
+    episode: episode?.episode ?? null,
+    streamLabel: args.streamLabel ?? null,
+    url,
+    headers: args.headers ?? needs?.headers,
+    addon: needs?.addon,
+    extra,
+  });
+  return saved.id;
+}
+
 export async function enqueueDownload(args: EnqueueArgs): Promise<string> {
   const { meta, episode, streamLabel, url, headers, destinationPath } = args;
+  if (savesOnServer()) return saveOnServer(args);
   const existing = [...items.values()].find(
     (item) =>
       item.metaId === meta.id &&
@@ -315,7 +379,7 @@ export async function enqueueDownload(args: EnqueueArgs): Promise<string> {
     try {
       const raw = localStorage.getItem("harbor.settings");
       const settings = raw ? (JSON.parse(raw) as { downloadCreateFolders?: boolean }) : null;
-      const folderName = sanitizeName(meta.name || "download");
+      const folderName = avoidReservedName(sanitizeName(meta.name || "download"));
       if (settings?.downloadCreateFolders && dir && folderName) {
         dir = `${dir}${dir.endsWith(sep()) ? "" : sep()}${folderName}`;
         organizedFolder = dir;
@@ -332,9 +396,7 @@ export async function enqueueDownload(args: EnqueueArgs): Promise<string> {
     id,
     metaId: meta.id,
     title: meta.name ?? "Download",
-    subtitle: episode
-      ? `S${episode.imdbSeason ?? episode.season} · E${String(episode.imdbEpisode ?? episode.episode).padStart(2, "0")}${episode.name ? ` · ${episode.name}` : ""}`
-      : (meta.releaseInfo ?? null),
+    subtitle: episodeLine(meta, episode),
     poster: meta.poster ?? null,
     season: episode?.season ?? null,
     episode: episode?.episode ?? null,
@@ -404,11 +466,11 @@ export function enqueueManagedDownload(args: ManagedDownloadArgs): string {
   });
   managedRunners.set(id, args.run);
   rebuild();
-  beginManagedDownload(id);
+  beginManagedDownload(id, args.endsOnServer);
   return id;
 }
 
-function beginManagedDownload(id: string): void {
+function beginManagedDownload(id: string, endsOnServer = false): void {
   const item = items.get(id);
   const run = managedRunners.get(id);
   if (!item || !run || managedControllers.has(id)) return;
@@ -426,7 +488,10 @@ function beginManagedDownload(id: string): void {
     });
   })
     .then(() => {
-      if (items.get(id)?.status === "downloading")
+      if (endsOnServer) {
+        items.delete(id);
+        rebuild();
+      } else if (items.get(id)?.status === "downloading")
         patch(id, {
           status: "done",
           ratio: 1,
@@ -518,6 +583,7 @@ function beginDownload(id: string): void {
 export function cancelDownload(id: string): void {
   const item = items.get(id);
   if (!item || (item.status !== "downloading" && item.status !== "paused")) return;
+  if (isSaved(item)) return void changeSaved("remove", [id]).catch(() => {});
   const wasPaused = item.status === "paused";
   patch(id, { status: "canceled", canceledAt: Date.now(), bytesPerSec: 0 });
   managedControllers.get(id)?.abort();
@@ -529,6 +595,7 @@ export function cancelDownload(id: string): void {
 export function pauseDownload(id: string): void {
   const item = items.get(id);
   const handle = handles.get(id);
+  if (isSaved(item)) return void changeSaved("pause", [id]).catch(() => {});
   if (
     !item ||
     removing.has(id) ||
@@ -545,6 +612,7 @@ export function pauseDownload(id: string): void {
 
 export async function resumeDownload(id: string): Promise<void> {
   if (removing.has(id) || items.get(id)?.status !== "paused") return;
+  if (isSaved(items.get(id))) return changeSaved("resume", [id]);
   await completions.get(id);
   if (removing.has(id) || items.get(id)?.status !== "paused" || handles.has(id)) return;
   patch(id, { status: "downloading", error: null, bytesPerSec: 0 });
@@ -562,6 +630,7 @@ function isPrintReceipt(item: DownloadItem): boolean {
 }
 
 function retrySourceAvailable(item: DownloadItem): boolean {
+  if (isSaved(item)) return item.kind !== "ebook";
   if (item.kind === "ebook" || downloadTorrentRef(item)) return false;
   if (!/^https?:\/\//i.test(item.url)) return false;
   return sessionSources.has(item.id) || item.requiresHeaders === false;
@@ -575,8 +644,13 @@ export function downloadCapabilities(id: string) {
   return {
     busy,
     play: !busy && file && item.kind !== "ebook",
+    read: !busy && file && item.kind === "ebook",
     reveal: !busy && file,
-    pause: !busy && item.status === "downloading" && item.canPause !== false && handles.has(id),
+    pause:
+      !busy &&
+      item.status === "downloading" &&
+      item.canPause !== false &&
+      (handles.has(id) || isSaved(item)),
     resume: !busy && item.status === "paused" && item.kind !== "ebook",
     cancel: !busy && (item.status === "downloading" || item.status === "paused"),
     retry:
@@ -591,6 +665,7 @@ export function downloadCapabilities(id: string) {
 export async function retryDownload(id: string): Promise<void> {
   if (!downloadCapabilities(id)?.retry)
     throw new Error("Choose a download source again to retry this item.");
+  if (isSaved(items.get(id))) return changeSaved("resume", [id]);
   await completions.get(id);
   if (!downloadCapabilities(id)?.retry || handles.has(id))
     throw new Error("This download has changed. Try again.");
@@ -611,6 +686,7 @@ export async function completedDownloadById(id: string): Promise<DownloadItem> {
     throw new Error("This download is no longer available.");
   if (isPrintReceipt(item))
     throw new Error("This item opened a PDF print dialog; Pier has no saved file to open.");
+  if (isSaved(item)) return item;
   const file = await inspectFile(item.path);
   if (!file.exists) throw new Error("The downloaded file is missing or no longer exists.");
   if (!file.isFile) throw new Error("The download path is not a regular file.");
@@ -666,7 +742,7 @@ async function removeEmptyTitleFolder(item: DownloadItem): Promise<void> {
   } else {
     // Older records have no folder marker. Only recognize the standard title
     // folder directly under the configured download location.
-    const title = sanitizeName(item.title);
+    const title = avoidReservedName(sanitizeName(item.title));
     if (!root || !title || key !== pathKey(`${root}/${title}`)) return;
   }
   if (
@@ -721,6 +797,15 @@ export async function removeDownload(
       new Map([[id, { path: item.path, kind: item.kind, format: item.format }]]),
   };
   validateDownloadScope(id, options);
+  if (savesOnServer()) {
+    if (options.protectedPaths?.().includes(item.path))
+      throw new Error("This file is shared with another download or is in use by the player.");
+    if (isSaved(item)) return changeSaved("remove", [id]);
+    // A book that is still being put together, or a printed one: there is only the row.
+    cancelDownload(id);
+    items.delete(id);
+    return rebuild();
+  }
   removing.add(id);
   rebuild();
   try {
@@ -776,6 +861,7 @@ export async function removeDownload(
 
 export async function revealDownload(id: string): Promise<void> {
   const item = await completedDownloadById(id);
+  if (isSaved(item)) return downloadToDevice(savedFileAddress(item.path, true));
   await revealItemInDir(item.path);
 }
 
@@ -800,6 +886,10 @@ export async function runDownloadBatch(
         continue;
       }
       if (action === "delete") await removeDownload(id, options);
+      else if (isSaved(items.get(id)))
+        await changeSaved(action === "cancel" ? "remove" : action === "retry" ? "resume" : action, [
+          id,
+        ]);
       else if (action === "retry") await retryDownload(id);
       else if (action === "resume") await resumeDownload(id);
       else {

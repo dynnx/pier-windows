@@ -35,11 +35,9 @@ export default {
   Beta: "Beta",
   Stable: "Estável",
   "Test upcoming changes": "Teste as próximas mudanças",
-  "Available to Harbor accounts with a Tester, Moderator, Admin, or Dev badge.":
-    "Disponível para contas Harbor com o distintivo Tester, Moderator, Admin ou Dev.",
+  "Available to community accounts with a Tester, Moderator, Admin, or Dev badge.": "Disponível para contas da comunidade com o distintivo Tester, Moderator, Admin ou Dev.",
   "Return to a regular build": "Voltar para uma versão regular",
-  "Experimental access requires a Harbor account with a Tester, Moderator, Admin, or Dev badge.":
-    "O acesso experimental exige uma conta Harbor com o distintivo Tester, Moderator, Admin ou Dev.",
+  "Experimental access requires a community account with a Tester, Moderator, Admin, or Dev badge.": "O acesso experimental exige uma conta da comunidade com o distintivo Tester, Moderator, Admin ou Dev.",
   "Public test builds for anyone who wants to try upcoming fixes. No invitation or special account is needed.":
     "Versões de teste públicas para quem quiser experimentar as próximas correções. Não é necessário convite nem conta especial.",
   "These builds may crash or change your settings. Back up Pier before installing. Downloads and installation still require your approval.":
@@ -76,8 +74,7 @@ export default {
     "A versão experimental mudou durante a verificação. Verifique novamente antes de baixar.",
   "Couldn't check experimental builds. Check your connection and try again.":
     "Não foi possível buscar versões experimentais. Verifique sua conexão e tente novamente.",
-  "Couldn't verify your Harbor account access. Check your connection and try again.":
-    "Não foi possível verificar o acesso da sua conta Harbor. Verifique sua conexão e tente novamente.",
+  "Couldn't verify your community account access. Check your connection and try again.": "Não foi possível verificar o acesso da sua conta da comunidade. Verifique sua conexão e tente novamente.",
   "Pier Shipyard did not finish updating Pier. Check for updates to try again.":
     "O instalador do Pier não concluiu a atualização. Verifique as atualizações para tentar novamente.",
 };

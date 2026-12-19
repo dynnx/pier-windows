@@ -22,6 +22,8 @@ export type CacheMap = Record<string, boolean>;
 
 export type DirectLink = {
   url: string;
+  /** The sound, when the source keeps it apart from the picture. Open both with `proxyLink`. */
+  audioUrl?: string;
   transcode?: boolean;
   fileIdx?: number | null;
   filename?: string;

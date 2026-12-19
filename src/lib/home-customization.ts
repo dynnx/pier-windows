@@ -1,5 +1,6 @@
 import type { HomeRow } from "@/views/home/home-types";
 import type { SourceRow } from "./custom-sources";
+import type { HomeTile } from "./home-tiles";
 
 export type HomeRowCustomization = {
   order: string[];
@@ -14,6 +15,8 @@ export type HomeRowCustomization = {
   cwTop?: boolean;
   addonNames?: boolean;
   shown?: string[];
+  tiles?: HomeTile[];
+  tilesOn?: boolean;
 };
 
 /** Rows that wait in "Customize home" until they are switched on there. */
@@ -112,9 +115,7 @@ export function moveShownRow(
   const neighbour = moved.order[moved.order.indexOf(key) - delta];
   // Only the run still at the very top stays unsaved: it leads again on its own, and a row
   // the move left further down would jump back above the moved one.
-  const top = moved.order.findIndex(
-    (k) => saved.order.includes(k) || k === key || k === neighbour,
-  );
+  const top = moved.order.findIndex((k) => saved.order.includes(k) || k === key || k === neighbour);
   const leading = saved.order.length > 0 ? moved.order.slice(0, top) : [];
   return { ...saved, order: moved.order.filter((k) => !leading.includes(k)) };
 }
@@ -198,6 +199,20 @@ export function addListRow(custom: HomeRowCustomization, listId: string): HomeRo
 export function removeListRow(custom: HomeRowCustomization, listId: string): HomeRowCustomization {
   const cur = custom.listRows ?? [];
   return { ...custom, listRows: cur.filter((id) => id !== listId) };
+}
+
+/** New sources join the others, and one that was added before is brought up to date. */
+export function addCustomSources(
+  custom: HomeRowCustomization,
+  sources: SourceRow[],
+): HomeRowCustomization {
+  const next = [...(custom.customSources || [])];
+  for (const source of sources) {
+    const at = next.findIndex((s) => s.id === source.id);
+    if (at >= 0) next[at] = source;
+    else next.push(source);
+  }
+  return { ...custom, customSources: next };
 }
 
 export function resetHomeRows(): HomeRowCustomization {

@@ -179,7 +179,7 @@ const coverage: Record<string, string> = {
   "A / Cross": "A / Silang",
   "A Cloudflare Worker on your own account that hosts your Watch Together rooms.":
     "Cloudflare Worker di akun Anda sendiri yang menghosting ruang Nonton Bersama Anda.",
-  "A Harbor account": "Akun Harbor",
+  "A community account": "Akun komunitas",
   "A Live TV program is about to start": "Program TV Langsung akan segera dimulai",
   "A TOP 10 corner ribbon on the Top 10 rail posters. The watchlist marker auto-moves to the opposite corner so nothing overlaps.":
     "Pita sudut TOP 10 pada poster di deretan Top 10. Penanda daftar tontonan otomatis berpindah ke sudut seberang agar tidak tumpang tindih.",
@@ -768,8 +768,7 @@ const coverage: Record<string, string> = {
   "NYT Books API key": "Kunci API NYT Books",
   "Choose whether Pier prefers direct and debrid sources, peer-to-peer torrents, or shows both.":
     "Pilih apakah Pier mengutamakan sumber langsung dan debrid, torrent peer-to-peer, atau menampilkan keduanya.",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.": "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.",
   "Largest first": "Terbesar dulu",
   "Smallest first": "Terkecil dulu",
   "Default order": "Urutan bawaan",

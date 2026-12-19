@@ -8,7 +8,6 @@ const addonsPage: Record<string, string> = {
   "From the lists you added": "Từ các danh sách bạn đã thêm",
   "Pier doesn't know what this is. It needs the link of an add-on, or of a list of add-ons.":
     "Pier không biết đây là gì. Cần có liên kết của một tiện ích bổ sung hoặc danh sách tiện ích bổ sung.",
-  "Pier has no list of book add-ons": "Pier không có danh sách tiện ích bổ sung sách",
   "Pier knows this kind of add-on, but can't run anything in it.":
     "Pier nhận ra loại tiện ích bổ sung này nhưng không chạy được gì trong đó.",
   "If you have a link to one, add it here.": "Nếu bạn có liên kết, hãy thêm vào đây.",

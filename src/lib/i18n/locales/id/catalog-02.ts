@@ -329,10 +329,8 @@ const catalog: Record<string, string> = {
   "Couldn't reach AniList. Check the connection and reopen Big Picture.":
     "Tidak dapat menghubungi AniList. Periksa koneksi lalu buka kembali Big Picture.",
   "Couldn't reach AniList. Try refreshing.": "Tidak dapat menghubungi AniList. Coba muat ulang.",
-  "Couldn't reach Harbor, check your connection":
-    "Tidak dapat menghubungi Harbor, periksa koneksi Anda",
-  "Couldn't reach Harbor. Showing this device only.":
-    "Tidak dapat menghubungi Harbor. Hanya menampilkan perangkat ini.",
+  "Couldn't reach Pier, check your connection": "Tidak dapat menghubungi Pier, periksa koneksi Anda",
+  "Couldn't reach Pier. Showing this device only.": "Tidak dapat menghubungi Pier. Hanya menampilkan perangkat ini.",
   "Couldn't reach Letterboxd. Try refreshing.":
     "Tidak dapat menghubungi Letterboxd. Coba muat ulang.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
@@ -394,9 +392,9 @@ const catalog: Record<string, string> = {
   "Cozy Autumn Nights": "Malam Musim Gugur yang Nyaman",
   Create: "Buat",
   "Create Custom Token": "Buat Token Kustom",
-  "Create Harbor account": "Buat akun Harbor",
+  "Create community account": "Buat akun komunitas",
   "Create Token": "Buat Token",
-  "Create a Harbor account": "Buat akun Harbor",
+  "Create a community account": "Buat akun komunitas",
   "Create a group": "Buat grup",
   "Create a group to watch and share together.": "Buat grup untuk menonton dan berbagi bersama.",
   "Create account": "Buat akun",
@@ -748,7 +746,7 @@ const catalog: Record<string, string> = {
   "Don't ask me again": "Jangan tanya saya lagi",
   "Don't have an account?": "Belum punya akun?",
   "Don't have an account? Create one →": "Belum punya akun? Buat akun →",
-  "Donating to Harbor": "Berdonasi ke Harbor",
+  "Donating to Pier": "Berdonasi ke Pier",
   Done: "Selesai",
   "Done editing": "Selesai mengedit",
   "Done.": "Selesai.",

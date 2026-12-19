@@ -166,7 +166,7 @@ const catalog01: Record<string, string> = {
   "A 16:9 shot of your theme looks best": "Najlepiej wygląda ujęcie motywu w formacie 16:9",
   "A Cloudflare Worker on your own account that hosts your Watch Together rooms.":
     "Cloudflare Worker na własnym koncie, który obsługuje pokoje Wspólnego oglądania.",
-  "A Harbor account": "Konto Harbor",
+  "A community account": "Konto społeczności",
   "A Live TV program is about to start": "Program telewizyjny na żywo wkrótce się rozpocznie",
   "A Short Tonight: {genre} Under 90": "Krótki film na dziś: {genre}, poniżej 90 minut",
   "A TOP 10 corner ribbon on the Top 10 rail posters. The watchlist marker auto-moves to the opposite corner so nothing overlaps.":

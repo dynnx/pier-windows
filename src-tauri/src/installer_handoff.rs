@@ -141,8 +141,27 @@ fn platform_key() -> String {
     format!("{}-{}", os, arch)
 }
 
+/// Pier installs and updates with its own setup file, so none of Harbor's Shipyard parts apply.
+fn is_pier(app: &tauri::AppHandle) -> bool {
+    const ID: &str = "io.github.dynnx.harborplus";
+    app.config()
+        .identifier
+        .strip_prefix(ID)
+        .is_some_and(|rest| rest.is_empty() || rest.starts_with('.'))
+}
+
 #[tauri::command]
-pub fn handoff_probe() -> HandoffProbe {
+pub fn handoff_probe(app: tauri::AppHandle) -> HandoffProbe {
+    if is_pier(&app) {
+        return HandoffProbe {
+            supported: false,
+            managed: false,
+            install_dir: String::new(),
+            payload_version: 0,
+            platform_key: platform_key(),
+            app_image: false,
+        };
+    }
     let dir = install_dir();
     let marker = dir.as_deref().and_then(read_install_marker);
     let payload_version = marker
@@ -298,7 +317,7 @@ pub async fn handoff_stage(
     recoverable: Option<bool>,
     on_event: Channel<StageEvent>,
 ) -> Result<(), String> {
-    if !cfg!(target_os = "windows") {
+    if !cfg!(target_os = "windows") || is_pier(&app) {
         return Err("the installer handoff only exists on Windows".to_string());
     }
     if signature.trim().is_empty() {
@@ -519,8 +538,8 @@ pub struct StagedProbe {
 /// Reports a previously staged installer for this version so a reload after downloading can
 /// still offer to install it without downloading again. Launch verifies and stages it.
 #[tauri::command]
-pub async fn handoff_probe_staged(version: String) -> Result<StagedProbe, String> {
-    if !cfg!(target_os = "windows") {
+pub async fn handoff_probe_staged(app: tauri::AppHandle, version: String) -> Result<StagedProbe, String> {
+    if !cfg!(target_os = "windows") || is_pier(&app) {
         return Ok(StagedProbe {
             found: false,
             version,
@@ -611,7 +630,7 @@ fn spawn_interactive(_setup: &Path) -> Result<(), String> {
 
 #[tauri::command]
 pub async fn modify_probe(app: tauri::AppHandle) -> Result<ModifyProbe, String> {
-    if !cfg!(target_os = "windows") {
+    if !cfg!(target_os = "windows") || is_pier(&app) {
         return Ok(ModifyProbe { found: false, version: String::new(), path: String::new() });
     }
     let found = tauri::async_runtime::spawn_blocking({
@@ -639,7 +658,7 @@ pub async fn modify_probe(app: tauri::AppHandle) -> Result<ModifyProbe, String> 
 /// graceful flush an update uses, so nothing is lost while the installer works.
 #[tauri::command]
 pub async fn modify_open(app: tauri::AppHandle, path: Option<String>) -> Result<(), String> {
-    if !cfg!(target_os = "windows") {
+    if !cfg!(target_os = "windows") || is_pier(&app) {
         return Err("the installer handoff only exists on Windows".to_string());
     }
     let (setup, _version) = {
@@ -673,6 +692,9 @@ fn quit_for_handoff(app: tauri::AppHandle) {
 
 #[tauri::command]
 pub async fn handoff_launch(app: tauri::AppHandle, version: Option<String>) -> Result<(), String> {
+    if is_pier(&app) {
+        return Err("the installer handoff is not used by Pier".to_string());
+    }
     let staged = {
         let requested = version.as_deref();
         let current = STAGED.lock().ok().and_then(|slot| {
@@ -719,7 +741,7 @@ pub async fn handoff_launch(app: tauri::AppHandle, version: Option<String>) -> R
 
 #[tauri::command]
 pub fn handoff_confirm(app: tauri::AppHandle, window: tauri::WebviewWindow) -> Result<(), String> {
-    if window.label() != "main" || !cfg!(target_os = "windows") {
+    if window.label() != "main" || !cfg!(target_os = "windows") || is_pier(&app) {
         return Ok(());
     }
     let dest = install_dir().ok_or("cannot resolve the install directory")?;

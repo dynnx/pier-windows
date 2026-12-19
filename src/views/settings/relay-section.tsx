@@ -27,7 +27,7 @@ export function RelaySection({
           title={t("Pier Relay")}
           bare={studio}
           subtitle={t(
-            "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.",
+            "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.",
           )}
         >
           <TogetherRelayPanel

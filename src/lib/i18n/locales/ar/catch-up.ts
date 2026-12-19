@@ -1,5 +1,13 @@
 // Words from many screens that had no translation yet, caught up on 2026-12-18.
 const catchUp: Record<string, string> = {
+  "Close Harbor and reopen Pier to bring over your profiles and sign-ins.":
+    "أغلق Harbor ثم افتح Pier من جديد لنقل ملفاتك الشخصية وعمليات تسجيل الدخول.",
+  "Close Harbor and reopen Pier to bring over the rest of your sign-ins and settings.":
+    "أغلق Harbor ثم افتح Pier من جديد لنقل بقية عمليات تسجيل الدخول والإعدادات.",
+  "If it does not show up, allow Pier on private networks in Windows Firewall.":
+    "إذا لم يظهر، فاسمح لـ Pier على الشبكات الخاصة في جدار حماية Windows.",
+  "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.":
+    "يستخدم تطبيق آخر على هذا الكمبيوتر المنفذ {WEB_PORT}، لذا لا يمكن فتح Pier من أجهزة أخرى. أغلق ذلك التطبيق ثم تحقق مرة أخرى.",
   "open Pier": "فتح Pier",
   "Pier is locked": "Pier مقفل",
   Unlock: "إلغاء القفل",
@@ -53,6 +61,10 @@ const catchUp: Record<string, string> = {
   "Lock Pier": "قفل Pier",
   "Asks for Touch ID, your password or your profile's PIN when Pier opens.":
     "يطلب Touch ID أو كلمة مرورك أو رمز PIN لملفك الشخصي عند فتح Pier.",
+  "Asks for Windows Hello or your profile's PIN when Pier opens.":
+    "يطلب Windows Hello أو رمز PIN لملفك الشخصي عند فتح Pier.",
+  "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.":
+    "تتغيّر أيقونة النافذة وشريط المهام على الفور. وتحتفظ الاختصارات والأيقونات المثبّتة بالأيقونة المعتادة.",
   "Asks for your profile's PIN when Pier opens.": "يطلب رمز PIN لملفك الشخصي عند فتح Pier.",
   "Give your profile a PIN first.": "عيّن أولًا رمز PIN لملفك الشخصي.",
   "Live TV watch history": "سجل مشاهدة البث المباشر",
@@ -153,7 +165,7 @@ const catchUp: Record<string, string> = {
     "مصادر مخفية لأنها مزيفة أو غير مطابقة أو خارج حدودك: {n}",
   "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.":
     "لا يستطيع Pier في المتصفح فتح التورنت بنفسه. أضف TorBox أو خدمة debrid أخرى من الإعدادات، أو اختر مصدرًا آخر.",
-  "Harbor community": "مجتمع Harbor",
+  "Community": "المجتمع",
   "Enter this code at github.com/login/device": "أدخل هذا الرمز على github.com/login/device",
   "Copy code and open GitHub": "نسخ الرمز وفتح GitHub",
   "Copied. Paste it on GitHub; Pier goes on by itself.":
@@ -162,13 +174,28 @@ const catchUp: Record<string, string> = {
     "سجّل الدخول مرة واحدة على كل جهاز لتبقى ملفاتك الشخصية وإعداداتك وسماتك وفرقك وقوائمك نفسها على جميعها.",
   "Everything is kept in a secret gist of your own GitHub account.":
     "يُحفظ كل شيء في gist سري ضمن حسابك على GitHub.",
-  "The original Harbor's own sign-in, only for public profiles and shared themes.":
-    "تسجيل الدخول الخاص بتطبيق Harbor الأصلي، للملفات الشخصية العامة والسمات المشتركة فقط.",
+  "Only for public profiles and shared themes. This sign-in is run by harborcommunity.site and is separate from your Pier account.": "للملفات الشخصية العامة والسمات المشتركة فقط. يدير تسجيل الدخول هذا موقع harborcommunity.site، وهو منفصل عن حسابك في Pier.",
   "Some recordings could not be moved to the Trash.": "تعذّر نقل بعض التسجيلات إلى سلة المهملات.",
   "Move {n} to the Trash": "نقل {n} إلى سلة المهملات",
   "Move to the Trash": "نقل إلى سلة المهملات",
-  "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.":
-    "المُرحِّل اختياري: «المشاهدة معًا» تعمل بدونه. أما «الاستماع معًا» فيحتاج إلى مُرحِّل، ويستخدم مُرحِّل Harbor إن لم يكن لديك واحد.",
+  "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.": "المُرحِّل اختياري: «المشاهدة معًا» تعمل بدونه. أما «الاستماع معًا» فيحتاج إلى مُرحِّل، ويستخدم مُرحِّل المجتمع إن لم يكن لديك واحد.",
+  "Some recordings could not be moved to the Recycle Bin.":
+    "تعذّر نقل بعض التسجيلات إلى سلة المحذوفات.",
+  "Move {n} to the Recycle Bin": "نقل {n} إلى سلة المحذوفات",
+  "Move to the Recycle Bin": "نقل إلى سلة المحذوفات",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here: Windows has no AirPlay. Use a Chromecast, Roku or DLNA TV, or Pier on the Apple TV.":
+    "لا تظهر هنا أجهزة Apple TV وشاشات AirPlay 2 التي تطلب رمزًا، فلا يوجد AirPlay في Windows. استخدم شاشة Chromecast أو Roku أو DLNA، أو Pier على Apple TV.",
+  "This PC can't make subtitles from the sound.": "لا يستطيع هذا الكمبيوتر إنشاء ترجمات من الصوت.",
+  "This PC can't turn {language} speech into text.":
+    "لا يستطيع هذا الكمبيوتر تحويل الكلام بلغة {language} إلى نص.",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "لكتابة الترجمات من الصوت، يحتاج Pier إلى ملفات Whisper للتعرف على الكلام. وهي تنزيل واحد بحجم {size} ميغابايت تقريبًا لجميع اللغات. يُحوَّل الصوت إلى نص على هذا الكمبيوتر ولا يُرسل إلى أي مكان آخر. هل تريد تنزيلها الآن؟",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "عندما لا تكون للفيديو ترجمات، يسألك Subling إن كنت تريد كتابتها مما يُقال. يمكنك دائمًا بدء ذلك بنفسك من قائمة الترجمة في Subling. لا يغادر الصوت هذا الكمبيوتر أبدًا.",
+  "Delete the speech files ({size} MB)": "حذف ملفات التعرف على الكلام ({size} ميغابايت)",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "يجري إنشاء ترجمات الآن. أوقفها أولًا، ثم احذف الملفات.",
+  "The speech files couldn't be deleted.": "تعذّر حذف ملفات التعرف على الكلام.",
 };
 
 export default catchUp;

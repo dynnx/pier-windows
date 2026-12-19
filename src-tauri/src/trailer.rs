@@ -538,6 +538,16 @@ fn select_hls_audio(formats: &[serde_json::Value]) -> Option<String> {
         .and_then(|format| format["url"].as_str().map(str::to_string))
 }
 
+/// The best H.264 rendition with its sound. Never the master playlist: FFmpeg would take the
+/// largest picture from it, which is VP9, and that cannot go into the stream Pier makes.
+fn select_hls(formats: &[serde_json::Value]) -> Option<(&serde_json::Value, Option<String>)> {
+    let video = select_hls_video(formats, None)?;
+    if format_has_audio(video) {
+        return Some((video, None));
+    }
+    Some((video, Some(select_hls_audio(formats)?)))
+}
+
 fn highest_video_height(formats: &[serde_json::Value]) -> u64 {
     formats
         .iter()
@@ -574,6 +584,36 @@ fn select_muxed<'a>(
                     .is_some_and(|height| max_height.map_or(true, |cap| height <= cap))
         })
         .max_by_key(|format| format["height"].as_u64().unwrap_or(0))
+}
+
+/// The best H.264 picture up to 1080p and the video's own sound, as two whole files.
+fn select_split(formats: &[serde_json::Value]) -> Option<(&serde_json::Value, String)> {
+    let whole = |format: &&serde_json::Value| {
+        format["protocol"] == "https" && format["url"].as_str().is_some()
+    };
+    let codec = |format: &serde_json::Value, key: &str, name: &str| {
+        format[key].as_str().is_some_and(|codec| codec.starts_with(name))
+    };
+    let rate = |format: &serde_json::Value| format["tbr"].as_f64().unwrap_or(0.0) as u64;
+    let video = formats
+        .iter()
+        .filter(whole)
+        .filter(|format| codec(format, "vcodec", "avc1") && codec(format, "acodec", "none"))
+        .filter(|format| format["height"].as_u64().is_some_and(|height| height <= 1080))
+        .max_by_key(|format| (format["height"].as_u64().unwrap_or(0), rate(format)))?;
+    // A dubbed video has one sound per language; stereo AAC is what every device plays.
+    let audio = formats
+        .iter()
+        .filter(whole)
+        .filter(|format| codec(format, "acodec", "mp4a") && codec(format, "vcodec", "none"))
+        .max_by_key(|format| {
+            (
+                format["language_preference"].as_i64().unwrap_or(0),
+                format["audio_channels"].as_u64().unwrap_or(2) <= 2,
+                rate(format),
+            )
+        })?;
+    Some((video, audio["url"].as_str()?.to_string()))
 }
 
 fn stream_from_format(
@@ -625,22 +665,28 @@ pub async fn resolve_youtube_stream(
         .get("formats")
         .and_then(serde_json::Value::as_array);
 
-    // Addon YouTube sources call this without a quality preference. Keep the
-    // master manifest there: those callers do not pass a separate audio URL
-    // through the proxy.
+    // Addon YouTube sources call this without a quality preference. Picture and sound as two
+    // whole files come first: they can be skipped through. A live video only has a manifest.
     if quality.is_none() {
         if let Some(formats) = formats {
-            if let Some(hls) = select_hls_video(formats, None) {
-                let mut payload = hls.clone();
-                payload["url"] = payload
-                    .get("manifest_url")
-                    .cloned()
-                    .ok_or_else(|| "YouTube did not return an HLS master manifest".to_string())?;
-                let stream = stream_from_format(&payload, None, true)?;
-                verify_youtube_stream(&stream).await?;
-                return Ok(stream);
+            let muxed = select_muxed(formats, None);
+            let muxed_height = muxed.and_then(|format| format["height"].as_u64()).unwrap_or(0);
+            // YouTube's only single file is 360p; its better pictures come with the sound apart.
+            if let Some((video, audio)) = select_split(formats) {
+                if video["height"].as_u64().unwrap_or(0) > muxed_height {
+                    let stream = stream_from_format(video, Some(audio), false)?;
+                    if verify_youtube_stream(&stream).await.is_ok() {
+                        return Ok(stream);
+                    }
+                }
             }
-            if let Some(muxed) = select_muxed(formats, None) {
+            if let Some((hls, audio)) = select_hls(formats) {
+                let stream = stream_from_format(hls, audio, true)?;
+                if verify_youtube_stream(&stream).await.is_ok() {
+                    return Ok(stream);
+                }
+            }
+            if let Some(muxed) = muxed {
                 let stream = stream_from_format(muxed, None, false)?;
                 verify_youtube_stream(&stream).await?;
                 return Ok(stream);

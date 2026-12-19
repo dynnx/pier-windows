@@ -174,21 +174,19 @@ const wiringSweep: Record<string, string> = {
   "Theme author. Your published themes are tied to this account.":
     "Autor do tema. Os seus temas publicados estão vinculados a esta conta.",
   "Change password": "Alterar senha",
-  "Set a Harbor profile picture first": "Primeiro, defina uma foto de perfil do Harbor",
-  "Re-sync from your Harbor profile picture":
-    "Sincronizar novamente a partir da sua foto de perfil do Harbor",
+  "Set a profile picture first": "Primeiro, defina uma foto de perfil da comunidade",
+  "Re-sync from your profile picture": "Sincronizar novamente a partir da sua foto de perfil da comunidade",
   "Update photo": "Atualizar foto",
   "Remove community photo": "Remover foto da comunidade",
   "Remove your community photo": "Remover a sua foto da comunidade",
-  "Show your Harbor profile picture on the community":
-    "Mostrar a sua foto de perfil do Harbor na comunidade",
+  "Show your profile picture on the community": "Mostrar a sua foto de perfil da comunidade na comunidade",
   "Use my photo": "Usar a minha foto",
   "Current password": "Senha atual",
   "Password updated": "Senha atualizada",
   "Update password": "Atualizar senha",
   "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Pier handles the shaders.":
     "Shaders de GPU que realçam as linhas e suavizam os gradientes dos animes durante a reprodução. Escolha um modo e o Pier trata dos shaders.",
-  "Harbor, from a public domain frame": "Harbor, a partir de um fotograma em domínio público",
+  "From a public domain frame": "A partir de um fotograma em domínio público",
   "One-time setup downloads the shader pack (about 1 MB) into Pier. No files to hunt down.":
     "A configuração inicial baixa o pacote de shaders (cerca de 1 MB) no Pier. Não é preciso procurar arquivos.",
   "Downloading shaders…": "Baixando shaders…",

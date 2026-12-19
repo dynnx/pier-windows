@@ -15,6 +15,7 @@ import {
 import { listingId } from "@/lib/manga/catalogue-title";
 import { continueReading, placesFor } from "@/lib/manga/reading-links";
 import { useAnilistMangaLists } from "@/lib/manga/use-manga-catalogue";
+import { onShelf } from "@/lib/manga/sources";
 import { useProfiles } from "@/lib/profiles";
 import {
   CONTINUE_READING_LIMIT,
@@ -27,7 +28,10 @@ export function MangaContinue({
   onResume,
   onOpen,
   title,
+  shelf,
 }: {
+  /** Only what belongs on this shelf. Both when left out. */
+  shelf?: "manga" | "comics";
   /** Already translated. "Continue reading" when left out. */
   title?: string;
   onResume: (entry: MangaProgressEntry) => void | Promise<void>;
@@ -36,10 +40,17 @@ export function MangaContinue({
   const t = useT();
   const { activeId } = useProfiles();
   const pid = activeId ?? "default";
-  const progress = useMangaProgressList();
+  const all = useMangaProgressList();
+  const progress = useMemo(
+    () => (shelf ? all.filter((entry) => onShelf(shelf, entry.id, entry.sourceId)) : all),
+    [all, shelf],
+  );
   const { groups } = useAnilistMangaLists();
   const [hides, setHides] = useState(0);
-  const anilist = useMemo(() => anilistReading(groups), [groups]);
+  const anilist = useMemo(
+    () => (shelf === "comics" ? [] : anilistReading(groups)),
+    [groups, shelf],
+  );
   const items = useMemo(
     () => mergeReading(progress, anilist, hiddenReading(pid)).slice(0, CONTINUE_READING_LIMIT),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -244,7 +255,11 @@ function ContinueCard({
           </p>
           {!busy && (entry.titleStatus === "caught-up" || entry.completed) ? (
             <p className="mt-1.5 text-[14px] font-semibold text-accent">
-              {entry.titleStatus === "caught-up" ? t("Caught up") : t("Chapter read")}
+              {entry.titleStatus === "caught-up"
+                ? t("Caught up")
+                : entry.chapterId
+                  ? t("Chapter read")
+                  : entry.chapterLabel}
             </p>
           ) : entry.upNext && !busy ? (
             <p className="mt-1.5 text-[14px] font-semibold text-accent">
@@ -254,7 +269,9 @@ function ContinueCard({
             <p className="text-[12.5px] text-ink-muted">
               {busy
                 ? t("Opening…")
-                : t("{label} · page {page}/{total}", {
+                : !entry.chapterId
+                  ? entry.chapterLabel
+                  : t("{label} · page {page}/{total}", {
                     label: entry.chapterLabel,
                     page: entry.page,
                     total: entry.totalPages,

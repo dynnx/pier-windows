@@ -16,7 +16,7 @@ const catalogJL: Record<string, string> = {
   "Jina API key (optional)": "Jina API कुंजी (वैकल्पिक)",
   "Jina Reader": "Jina रीडर",
   Join: "जुड़ें",
-  "Join Harbor": "Harbor से जुड़ें",
+  "Join the community": "कम्युनिटी से जुड़ें",
   "Join group": "ग्रुप से जुड़ें",
   "Join the same network your TV is on, not the guest one.":
     "उसी नेटवर्क से जुड़ें जिससे आपका TV जुड़ा है, गेस्ट नेटवर्क से नहीं।",
@@ -200,8 +200,7 @@ const catalogJL: Record<string, string> = {
   "Leave Big Picture": "बिग पिक्चर से बाहर निकलें",
   "Leave Big Picture and open settings": "बिग पिक्चर से बाहर निकलकर सेटिंग्स खोलें",
   "Leave a comment. No links.": "टिप्पणी लिखें। कोई लिंक नहीं।",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Harbor का अपना कम्युनिटी सर्वर इस्तेमाल करने के लिए इसे खाली छोड़ें। इसके बजाय अपना सर्वर इस्तेमाल करने के लिए उसका URL डालें। नीचे दिया गया प्राइवेट मोड दोनों ही स्थितियों में हर तरह का संपर्क रोक देता है।",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "कम्युनिटी का अपना कम्युनिटी सर्वर इस्तेमाल करने के लिए इसे खाली छोड़ें। इसके बजाय अपना सर्वर इस्तेमाल करने के लिए उसका URL डालें। नीचे दिया गया प्राइवेट मोड दोनों ही स्थितियों में हर तरह का संपर्क रोक देता है।",
   "Leave empty to use your RPDB key above. Or paste":
     "ऊपर दी गई अपनी RPDB कुंजी इस्तेमाल करने के लिए खाली छोड़ें। या पेस्ट करें",
   "Leave everything below it alone. Scroll down, click {b1}, then {b2}. Copy the long string it shows you (you only see it once) and bring it back here.":
@@ -214,8 +213,7 @@ const catalogJL: Record<string, string> = {
     "जिस एपिसोड तक आप पहुँच चुके हैं, उसे धुँधला न करें और केवल उसके बाद वाले एपिसोड धुँधले करें।",
   "Leave the show?": "शो छोड़ना है?",
   "Leave the video": "वीडियो से बाहर निकलें",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "Harbor का अपना कम्युनिटी सर्वर इस्तेमाल करने के लिए इसे खाली छोड़ें, या अपने चलाए जा रहे सर्वर का पता डालें।",
+  "Leave this blank to use the shared community server, or enter the address of a server you run yourself.": "कम्युनिटी का अपना कम्युनिटी सर्वर इस्तेमाल करने के लिए इसे खाली छोड़ें, या अपने चलाए जा रहे सर्वर का पता डालें।",
   "Leave what you're watching?": "क्या आप जो देख रहे हैं उसे छोड़ना चाहते हैं?",
   "Leave without saving?": "बिना सेव किए छोड़ें?",
   Left: "बायाँ",
@@ -294,7 +292,7 @@ const catalogJL: Record<string, string> = {
   "Link copied": "लिंक कॉपी हो गया",
   "Linked as {username}": "{username} के रूप में लिंक किया गया",
   "Linked to a real Stremio account.": "वास्तविक Stremio अकाउंट से लिंक है।",
-  "Linked to your Harbor account.": "आपके Harbor अकाउंट से लिंक है।",
+  "Linked to your community account.": "आपके कम्युनिटी अकाउंट से लिंक है।",
   "Links are not allowed in comments": "टिप्पणियों में लिंक की अनुमति नहीं है",
   "Links open in a new tab automatically.": "लिंक अपने आप नए टैब में खुलते हैं।",
   "Liquid Glass": "लिक्विड ग्लास",

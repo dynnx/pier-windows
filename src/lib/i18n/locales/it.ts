@@ -131,7 +131,7 @@ const it: Record<string, string> = {
   ...gameHub,
   ...floatingPlayer,
   ...gameAntiCheat,
-  "Translations": "Traduzioni",
+  Translations: "Traduzioni",
   "Translating…": "Traduzione in corso…",
   "Showing {lang}": "Visualizzazione: {lang}",
   "Show all": "Mostra tutto",
@@ -396,8 +396,7 @@ const it: Record<string, string> = {
   "Refract personal API key": "Chiave API personale di Refract",
   "Verifying...": "Verifica in corso…",
   "Connect Refract": "Collega Refract",
-  "Refract key saved in Pier's secret store":
-    "Chiave Refract salvata nell'archivio sicuro di Pier",
+  "Refract key saved in Pier's secret store": "Chiave Refract salvata nell'archivio sicuro di Pier",
   "Sync watched history and watchlist": "Sincronizza cronologia di visione e lista da guardare",
   "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
     "Invia la cronologia di visione e le modifiche alla lista da guardare da Pier a Refract. Viene sincronizzato solo il profilo principale di Pier.",
@@ -454,6 +453,7 @@ const it: Record<string, string> = {
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
+  ...mangaImport,
   ...bpSettingsLook,
   ...menuPosition,
   ...studioShell,
@@ -466,6 +466,7 @@ const it: Record<string, string> = {
   ...appleMusic,
   ...studioLivetv,
   ...studioPlayer,
+  ...serverPlayer,
   ...studioReader,
   ...studioNotify,
   ...studioDownloads,
@@ -473,9 +474,13 @@ const it: Record<string, string> = {
   ...studioPlugins,
   ...addonsPage,
   ...catchUp,
+  ...homeTiles,
   ...studioSettings,
   ...studioHarborExtras,
   ...studioGames,
+  ...worksWith,
+  ...community,
+  ...youtubePlayer,
 };
 
 export default it;
@@ -497,6 +502,7 @@ import studioMusic from "./it/studio-music";
 import appleMusic from "./it/apple-music";
 import studioLivetv from "./it/studio-livetv";
 import studioPlayer from "./it/studio-player";
+import serverPlayer from "./it/server-player";
 import studioReader from "./it/studio-reader";
 import studioNotify from "./it/studio-notify";
 import studioDownloads from "./it/studio-downloads";
@@ -504,10 +510,15 @@ import studioAssistant from "./it/studio-assistant";
 import studioPlugins from "./it/studio-plugins";
 import addonsPage from "./it/addons-page";
 import catchUp from "./it/catch-up";
+import homeTiles from "./it/home-tiles";
 import studioSettings from "./it/studio-settings";
 import studioHarborExtras from "./it/studio-harbor-extras";
 import studioGames from "./it/studio-games";
 import googleTvStudio from "./it/google-tv-studio";
 import googleTvAddons from "./it/google-tv-addons";
 import togetherSimple from "./it/together-simple";
+import mangaImport from "./it/manga-import";
 import bpSettingsLook from "./it/bp-settings-look";
+import worksWith from "./it/works-with";
+import community from "./it/community";
+import youtubePlayer from "./it/youtube-player";

@@ -117,6 +117,8 @@ export type PlayerSource = {
   title?: string;
   isLive?: boolean;
   headers?: Record<string, string>;
+  /** Hand an HLS stream to the system as it is. AirPlay can't send what a page puts together. */
+  systemHls?: boolean;
 };
 
 export type PlayerEmbedRect = {

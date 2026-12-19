@@ -1,0 +1,26 @@
+const mangaImport: Record<string, string> = {
+  "Import from another app": "다른 앱에서 가져오기",
+  "Choose backup": "백업 선택",
+  "Brings over the manga you follow and the chapter you reached in each.": "팔로우하는 만화와 각각 읽은 회차를 가져옵니다.",
+  "Works with Mihon, Tachiyomi and the apps based on them, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi and Tachimanga.": "Mihon, Tachiyomi 및 그 기반 앱, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi, Tachimanga를 지원합니다.",
+  "Make a backup in the other app, then choose that file here. What is already in your library stays as it is.": "다른 앱에서 백업을 만든 뒤 여기서 그 파일을 선택하세요. 이미 라이브러리에 있는 것은 그대로 유지됩니다.",
+  "Finding your manga: {done} of {total}": "만화 찾는 중: {total}개 중 {done}개",
+  "Reading the backup": "백업 읽는 중",
+  "A big library takes a few minutes. Keep Pier open.": "라이브러리가 크면 몇 분 걸립니다. Pier를 열어 두세요.",
+  "Added to your library": "라이브러리에 추가됨",
+  "Already in your library": "이미 라이브러리에 있음",
+  "Reading places brought over": "가져온 읽은 위치",
+  "Kotatsu only saves how far you are in percent, so each chapter is a close guess.": "Kotatsu는 진행률만 퍼센트로 저장하므로 회차는 근사치입니다.",
+  "Categories are not brought over.": "카테고리는 가져오지 않습니다.",
+  "Not found. You can still search for these.": "찾지 못했습니다. 직접 검색할 수 있습니다.",
+  "Adult titles and novels, which Pier does not list with manga.": "Pier가 만화에 표시하지 않는 성인물과 소설입니다.",
+  "Pier does not know this file. Choose a backup made by one of the apps above.": "알 수 없는 파일입니다. 위 앱 중 하나로 만든 백업을 선택하세요.",
+  "This backup is damaged. Make a new one and try again.": "이 백업은 손상되었습니다. 새로 만들어 다시 시도하세요.",
+  "This backup has a password. Make one without a password and try again.": "이 백업에는 비밀번호가 있습니다. 비밀번호 없이 만들어 다시 시도하세요.",
+  "This file is too big to be a library backup.": "라이브러리 백업이라기엔 파일이 너무 큽니다.",
+  "There is no manga in this backup.": "이 백업에는 만화가 없습니다.",
+  "The import did not finish, so nothing was added. Check your connection and try again.": "가져오기가 끝나지 않아 아무것도 추가되지 않았습니다. 연결을 확인하고 다시 시도하세요.",
+  "Your library is saved. Add a manga source to start reading.": "라이브러리를 저장했습니다. 읽으려면 만화 소스를 추가하세요.",
+};
+
+export default mangaImport;

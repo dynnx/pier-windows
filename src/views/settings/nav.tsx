@@ -10,7 +10,7 @@ import {
 } from "./search-match";
 import { settingsAnchor, type SectionId } from "./shared";
 import { TOP_GROUPS } from "./groups";
-import { offOnServer } from "@/lib/server/info";
+import { harborServer, offOnServer } from "@/lib/server/info";
 import { markSectionSeen, useSettingsNew } from "./settings-new";
 import { useStreamPluginCount } from "@/lib/plugins";
 import { useInstallFeatures } from "@/lib/features/install";
@@ -1062,7 +1062,7 @@ const NAV_GROUPS: Array<{ heading: string | null; items: NavItem[] }> = [
       },
       {
         id: "support",
-        label: "Support Harbor",
+        label: "Support Pier",
         Icon: IconSupport,
         keywords: [
           "donate",
@@ -1133,7 +1133,7 @@ export type SettingsOption = {
   tab?: string;
   anchorTitle?: string;
   keywords?: string[];
-  feature?: "games" | "library" | "music" | "ebook";
+  feature?: "games" | "library" | "music" | "ebook" | "server";
 };
 
 const NAV_ITEM_BY_ID = new Map(NAV_GROUPS.flatMap((g) => g.items).map((i) => [i.id, i] as const));
@@ -3271,6 +3271,23 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["backup", "restore", "export", "import", "settings file"],
   },
   {
+    label: "Import from another app",
+    section: "updates",
+    anchorTitle: "Backup & restore",
+    keywords: [
+      "import manga",
+      "manga library",
+      "mihon",
+      "tachiyomi",
+      "suwayomi",
+      "aidoku",
+      "paperback",
+      "kotatsu",
+      "mangayomi",
+      "tachimanga",
+    ],
+  },
+  {
     label: "Privacy & tracker blocking",
     section: "advanced",
     tab: "privacy",
@@ -4767,7 +4784,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Use Harbor's public relay",
+    label: "Use the public relay",
     section: "relay",
     anchorTitle: "Get a relay",
     keywords: ["public relay", "hosted relay", "default relay", "quota", "pub relay"],
@@ -5687,7 +5704,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     label: "Contribute on GitHub",
     section: "language",
     tab: "discovery",
-    anchorTitle: "Help translate Harbor",
+    anchorTitle: "Help translate Pier",
     keywords: ["github", "translate harbor", "contribute", "open source", "help translate", "i18n"],
   },
   {
@@ -6850,6 +6867,14 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["hold speed", "hold to speed up", "2x", "long press", "fast forward"],
   },
   {
+    label: "Gesture controls",
+    section: "hotkeys",
+    tab: "behaviour",
+    anchorTitle: "Behavior",
+    keywords: ["touch", "gestures", "double tap", "swipe to seek", "swipe for volume", "pinch"],
+    feature: "server",
+  },
+  {
     label: "Seek step",
     section: "hotkeys",
     tab: "behaviour",
@@ -7641,6 +7666,13 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["hero banner", "featured banner", "big hero", "home banner"],
   },
   {
+    label: "Top banner",
+    section: "library",
+    tab: "home",
+    anchorTitle: "Home hero",
+    keywords: ["turn off banner", "hide banner", "remove banner", "no hero", "top of home"],
+  },
+  {
     label: "Full hero banner",
     section: "library",
     tab: "home",
@@ -8068,9 +8100,9 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     keywords: ["send bug report", "file bug", "submit issue", "report problem"],
   },
   {
-    label: "Donating to Harbor",
+    label: "Donating to Pier",
     section: "support",
-    anchorTitle: "Donating to Harbor",
+    anchorTitle: "Donating to Pier",
     keywords: [
       "donate",
       "donation",
@@ -8487,10 +8519,17 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Sign in to Harbor",
+    label: "Pier account",
     section: "account",
     tab: "harbor",
-    anchorTitle: "Harbor account",
+    anchorTitle: "Your Pier account",
+    keywords: ["pier account", "github", "sync", "passphrase", "sign in", "log in"],
+  },
+  {
+    label: "Sign in to the community",
+    section: "account",
+    tab: "harbor",
+    anchorTitle: "Community",
     keywords: [
       "sign in",
       "log in",
@@ -8501,10 +8540,10 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Create Harbor account",
+    label: "Create community account",
     section: "account",
     tab: "harbor",
-    anchorTitle: "Harbor account",
+    anchorTitle: "Community",
     keywords: [
       "create account",
       "register",
@@ -8518,7 +8557,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     label: "Claim your handle",
     section: "account",
     tab: "harbor",
-    anchorTitle: "Harbor account",
+    anchorTitle: "Community",
     keywords: [
       "handle",
       "@handle",
@@ -8533,7 +8572,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     label: "Reset password (recovery key)",
     section: "account",
     tab: "harbor",
-    anchorTitle: "Harbor account",
+    anchorTitle: "Community",
     keywords: [
       "forgot password",
       "reset password",
@@ -8544,17 +8583,17 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
-    label: "Sign out of Harbor account",
+    label: "Sign out of the community account",
     section: "account",
     tab: "harbor",
-    anchorTitle: "Harbor account",
+    anchorTitle: "Community",
     keywords: ["sign out", "logout", "log off", "harbor account", "disconnect"],
   },
   {
     label: "Verified status",
     section: "account",
     tab: "harbor",
-    anchorTitle: "Harbor account",
+    anchorTitle: "Community",
     keywords: ["verified", "verification", "verified badge", "checkmark", "ownership"],
   },
   {
@@ -11750,6 +11789,7 @@ export function useNavSearch(trimmed: string) {
         !offOnServer(o.section) &&
         !offOnServer(`${o.section}.${o.tab}`) &&
         !offOnServer(`${o.section}#${o.anchorTitle}`) &&
+        (o.feature !== "server" || harborServer() !== null) &&
         (o.feature !== "games" || gamesEnabled) &&
         (o.feature !== "library" || libraryEnabled) &&
         (o.feature !== "music" || features.music) &&

@@ -1,3 +1,4 @@
+import { IS_HARBOR_PLUS } from "./plus-build";
 import type { VersionEntry } from "./versions";
 
 export type InstallerMode = "verified" | "download" | "browser";
@@ -15,7 +16,9 @@ export function payloadVersionFor(version: string): number | null {
 export function installerMode(entry: VersionEntry, platform: InstallerPlatform): InstallerMode {
   if (!platform.tauri) return "browser";
   if (platform.windows && entry.win) {
-    const verifiable = !!entry.winSig && payloadVersionFor(entry.version) !== null;
+    // The verified path runs Harbor's own Shipyard setup, which Pier does not use.
+    const verifiable =
+      !IS_HARBOR_PLUS && !!entry.winSig && payloadVersionFor(entry.version) !== null;
     return verifiable ? "verified" : "download";
   }
   if (platform.mac && entry.mac) return "download";

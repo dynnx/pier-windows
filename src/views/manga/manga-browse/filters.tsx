@@ -7,6 +7,7 @@ import {
   activeMangaSource,
   activeMangaSourceId,
   listMangaSources,
+  sourceHolds,
   setActiveMangaSource,
   sourceIconUrl,
   subscribeMangaSources,
@@ -34,16 +35,19 @@ export function useOutsideClose(open: boolean, close: () => void) {
   return ref;
 }
 
+const mangaSources = () =>
+  listMangaSources().filter((s) => s.id === "all" || sourceHolds(s) !== "comics");
+
 export function SourceDropdown() {
   const [open, setOpen] = useState(false);
-  const [sources, setSources] = useState<MangaSource[]>(() => listMangaSources());
+  const [sources, setSources] = useState<MangaSource[]>(mangaSources);
   const [activeId, setActiveIdState] = useState(() => activeMangaSourceId());
   const ref = useOutsideClose(open, () => setOpen(false));
 
   useEffect(
     () =>
       subscribeMangaSources(() => {
-        setSources(listMangaSources());
+        setSources(mangaSources());
         setActiveIdState(activeMangaSourceId());
       }),
     [],

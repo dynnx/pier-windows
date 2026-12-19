@@ -10,7 +10,7 @@ const catalogVZ: Record<string, string> = {
   "Venice Film Festival": "वेनिस फ़िल्म फ़ेस्टिवल",
   Venue: "स्थान",
   Verified: "सत्यापित",
-  "Verified Harbor Staff": "सत्यापित Harbor स्टाफ़",
+  "Verified staff": "सत्यापित कम्युनिटी स्टाफ़",
   "Verified status": "सत्यापन स्थिति",
   Verify: "सत्यापित करें",
   "Verify & connect": "सत्यापित करें और कनेक्ट करें",
@@ -507,8 +507,7 @@ const catalogVZ: Record<string, string> = {
   "You are done.": "आपका काम पूरा हो गया।",
   "You are not a member yet. Accept to join and take part.":
     "आप अभी सदस्य नहीं हैं। शामिल होने और भाग लेने के लिए स्वीकार करें।",
-  "You are not signed in to a Harbor account, so nothing here can reach the TV.":
-    "आपने Harbor अकाउंट में साइन इन नहीं किया है, इसलिए यहाँ से कुछ भी TV तक नहीं पहुँच सकता।",
+  "You are not signed in to a community account, so nothing here can reach the TV.": "आपने कम्युनिटी अकाउंट में साइन इन नहीं किया है, इसलिए यहाँ से कुछ भी TV तक नहीं पहुँच सकता।",
   "You are rating too fast, try again in a moment":
     "आप बहुत तेज़ी से रेटिंग दे रहे हैं। कुछ देर बाद फिर कोशिश करें।",
   "You are set up": "आपका सेटअप पूरा हो गया है",
@@ -616,10 +615,9 @@ const catalogVZ: Record<string, string> = {
   "Your HTML and CSS render inside a sandboxed frame, fully isolated from the rest of Pier. Write it like a tiny self-contained page. Font and page background are separate controls above, applied to the whole profile.":
     "आपके HTML और CSS एक सैंडबॉक्स किए गए फ़्रेम में रेंडर होते हैं और Pier के बाकी हिस्सों से पूरी तरह अलग रहते हैं। इन्हें एक छोटे, अपने आप में पूरे पेज की तरह लिखें। फ़ॉन्ट और पेज बैकग्राउंड के लिए ऊपर अलग कंट्रोल हैं, जो पूरी प्रोफ़ाइल पर लागू होते हैं।",
   "Your Pier account": "आपका Pier अकाउंट",
-  "Your Harbor account": "आपका Harbor अकाउंट",
-  "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "आपका Harbor अकाउंट आपके Stremio साइन-इन से अलग है। मुफ़्त अकाउंट बनाएँ या सेटिंग्स से साइन इन करें।",
-  "Your Harbor account is signed in on the TV.": "आपका Harbor अकाउंट TV पर साइन इन है।",
+  "Your community account": "आपका कम्युनिटी अकाउंट",
+  "Your community account is separate from your Stremio sign in. Create one free or sign in from Settings.": "आपका कम्युनिटी अकाउंट आपके Stremio साइन-इन से अलग है। मुफ़्त अकाउंट बनाएँ या सेटिंग्स से साइन इन करें।",
+  "Your community account is signed in on the TV.": "आपका कम्युनिटी अकाउंट TV पर साइन इन है।",
   "Your IP or device is blocked. Some providers geo restrict or limit how many devices can connect at once.":
     "आपका IP या डिवाइस ब्लॉक है। कुछ प्रोवाइडर भौगोलिक प्रतिबंध लगाते हैं या एक साथ कनेक्ट होने वाले डिवाइसों की संख्या सीमित करते हैं।",
   "Your Letterboxd password": "आपका Letterboxd पासवर्ड",
@@ -664,7 +662,7 @@ const catalogVZ: Record<string, string> = {
     'आपके ऐडऑन ने "{q}" के लिए नतीजे दिए, लेकिन उनमें से कुछ भी यहाँ नहीं खुलता।',
   "Your avatar, banner, and how the whole profile is styled.":
     "आपका अवतार, बैनर और पूरी प्रोफ़ाइल की शैली।",
-  "Your avatar, name, and handle across Harbor.": "पूरे Harbor में आपका अवतार, नाम और हैंडल।",
+  "Your avatar, name, and handle across Pier.": "पूरे Pier में आपका अवतार, नाम और हैंडल।",
   "Your award pack": "आपका अवॉर्ड पैक",
   "Your badge pack": "आपका बैज पैक",
   "Your bank locked the account": "आपके बैंक ने अकाउंट लॉक कर दिया",
@@ -697,9 +695,8 @@ const catalogVZ: Record<string, string> = {
     "आपके दोस्तों ने अभी तक कुछ साझा नहीं किया है। गतिविधि साझा करना डिफ़ॉल्ट रूप से बंद है।",
   "Your groups": "आपके ग्रुप",
   "Your handle": "आपका हैंडल",
-  "Your handle across Harbor, and your verified status.":
-    "पूरे Harbor में आपका हैंडल और आपका वेरिफ़ाइड स्टेटस।",
-  "Your handle across Harbor.": "पूरे Harbor में आपका हैंडल।",
+  "Your handle across Pier, and your verified status.": "पूरे Pier में आपका हैंडल और आपका वेरिफ़ाइड स्टेटस।",
+  "Your handle across Pier.": "पूरे Pier में आपका हैंडल।",
   "Your handle, your themes, your settings. Signed in once, waiting on the next machine you open.":
     "आपका हैंडल, आपकी थीम, आपकी सेटिंग्स। एक बार साइन इन करने पर, ये आपके खोले जाने वाले अगले डिवाइस पर तैयार मिलेंगे।",
   "Your holiday plans": "आपकी छुट्टियों की योजनाएँ",

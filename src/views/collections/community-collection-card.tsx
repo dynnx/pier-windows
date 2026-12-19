@@ -236,7 +236,7 @@ export function CommunityCollectionCard({
                   ? t("Only your saved copy is deleted. The original remains available.")
                   : localOnlyAvailable
                     ? t(
-                        "Local-only deletion removes this collection from this device. Any copy in your Harbor account remains unchanged; its current status has not been verified.",
+                        "Local-only deletion removes this collection from this device. Any copy in your community account remains unchanged; its current status has not been verified.",
                       )
                     : t(
                         "Pier will check your account and remove this collection there if it exists, then remove the local collection. Other account collections are preserved.",

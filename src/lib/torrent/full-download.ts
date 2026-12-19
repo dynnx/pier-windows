@@ -11,7 +11,8 @@ export function fullDownloadEnabled(): boolean {
 }
 
 export function startFullDownload(infoHash: string, url: string): void {
-  if (controllers.has(infoHash)) return;
+  // On Pier Server the server fetches the rest itself (server-engine.ts asks for it).
+  if (controllers.has(infoHash) || url.startsWith("torrent:")) return;
   const ctrl = new AbortController();
   controllers.set(infoHash, ctrl);
   void (async () => {

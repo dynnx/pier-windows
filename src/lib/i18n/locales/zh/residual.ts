@@ -32,8 +32,7 @@ const residual: Record<string, string> = {
     "这是正常的安全设置。请使用下方按钮改为在浏览器中打开。",
   "Resume S{season} E{episode}": "继续播放第 {season} 季第 {episode} 集",
   "You're leaving Pier": "你即将离开 Pier",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "此链接将前往 Pier 无法控制或担保的外部网站。继续前请务必再三核对网址，并且切勿在 Pier 之外的任何地方输入 Harbor 密码。",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "此链接将前往 Pier 无法控制或担保的外部网站。继续前请务必再三核对网址，并且切勿在 Pier 之外的任何地方输入 Pier 密码。",
   Destination: "目标地址",
   "Only continue if you fully trust this link": "仅在完全信任此链接时继续",
   "Pier can open only HTTP or HTTPS destinations.": "Pier 只能打开 HTTP 或 HTTPS 地址。",

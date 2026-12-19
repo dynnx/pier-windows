@@ -4,7 +4,9 @@ import { Puzzle } from "lucide-react";
 import { resolveAddonLogo } from "@/components/addon-logo";
 import { isAddonEnabled } from "@/lib/addon-store";
 import { addonDescriptionText } from "@/lib/addons-store/describe";
+import { COMMUNITY_KINDS } from "@/lib/addons-store/community-lists";
 import type { ResolvedAddon } from "@/lib/addons-store/store";
+import { useProfiles } from "@/lib/profiles";
 import { useCategories } from "@/lib/providers/stremio-addons";
 import { BODY, TITLE } from "../bp-connect-parts";
 import { BpConfirm } from "../bp-confirm";
@@ -15,11 +17,15 @@ import { BpsButton, BpsEmptyState, BpsSkeleton, useBpStudio } from "../studio";
 import { setBpFocus } from "../use-bp-focus";
 import { BpAddonActions, BpAddonSetup, type BpAddonAction } from "./bp-addon-dialogs";
 import { BpAddonRow } from "./bp-addon-row";
+import { BpCommunityRows } from "./bp-community";
+import { BpWorksWith } from "./bp-works-with";
 import { useBpAddonDirectory } from "./use-bp-addon-directory";
 import { useBpAddonManager } from "./use-bp-addon-manager";
 
 const INSTALLED = "installed";
 const LINK = "link";
+const COMMUNITY = "community";
+const WORKS = "works";
 const NOTE = "text-[clamp(13px,1.8vh,21px)] text-ink-subtle";
 
 // Their pages belong to upstream's adult toggle, which this screen does not offer.
@@ -55,7 +61,8 @@ export function BpAddonManager() {
   const [link, setLink] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const [removing, setRemoving] = useState<ResolvedAddon | null>(null);
-  const browsing = pane !== INSTALLED && pane !== LINK;
+  const { activeProfile } = useProfiles();
+  const browsing = ![INSTALLED, LINK, COMMUNITY, WORKS].includes(pane);
   const directory = useBpAddonDirectory(browsing ? pane : null);
   const quiet = studio && browsing && directory.addons.length === 0;
   const root = document.querySelector("[data-bp-root]");
@@ -68,6 +75,9 @@ export function BpAddonManager() {
   const panes: Array<{ id: string; label: string; count?: number }> = [
     { id: INSTALLED, label: t("Installed"), count: installed.length },
     { id: LINK, label: t("Add by link") },
+    // Nothing rates what is in these lists.
+    ...(activeProfile?.kid ? [] : [{ id: COMMUNITY, label: t("Community add-ons") }]),
+    { id: WORKS, label: t("What works with Pier") },
     { id: "top", label: t("Top rated") },
     { id: "rising", label: t("Top rising") },
     { id: "new", label: t("Just added") },
@@ -204,6 +214,12 @@ export function BpAddonManager() {
                 : t("No add-ons yet. Pick some from Top rated, or add one by its link.")}
             </p>
           )}
+
+          {pane === COMMUNITY && (
+            <BpCommunityRows place="tv-addons" kinds={COMMUNITY_KINDS} from={1} />
+          )}
+
+          {pane === WORKS && <BpWorksWith />}
 
           {pane === LINK && (
             <>

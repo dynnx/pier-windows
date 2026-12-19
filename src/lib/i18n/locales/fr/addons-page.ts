@@ -8,7 +8,6 @@ const addonsPage: Record<string, string> = {
   "From the lists you added": "Dans les listes que vous avez ajoutées",
   "Pier doesn't know what this is. It needs the link of an add-on, or of a list of add-ons.":
     "Pier ne sait pas ce que c'est. Il lui faut le lien d'une extension ou d'une liste d'extensions.",
-  "Pier has no list of book add-ons": "Pier n'a pas de liste d'extensions pour les livres",
   "Pier knows this kind of add-on, but can't run anything in it.":
     "Pier connaît ce type d'extension, mais ne peut rien exécuter de ce qu'elle contient.",
   "If you have a link to one, add it here.":

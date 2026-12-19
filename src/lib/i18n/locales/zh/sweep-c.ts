@@ -312,7 +312,7 @@ const sweepC: Record<string, string> = {
   "From Korea": "来自韩国",
   "From other devices on your Wi-Fi": "从同一 Wi-Fi 下的其他设备访问",
   "From stremio-addons.net": "来自 stremio-addons.net",
-  "from the Harbor repo into a new directory as": "到新目录，并另存为",
+  "from the Pier repo into a new directory as": "到新目录，并另存为",
   "From the Installed Source": "来自已安装的书源",
   "From the region": "来自该地区",
   "From the very top of a detail page, keep scrolling up to open the trailer. Off by default.":
@@ -533,8 +533,7 @@ const sweepC: Record<string, string> = {
     "Pier 不会发送任何遥测数据。它还会在广告、分析和跟踪器请求离开你的设备前，拦截插件或元数据提供商发出的此类请求。",
   "Pier ships the engine, not the sites. You write a short JSON config that describes a site with CSS selectors, and Pier reads the site with them. Nothing is bundled: point it only at sites you have the right to read.":
     "Pier 提供引擎，而非网站。你只需编写一份使用 CSS 选择器描述网站的简短 JSON 配置，Pier 就会使用这些选择器读取网站。不内置任何内容：请仅将其指向你有权阅读的网站。",
-  "Harbor signed you up but returned no session. Try signing in instead.":
-    "Harbor 已为你注册账号，但未返回会话。请改为尝试登录。",
+  "Pier signed you up but returned no session. Try signing in instead.": "Pier 已为你注册账号，但未返回会话。请改为尝试登录。",
   "Pier snippet": "Pier 代码片段",
   "Pier test message (Discord). If you can read this, your webhook is wired up.":
     "Pier 测试消息（Discord）。如果你能看到此消息，说明 webhook 已配置成功。",
@@ -545,15 +544,13 @@ const sweepC: Record<string, string> = {
   "Pier Voyages": "Pier Voyages",
   "Pier would not be possible without Stremio. It is the foundation everything here is built on.":
     "没有 Stremio，就不会有 Pier。这里的一切都建立在它的基础之上。",
-  "Harbor, from a public domain frame": "Harbor，来自公版画面",
+  "From a public domain frame": "来自公版画面",
   "Pier's backend runs on ElfHosted. They took it on without being asked, and Pier has never charged for anything.":
     "Pier 的后端运行在 ElfHosted 上。他们主动承担了这项工作，而 Pier 从未对任何功能收费。",
   "Pier's own bar": "Pier 自带栏",
-  "Harbor's public relay": "Harbor 公共中继",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Harbor 的公共中继尚未部署最新协议。",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "Harbor 公共中继会自动更新，无需操作。",
+  "The public relay": "社区公共中继",
+  "The public relay has not rolled out the latest protocol yet.": "社区的公共中继尚未部署最新协议。",
+  "The public relay updates automatically; nothing to do.": "社区公共中继会自动更新，无需操作。",
   "Hard Boiled": "硬汉派",
   "Hard outline": "硬描边",
   "Hard stroke around each letter. High contrast.": "为每个字符添加硬边描边，对比度高。",
@@ -602,7 +599,7 @@ const sweepC: Record<string, string> = {
   HELP: "帮助",
   "Help & feedback": "帮助与反馈",
   "Help & support": "帮助与支持",
-  "Help translate Harbor": "帮助翻译 Harbor",
+  "Help translate Pier": "帮助翻译 Pier",
   "Here for the late-night sci-fi": "为深夜科幻而来",
   Hero: "英雄",
   "Hero stats": "顶部统计",
@@ -693,8 +690,7 @@ const sweepC: Record<string, string> = {
   "Historical Drama": "历史剧",
   Hit: "点击",
   "hit {count} downloads": "达到 {count} 次下载",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "每日配额用完了？可使用 Harbor 的公共中继，或自行托管。",
+  "Hit your daily quota? Use the public relay, or host your own.": "每日配额用完了？可使用社区的公共中继，或自行托管。",
   Hits: "安打",
   "Hold Ctrl or Cmd and scroll to resize Pier's interface smoothly.":
     "按住 Ctrl 或 Cmd 并滚动，即可平滑调整 Pier 界面大小。",
@@ -991,7 +987,7 @@ const sweepC: Record<string, string> = {
   "JMAF (detail logo)": "JMAF（细节徽标）",
   Join: "加入",
   "Join group": "加入群组",
-  "Join Harbor": "加入 Harbor",
+  "Join the community": "加入社区",
   "Join this group to post and see what everyone is watching.":
     "加入此小组即可发帖，并查看大家都在看什么。",
   "JPEG / PNG / WebP. Big files auto-compress to fit.":

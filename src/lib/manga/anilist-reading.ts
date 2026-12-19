@@ -1,7 +1,7 @@
 import type { AnilistListGroup } from "@/lib/anilist/types";
 import type { MangaProgressEntry } from "@/lib/manga-progress";
 import { toListing, type MangaListing } from "./directory";
-import { continueReading, linkedListing } from "./reading-links";
+import { continueReading, linkOf } from "./reading-links";
 import { mangaTitleKey } from "./title";
 
 // The Continue reading row: places in Harbor, with what AniList says is being read.
@@ -43,7 +43,7 @@ export function mergeReading(
     const { listing } = reading;
     const names = new Set([listing.title, ...listing.altTitles].map(mangaTitleKey).filter(Boolean));
     const here = local.find(({ entry }) => {
-      const link = linkedListing(entry.id);
+      const link = linkOf(entry);
       return link?.id ? link.id === listing.id : names.has(mangaTitleKey(entry.title));
     });
     if (here && reading.progress <= (Number(here.entry.chapterNumber) || 0)) continue;
@@ -52,7 +52,7 @@ export function mergeReading(
     cards.push({ at: reading.updatedAt, item: { kind: "anilist", reading } });
   }
   for (const { entry } of local)
-    if (entry.titleStatus !== "completed" && entry.chapterId)
+    if (entry.titleStatus !== "completed" && (entry.chapterId || entry.chapterNumber))
       cards.push({ at: entry.updatedAt, item: { kind: "local", entry } });
   return cards.sort((a, b) => b.at - a.at).map((card) => card.item);
 }

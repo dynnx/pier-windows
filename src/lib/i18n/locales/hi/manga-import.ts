@@ -1,0 +1,26 @@
+const mangaImport: Record<string, string> = {
+  "Import from another app": "दूसरे ऐप से इंपोर्ट करें",
+  "Choose backup": "बैकअप चुनें",
+  "Brings over the manga you follow and the chapter you reached in each.": "आप जो मांगा फ़ॉलो करते हैं और हर एक में जिस अध्याय तक पहुँचे हैं, उन्हें यहाँ लाता है।",
+  "Works with Mihon, Tachiyomi and the apps based on them, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi and Tachimanga.": "Mihon, Tachiyomi और उन पर बने ऐप, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi और Tachimanga के साथ काम करता है।",
+  "Make a backup in the other app, then choose that file here. What is already in your library stays as it is.": "दूसरे ऐप में बैकअप बनाएँ, फिर वह फ़ाइल यहाँ चुनें। जो पहले से आपकी लाइब्रेरी में है, वह वैसा ही रहेगा।",
+  "Finding your manga: {done} of {total}": "आपके मांगा खोजे जा रहे हैं: {total} में से {done}",
+  "Reading the backup": "बैकअप पढ़ा जा रहा है",
+  "A big library takes a few minutes. Keep Pier open.": "बड़ी लाइब्रेरी में कुछ मिनट लगते हैं। Pier खुला रखें।",
+  "Added to your library": "आपकी लाइब्रेरी में जोड़े गए",
+  "Already in your library": "पहले से आपकी लाइब्रेरी में",
+  "Reading places brought over": "लाई गई पढ़ने की जगहें",
+  "Kotatsu only saves how far you are in percent, so each chapter is a close guess.": "Kotatsu प्रगति सिर्फ़ प्रतिशत में सहेजता है, इसलिए अध्याय एक करीबी अनुमान है।",
+  "Categories are not brought over.": "श्रेणियाँ नहीं लाई जातीं।",
+  "Not found. You can still search for these.": "नहीं मिले। आप इन्हें खुद खोज सकते हैं।",
+  "Adult titles and novels, which Pier does not list with manga.": "वयस्क शीर्षक और उपन्यास, जिन्हें Pier मांगा के साथ नहीं दिखाता।",
+  "Pier does not know this file. Choose a backup made by one of the apps above.": "Pier इस फ़ाइल को नहीं पहचानता। ऊपर के किसी ऐप से बना बैकअप चुनें।",
+  "This backup is damaged. Make a new one and try again.": "यह बैकअप ख़राब है। नया बनाकर फिर कोशिश करें।",
+  "This backup has a password. Make one without a password and try again.": "इस बैकअप में पासवर्ड है। बिना पासवर्ड वाला बनाकर फिर कोशिश करें।",
+  "This file is too big to be a library backup.": "यह फ़ाइल लाइब्रेरी बैकअप के लिए बहुत बड़ी है।",
+  "There is no manga in this backup.": "इस बैकअप में कोई मांगा नहीं है।",
+  "The import did not finish, so nothing was added. Check your connection and try again.": "इंपोर्ट पूरा नहीं हुआ, इसलिए कुछ नहीं जोड़ा गया। कनेक्शन जाँचकर फिर कोशिश करें।",
+  "Your library is saved. Add a manga source to start reading.": "आपकी लाइब्रेरी सहेज ली गई है। पढ़ना शुरू करने के लिए मांगा स्रोत जोड़ें।",
+};
+
+export default mangaImport;

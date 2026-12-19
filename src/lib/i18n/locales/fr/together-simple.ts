@@ -18,7 +18,7 @@ const togetherSimple: Record<string, string> = {
     "Les salons fonctionnent sans rien configurer. Votre propre relais n’est utile que si votre réseau les bloque ou si un ami a un Pier plus ancien.",
   "Use my own relay": "Utiliser mon propre relais",
   "Set up a relay": "Configurer un relais",
-  "Invite Harbor friends": "Inviter des amis Harbor",
+  "Invite friends": "Inviter des amis de la communauté",
   "Room options": "Options du salon",
   "Send a friend the code or the link.": "Envoyez le code ou le lien à un ami.",
   "Room open": "Salon ouvert",

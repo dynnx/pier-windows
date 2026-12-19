@@ -147,3 +147,6 @@ src-tauri/resources/music-module/
 
 # APKs from android-tv/build-apk.sh
 /build/
+
+# Release files from scripts/release-windows.sh
+/build-windows/

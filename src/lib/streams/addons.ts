@@ -25,6 +25,7 @@ import {
 } from "./plugins/addon";
 import type { StreamRequestContext } from "./plugins/types";
 import type { Stream } from "./types";
+import { tidyYoutubeRows } from "./youtube";
 
 const TIMEOUT_MS_FAST = 8000;
 const TIMEOUT_MS_SLOW = 22000;
@@ -563,7 +564,7 @@ async function fetchOneUncached(
         if (!list.some(isSourceStream)) return { streams: [], failure: "http" };
       }
       const ranked = isAddonRanked(addon);
-      const streams = list.map((s) => {
+      const streams = tidyYoutubeRows(list, id).map((s) => {
         const mapped = {
           ...s,
           infoHash: s.infoHash?.toLowerCase(),

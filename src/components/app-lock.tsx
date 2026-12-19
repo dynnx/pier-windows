@@ -5,16 +5,20 @@ import { createPortal } from "react-dom";
 import { ParentalPinModal } from "@/components/parental-pin-modal";
 import { useT } from "@/lib/i18n";
 import { useParental } from "@/lib/parental";
+import { isWindowsDesktop } from "@/lib/platform";
 import { useProfiles } from "@/lib/profiles";
 import { useSettings } from "@/lib/settings";
+import { onWindowActivity } from "@/lib/window-activity";
 
 /** Harbor may be out of sight this long before it asks again. */
 const AWAY_MS = 60_000;
 
 let canAsk: Promise<boolean> | null = null;
 
-/** Whether this Mac can ask for a fingerprint or its password. */
+/** Whether this Mac can ask for a fingerprint, or this PC for Windows Hello. */
 export function systemUnlockAvailable(): Promise<boolean> {
+  // Windows Hello can be set up, or switched off, while Harbor is open.
+  if (isWindowsDesktop()) return invoke<boolean>("unlock_available").catch(() => false);
   canAsk ??= isTauri()
     ? invoke<boolean>("unlock_available").catch(() => false)
     : Promise.resolve(false);
@@ -43,8 +47,8 @@ export function AppLock() {
       setLocked(false);
       return;
     }
-    const changed = () => {
-      if (document.hidden) {
+    const changed = (away: boolean) => {
+      if (away) {
         hiddenAt.current ??= Date.now();
         return;
       }
@@ -54,8 +58,14 @@ export function AppLock() {
       const playing = [...document.querySelectorAll("video")].some((video) => !video.paused);
       if (since !== null && Date.now() - since > AWAY_MS && !playing) setLocked(true);
     };
-    document.addEventListener("visibilitychange", changed);
-    return () => document.removeEventListener("visibilitychange", changed);
+    const seen = () => changed(document.hidden);
+    document.addEventListener("visibilitychange", seen);
+    // On Windows the page is not told when its window is minimized or in the tray.
+    const stop = isWindowsDesktop() ? onWindowActivity((minimized) => changed(minimized)) : null;
+    return () => {
+      document.removeEventListener("visibilitychange", seen);
+      stop?.();
+    };
   }, [wanted]);
 
   // With no way to open it again there is nothing to lock.
@@ -68,9 +78,13 @@ export function AppLock() {
       return;
     }
     asking.current = true;
-    void invoke<boolean>("unlock_ask", { reason: t("open Pier") })
-      .then((ok) => {
+    void invoke<boolean>("unlock_ask", {
+      reason: isWindowsDesktop() ? t("Pier is locked") : t("open Pier"),
+    })
+      .then(async (ok) => {
         if (ok) setLocked(false);
+        // Switched off since: the PIN is the way in now.
+        else if (isWindowsDesktop()) setSystem(await systemUnlockAvailable());
       })
       .catch(() => {})
       .finally(() => {

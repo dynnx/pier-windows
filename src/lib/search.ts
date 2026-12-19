@@ -19,6 +19,7 @@ import { loadStoredSettings } from "@/lib/settings/load";
 import { safeFetch } from "@/lib/safe-fetch";
 import { anilistAnimeSearch } from "@/lib/anilist/browse";
 import { settleSearchSource } from "./search-request-guard";
+import type { ComicHit } from "@/lib/manga/comics/search-comics";
 import type { MangaSummary } from "@/lib/manga/model";
 import type { CharacterHit } from "@/lib/anilist/character";
 import type { EBook } from "@/lib/ebook/api";
@@ -93,6 +94,8 @@ export type SearchResults = {
   liveTv: LiveTvHit[];
   anime: AnimeHit[];
   manga: MangaSummary[];
+  /** From every comics source, each with the name of the one that has it. */
+  comics: ComicHit[];
   music: MusicSearchHit[];
   ebooks: EBook[];
   sports: SportsEventHit[];
@@ -312,6 +315,7 @@ export async function searchAll(
       liveTv: [],
       anime: [],
       manga: [],
+      comics: [],
       music: [],
       ebooks: [],
       sports: [],
@@ -332,6 +336,7 @@ export async function searchAll(
       liveTv: [],
       anime: [],
       manga: [],
+      comics: [],
       music: [],
       ebooks: [],
       sports: [],
@@ -377,6 +382,7 @@ export async function searchAll(
       liveTv: [],
       anime: [],
       manga: [],
+      comics: [],
       music: [],
       ebooks: [],
       sports: [],
@@ -487,6 +493,7 @@ export async function searchAll(
     liveTv: [],
     anime: [],
     manga: [],
+    comics: [],
     music: [],
     ebooks: [],
     sports: [],

@@ -43,8 +43,8 @@ const studioPlayer: Record<string, string> = {
     "시청 중 번역, 단어 찾기, 카드",
   "{n}% downloaded": "{n}% 다운로드됨",
   "Step for {name}": "{name} 간격",
-  "Shaders don't work on the server. Use Pier on your Mac for them.":
-    "셰이더는 서버에서 작동하지 않습니다. Mac의 Pier를 사용하세요.",
+  "Shaders don't work on the server. Use them in the Pier app.":
+    "셰이더는 서버에서 작동하지 않습니다. Pier 앱에서 사용하세요.",
   "Shaders need the libmpv engine. Change it under Engine.":
     "셰이더에는 libmpv 엔진이 필요합니다. 엔진에서 변경하세요.",
 };

@@ -46,10 +46,10 @@ export const chapterUpscaleQueue = new UpscaleQueue(
     }
     const { preUpscaleChapter } = await import("./chapter");
     if (!job.offlineOnly) {
-      const { initMangaSource, ensureMangaSources, listMangaSources } = await import("../sources");
+      const { initMangaSource, ensureMangaSources, knownMangaSources } = await import("../sources");
       initMangaSource();
       await ensureMangaSources();
-      if (job.sourceId && !listMangaSources().some((s) => s.id === job.sourceId)) {
+      if (job.sourceId && !knownMangaSources().some((s) => s.id === job.sourceId)) {
         const { mangaDownloadStatus } = await import("../../manga-downloads");
         if (mangaDownloadStatus(job.chapterId).status !== "done")
           throw Error("Manga source is no longer available");

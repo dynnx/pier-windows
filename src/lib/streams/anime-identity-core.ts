@@ -139,6 +139,8 @@ export interface EpisodeBearing {
   season?: number | null;
   title?: string | null;
   description?: string | null;
+  ytId?: string | null;
+  infoHash?: string | null;
   behaviorHints?: { filename?: string; fileName?: string };
 }
 
@@ -160,6 +162,10 @@ export function partitionByExactAnimeEpisode<T extends EpisodeBearing>(
   const keep: T[] = [];
   const drop: T[] = [];
   for (const s of streams) {
+    if (s.ytId && !s.infoHash) {
+      keep.push(s);
+      continue;
+    }
     const text = `${s.behaviorHints?.filename ?? s.behaviorHints?.fileName ?? ""} ${s.title ?? ""} ${s.description ?? ""}`;
     const partEvidence =
       splitPart == null || splitPart === 1 || matchesSplitAnimePart(text, splitPart);

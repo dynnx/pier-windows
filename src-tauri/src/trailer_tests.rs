@@ -492,3 +492,38 @@ fn addon_youtube_stream_preserves_url_and_headers_without_downloading() {
     assert!(parse_youtube_stream(br#"{"url":"file:///private"}"#).is_err());
     assert!(parse_youtube_stream(br#"{"requested_formats":[]}"#).is_err());
 }
+
+#[test]
+fn the_pair_is_the_best_h264_picture_with_the_videos_own_stereo_sound() {
+    let formats = serde_json::json!([
+        {"format_id":"18","protocol":"https","vcodec":"avc1.42001E","acodec":"mp4a.40.2","height":360,"tbr":500.0,"url":"https://v/18"},
+        {"format_id":"137","protocol":"https","vcodec":"avc1.640028","acodec":"none","height":1080,"tbr":4000.0,"url":"https://v/137"},
+        {"format_id":"299","protocol":"https","vcodec":"avc1.64002a","acodec":"none","height":1080,"tbr":6000.0,"url":"https://v/299"},
+        {"format_id":"266","protocol":"https","vcodec":"avc1.640033","acodec":"none","height":2160,"tbr":9000.0,"url":"https://v/266"},
+        {"format_id":"399","protocol":"https","vcodec":"av01.0.09M.08","acodec":"none","height":1080,"tbr":9000.0,"url":"https://v/399"},
+        {"format_id":"140-0","protocol":"https","vcodec":"none","acodec":"mp4a.40.2","language_preference":-1,"audio_channels":2,"tbr":200.0,"url":"https://a/dub"},
+        {"format_id":"140-1","protocol":"https","vcodec":"none","acodec":"mp4a.40.2","language_preference":10,"audio_channels":2,"tbr":129.0,"url":"https://a/own"},
+        {"format_id":"258","protocol":"https","vcodec":"none","acodec":"mp4a.40.2","language_preference":10,"audio_channels":6,"tbr":387.0,"url":"https://a/six"}
+    ]);
+    let formats = formats.as_array().unwrap();
+    let (video, audio) = select_split(formats).unwrap();
+    assert_eq!(video["format_id"], "299");
+    assert_eq!(audio, "https://a/own");
+    assert!(select_split(&formats[..5]).is_none());
+}
+
+#[test]
+fn a_manifest_is_played_as_its_h264_rendition_with_sound() {
+    let formats = [
+        serde_json::json!({"url": "https://v/sound", "manifest_url": "https://v/master", "protocol": "m3u8_native", "vcodec": "none", "format_id": "234"}),
+        serde_json::json!({"url": "https://v/1080", "manifest_url": "https://v/master", "protocol": "m3u8_native", "vcodec": "avc1.64002A", "acodec": "none", "height": 1080}),
+        serde_json::json!({"url": "https://v/2160", "manifest_url": "https://v/master", "protocol": "m3u8_native", "vcodec": "vp09.00.51.08", "acodec": "none", "height": 2160}),
+    ];
+    let (video, audio) = select_hls(&formats).unwrap();
+    assert_eq!(video["url"], "https://v/1080");
+    assert_eq!(audio.as_deref(), Some("https://v/sound"));
+    assert!(select_hls(&formats[1..]).is_none());
+
+    let live = [serde_json::json!({"url": "https://v/live", "protocol": "m3u8_native", "vcodec": "avc1.4D401F", "acodec": "mp4a.40.2", "height": 720})];
+    assert_eq!(select_hls(&live).unwrap().1, None);
+}

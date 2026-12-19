@@ -637,6 +637,11 @@ export function useKeyboardShortcuts(params: {
         if (mediaRef.current.status === "playing" && mediaKeyGate()) togglePlayRef.current();
         return;
       }
+      if (e.key === "MediaFastForward" || e.key === "MediaRewind") {
+        e.preventDefault();
+        seekBy(e.key === "MediaRewind" ? -seekBackStepSec : seekForwardStepSec);
+        return;
+      }
       if (e.key === "MediaTrackNext" && hasNextEp && onNextEp) {
         e.preventDefault();
         if (mediaKeyGate()) onNextEp();

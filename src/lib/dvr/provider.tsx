@@ -2,7 +2,16 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { keepRecording } from "./finished";
-import type { DvrSession, DvrStartArgs } from "./types";
+import {
+  onServerRecordings,
+  readServerRecordings,
+  recordsOnServer,
+  removeOnServer,
+  startOnServer,
+  stopOnServer,
+  unplanOnServer,
+} from "./server";
+import type { DvrSession, DvrStartArgs, PlannedRecording } from "./types";
 
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -14,6 +23,9 @@ type DvrContextValue = {
   trash: (path: string) => Promise<void>;
   defaultDir: () => Promise<string>;
   dismiss: (id: string) => void;
+  /** What Pier Server starts by itself later. Always empty in the app. */
+  planned: PlannedRecording[];
+  unplan: (id: string) => Promise<void>;
 };
 
 const DvrContext = createContext<DvrContextValue | null>(null);
@@ -21,6 +33,35 @@ const DvrContext = createContext<DvrContextValue | null>(null);
 export function DvrProvider({ children }: { children: ReactNode }) {
   const [sessions, setSessions] = useState<DvrSession[]>([]);
   const [terminal, setTerminal] = useState<DvrSession[]>([]);
+  const [planned, setPlanned] = useState<PlannedRecording[]>([]);
+
+  const readServer = useCallback(async () => {
+    const now = await readServerRecordings().catch(() => null);
+    if (!now) return;
+    setSessions(now.sessions.filter((s) => s.state === "recording"));
+    setPlanned(now.planned);
+  }, []);
+
+  useEffect(() => {
+    if (!recordsOnServer()) return;
+    void readServer();
+    return onServerRecordings((notice) => {
+      const session = notice.session as DvrSession | undefined;
+      if (notice.event === "progress" && session) {
+        setSessions((prev) =>
+          prev.some((s) => s.id === session.id)
+            ? prev.map((s) => (s.id === session.id ? session : s))
+            : [...prev, session],
+        );
+        return;
+      }
+      if (session && (notice.event === "done" || notice.event === "error")) {
+        setSessions((prev) => prev.filter((s) => s.id !== session.id));
+        setTerminal((prev) => [...prev.filter((s) => s.id !== session.id), session]);
+      }
+      void readServer();
+    });
+  }, [readServer]);
 
   useEffect(() => {
     if (!IS_TAURI) return;
@@ -69,11 +110,17 @@ export function DvrProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const start = useCallback(async (args: DvrStartArgs) => {
+    if (recordsOnServer()) {
+      const id = await startOnServer(args);
+      void readServer();
+      return id;
+    }
     return invoke<string>("dvr_start", { args });
-  }, []);
+  }, [readServer]);
 
   const stop = useCallback(async (id: string) => {
-    await invoke("dvr_stop", { id });
+    if (recordsOnServer()) await stopOnServer(id);
+    else await invoke("dvr_stop", { id });
   }, []);
 
   const reveal = useCallback(async (path: string) => {
@@ -81,8 +128,17 @@ export function DvrProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const trash = useCallback(async (path: string) => {
-    await invoke("dvr_trash", { path });
+    if (recordsOnServer()) await removeOnServer(path);
+    else await invoke("dvr_trash", { path });
   }, []);
+
+  const unplan = useCallback(
+    async (id: string) => {
+      await unplanOnServer(id);
+      await readServer();
+    },
+    [readServer],
+  );
 
   const defaultDir = useCallback(async () => {
     return invoke<string>("dvr_default_dir");
@@ -95,7 +151,19 @@ export function DvrProvider({ children }: { children: ReactNode }) {
   const all = [...sessions, ...terminal];
 
   return (
-    <DvrContext.Provider value={{ sessions: all, start, stop, reveal, trash, defaultDir, dismiss }}>
+    <DvrContext.Provider
+      value={{
+        sessions: all,
+        start,
+        stop,
+        reveal,
+        trash,
+        defaultDir,
+        dismiss,
+        planned,
+        unplan,
+      }}
+    >
       {children}
     </DvrContext.Provider>
   );

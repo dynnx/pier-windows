@@ -397,7 +397,7 @@ const sweepA: Record<string, string> = {
   "{name} is available": "{name} 可用",
   "{name} is taken": "{name} 已被占用",
   "{name} Minecraft skin": "{name} Minecraft 皮肤",
-  "{name} on Harbor": "{name} 的 Harbor 个人资料",
+  "{name} on Pier": "{name} 的 Pier 个人资料",
   "{name} reached {count} five-star ratings": "{name} 获得了 {count} 个五星评分",
   "{name} started watching": "{name} 开始观看",
   "{name} will be removed from Pier. Anything you've set to use it will fall back to Inter.":

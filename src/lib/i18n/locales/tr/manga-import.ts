@@ -1,0 +1,26 @@
+const mangaImport: Record<string, string> = {
+  "Import from another app": "Başka bir uygulamadan içe aktar",
+  "Choose backup": "Yedeği seç",
+  "Brings over the manga you follow and the chapter you reached in each.": "Takip ettiğin mangaları ve her birinde geldiğin bölümü getirir.",
+  "Works with Mihon, Tachiyomi and the apps based on them, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi and Tachimanga.": "Mihon, Tachiyomi ve onlara dayanan uygulamalar, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi ve Tachimanga ile çalışır.",
+  "Make a backup in the other app, then choose that file here. What is already in your library stays as it is.": "Diğer uygulamada yedek al, sonra o dosyayı burada seç. Kitaplığında olanlar olduğu gibi kalır.",
+  "Finding your manga: {done} of {total}": "Mangaların aranıyor: {done} / {total}",
+  "Reading the backup": "Yedek okunuyor",
+  "A big library takes a few minutes. Keep Pier open.": "Büyük bir kitaplık birkaç dakika sürer. Pier'i açık tut.",
+  "Added to your library": "Kitaplığına eklendi",
+  "Already in your library": "Zaten kitaplığındaydı",
+  "Reading places brought over": "Getirilen okuma yerleri",
+  "Kotatsu only saves how far you are in percent, so each chapter is a close guess.": "Kotatsu ilerlemeyi yalnızca yüzde olarak saklar, bu yüzden bölümler yakın bir tahmindir.",
+  "Categories are not brought over.": "Kategoriler getirilmez.",
+  "Not found. You can still search for these.": "Bulunamadı. Bunları yine de arayabilirsin.",
+  "Adult titles and novels, which Pier does not list with manga.": "Pier'in mangalar arasında göstermediği yetişkin içerikler ve romanlar.",
+  "Pier does not know this file. Choose a backup made by one of the apps above.": "Pier bu dosyayı tanımıyor. Yukarıdaki uygulamalardan birinin yedeğini seç.",
+  "This backup is damaged. Make a new one and try again.": "Bu yedek bozuk. Yenisini oluşturup tekrar dene.",
+  "This backup has a password. Make one without a password and try again.": "Bu yedeğin parolası var. Parolasız bir yedek oluşturup tekrar dene.",
+  "This file is too big to be a library backup.": "Bu dosya bir kitaplık yedeği için çok büyük.",
+  "There is no manga in this backup.": "Bu yedekte manga yok.",
+  "The import did not finish, so nothing was added. Check your connection and try again.": "İçe aktarma bitmedi ve hiçbir şey eklenmedi. Bağlantını kontrol edip tekrar dene.",
+  "Your library is saved. Add a manga source to start reading.": "Kitaplığın kaydedildi. Okumaya başlamak için bir manga kaynağı ekle.",
+};
+
+export default mangaImport;

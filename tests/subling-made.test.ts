@@ -5,6 +5,7 @@ import {
   MadeSession,
   readUntil,
   type Ears,
+  type EarsCheck,
   type EarsEvent,
   type EarsStart,
   type MadePicture,
@@ -18,6 +19,7 @@ function fixture(options: {
   base?: number;
   sound?: string;
   installed?: boolean;
+  check?: EarsCheck;
   yes?: boolean;
   connections?: number;
 }) {
@@ -35,7 +37,7 @@ function fixture(options: {
   const jobs: { start: EarsStart; tell: (e: EarsEvent) => void; allowed: number; on: boolean }[] =
     [];
   const ears: Ears = {
-    check: async () => ({ ok: true, installed: options.installed ?? true }),
+    check: async () => options.check ?? { ok: true, installed: options.installed ?? true },
     start: async (start, tell) => void jobs.push({ start, tell, allowed: start.allow, on: true }),
     allow: (id, seconds) => {
       for (const job of jobs) if (job.start.id === id) job.allowed = seconds;
@@ -46,6 +48,7 @@ function fixture(options: {
   };
   const told: Record<string, unknown>[] = [];
   let questions = 0;
+  const sizes: (number | undefined)[] = [];
   const session = new MadeSession(
     ears,
     {
@@ -54,7 +57,8 @@ function fixture(options: {
       audio: () => ({ index: 1, lang: options.sound }),
       startTime: async () => options.base ?? 0,
       connections: async () => options.connections ?? null,
-      mayDownload: async () => {
+      mayDownload: async (_language, megabytes) => {
+        sizes.push(megabytes);
         questions++;
         return options.yes ?? false;
       },
@@ -67,7 +71,7 @@ function fixture(options: {
     for (let left = ms; left > 0; left -= 100) mock.timers.tick(Math.min(100, left));
   };
   const of = (type: string) => told.filter((message) => message.type === type);
-  return { session, picture, jobs, told, of, pass, questions: () => questions };
+  return { session, picture, jobs, told, of, pass, sizes, questions: () => questions };
 }
 
 const words = (from: number, to: number, text = "Bonjour", final = true): EarsEvent => ({
@@ -191,6 +195,39 @@ test("a channel with one connection, another language and a no are left alone", 
     ["off"],
   );
   assert.equal(refused.jobs.length, 0);
+});
+
+test("Whisper's files are asked for with their size, and it is not called this Mac", async () => {
+  const check: EarsCheck = { ok: true, installed: false, megabytes: 190, engine: "whisper" };
+  const f = fixture({ check, yes: true });
+  await f.session.start("fr", true);
+  assert.deepEqual(f.sizes, [190]);
+  assert.equal(f.jobs.length, 1);
+  f.jobs[0].tell({ type: "loading", progress: 0.5 });
+  const state = f.of("state").at(-1)!;
+  assert.equal(state.phase, "loading");
+  assert.equal("engine" in state, false);
+  f.session.stop();
+  mock.timers.reset();
+
+  const mac = fixture({});
+  await mac.session.start("fr", true);
+  assert.equal(mac.of("state")[0].engine, "mac");
+  mac.session.stop();
+});
+
+test("a computer that can't listen says why", async () => {
+  for (const [why, message] of [
+    ["platform", "unable"],
+    ["macos", "unable"],
+    ["language", "language"],
+  ]) {
+    const f = fixture({ check: { why } });
+    await f.session.start("fr", true);
+    assert.equal(f.of("error")[0].message, message);
+    assert.equal(f.jobs.length, 0);
+    mock.timers.reset();
+  }
 });
 
 test("a picture that breaks off right after the second connection gets it back", async () => {

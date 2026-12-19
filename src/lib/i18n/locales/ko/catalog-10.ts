@@ -122,7 +122,7 @@ const catalog10: Record<string, string> = {
   Supernatural: "초자연",
   "Support ElfHosted or Stremio, or give to any charity below, and the badge lands on your profile.":
     "ElfHosted나 Stremio를 후원하거나 아래 자선단체에 기부하면 프로필에 배지가 표시됩니다.",
-  "Support Harbor": "Harbor 후원",
+  "Support Pier": "Pier 후원",
   "Support Stremio": "Stremio 후원",
   Supporting: "조연",
   Sure: "좋아요",
@@ -656,8 +656,7 @@ const catalog10: Record<string, string> = {
     "이 자막에는 타이밍을 측정할 만큼 읽을 수 있는 대사가 없습니다.",
   "There wasn't enough matching dialogue to make a safe correction.":
     "안전하게 보정할 만큼 일치하는 대사가 충분하지 않습니다.",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "이 아바타는 Harbor 오리지널입니다. 가져온 팩은 이 기기에만 저장됩니다. 팩에 넣을 콘텐츠는 사용자가 선택하며, 해당 콘텐츠에 대한 책임도 사용자에게 있습니다.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "이 아바타는 Pier 오리지널입니다. 가져온 팩은 이 기기에만 저장됩니다. 팩에 넣을 콘텐츠는 사용자가 선택하며, 해당 콘텐츠에 대한 책임도 사용자에게 있습니다.",
   "These badges are drawn on posters as you browse. RPDB, in the keys above, is a separate option that bakes scores into the poster image itself.":
     "탐색 중 포스터에 그려지는 배지입니다. 위 키 설정의 RPDB는 포스터 이미지 자체에 평점을 넣는 별도 옵션입니다.",
   "These cards run down your public profile. Set the order they appear in, and hide any you would rather keep to yourself.":
@@ -761,8 +760,7 @@ const catalog10: Record<string, string> = {
     "이 레이아웃에는 아이콘만 표시되므로 레이블은 표시되지 않습니다.",
   "This layout shows icons only, so renaming is off here. Reorder and hide still apply.":
     "이 레이아웃에는 아이콘만 표시되므로 여기서는 이름을 바꿀 수 없습니다. 순서 변경과 숨기기는 계속 적용됩니다.",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "이 링크는 Pier에서 관리하거나 보증하지 않는 외부 사이트로 연결됩니다. 계속하기 전에 주소를 세 번 확인하고, Pier가 아닌 곳에는 절대 Harbor 비밀번호를 입력하지 마세요.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "이 링크는 Pier에서 관리하거나 보증하지 않는 외부 사이트로 연결됩니다. 계속하기 전에 주소를 세 번 확인하고, Pier가 아닌 곳에는 절대 Pier 비밀번호를 입력하지 마세요.",
   "This list is empty, or its items couldn't be matched.":
     "이 목록이 비어 있거나 항목을 일치시킬 수 없습니다.",
   "This list is full ({max} items)": "이 목록이 가득 찼습니다({max}개)",

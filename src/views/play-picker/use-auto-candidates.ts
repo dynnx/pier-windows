@@ -16,11 +16,19 @@ import {
 import type { SourceDescriptor } from "@/lib/together/protocol";
 import { buildMatchScores } from "@/lib/together/source-match";
 import { hostSourceStream } from "@/lib/together/host-stream";
-import { hasInstantMarker, isWatchHub, needsDownload, streamMatchesLangs } from "./picker-utils";
-import { titleTokensPresent } from "@/lib/streams/trust";
+import type { DebridSlug } from "@/lib/debrid/types";
+import {
+  debridMayHold,
+  hasInstantMarker,
+  isWatchHub,
+  needsDownload,
+  streamMatchesLangs,
+} from "./picker-utils";
+import { isYoutubeRow, titleTokensPresent } from "@/lib/streams/trust";
 import { episodeSpanContains } from "@/lib/episode-span";
 
 const RES_PREF: Record<string, number> = { "1080p": 0, "720p": 1, "480p": 2, "4K": 3, SD: 4 };
+const MAX_DEBRID_GUESSES = 8;
 const LIKELY_PACK_BYTES = 12 * 1024 * 1024 * 1024;
 
 export function useAutoCandidates(args: {
@@ -34,6 +42,7 @@ export function useAutoCandidates(args: {
   sourceEntryLineage?: boolean;
   sourceEntryBestEffort?: boolean;
   isCached: (s: ScoredStream) => boolean;
+  debrids: ReadonlyArray<{ slug: DebridSlug }>;
   addons: Array<{ manifest?: { id?: string } }> | null;
   hasStrongAddon: boolean;
   isTorrentioStream: (s: ScoredStream) => boolean;
@@ -56,6 +65,7 @@ export function useAutoCandidates(args: {
     sourceEntryLineage,
     sourceEntryBestEffort,
     isCached,
+    debrids,
     addons,
     hasStrongAddon,
     isTorrentioStream,
@@ -78,9 +88,10 @@ export function useAutoCandidates(args: {
       return hs ? [hs] : [];
     };
     if (!filteredPicker) return hostFallback();
-    const key = (s: ScoredStream) => s.url ?? s.infoHash ?? `${s.addonId}:${s.title ?? ""}`;
+    const key = (s: ScoredStream) =>
+      s.url ?? s.infoHash ?? s.ytId ?? `${s.addonId}:${s.title ?? ""}`;
     const episodeConflict = (s: ScoredStream) => {
-      if (episode == null || s.episode == null) return false;
+      if (episode == null || s.episode == null || isYoutubeRow(s)) return false;
       if (season != null && s.season != null) return !episodeSpanContains(s, season, episode);
       return s.episode !== episode;
     };
@@ -102,7 +113,7 @@ export function useAutoCandidates(args: {
     };
     const nameKnown = (s: ScoredStream): boolean => {
       if (filterDisabled) return true;
-      if (s.seasonPack || s.fileIdx != null) return true;
+      if (s.seasonPack || s.fileIdx != null || isYoutubeRow(s)) return true;
       const hay = s.parsedTitle;
       if (!hay) return true;
       if (isAnime) {
@@ -174,15 +185,21 @@ export function useAutoCandidates(args: {
     });
     const out: ScoredStream[] = [];
     const seen = new Set<string>();
+    let askedDebrid = 0;
     const push = (s: ScoredStream | null | undefined) => {
       if (!s) return;
       s.nameAbsent = !nameKnown(s);
       if (isStreamDead(s)) return;
       if (isWatchHub(s)) return;
       if (episodeConflict(s)) return;
-      if (!isCached(s) && !s.url && !engineP2pEligible(s)) return;
       const k = key(s);
       if (seen.has(k)) return;
+      if (!isCached(s) && !s.url && !isYoutubeRow(s)) {
+        const onDebrid = debridMayHold(s, debrids);
+        if (!onDebrid && !engineP2pEligible(s)) return;
+        // Every miss costs a few seconds, so a title debrid has nothing of ends in the list soon.
+        if (onDebrid && ++askedDebrid > MAX_DEBRID_GUESSES) return;
+      }
       seen.add(k);
       out.push(s);
     };
@@ -244,6 +261,7 @@ export function useAutoCandidates(args: {
     sourceEntryLineage,
     sourceEntryBestEffort,
     isCached,
+    debrids,
     addons,
     hasStrongAddon,
     isTorrentioStream,

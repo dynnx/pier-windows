@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { serverCan } from "@/lib/server/info";
 import type { DvrSession } from "./types";
 
 const KEY = "harbor.dvr.finished.v1";
@@ -18,6 +19,7 @@ let held: FinishedRecording[] | null = null;
 
 function read(): FinishedRecording[] {
   if (held) return held;
+  if (serverCan("recordings")) return (held = []);
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
     held = Array.isArray(saved) ? saved.filter((one) => typeof one?.path === "string") : [];
@@ -30,7 +32,8 @@ function read(): FinishedRecording[] {
 function write(next: FinishedRecording[]): void {
   held = next.slice(0, LIMIT);
   try {
-    localStorage.setItem(KEY, JSON.stringify(held));
+    // Pier Server keeps the list of its own recordings.
+    if (!serverCan("recordings")) localStorage.setItem(KEY, JSON.stringify(held));
   } catch {
     /* the list still works until Harbor quits */
   }
@@ -49,6 +52,10 @@ export function keepRecording(session: DvrSession): void {
     bytes: session.bytesWritten,
   };
   write([entry, ...read().filter((one) => one.path !== entry.path)]);
+}
+
+export function showServerRecordings(list: FinishedRecording[]): void {
+  write(list);
 }
 
 export function forgetRecordings(paths: readonly string[]): void {

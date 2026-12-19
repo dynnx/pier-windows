@@ -17,7 +17,7 @@ const togetherSimple: Record<string, string> = {
     "تعمل الغرف دون أي إعداد. الخادم الوسيط الخاص بك يفيد فقط إذا كانت شبكتك تحجبها، أو إذا كان لدى صديقك إصدار أقدم من Pier.",
   "Use my own relay": "استخدام خادمي الوسيط",
   "Set up a relay": "إعداد خادم وسيط",
-  "Invite Harbor friends": "دعوة أصدقاء Harbor",
+  "Invite friends": "دعوة أصدقاء المجتمع",
   "Room options": "خيارات الغرفة",
   "Send a friend the code or the link.": "أرسل الرمز أو الرابط إلى صديق.",
   "Room open": "الغرفة مفتوحة",

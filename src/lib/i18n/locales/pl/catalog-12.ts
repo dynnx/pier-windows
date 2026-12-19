@@ -138,8 +138,7 @@ const catalog12: Record<string, string> = {
     "Wyświetlaj listy AniList jako rzędy na stronie Anime, synchronizuj postęp oglądania po ukończeniu odcinków i używaj awatara AniList jako zdjęcia w Pier. Bezpłatnie na anilist.co.",
   "Show your AniList profile picture as your Pier avatar.":
     "Używaj zdjęcia profilowego AniList jako awatara Pier.",
-  "Show your Harbor profile picture on the community":
-    "Pokaż swoje zdjęcie profilowe Harbor w społeczności",
+  "Show your profile picture on the community": "Pokaż swoje zdjęcie profilowe społeczności w społeczności",
   "Show your Letterboxd card": "Pokaż swoją kartę Letterboxd",
   "Show your Simkl card": "Pokaż swoją kartę Simkl",
   "Show your favourite games, books and music on your profile":
@@ -206,8 +205,8 @@ const catalog12: Record<string, string> = {
     "Zaloguj się na karcie Moje motywy, aby dołączyć do rozmowy.",
   "Sign in from the sidebar after saving. Library and addons stay separate.":
     "Po zapisaniu zaloguj się z paska bocznego. Biblioteka i dodatki pozostaną oddzielne.",
-  "Sign in to Harbor": "Zaloguj się do Harbor",
-  "Sign in to Harbor to check availability.": "Zaloguj się do Harbor, aby sprawdzić dostępność.",
+  "Sign in to the community": "Zaloguj się do społeczności",
+  "Sign in to the community to check availability.": "Zaloguj się do społeczności, aby sprawdzić dostępność.",
   "Sign in to Stremio": "Zaloguj się do Stremio",
   "Sign in to Stremio first so Pier knows which watchlist to sync.":
     "Najpierw zaloguj się do Stremio, aby Pier wiedział, którą listę do obejrzenia synchronizować.",
@@ -243,26 +242,24 @@ const catalog12: Record<string, string> = {
   "Sign in to sync your library, watch progress, and addons.":
     "Zaloguj się, aby synchronizować bibliotekę, postęp oglądania i dodatki.",
   "Sign in to upload a custom image.": "Zaloguj się, aby przesłać własny obraz.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "Najpierw zaloguj się na konto Harbor. Zaimportowane oceny zostaną zapisane w Twoim profilu.",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "Najpierw zaloguj się na konto społeczności. Zaimportowane oceny zostaną zapisane w Twoim profilu.",
   "Sign in with": "Zaloguj się przez",
   "Sign in with Stremio": "Zaloguj się przez Stremio",
   "Sign in with a server, username and password":
     "Zaloguj się przy użyciu serwera, nazwy użytkownika i hasła",
   "Sign in, or make an account": "Zaloguj się lub utwórz konto",
   "Sign out": "Wyloguj się",
-  "Sign out of Harbor": "Wyloguj się z Harbor",
-  "Sign out of Harbor account": "Wyloguj się z konta Harbor",
+  "Sign out of the community": "Wyloguj się ze społeczności",
+  "Sign out of the community account": "Wyloguj się z konta społeczności",
   "Sign-in failed.": "Logowanie nie powiodło się.",
   "Signed in as {name}": "Zalogowano jako {name}",
   "Signed in as {username}": "Zalogowano jako {username}",
-  "Signed in to Harbor": "Zalogowano do Harbor",
-  "Signed in to your Harbor account": "Zalogowano na Twoje konto Harbor",
+  "Signed in to the community": "Zalogowano do społeczności",
+  "Signed in to your community account": "Zalogowano na Twoje konto społeczności",
   "Signed in. Your library is on the TV.":
     "Zalogowano. Twoja biblioteka jest dostępna na telewizorze.",
-  "Signed out of Harbor": "Wylogowano z Harbor",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
-    "Logowanie do konta Harbor. Twoje profile pojawią się za chwilę.",
+  "Signed out of the community": "Wylogowano ze społeczności",
+  "Signing in to your community account. Your profiles will appear in a moment.": "Logowanie do konta społeczności. Twoje profile pojawią się za chwilę.",
   "Signing in…": "Logowanie…",
   "Signing the TV in to Stremio, Trakt, AniList and the metadata keys. Scan the code with your phone from the TV itself.":
     "Logowanie telewizora do Stremio, Trakt i AniList oraz dodawanie kluczy metadanych. Zeskanuj kod telefonem bezpośrednio z ekranu telewizora.",
@@ -404,8 +401,7 @@ const catalog12: Record<string, string> = {
   "Something unexpected went wrong. Nothing may have been written. Retry to re-check.":
     "Wystąpił nieoczekiwany błąd. Możliwe, że nic nie zostało zapisane. Spróbuj ponownie, aby to sprawdzić.",
   "Something went wrong on the way there.": "Po drodze wystąpił problem.",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
-    "Wystąpił problem z połączeniem z Harbor. Sprawdź połączenie i spróbuj ponownie.",
+  "Something went wrong reaching Pier. Check your connection and try again.": "Wystąpił problem z połączeniem z Pier. Sprawdź połączenie i spróbuj ponownie.",
   "Something went wrong.": "Coś poszło nie tak.",
   Song: "Piosenka",
   "Song ID provider": "Dostawca rozpoznawania utworów",
@@ -523,8 +519,7 @@ const catalog12: Record<string, string> = {
   "Start here. The ones almost everyone has.": "Zacznij tutaj. Te dodatki ma prawie każdy.",
   "Start import": "Rozpocznij import",
   "Start of manga": "Początek mangi",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "Rozpocznij lub zatrzymaj nagrywanie obrazu do pliku GIF (bez napisów). Plik zostanie zapisany w folderze Obrazy/Harbor.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "Rozpocznij lub zatrzymaj nagrywanie obrazu do pliku GIF (bez napisów). Plik zostanie zapisany w folderze Obrazy/Pier.",
   "Start over": "Zacznij od nowa",
   "Start playback": "Rozpocznij odtwarzanie",
   "Start recording": "Rozpocznij nagrywanie",
@@ -673,8 +668,7 @@ const catalog12: Record<string, string> = {
   "Streams over {cap} Mbps will rank lower, even when cached.":
     "Strumienie o przepływności powyżej {cap} Mb/s będą zajmować niższą pozycję, nawet jeśli znajdują się w pamięci podręcznej.",
   "Stremio ID": "Identyfikator Stremio",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Osoby wspierające Stremio otrzymują specjalną odznakę na swoim profilu Harbor.",
+  "Stremio Supporters get a special badge on their profile.": "Osoby wspierające Stremio otrzymują specjalną odznakę na swoim profilu społeczności.",
   "Stremio account": "Konto Stremio",
   "Stremio account (email / sign out)": "Konto Stremio (adres e-mail / wylogowanie)",
   "Stremio addon, packaged into Pier's catalog.":

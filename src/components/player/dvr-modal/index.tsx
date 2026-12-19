@@ -14,6 +14,8 @@ export function DvrModal({
   url,
   channelName,
   channelLogo,
+  channelId,
+  headers,
   currentProgram,
   nextProgram,
 }: {
@@ -22,6 +24,8 @@ export function DvrModal({
   url: string;
   channelName: string;
   channelLogo: string | null;
+  channelId?: string;
+  headers?: Record<string, string>;
   currentProgram: EpgProgram | null;
   nextProgram: EpgProgram | null;
 }) {
@@ -73,7 +77,7 @@ export function DvrModal({
             currentProgram={currentProgram}
             nextProgram={nextProgram}
             onStart={async (payload) => {
-              await start(payload);
+              await start({ ...payload, headers, channelId, poster: channelLogo ?? undefined });
               onClose();
             }}
             getDefaultDir={defaultDir}

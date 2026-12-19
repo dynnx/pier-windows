@@ -14,6 +14,7 @@ type Toast = {
   listener?: ListenerAvatar;
   position: "center" | "right";
   overlayPosition?: ToastPosition;
+  ms?: number;
 };
 
 const POSITION_CLASSES: Record<ToastPosition, string> = {
@@ -35,8 +36,9 @@ export function emitListToast(
   text: string,
   tone: Toast["tone"] = "success",
   overlayPosition?: ToastPosition,
+  ms?: number,
 ): void {
-  showToast({ text, tone, position: "center", overlayPosition });
+  showToast({ text, tone, position: "center", overlayPosition, ms });
 }
 
 export function emitListenAlongToast(
@@ -55,7 +57,7 @@ export function ListToastHost() {
     const onToast = (t: Toast) => {
       setToast(t);
       if (timerRef.current != null) window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setToast(null), 2400);
+      timerRef.current = window.setTimeout(() => setToast(null), t.ms ?? 2400);
     };
     listeners.add(onToast);
     return () => {

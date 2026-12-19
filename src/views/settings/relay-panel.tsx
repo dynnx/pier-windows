@@ -366,16 +366,16 @@ export function TogetherRelayPanel({
           <SettingRow
             wide
             icon={<PublicRelayMark />}
-            label={t("Harbor's public relay")}
+            label={t("The public relay")}
             desc={t("A relay we run. Nothing to set up, and it stays current on its own.")}
-            tip={t("Hit your daily quota? Use Harbor's public relay, or host your own.")}
+            tip={t("Hit your daily quota? Use the public relay, or host your own.")}
           >
             <button
               onClick={() => update({ togetherRelayUrl: HARBOR_PUBLIC_RELAY })}
               className={ROW_ACTION}
             >
               <Relay size={16} strokeWidth={1.9} />
-              {t("Use Harbor's public relay")}
+              {t("Use the public relay")}
             </button>
           </SettingRow>
 
@@ -450,7 +450,7 @@ export function TogetherRelayPanel({
                   passive.needsUpdate
                     ? isPubRelay
                       ? t(
-                          "Running version {version}. Harbor's public relay updates itself, so there is nothing for you to do.",
+                          "Running version {version}. The public relay updates itself, so there is nothing for you to do.",
                           { version: relayVersion },
                         )
                       : t(

@@ -228,7 +228,7 @@ export function Topbar({ connecting = false }: { connecting?: boolean } = {}) {
               </Control>
               <Control
                 label={maxed ? t("chrome.restore") : t("chrome.maximize")}
-                onClick={() => void toggleMaximize()}
+                onClick={toggleMaximize}
               >
                 <WindowControlGlyph kind="maximize" maximized={maxed} />
               </Control>

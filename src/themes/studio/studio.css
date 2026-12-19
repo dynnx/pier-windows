@@ -490,8 +490,14 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+/* Ends in a soft shade, so rows slide under it instead of being cut off by a line. */
 :root[data-in-browser] [data-studio-topbar-fill] {
-  background: var(--color-canvas);
+  bottom: -20px;
+  background: linear-gradient(
+    var(--color-canvas) 45%,
+    color-mix(in srgb, var(--color-canvas) 78%, transparent) 70%,
+    transparent
+  );
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -668,7 +674,8 @@
   scrollbar-width: none;
 }
 
-[data-theme-layout="studio"] * {
+/* Any scrollbar-color makes Chromium drop the slim ::-webkit-scrollbar bars for the wide system ones. */
+[data-theme-layout="studio"]:where(:not([data-os="windows"])) * {
   scrollbar-color: color-mix(in srgb, var(--color-ink) 16%, transparent) transparent;
 }
 

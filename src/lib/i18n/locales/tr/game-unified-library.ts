@@ -92,7 +92,7 @@ export default {
   "games.unified.playtime.most": "En çok kayıtlı süre",
   "games.unified.playtime.steam": "Steam’de {time}",
   "games.unified.playtime.zeroSteam": "Steam’de kayıtlı oynama süresi yok",
-  "games.unified.playtime.zeroHarbor": "Harbor’da kayıtlı oynama süresi yok",
+  "games.unified.playtime.zeroHarbor": "Pier’da kayıtlı oynama süresi yok",
   "games.unified.playtime.unknownHint":
     "Steam hesabının oynama süresi mevcut değil veya bu kaynak oynama süresi bildirmiyor.",
   "games.unified.playtime.note":

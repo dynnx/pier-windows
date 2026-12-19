@@ -529,7 +529,7 @@ const settings: Record<string, string> = {
   "Cover Image URL": "URL des Titelbilds",
   Create: "Erstellen",
   "Create Custom Token": "Benutzerdefiniertes Token erstellen",
-  "Create Harbor account": "Harbor-Konto erstellen",
+  "Create community account": "Community-Konto erstellen",
   "Create Token": "Token erstellen",
   "Create folders for movies and shows": "Ordner für Filme und Serien erstellen",
   "Credit (optional)": "Namensnennung (optional)",
@@ -755,8 +755,7 @@ const settings: Record<string, string> = {
     "Jeder, der diese Pier-Instanz verwendet, erhält einen eigenen Wiedergabeverlauf, Avatar, eine eigene Farbe und eine optionale PIN. Du kannst jederzeit wechseln.",
   "Everything releasing in the current month from TMDB.":
     "Alle Veröffentlichungen des aktuellen Monats laut TMDB.",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "Alles, was du hier speicherst, bleibt in diesem Browser: deine Stremio-Anmeldung, API-Schlüssel, dein Wiedergabefortschritt, der Auswahl-Cache und ausgeblendete Tipps. Harbor-Server sehen davon nichts. Beim Löschen deiner Browserdaten wird alles entfernt.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "Alles, was du hier speicherst, bleibt in diesem Browser: deine Stremio-Anmeldung, API-Schlüssel, dein Wiedergabefortschritt, der Auswahl-Cache und ausgeblendete Tipps. Pier-Server sehen davon nichts. Beim Löschen deiner Browserdaten wird alles entfernt.",
   "Excludes direct and debrid streams with no seeders.":
     "Schließt Direkt- und Debrid-Streams ohne Seeder aus.",
   "Exit playback and return to the previous view.":
@@ -972,8 +971,7 @@ const settings: Record<string, string> = {
   "Pier's native player chrome.": "Piers native Player-Bedienelemente.",
   "Pier's player applies the interpolation itself, embedded like normal playback, and starts SVP Manager in the tray for licensing. Restart playback to apply. If video goes black or won't start, turn this off.":
     "Piers Player wendet die Interpolation direkt wie bei der normalen Wiedergabe an und startet zur Lizenzierung den SVP Manager im Infobereich. Starte die Wiedergabe neu, um die Änderung anzuwenden. Wenn das Video schwarz bleibt oder nicht startet, deaktiviere diese Option.",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "Das öffentliche Relay von Harbor wird automatisch aktualisiert. Du musst nichts tun.",
+  "The public relay updates automatically; nothing to do.": "Das öffentliche Relay der Community wird automatisch aktualisiert. Du musst nichts tun.",
   "Hard stroke around each letter. High contrast.":
     "Kräftige Kontur um jeden Buchstaben. Hoher Kontrast.",
   "Hardware acceleration": "Hardwarebeschleunigung",
@@ -1021,8 +1019,7 @@ const settings: Record<string, string> = {
   High: "Hoch",
   "High-quality episode images": "Hochwertige Episodenbilder",
   Hit: "Treffer",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "Tageskontingent erreicht? Nutze Harbors öffentliches Relay oder hoste dein eigenes.",
+  "Hit your daily quota? Use the public relay, or host your own.": "Tageskontingent erreicht? Nutze das öffentliche Relay oder hoste dein eigenes.",
   "Hitting Play jumps straight into playback with the best stream Pier finds.":
     "Wenn du auf „Wiedergeben“ drückst, startet sofort die Wiedergabe mit dem besten von Pier gefundenen Stream.",
   "Hitting Play opens the source list so you can choose quality, debrid, and audio yourself.":
@@ -1830,11 +1827,9 @@ const settings: Record<string, string> = {
   "Save rule": "Regel speichern",
   "Save sharper frames instead of light thumbnails. They look crisper on the card but take more space, so fewer are kept before the oldest roll off.":
     "Speichert schärfere Einzelbilder statt platzsparender Vorschaubilder. Sie wirken auf der Karte klarer, brauchen aber mehr Speicherplatz. Daher werden weniger behalten, bevor die ältesten entfernt werden.",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "Das aktuelle Einzelbild (nur Video, ohne Untertitel) als PNG unter Bilder/Harbor speichern.",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "Das aktuelle Einzelbild (nur Video, ohne Untertitel) als PNG unter Bilder/Pier speichern.",
   "Save the worker source. Copy": "Worker-Quelle speichern. Kopieren",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Speichere den Worker-Quellcode. Kopiere {code1} aus dem Harbor-Repository in ein neues Verzeichnis namens {code2}.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Speichere den Worker-Quellcode. Kopiere {code1} aus dem Pier-Repository in ein neues Verzeichnis namens {code2}.",
   "Save this": "Speichern",
   "Save this {code} next to it:": "Speichere {code} daneben:",
   "Saved frame": "Gespeichertes Einzelbild",
@@ -1887,8 +1882,7 @@ const settings: Record<string, string> = {
   "Self-test": "Selbsttest",
   "Self-test is disabled while strict remote streaming is on. It downloads a small test file over peer-to-peer on this machine.":
     "Der Selbsttest ist deaktiviert, solange striktes Remote-Streaming aktiv ist. Er lädt auf diesem Gerät eine kleine Testdatei über P2P herunter.",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Sende einen Fehlerbericht direkt an das Harbor-Team. Screenshots und Bildschirmaufnahmen sind willkommen.",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "Sende einen Fehlerbericht direkt an das Community-Team. Screenshots und Bildschirmaufnahmen sind willkommen.",
   "Send audio to specific speakers, headphones or a receiver. System default follows Windows.":
     "Gib Audio über bestimmte Lautsprecher, Kopfhörer oder einen Receiver aus. Bei der Systemvorgabe wird die Windows-Einstellung übernommen.",
   "Send test": "Test senden",
@@ -2032,7 +2026,7 @@ const settings: Record<string, string> = {
     "Zeigt deine Letterboxd-Kataloge auf der Startseite und einen Letterboxd-Bereich auf Filmseiten an.",
   "Side rail": "Seitenleiste",
   "Sidebar layout": "Seitenleistenlayout",
-  "Sign in to Harbor": "Bei Harbor anmelden",
+  "Sign in to the community": "Bei der Community anmelden",
   "Sign in to Stremio first so Pier knows which watchlist to sync.":
     "Melde dich zuerst bei Stremio an, damit Pier weiß, welche Merkliste synchronisiert werden soll.",
   "Sign in to Stremio first.": "Melde dich zuerst bei Stremio an.",
@@ -2044,7 +2038,7 @@ const settings: Record<string, string> = {
     "Melde dich zuerst bei Stremio an. Deine installierten Add-ons werden von dort synchronisiert.",
   "Sign in to sync your library, watch progress, and addons.":
     "Melde dich an, um deine Mediathek, deinen Wiedergabefortschritt und deine Add-ons zu synchronisieren.",
-  "Sign out of Harbor account": "Vom Harbor-Konto abmelden",
+  "Sign out of the community account": "Vom Community-Konto abmelden",
   Simkl: "Simkl",
   "Single -1:12 label, both ends collapse.":
     "Einzelne -1:12-Anzeige, beide Enden werden eingeklappt.",
@@ -2108,8 +2102,7 @@ const settings: Record<string, string> = {
     "Quadratisches Signet in der Seitenleiste. Transparente PNG- oder SVG-Dateien eignen sich am besten.",
   Stable: "Stabil",
   "Stable selectors": "Stabile Selektoren",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "Aufnahme eines GIFs vom Video starten oder stoppen (ohne Untertitel). Wird unter Bilder/Harbor gespeichert.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "Aufnahme eines GIFs vom Video starten oder stoppen (ohne Untertitel). Wird unter Bilder/Pier gespeichert.",
   "Start server": "Server starten",
   "Start trailers with audio": "Trailer mit Ton starten",
   Starting: "Wird gestartet",
@@ -2443,7 +2436,7 @@ const settings: Record<string, string> = {
   "Upscales SDR video with AI on an Nvidia RTX GPU (turn on RTX Video Super Resolution in the Nvidia app; needs GPU decode). Experimental. Unavailable while SVP is active for the current video.":
     "Skaliert SDR-Videos per KI auf einer Nvidia-RTX-GPU hoch (aktiviere RTX Video Super Resolution in der Nvidia-App; GPU-Decodierung erforderlich). Experimentell. Nicht verfügbar, solange SVP für das aktuelle Video aktiv ist.",
   "Use Pier's built-in engine (beta)": "Piers integrierte Engine verwenden (Beta)",
-  "Use Harbor's public relay": "Öffentliches Relay von Harbor verwenden",
+  "Use the public relay": "Öffentliches Relay der Community verwenden",
   "Use MyAnimeList avatar": "MyAnimeList-Avatar verwenden",
   "Use a custom meta addon you installed (e.g. a localized Cinemeta) for titles and descriptions instead of the built-in Cinemeta. Falls back to Cinemeta if yours has no data.":
     "Ein von dir installiertes benutzerdefiniertes Metadaten-Add-on (z. B. ein lokalisiertes Cinemeta) anstelle des integrierten Cinemeta für Titel und Beschreibungen verwenden. Wenn dein Add-on keine Daten liefert, wird auf Cinemeta zurückgegriffen.",
@@ -2665,7 +2658,7 @@ const settings: Record<string, string> = {
   blocked: "blockiert",
   "bot token": "Bot-Token",
   "box above.": "Feld oben.",
-  "by Harbor contributors": "von Harbor-Mitwirkenden",
+  "by Harbor contributors": "von Pier-Mitwirkenden",
   "by {name}": "von {name}",
   "chat ID": "Chat-ID",
   "commentary, descriptive": "Kommentar, Audiodeskription",
@@ -2675,8 +2668,7 @@ const settings: Record<string, string> = {
   "feature broken": "Funktion defekt",
   "for higher rate limits; leave blank for the free anonymous tier.":
     "für höhere Anfragelimits; für die kostenlose anonyme Nutzung leer lassen.",
-  "from the Harbor repo into a new directory as":
-    "aus dem Harbor-Repository in ein neues Verzeichnis als",
+  "from the Pier repo into a new directory as": "aus dem Pier-Repository in ein neues Verzeichnis als",
   hidden: "ausgeblendet",
   "https://posters.example.com or a pattern with {id}":
     "https://posters.example.com oder ein Muster mit {id}",

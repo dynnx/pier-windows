@@ -149,7 +149,7 @@ for (const mediaType of ["movie", "series", "anime", "manga"]) {
     });
     try {
       assert.match(document.body.textContent, /قصة English طويلة 😭/);
-      assert.ok(document.querySelector('[aria-label="Harbor users average score 7.5/10"]'));
+      assert.ok(document.querySelector('[aria-label="Community average score 7.5/10"]'));
       if (mediaType === "manga") assert.match(document.body.textContent, /Chapter 123/);
       else assert.ok(document.querySelector('[aria-label="IMDb 8.4/10"] svg[role="img"]'));
       assert.doesNotMatch(document.body.textContent, /undefined|NaN/);
@@ -193,7 +193,7 @@ test("rating sources use icons and the card shows up to three friends with the r
     assert.match(score.firstElementChild.getAttribute("class"), /size-3[.]5.*eba018/);
     assert.match(row.textContent, /\+1/);
     assert.equal(
-      document.querySelector('[aria-label="Harbor users average score 7.5/10"]').textContent,
+      document.querySelector('[aria-label="Community average score 7.5/10"]').textContent,
       "7.5",
     );
     assert.equal(document.querySelector('[aria-label="IMDb 8.4/10"]').textContent, "IMDb8.4");

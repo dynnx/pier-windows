@@ -50,7 +50,7 @@ const folderName = (path: string) =>
 const loaderName = (name: string) =>
   name === "neoforge" ? "NeoForge" : name[0].toUpperCase() + name.slice(1);
 async function external(url: string) {
-  const { openUrl } = await import("@tauri-apps/plugin-opener");
+  const { openUrl } = await import("@/lib/open-link");
   await openUrl(url);
 }
 

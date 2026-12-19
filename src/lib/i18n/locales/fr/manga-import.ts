@@ -1,0 +1,26 @@
+const mangaImport: Record<string, string> = {
+  "Import from another app": "Importer depuis une autre app",
+  "Choose backup": "Choisir la sauvegarde",
+  "Brings over the manga you follow and the chapter you reached in each.": "Récupère les mangas que tu suis et le chapitre atteint dans chacun.",
+  "Works with Mihon, Tachiyomi and the apps based on them, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi and Tachimanga.": "Fonctionne avec Mihon, Tachiyomi et les apps qui en dérivent, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi et Tachimanga.",
+  "Make a backup in the other app, then choose that file here. What is already in your library stays as it is.": "Fais une sauvegarde dans l'autre app, puis choisis ce fichier ici. Ce qui est déjà dans ta bibliothèque ne change pas.",
+  "Finding your manga: {done} of {total}": "Recherche de tes mangas : {done} sur {total}",
+  "Reading the backup": "Lecture de la sauvegarde",
+  "A big library takes a few minutes. Keep Pier open.": "Une grande bibliothèque prend quelques minutes. Garde Pier ouvert.",
+  "Added to your library": "Ajoutés à ta bibliothèque",
+  "Already in your library": "Déjà dans ta bibliothèque",
+  "Reading places brought over": "Positions de lecture récupérées",
+  "Kotatsu only saves how far you are in percent, so each chapter is a close guess.": "Kotatsu n'enregistre ta progression qu'en pourcentage, donc chaque chapitre est une bonne estimation.",
+  "Categories are not brought over.": "Les catégories ne sont pas récupérées.",
+  "Not found. You can still search for these.": "Introuvables. Tu peux toujours les chercher.",
+  "Adult titles and novels, which Pier does not list with manga.": "Titres pour adultes et romans, que Pier n'affiche pas avec les mangas.",
+  "Pier does not know this file. Choose a backup made by one of the apps above.": "Pier ne reconnaît pas ce fichier. Choisis une sauvegarde faite par l'une des apps ci-dessus.",
+  "This backup is damaged. Make a new one and try again.": "Cette sauvegarde est endommagée. Fais-en une nouvelle et réessaie.",
+  "This backup has a password. Make one without a password and try again.": "Cette sauvegarde a un mot de passe. Fais-en une sans mot de passe et réessaie.",
+  "This file is too big to be a library backup.": "Ce fichier est trop gros pour être une sauvegarde de bibliothèque.",
+  "There is no manga in this backup.": "Il n'y a aucun manga dans cette sauvegarde.",
+  "The import did not finish, so nothing was added. Check your connection and try again.": "L'importation n'est pas allée au bout et rien n'a été ajouté. Vérifie ta connexion et réessaie.",
+  "Your library is saved. Add a manga source to start reading.": "Ta bibliothèque est enregistrée. Ajoute une source de mangas pour commencer à lire.",
+};
+
+export default mangaImport;

@@ -359,8 +359,7 @@ const residual: Record<string, string> = {
   "Report sent": "Đã gửi báo cáo",
   "Thanks. Tracked as {id}.": "Cảm ơn. Mã theo dõi: {id}.",
   "Could not send: {message}": "Không thể gửi: {message}",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "Gửi thẳng thông tin ngữ cảnh ở trên đến đội ngũ Harbor. Không bao gồm khóa hay dữ liệu thư viện.",
+  "Sends the context above straight to the team. No keys or library data.": "Gửi thẳng thông tin ngữ cảnh ở trên đến đội ngũ cộng đồng. Không bao gồm khóa hay dữ liệu thư viện.",
   "Technical detail": "Thông tin kỹ thuật",
   "Copy to clipboard": "Sao chép vào bảng nhớ tạm",
   "Choose where to open this link": "Chọn nơi mở liên kết này",
@@ -382,7 +381,7 @@ const residual: Record<string, string> = {
   "Resolving manifest": "Đang phân giải manifest",
   "Added to Pier": "Đã thêm vào Pier",
   "Saved to your library.": "Đã lưu vào thư viện của bạn.",
-  "Verified Harbor Staff": "Nhân viên Harbor đã được xác minh",
+  "Verified staff": "Nhân viên cộng đồng đã được xác minh",
   "Diagnostics request": "Yêu cầu dữ liệu chẩn đoán",
   "Sharing your diagnostics for issue #{ticket}. Your session tokens, API keys, and passwords are removed before anything leaves your device.":
     "Đang chia sẻ dữ liệu chẩn đoán của bạn cho sự cố #{ticket}. Token phiên, khóa API và mật khẩu của bạn sẽ được xóa trước khi bất kỳ dữ liệu nào rời khỏi thiết bị.",

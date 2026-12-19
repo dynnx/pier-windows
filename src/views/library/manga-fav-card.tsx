@@ -1,7 +1,7 @@
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
 import { Poster } from "@/components/poster";
-import { hasAnyMangaSource } from "@/lib/manga/sources";
+import { hasAnyMangaSource, isComicTitle } from "@/lib/manga/sources";
 import { resolveMangaOpen } from "@/lib/manga/open-resolve";
 import { useMangaFavorites, type MangaFavEntry } from "@/lib/manga-favorites";
 import { useT } from "@/lib/i18n";
@@ -18,7 +18,7 @@ export function MangaFavCard({ entry }: { entry: MangaFavEntry }) {
   const open = async () => {
     if (busy) return;
     const title = entry.title.trim();
-    if (!title || !hasAnyMangaSource()) {
+    if (!title || !hasAnyMangaSource() || isComicTitle(entry.id, entry.sourceId)) {
       openManga(entry.id);
       return;
     }

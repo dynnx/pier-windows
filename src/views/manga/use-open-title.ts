@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useMangaFavorites } from "@/lib/manga-favorites";
 import { resolveMangaOpen } from "@/lib/manga/open-resolve";
-import { hasAnyMangaSource } from "@/lib/manga/sources";
+import { hasAnyMangaSource, isComicTitle } from "@/lib/manga/sources";
 import { useView } from "@/lib/view";
 
 /** Opens a saved favorite, re-resolving stale or source-less ids by title. */
@@ -13,7 +13,7 @@ export function useOpenTitle() {
   const open = async (id: string, title: string, altTitle?: string, sourceId?: string) => {
     if (busyRef.current.has(id)) return;
     const name = title.trim();
-    if (!name || !hasAnyMangaSource()) {
+    if (!name || !hasAnyMangaSource() || isComicTitle(id, sourceId)) {
       openManga(id);
       return;
     }

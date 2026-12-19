@@ -75,17 +75,20 @@ export const SHARED_SETTINGS: readonly (keyof Settings)[] = NAMES;
 
 type Rows = Settings["homeRows"];
 
-/** Own collections can hold the address of an add-on, and that can hold a key. */
+/**
+ * Own collections can hold the address of an add-on, and that can hold a key. They and the tiles
+ * travel sealed, under the names every app knows (cloud/home-extra.ts).
+ */
 function outward(name: keyof Settings, value: unknown): Json {
   if (name !== "homeRows") return (value ?? null) as Json;
-  const { customSources: _kept, ...rest } = value as Rows;
+  const { customSources: _sources, tiles: _tiles, tilesOn: _on, ...rest } = value as Rows;
   return rest as unknown as Json;
 }
 
 function inward(name: keyof Settings, value: Json, settings: Settings): unknown {
-  return name === "homeRows"
-    ? { ...(value as object), customSources: settings.homeRows.customSources }
-    : value;
+  if (name !== "homeRows") return value;
+  const { customSources, tiles, tilesOn } = settings.homeRows;
+  return { ...(value as object), customSources, tiles, tilesOn };
 }
 
 const kind = (value: unknown): string =>

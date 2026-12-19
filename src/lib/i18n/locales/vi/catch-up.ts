@@ -1,5 +1,13 @@
 // Words from many screens that had no translation yet, caught up on 2026-12-18.
 const catchUp: Record<string, string> = {
+  "Close Harbor and reopen Pier to bring over your profiles and sign-ins.":
+    "Đóng Harbor rồi mở lại Pier để chuyển hồ sơ và thông tin đăng nhập của bạn sang.",
+  "Close Harbor and reopen Pier to bring over the rest of your sign-ins and settings.":
+    "Đóng Harbor rồi mở lại Pier để chuyển phần đăng nhập và cài đặt còn lại của bạn sang.",
+  "If it does not show up, allow Pier on private networks in Windows Firewall.":
+    "Nếu không thấy, hãy cho phép Pier trên mạng riêng tư trong Tường lửa Windows.",
+  "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.":
+    "Một ứng dụng khác trên PC này đang dùng cổng {WEB_PORT}, nên không thể mở Pier từ thiết bị khác. Hãy đóng ứng dụng đó rồi kiểm tra lại.",
   "open Pier": "mở Pier",
   "Pier is locked": "Pier đang khóa",
   Unlock: "Mở khóa",
@@ -53,6 +61,10 @@ const catchUp: Record<string, string> = {
   "Lock Pier": "Khóa Pier",
   "Asks for Touch ID, your password or your profile's PIN when Pier opens.":
     "Yêu cầu Touch ID, mật khẩu hoặc mã PIN hồ sơ của bạn khi mở Pier.",
+  "Asks for Windows Hello or your profile's PIN when Pier opens.":
+    "Yêu cầu Windows Hello hoặc mã PIN hồ sơ của bạn khi mở Pier.",
+  "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.":
+    "Biểu tượng cửa sổ và thanh tác vụ thay đổi ngay. Lối tắt và biểu tượng đã ghim vẫn giữ biểu tượng thường dùng.",
   "Asks for your profile's PIN when Pier opens.": "Yêu cầu mã PIN hồ sơ của bạn khi mở Pier.",
   "Give your profile a PIN first.": "Trước tiên hãy đặt mã PIN cho hồ sơ của bạn.",
   "Live TV watch history": "Lịch sử xem TV trực tiếp",
@@ -154,7 +166,7 @@ const catchUp: Record<string, string> = {
     "Đã ẩn {n} nguồn vì giả, không khớp hoặc ngoài giới hạn của bạn",
   "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.":
     "Pier trên trình duyệt không tự mở được torrent. Hãy thêm TorBox hoặc dịch vụ debrid khác trong Cài đặt, hoặc chọn nguồn khác.",
-  "Harbor community": "Cộng đồng Harbor",
+  "Community": "Cộng đồng",
   "Enter this code at github.com/login/device": "Nhập mã này tại github.com/login/device",
   "Copy code and open GitHub": "Sao chép mã và mở GitHub",
   "Copied. Paste it on GitHub; Pier goes on by itself.":
@@ -163,14 +175,29 @@ const catchUp: Record<string, string> = {
     "Đăng nhập một lần trên mỗi thiết bị để hồ sơ, cài đặt, giao diện, đội và danh sách của bạn giống nhau ở mọi nơi.",
   "Everything is kept in a secret gist of your own GitHub account.":
     "Mọi thứ được lưu trong một gist bí mật của chính tài khoản GitHub của bạn.",
-  "The original Harbor's own sign-in, only for public profiles and shared themes.":
-    "Đăng nhập của Harbor gốc, chỉ dành cho hồ sơ công khai và giao diện được chia sẻ.",
+  "Only for public profiles and shared themes. This sign-in is run by harborcommunity.site and is separate from your Pier account.": "Chỉ dành cho hồ sơ công khai và chủ đề được chia sẻ. Phần đăng nhập này do harborcommunity.site vận hành và tách biệt với tài khoản Pier của bạn.",
   "Some recordings could not be moved to the Trash.":
     "Không thể chuyển một số bản ghi vào Thùng rác.",
   "Move {n} to the Trash": "Chuyển {n} mục vào Thùng rác",
   "Move to the Trash": "Chuyển vào Thùng rác",
-  "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.":
-    "Relay không bắt buộc: Xem cùng nhau hoạt động mà không cần relay. Nghe cùng nhau thì cần, và dùng relay của Harbor nếu bạn chưa có.",
+  "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.": "Relay không bắt buộc: Xem cùng nhau hoạt động mà không cần relay. Nghe cùng nhau thì cần, và dùng relay của cộng đồng nếu bạn chưa có.",
+  "Some recordings could not be moved to the Recycle Bin.":
+    "Không thể chuyển một số bản ghi vào Thùng rác.",
+  "Move {n} to the Recycle Bin": "Chuyển {n} vào Thùng rác",
+  "Move to the Recycle Bin": "Chuyển vào Thùng rác",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here: Windows has no AirPlay. Use a Chromecast, Roku or DLNA TV, or Pier on the Apple TV.":
+    "Apple TV và TV AirPlay 2 yêu cầu mã không có ở đây: Windows không có AirPlay. Hãy dùng TV Chromecast, Roku hoặc DLNA, hoặc Pier trên Apple TV.",
+  "This PC can't make subtitles from the sound.": "PC này không thể tạo phụ đề từ âm thanh.",
+  "This PC can't turn {language} speech into text.":
+    "PC này không thể chuyển lời nói {language} thành văn bản.",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "Để viết phụ đề từ âm thanh, Pier cần các tệp giọng nói Whisper. Chỉ cần tải xuống một lần, khoảng {size} MB, cho mọi ngôn ngữ. Âm thanh được chuyển thành văn bản ngay trên PC này và không gửi đi đâu khác. Tải xuống ngay?",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "Khi video không có phụ đề, Subling hỏi bạn có muốn viết phụ đề từ lời nói không. Bạn luôn có thể tự bắt đầu trong menu phụ đề của Subling. Âm thanh không bao giờ rời khỏi PC này.",
+  "Delete the speech files ({size} MB)": "Xóa các tệp giọng nói ({size} MB)",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "Phụ đề đang được tạo. Hãy dừng trước, rồi xóa các tệp.",
+  "The speech files couldn't be deleted.": "Không thể xóa các tệp giọng nói.",
 };
 
 export default catchUp;

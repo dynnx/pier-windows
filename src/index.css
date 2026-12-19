@@ -205,6 +205,37 @@ html[data-os="linux"] .harbor-detail-enter *::after {
   backdrop-filter: none !important;
 }
 
+/* Pier Server runs in a normal browser. While anything on the page blurs what is behind it, Chrome
+   on a Mac can lose every layer above the page for one frame: the menu, the top bar, the posters
+   and the snow blink out together, mostly while scrolling. So nothing is blurred there. The fills
+   carry the contrast on their own, and the thin ones that hold text are made more solid below. */
+:root[data-in-browser] *,
+:root[data-in-browser] *::before,
+:root[data-in-browser] *::after,
+:root[data-in-browser] *::backdrop {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-in-browser]
+  [class*="backdrop-blur"]:is(
+    .bg-elevated\/60,
+    .bg-elevated\/70,
+    .bg-elevated\/80,
+    .bg-elevated\/85
+  ):not(.inset-0, :hover) {
+  background-color: color-mix(in srgb, var(--color-elevated) 95%, transparent);
+}
+:root[data-in-browser]
+  :is(.backdrop-blur-xl, .backdrop-blur-2xl):is(.bg-canvas\/70, .bg-canvas\/80, .bg-canvas\/85):not(
+    .inset-0,
+    :hover
+  ) {
+  background-color: color-mix(in srgb, var(--color-canvas) 95%, transparent);
+}
+:root[data-in-browser] :is(.midnight-more-popover, .midnight-account-popover, .midnight-preview) {
+  background-color: #07090c !important;
+}
+
 body {
   user-select: none;
   cursor: var(--harbor-cursor-default, default);
@@ -669,6 +700,42 @@ main[data-kids="on"]::-webkit-scrollbar-thumb:hover {
 .harbor-scroll::-webkit-scrollbar-thumb:hover {
   background: var(--color-edge);
   background-clip: padding-box;
+}
+
+/* With these two set, Chromium ignores the slim bars above and draws the wide ones with arrows. */
+html[data-os="windows"] .harbor-scroll,
+html[data-os="windows"] [class*="[scrollbar-width:thin]"] {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+/* Windows caption (windows-caption.tsx): while it stands in for a look's own buttons, those hide,
+   and a page whose buttons would be under it starts below. */
+html[data-windows-caption] [data-window-button]:not([data-caption-buttons] *) {
+  opacity: 0;
+}
+[data-below-caption] {
+  top: 32px !important;
+  max-height: calc(100vh - 32px) !important;
+}
+/* Windows: the TMDB key note on Home takes its own space instead of lying over the first picture. */
+html[data-os="windows"] [data-home-nudge]:has(.animate-nudge-in) {
+  position: relative;
+  inset: auto;
+}
+html[data-os="windows"][data-theme-layout="studio"] [data-home-nudge]:has(.animate-nudge-in) {
+  padding-top: var(--studio-page-top);
+}
+/* Some themes pull the first picture up under the bar. */
+html[data-os="windows"]:not([data-theme-layout="studio"])
+  #root
+  [data-home-nudge]:has(.animate-nudge-in)
+  ~ [data-scroll-anchor="hero"] {
+  margin-top: 0 !important;
+}
+[data-window-button][data-snap-hover] {
+  background-color: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  color: var(--color-ink);
 }
 
 @keyframes harbor-fade-in {
@@ -5156,46 +5223,11 @@ html[data-scrolling] .harbor-shimmer::after {
 }
 
 .hset-account-welcome {
-  display: grid;
-  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.4fr);
-  align-items: center;
-  gap: 32px 48px;
   padding-block: 16px 32px;
-}
-
-.hset-account-screenshot {
-  min-inline-size: 0;
-  margin: 0;
-}
-
-.hset-account-screenshot img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  border: 1px solid var(--color-edge-soft);
-  border-radius: 12px;
-}
-
-.hset-account-screenshot figcaption {
-  margin-block-start: 12px;
-  color: var(--color-ink-muted);
-  font-size: 13px;
-  line-height: 20px;
-  text-align: end;
 }
 
 .harbor-settings-group > .hset-profile-identity + .hset-row {
   margin-block-start: 4px;
-}
-
-@media (max-width: 1150px) {
-  .hset-account-welcome {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-  .hset-account-screenshot {
-    max-inline-size: 760px;
-  }
 }
 
 .hset-row.hset-play-choice {

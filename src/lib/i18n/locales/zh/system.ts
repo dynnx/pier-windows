@@ -111,8 +111,7 @@ const system: Record<string, string> = {
   "Couldn't reach the update server. Try again in a moment.": "无法连接到更新服务器。请稍后重试。",
   "Update now": "立即更新",
   "Failed: {error}": "失败：{error}",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "你在此保存的所有数据都仅保留在此浏览器中，包括 Stremio 登录信息、API 密钥、观看进度、选择器缓存和已忽略的提示。Harbor 服务器绝不会接触这些数据。清除浏览器数据会将其全部删除。",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "你在此保存的所有数据都仅保留在此浏览器中，包括 Stremio 登录信息、API 密钥、观看进度、选择器缓存和已忽略的提示。Pier 服务器绝不会接触这些数据。清除浏览器数据会将其全部删除。",
   "Test connection": "测试连接",
   "Relay version {version}. Update available.": "中继版本 {version}。有可用更新。",
   "Cloudflare shows API tokens only once. Save a copy now or you'll lose the ability to stop or redeploy this relay from Pier.":
@@ -156,12 +155,11 @@ const system: Record<string, string> = {
   "TMDB API key": "TMDB API 密钥",
   "Turn on phone setup": "启用手机设置",
   "Manage connection": "管理连接",
-  "Couldn't reach Harbor, check your connection": "无法连接 Harbor，请检查网络连接",
+  "Couldn't reach Pier, check your connection": "无法连接 Pier，请检查网络连接",
   "Could not update group photo.": "无法更新群组照片。",
   "Could not update photo.": "无法更新照片。",
   "Could not update banner.": "无法更新横幅。",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
-    "连接 Harbor 时出现问题。请检查网络连接后重试。",
+  "Something went wrong reaching Pier. Check your connection and try again.": "连接 Pier 时出现问题。请检查网络连接后重试。",
   "An API key is needed": "需要 API 密钥",
   "Check your connection and try again.": "请检查网络连接后重试。",
   "Could not update showcase": "无法更新展示作品",
@@ -318,8 +316,7 @@ const system: Record<string, string> = {
     "服务器停止响应，其余内容仍保留在此设备上。",
   "API budget (OMDb)": "API 配额（OMDb）",
   "Add a TMDB key in Setup to power this view.": "在设置向导中添加 TMDB 密钥以启用此视图。",
-  "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.":
-    "Linking your Discord account also joins you to Harbor's Discord server, so the bot can send your Backup keys privately.",
+  "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.": "Linking your Discord account also joins you to the community's Discord server, so the bot can send your Backup keys privately.",
   "AniList connection": "AniList 连接",
   "Apply and reload": "应用并重新加载",
   "Auto follows your connection speed.": "自动模式会根据你的连接速度调整。",

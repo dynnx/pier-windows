@@ -209,16 +209,14 @@ const settingsRefinements: Record<string, string> = {
     "{name}を保存できませんでした。書き込み可能なフォルダーを選んで再試行してください。",
   "Couldn't copy the address. Select it above and copy it manually.":
     "アドレスをコピーできませんでした。上のアドレスを選択して手動でコピーしてください。",
-  "Couldn't reach Harbor. Check your connection and try again.":
-    "Harborに接続できませんでした。接続を確認して、もう一度お試しください。",
+  "Couldn't reach Pier. Check your connection and try again.": "Pierに接続できませんでした。接続を確認して、もう一度お試しください。",
   "Covers everything. The taskbar is hidden.": "画面全体を覆い、タスクバーを非表示にします。",
   "Create a stream filter": "ストリームフィルターを作成",
-  "Create a theme or share one you've made with the Harbor community.":
-    "テーマを作成したり、自作のテーマをHarborコミュニティで共有したりできます。",
+  "Create a theme or share one you've made with the community.": "テーマを作成したり、自作のテーマをコミュニティで共有したりできます。",
   "Create my account": "アカウントを作成",
   "Create profiles for the people who use Pier. Each can have its own appearance, settings, and PIN.":
     "Pier を使う人ごとにプロフィールを作成します。外観、設定、PIN を個別に設定できます。",
-  "Create your Harbor account": "Harbor アカウントを作成",
+  "Create your community account": "コミュニティアカウントを作成",
   "Create your first filter with the stream quality you prefer.":
     "好みのストリーム画質で最初のフィルターを作成します。",
   "Custom color": "カスタムカラー",
@@ -246,8 +244,7 @@ const settingsRefinements: Record<string, string> = {
   "Email address or Discord handle": "メールアドレスまたは Discord のユーザー名",
   "Enable P2P streaming to run the local engine self-test.":
     "ローカルエンジンの自己診断を実行するには、P2P再生を有効にしてください。",
-  "Enter a full http:// or https:// address, or leave blank to use Harbor's server.":
-    "http:// または https:// で始まる完全なアドレスを入力してください。空欄にすると Harbor のサーバーを使用します。",
+  "Enter a full http:// or https:// address, or leave blank to use the shared server.": "http:// または https:// で始まる完全なアドレスを入力してください。空欄にするとコミュニティのサーバーを使用します。",
   "Enter a size of 0 or more.": "0以上のサイズを入力してください。",
   "Enter a whole number of 0 or more.": "0以上の整数を入力してください。",
   "Enter all 4 digits to save this PIN.": "この PIN を保存するには4桁すべて入力してください。",
@@ -303,13 +300,10 @@ const settingsRefinements: Record<string, string> = {
     "Pier はこの順序で字幕を探します。優先する言語を先頭にしてください。",
   "Pier on your other devices: the web app, the phone remote, and the manga reader remote.":
     "他のデバイスでも Pier を利用できます。Web アプリ、スマートフォンのリモコン、漫画リーダーのリモコンがあります。",
-  "Harbor profile showing watch statistics": "視聴統計を表示したHarborプロフィール",
-  "Harbor uses its own community server. You can point it at a server you run yourself.":
-    "Harborは独自のコミュニティサーバーを使用します。自分で運用するサーバーに変更することもできます。",
+  "Pier uses a shared community server. You can point it at a server you run yourself.": "Pierは共有のコミュニティサーバーを使用します。自分で運営するサーバーを指定することもできます。",
   "Pier's built-in peer-to-peer engine, its self-test, and any streaming server you point it at.":
     "Pier 内蔵の P2P エンジン、その自己診断、接続先の配信サーバーを設定します。",
-  "Harbor's licence, the projects it is built on, and the people and services that make it possible.":
-    "Harbor のライセンス、基盤となるプロジェクト、支えている人々とサービスを紹介します。",
+  "Pier's licence, the projects it is built on, and the people and services that make it possible.": "Pier のライセンス、基盤となるプロジェクト、支えている人々とサービスを紹介します。",
   "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.":
     "Pier のリモートサーバーがポート {WEB_PORT} で応答していません。デスクトップサーバーの動作を確認するか、この設定をオフにしてからオンにし、再起動してください。",
   "Pier, with a few classics.": "名作をいくつか添えた Pier。",
@@ -425,7 +419,7 @@ const settingsRefinements: Record<string, string> = {
   "Notification sources": "通知ソース",
   "On your local network": "ローカルネットワーク上",
   "On-screen controls": "画面上の操作",
-  "Open Harbor account": "Harbor アカウントを開く",
+  "Open community account": "コミュニティアカウントを開く",
   "Open Stremio settings": "Stremio の設定を開く",
   "Open on YouTube": "YouTube で開く",
   "Open the cast while you watch and tap anyone for their bio and other titles. You can also enable on-device face matching to show who is on screen. Off by default.":
@@ -536,8 +530,7 @@ const settingsRefinements: Record<string, string> = {
   "Set up a destination": "送信先を設定",
   "Set up rating providers": "評価プロバイダーを設定",
   "Set up song identification": "曲の識別を設定",
-  "Set up your television from here. Everything on this page is written to your Harbor account and picked up by Big Picture on the TV, so you never have to type on a remote.":
-    "ここからテレビを設定できます。このページの設定はすべて Harbor アカウントに保存され、テレビの Big Picture に反映されるので、リモコンで入力する必要はありません。",
+  "Set up your television from here. Everything on this page is written to your community account and picked up by Big Picture on the TV, so you never have to type on a remote.": "ここからテレビを設定できます。このページの設定はすべてコミュニティアカウントに保存され、テレビの Big Picture に反映されるので、リモコンで入力する必要はありません。",
   "Sets the age level for the kids space.": "キッズスペースの対象年齢を設定します。",
   "Setting up SVP…": "SVP を設定中…",
   "Share your style": "あなたのスタイルを共有",
@@ -625,8 +618,7 @@ const settingsRefinements: Record<string, string> = {
   "Testing remote streaming server": "リモート配信サーバーをテスト中",
   "Text is enlarged in this preview so you can judge the style.":
     "スタイルを確認しやすいように、このプレビューでは文字を大きく表示しています。",
-  "That Stremio account is already linked to a different Harbor account. Unlink it there first.":
-    "そのStremioアカウントは別のHarborアカウントに連携済みです。まずそちらで連携を解除してください。",
+  "That Stremio account is already linked to a different community account. Unlink it there first.": "そのStremioアカウントは別のコミュニティアカウントに連携済みです。まずそちらで連携を解除してください。",
   "That Stremio sign-in did not go through. Try again.":
     "Stremioへのログインに失敗しました。もう一度お試しください。",
   "That file could not be read as an image. Try a PNG, JPG, or WEBP.":
@@ -858,8 +850,7 @@ const settingsRefinements: Record<string, string> = {
   "Clip length": "クリップの長さ",
   "How many seconds Save video clip keeps, counting back from where you are.":
     "「動画クリップを保存」で、現在位置からさかのぼって保存する秒数です。",
-  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Harbor.":
-    "動画の直前の数秒（クリップの長さで設定）を音声付きクリップとして保存します。字幕の有無を選べます。Pictures/Harbor に保存します。",
+  "Save the last seconds of video, set by Clip length, as a clip with audio, choosing subtitles on or off. Saves to Pictures/Pier.": "動画の直前の数秒（クリップの長さで設定）を音声付きクリップとして保存します。字幕の有無を選べます。Pictures/Pier に保存します。",
   "Cycle subtitles backward": "字幕を逆順に切り替え",
   "Cycle through subtitle tracks in reverse order.": "字幕トラックを逆の順番で切り替えます。",
   "Set loop start (A)": "ループ開始を設定 (A)",
@@ -951,7 +942,7 @@ const settingsRefinements: Record<string, string> = {
   GIFs: "GIF",
   "Video clips": "ビデオクリップ",
   "Player captures": "プレーヤーのキャプチャ",
-  "Pictures/Harbor": "ピクチャ/Harbor",
+  "Pictures/Pier": "ピクチャ/Pier",
   "Save the current frame (video only, no subtitles) as a PNG to the Screenshots folder.":
     "現在のフレーム（映像のみ、字幕なし）を PNG としてスクリーンショットのフォルダーに保存します。",
   "Start or stop recording a GIF of the video (no subtitles). Saves to the GIFs folder.":
@@ -971,6 +962,12 @@ const settingsRefinements: Record<string, string> = {
   "Open the layout editor over the video, without leaving playback.":
     "再生を止めずに、動画の上でレイアウトエディターを開きます。",
   Example: "例",
+  "Ask who's watching when Pier opens": "Pierを開くときに視聴者を確認",
+  "Use on all my devices": "すべてのデバイスで使う",
+  "Use everywhere": "すべてに適用",
+  "Done. Your other devices change the next time they sync.": "完了しました。ほかのデバイスは次回の同期時に変わります。",
+  "Turns the question off on every device in your Pier account.": "Pierアカウントのすべてのデバイスで確認をオフにします。",
+  "Turns the question on for every device in your Pier account.": "Pierアカウントのすべてのデバイスで確認をオンにします。",
 };
 
 export default settingsRefinements;

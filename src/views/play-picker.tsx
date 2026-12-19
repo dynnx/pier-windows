@@ -585,6 +585,7 @@ export function PlayPicker({
     sourceEntryLineage: lastSeriesSourceIsLineage,
     sourceEntryBestEffort: lastSeriesSourceIsLineage,
     isCached,
+    debrids,
     addons,
     hasStrongAddon,
     isTorrentioStream,
@@ -919,6 +920,7 @@ export function PlayPicker({
     pipelineDone,
     firstResultAt,
     isCached,
+    debrids,
     p2pAutoConsent,
     preferredLangs,
     hasStrongAddon,
@@ -1121,6 +1123,7 @@ export function PlayPicker({
       <P2pConfirmModal
         meta={meta}
         stream={p2pConfirm.stream}
+        hasDebrid={debrids.length > 0}
         onConfirm={(remember) => {
           if (remember) update({ p2pAutoConsent: true });
           confirmP2p();

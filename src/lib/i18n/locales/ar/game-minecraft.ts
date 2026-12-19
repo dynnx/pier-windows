@@ -41,8 +41,7 @@ export default {
   "games.minecraft.lifecycle.worlds": "تضمين العوالم",
   "games.minecraft.lifecycle.settings": "تضمين عناصر التحكم وقائمة الخوادم",
   "games.minecraft.lifecycle.exportNote": "أنشئ ملف .mrpack محمولًا بتعديلاتك وإعداداتك.",
-  "games.minecraft.lifecycle.privateNote":
-    "تُستثنى بيانات حساب Harbor وملفات التشغيل والسجلات. راجع إعدادات التعديلات قبل المشاركة.",
+  "games.minecraft.lifecycle.privateNote": "تُستثنى بيانات حساب Pier وملفات التشغيل والسجلات. راجع إعدادات التعديلات قبل المشاركة.",
   "games.minecraft.lifecycle.included": "الملفات المضمّنة",
   "games.minecraft.lifecycle.referenced": "روابط التنزيل",
   "games.minecraft.lifecycle.referenceNote":

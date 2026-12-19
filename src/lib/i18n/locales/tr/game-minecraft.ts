@@ -43,7 +43,7 @@ export default {
   "games.minecraft.lifecycle.exportNote":
     "Modların ve yapılandırmanla taşınabilir bir .mrpack dosyası oluştur.",
   "games.minecraft.lifecycle.privateNote":
-    "Harbor hesap verileri, çalışma dosyaları ve günlükler dahil edilmez. Paylaşmadan önce mod yapılandırmasını kontrol et.",
+    "Pier hesap verileri, çalışma dosyaları ve günlükler dahil edilmez. Paylaşmadan önce mod yapılandırmasını kontrol et.",
   "games.minecraft.lifecycle.included": "Dahil edilen dosyalar",
   "games.minecraft.lifecycle.referenced": "İndirme bağlantıları",
   "games.minecraft.lifecycle.referenceNote":

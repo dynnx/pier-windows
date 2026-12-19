@@ -7,7 +7,7 @@ import { markBootFallback, withBootWatchdog } from "@/lib/boot-dependencies";
 import { hydrateCustomThemes } from "@/lib/custom-themes";
 import { getUiLanguage } from "@/lib/i18n/store";
 import { ensureUiLocale } from "@/lib/i18n/load-locale";
-import { applyOsDataset } from "@/lib/platform";
+import { applyOsDataset, isWindowsDesktop } from "@/lib/platform";
 import { loadSecrets } from "@/lib/secret-store";
 import { loadDurableStore } from "@/lib/durable-store";
 import { restoreStremioSessions } from "@/lib/stremio-session";
@@ -381,6 +381,9 @@ async function mount() {
   if (secretsUnavailable) startupMarkOnce("boot.secrets.unavailable");
   // Needs both the restored roster and secrets.json, so it runs after their reads and before any reader.
   if (!isAuxWindow && !isRemote) restoreStremioSessions();
+  if (!isAuxWindow && !isRemote && isWindowsDesktop()) {
+    void import("@/lib/official-import").then((m) => m.followOfficialImport()).catch(() => {});
+  }
   startupMarkOnce("boot.critical-done");
   // Retry queued Refract watches only from the regular app window.
   if (!isHdrOverlay && !isModal && !isCaptions && !isPip && !isVideoPip && !isDjDeck && !isRemote) {

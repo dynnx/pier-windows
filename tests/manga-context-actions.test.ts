@@ -123,7 +123,7 @@ async function fixture() {
   const profiles = { useProfiles: () => ({ activeId: profile }) };
   const sourceModule = {
     activeMangaSourceId: () => activeSource,
-    listMangaSources: () => sources,
+    knownMangaSources: () => sources,
     setActiveMangaSource: (value: string) => {
       activeSource = value;
     },
@@ -522,6 +522,8 @@ test("existing chapter downloader keeps provider headers, rejects unsupported pa
   const fetched: any[] = [],
     written: string[] = [];
   const api = load("src/lib/manga-downloads.ts", {
+    "./download/filename": { avoidReservedName: (name: string) => name },
+    "./manga/server-chapters": { chaptersOnServer: () => false },
     react: React,
     "@/lib/manga/api": { chapterPages: async () => urls },
     "./manga/upscale/download-policy": {
@@ -656,7 +658,7 @@ test("chapter contexts download only the selected chapter and preserve server/lo
     },
     "./manga/sources": {
       activeMangaSourceId: () => "remote",
-      listMangaSources: () => [
+      knownMangaSources: () => [
         { id: "remote", kind: "suwayomi", baseUrl: "https://fixture.invalid" },
         { id: "local", kind: "local", baseUrl: "/fixture" },
       ],

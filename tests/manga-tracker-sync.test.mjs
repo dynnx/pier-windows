@@ -84,6 +84,7 @@ function setup({ remote = 50, deferred = false } = {}) {
     "@/lib/manga/tracking-anilist": deps,
     "@/lib/manga/tracking-mal": deps,
     "@/lib/manga/sync": deps,
+    "@/lib/manga/sources": { isComicTitle: () => false },
     "@/lib/manga-match": { ...deps, normalizeTitle: (s) => s },
     "@/lib/manga-reading-state": deps,
     "@/lib/profiles": {},

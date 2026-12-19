@@ -661,7 +661,7 @@ const coverage: Record<string, string> = {
   "A / Cross": "A / Cross",
   "A Cloudflare Worker on your own account that hosts your Watch Together rooms.":
     "Watch Together 방을 호스팅하는 사용자 계정의 Cloudflare Worker입니다.",
-  "A Harbor account": "Harbor 계정",
+  "A community account": "커뮤니티 계정",
   "A Live TV program is about to start": "실시간 TV 프로그램이 곧 시작됨",
   "A TOP 10 corner ribbon on the Top 10 rail posters. The watchlist marker auto-moves to the opposite corner so nothing overlaps.":
     "Top 10 레일 포스터 모서리에 표시되는 TOP 10 리본입니다. 겹치지 않도록 시청 목록 표시가 반대쪽 모서리로 자동 이동합니다.",

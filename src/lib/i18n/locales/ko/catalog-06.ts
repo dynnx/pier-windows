@@ -431,7 +431,7 @@ const catalog06: Record<string, string> = {
   "No EPG channels match. This playlist's EPG source may be empty.":
     "일치하는 EPG 채널이 없습니다. 이 재생목록의 EPG 소스가 비어 있을 수 있습니다.",
   "No Frills": "군더더기 없이",
-  "No Harbor account yet": "아직 Harbor 계정이 없습니다",
+  "No community account yet": "아직 커뮤니티 계정이 없습니다",
   "No Integrations option? You need the Manage Webhooks permission. Ask whoever owns the server.":
     "연동 옵션이 없나요? 웹후크 관리 권한이 필요합니다. 서버 소유자에게 문의하세요.",
   "No JavaScript. Scripts, inline handlers, and javascript: URLs are removed.":

@@ -16,6 +16,7 @@ function results(query: string, tmdbUnavailable = false): SearchResults {
     liveTv: [],
     anime: [],
     manga: [],
+    comics: [],
     characters: [],
     addonGroups: [],
     addons: [],

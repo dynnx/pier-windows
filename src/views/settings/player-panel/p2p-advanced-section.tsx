@@ -18,6 +18,7 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
+import { harborServer } from "@/lib/server/info";
 import { copyText } from "@/lib/clipboard-text";
 import { directTorrentEnabled, localTorrentAllowed, torrentsDisabled } from "@/lib/torrent/stremio-stream";
 import {
@@ -373,9 +374,15 @@ export function P2PPowerToolsSection() {
 
         <ToggleRow
           label={t("Local P2P streaming")}
-          sub={t(
-            "Let Pier stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.",
-          )}
+          sub={
+            harborServer()
+              ? t(
+                  "Pier Server plays torrents itself when no debrid service has them. Other people in the torrent can see your internet address.",
+                )
+              : t(
+                  "Let Pier stream over P2P from this device when a debrid link is unavailable. Turn off to prevent local P2P playback. A configured remote server can still stream them.",
+                )
+          }
           leading={<Zap size={18} strokeWidth={2.2} />}
           value={settings.directTorrentStream}
           onChange={(v) => update({ directTorrentStream: v })}

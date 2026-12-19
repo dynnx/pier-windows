@@ -109,8 +109,12 @@ async function mountSearch(t, { settings = {}, hiddenTabs = {}, localAddons = []
       "@/lib/features/install": install,
       "@/lib/feed/tags": { MOVIE_GENRES: { Animation: 16 } },
       "@/lib/hotkeys": { effectiveBinding: () => "ctrl+k", eventToBinding: () => "" },
-      "@/lib/iptv/playlists-store": { usePlaylists: () => playlists },
+      "@/lib/iptv/playlists-store": {
+        usePlaylists: () => playlists,
+        useEnabledPlaylists: () => playlists,
+      },
       "@/lib/manga/api": { searchManga: source("manga") },
+      "@/lib/manga/comics/search-comics": { searchComics: async () => [], comicHits: () => [] },
       "@/lib/metadata-addons": { orderedMetadataAddons: (addons) => addons },
       "@/lib/metadata-sources": { addonKeyFromSource: () => null },
       "@/lib/music/catalog": { searchTyped: source("music") },

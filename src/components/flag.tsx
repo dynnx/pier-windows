@@ -1,3 +1,4 @@
+import { isWindowsDesktop } from "@/lib/platform";
 import flagAra from "@/assets/flags/flag-ara.svg";
 import flagBra from "@/assets/flags/flag-bra.svg";
 import flagCes from "@/assets/flags/flag-ces.svg";
@@ -135,6 +136,15 @@ function FiFlag({ cc, h, title }: { cc: string; h: number; title?: string }) {
 
 export function countryFlagSrc(code: string): string | null {
   return regionFlagSrc(code);
+}
+
+/** A flag emoji. Windows has none (it draws the two letters instead), so it gets the picture. */
+export function EmojiFlag({ flag }: { flag: string }) {
+  if (!isWindowsDesktop()) return flag;
+  const letters = [...flag].map((letter) => (letter.codePointAt(0) ?? 0) - 0x1f1e6);
+  if (letters.length !== 2 || letters.some((n) => n < 0 || n > 25)) return flag;
+  const code = String.fromCharCode(...letters.map((n) => 97 + n));
+  return <span aria-hidden className={`fi fi-${code} rounded-[2px]`} />;
 }
 
 export type FlagSize = "sm" | "md" | "lg";

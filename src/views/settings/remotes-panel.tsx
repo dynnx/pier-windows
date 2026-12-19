@@ -3,6 +3,7 @@ import { AlertTriangle, RotateCw } from "./icons";
 import { invoke } from "@tauri-apps/api/core";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
+import { isWindowsDesktop } from "@/lib/platform";
 import { linkOnServer } from "@/lib/tv-link/port";
 import { WEB_PORT, webUiUrl } from "@/lib/remote/protocol";
 import { useWebRemoteKey } from "@/lib/remote/use-web-remote-key";
@@ -48,7 +49,12 @@ export function RemotesPanel() {
     }
     setWebError(false);
     const timer = window.setTimeout(() => {
-      void invoke<boolean>("web_serve_status")
+      // An official Harbor on this PC uses the same port; it may have been closed since.
+      const start = isWindowsDesktop()
+        ? invoke("web_serve_start").catch(() => {})
+        : Promise.resolve();
+      void start
+        .then(() => invoke<boolean>("web_serve_status"))
         .then((ok) => {
           if (!cancelled) setWebError(!ok);
         })
@@ -75,6 +81,8 @@ export function RemotesPanel() {
     );
   }
 
+  // The address would open whatever app has the port, not this one.
+  const portTaken = webError && isWindowsDesktop();
   const key = remoteKey ?? null;
   const lan = (path: string) => (lanIp ? webUiUrl(lanIp, path, key) : null);
   const local = (path: string) => webUiUrl("127.0.0.1", path, key);
@@ -127,10 +135,15 @@ export function RemotesPanel() {
           >
             <AlertTriangle size={18} strokeWidth={2.2} className="mt-[2px] shrink-0 text-danger" />
             <p className="min-w-0 flex-1 text-[15.5px] font-normal leading-[22px] text-danger">
-              {t(
-                "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.",
-                { WEB_PORT: String(WEB_PORT) },
-              )}
+              {portTaken
+                ? t(
+                    "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.",
+                    { WEB_PORT: String(WEB_PORT) },
+                  )
+                : t(
+                    "Pier's remote server isn't responding on port {WEB_PORT}. Check that the desktop server is running, or turn this setting off and on to restart it.",
+                    { WEB_PORT: String(WEB_PORT) },
+                  )}
             </p>
             <button type="button" onClick={() => setRetry((v) => v + 1)} className={ROW_ACTION}>
               <RotateCw size={17} />
@@ -147,6 +160,7 @@ export function RemotesPanel() {
       </Section>
 
       {enabled &&
+        !portTaken &&
         cards.map((c) => (
           <RemoteCard
             key={c.path}

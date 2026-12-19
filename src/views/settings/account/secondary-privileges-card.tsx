@@ -91,9 +91,9 @@ export function SecondaryPrivilegesCard() {
       {/* 4. Harbor Account tab */}
       <ToggleRow
         leading={<Cloud size={18} strokeWidth={2} />}
-        label={t("Allow managing Harbor account")}
+        label={t("Allow managing Pier account")}
         sub={t(
-          "Allows secondary profiles to access the Harbor account tab to view sync status and manage cloud credentials.",
+          "Allows secondary profiles to access the Pier account tab to view sync status and manage cloud credentials.",
         )}
         value={privs.canViewHarborAccount}
         onChange={(v) => updatePriv("canViewHarborAccount", v)}

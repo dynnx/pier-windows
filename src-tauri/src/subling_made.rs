@@ -1,6 +1,11 @@
 //! Subtitles made from a video's sound (`src/lib/subling/made.ts`). ffmpeg reads only the sound of
 //! what is playing, over a connection of its own and ahead of the picture, and Apple's speech
-//! recognition on this Mac (macos/Ears.swift) turns it into words. Nothing goes out, nothing is kept.
+//! recognition on this Mac (macos/Ears.swift) turns it into words. On Windows that is Whisper
+//! (subling_made/whisper.rs). Nothing goes out, nothing is kept.
+#![cfg_attr(
+    not(any(target_os = "macos", feature = "asr-whisper")),
+    allow(dead_code)
+)]
 
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -94,6 +99,12 @@ impl Job {
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
         crate::proc_guard::configure_std_command(&mut command);
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            // No window, and below the picture's priority.
+            command.creation_flags(0x0800_0000 | 0x0000_4000);
+        }
         let mut child = command.spawn().map_err(|e| format!("ffmpeg: {e}"))?;
         crate::proc_guard::adopt_std(&child);
         let mut sound = child.stdout.take().ok_or("ffmpeg has no output")?;
@@ -218,6 +229,15 @@ fn job(id: i64) -> Option<Arc<Job>> {
     jobs().lock().ok()?.get(&id).cloned()
 }
 
+#[cfg(any(test, all(feature = "asr-whisper", not(target_os = "macos"))))]
+mod speech;
+#[cfg(all(feature = "asr-whisper", any(test, not(target_os = "macos"))))]
+#[cfg_attr(target_os = "macos", allow(dead_code))]
+mod whisper;
+
+#[cfg(all(feature = "asr-whisper", not(target_os = "macos")))]
+use whisper as ears;
+
 #[cfg(target_os = "macos")]
 mod ears {
     use serde_json::Value;
@@ -254,7 +274,7 @@ mod ears {
         }
     }
 
-    pub async fn check(language: &str) -> Value {
+    pub async fn check(_app: &tauri::AppHandle, language: &str) -> Value {
         static NEXT: std::sync::atomic::AtomicI64 = std::sync::atomic::AtomicI64::new(1);
         let id = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let (sender, receiver) = oneshot::channel();
@@ -277,7 +297,7 @@ mod ears {
         }
     }
 
-    pub fn start(id: i64, language: &str, live: bool) {
+    pub fn start(_app: &tauri::AppHandle, id: i64, language: &str, live: bool) {
         if let Ok(language) = CString::new(language) {
             // SAFETY: the string is copied before the call returns.
             unsafe { harbor_ears_start(id, language.as_ptr(), live, told) };
@@ -295,21 +315,46 @@ mod ears {
     }
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(not(any(target_os = "macos", feature = "asr-whisper")))]
 mod ears {
-    pub async fn check(_language: &str) -> serde_json::Value {
+    pub async fn check(_app: &tauri::AppHandle, _language: &str) -> serde_json::Value {
         serde_json::json!({ "why": "platform" })
     }
-    pub fn start(_id: i64, _language: &str, _live: bool) {}
+    pub fn start(_app: &tauri::AppHandle, _id: i64, _language: &str, _live: bool) {}
     pub fn push(_id: i64, _sound: &[u8]) {}
     pub fn finish(_id: i64) {}
     pub fn stop(_id: i64) {}
 }
 
-/// `{ ok, installed }`, or `{ why }`: "macos" (too old), "language" or "platform".
+/// `{ ok, installed }`, with the `megabytes` to download where that is known, or `{ why }`: "macos"
+/// (too old), "language" or "platform".
 #[tauri::command]
-pub async fn subling_made_check(language: String) -> Value {
-    ears::check(&language).await
+pub async fn subling_made_check(app: tauri::AppHandle, language: String) -> Value {
+    ears::check(&app, &language).await
+}
+
+/// The bytes the downloaded speech files take up. Apple's belong to macOS and are not counted.
+#[tauri::command]
+pub async fn subling_made_model_size(app: tauri::AppHandle) -> u64 {
+    #[cfg(all(feature = "asr-whisper", not(target_os = "macos")))]
+    return ears::size(&app);
+    #[cfg(not(all(feature = "asr-whisper", not(target_os = "macos"))))]
+    {
+        let _ = app;
+        0
+    }
+}
+
+/// Fails with "busy" while subtitles are being made.
+#[tauri::command]
+pub async fn subling_made_model_remove(app: tauri::AppHandle) -> Result<(), String> {
+    #[cfg(all(feature = "asr-whisper", not(target_os = "macos")))]
+    return ears::remove(&app).await;
+    #[cfg(not(all(feature = "asr-whisper", not(target_os = "macos"))))]
+    {
+        let _ = app;
+        Ok(())
+    }
 }
 
 #[derive(Deserialize)]
@@ -356,7 +401,11 @@ fn read_args(args: &MadeArgs) -> Result<Vec<String>, String> {
 /// Events: loading (progress), ready, opened (at), read (seconds, until), words, done, failed.
 /// Times are the stream's own.
 #[tauri::command]
-pub async fn subling_made_start(args: MadeArgs, events: Channel<Value>) -> Result<(), String> {
+pub async fn subling_made_start(
+    app: tauri::AppHandle,
+    args: MadeArgs,
+    events: Channel<Value>,
+) -> Result<(), String> {
     let job = Arc::new(Job {
         channel: events,
         clock: Mutex::default(),
@@ -376,7 +425,7 @@ pub async fn subling_made_start(args: MadeArgs, events: Channel<Value>) -> Resul
     if let Ok(mut jobs) = jobs().lock() {
         jobs.insert(args.id, job);
     }
-    ears::start(args.id, &args.language, args.live);
+    ears::start(&app, args.id, &args.language, args.live);
     Ok(())
 }
 

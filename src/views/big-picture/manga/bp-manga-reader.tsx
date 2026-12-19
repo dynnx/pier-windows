@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { comicIdOf } from "@/lib/manga/comics/listing";
 import type { MangaListing } from "@/lib/manga/directory";
 import { carriedPage, type SourceRow } from "@/lib/manga/source-match";
 import { failureOf, type SourceFailure } from "@/lib/manga/source-failure";
@@ -103,15 +104,22 @@ export function BpMangaReader({
     if (isPrivate) setPrivateLayout((held) => ({ ...held, ...patch }));
     else setTitleLayout(listing.key, patch);
   };
+  // Comics turn pages from left to right until something else is picked for the title.
+  const comic = !!comicIdOf(listing);
   const tall = looksLikeStrip([...sizes.values()]);
   useEffect(() => {
-    if (tall && !isPrivate) noteStrip(listing.key);
-  }, [tall, isPrivate, listing.key]);
+    if (tall && !isPrivate && !comic) noteStrip(listing.key);
+  }, [tall, isPrivate, comic, listing.key]);
   const picked = layout.mode && tvMode(layout.mode);
   const automatic: ReaderMode =
-    tall || prefs.strips.includes(listing.key) ? "strip" : defaultMode(listing.country);
+    comic
+      ? "paged"
+      : tall || prefs.strips.includes(listing.key)
+        ? "strip"
+        : defaultMode(listing.country);
   const mode: ReaderMode = picked ?? automatic;
-  const rtl = (layout.direction ?? (readsRightToLeft(listing.country) ? "rtl" : "ltr")) === "rtl";
+  const usual = !comic && readsRightToLeft(listing.country) ? "rtl" : "ltr";
+  const rtl = (layout.direction ?? usual) === "rtl";
   const label = useCallback(
     (one: Parameters<typeof bpChapterLabel>[0]) => bpChapterLabel(one, t),
     [t],

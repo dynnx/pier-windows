@@ -363,8 +363,7 @@ const music: Record<string, string> = {
     "Pier müzik barındırmaz. Dünyanın her yerinden katkıda bulunanların yazdığı açık kaynak bir koddur ve yalnızca açmayı seçtiğiniz servislerin herkese açık sayfalarını açar. Pier da ona katkıda bulunanlar da hiçbir içeriği saklamaz, yüklemez veya sunmaz.",
   "music.consent.terms":
     "YouTube, SoundCloud ve Spotify, kendi hizmet koşulları olan bağımsız servislerdir. Burada birini açmanız, o servisin koşullarına uymayı ve artık kabul etmiyorsanız kullanmayı bırakmayı kabul ettiğiniz anlamına gelir. Pier bu servislerle bağlantılı değildir ve onlar tarafından desteklenmez.",
-  "music.consent.responsibility":
-    "Bu kaynakları nasıl kullandığınızdan ve bulunduğunuz yerdeki yasalara uymaktan siz sorumlusunuz. Harbor'a katkıda bulunanlar, çaldığınız, indirdiğiniz veya paylaştığınız şeyler için hiçbir sorumluluk kabul etmez.",
+  "music.consent.responsibility": "Bu kaynakları nasıl kullandığınızdan ve bulunduğunuz yerdeki yasalara uymaktan siz sorumlusunuz. Pier'e katkıda bulunanlar, çaldığınız, indirdiğiniz veya paylaştığınız şeyler için hiçbir sorumluluk kabul etmez.",
   "music.consent.rights":
     "Bu müziği yapanlara saygı gösterin. Haklarına sahip olmadığınız eserleri yeniden dağıtmak, satmak veya yayımlamak için Pier'i kullanmayın. Hak sahibiyseniz, içeriği barındıran servise başvurun.",
   "music.consent.readTerms": "{service} koşullarını okuyun",

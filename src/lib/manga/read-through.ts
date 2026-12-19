@@ -1,5 +1,6 @@
 import {
   chapterGroupKey,
+  chapterNumberKey,
   chapterIdForms,
   chapterSourceIdFromId,
   resolveReaderChapters,
@@ -51,6 +52,36 @@ export function markMangaReadThrough(
 }
 
 /**
+ * A place from another device or app knows its chapter only by number. Once a source has
+ * shown its chapters, everything up to there is marked and the next one is up, at the time
+ * it was really read.
+ */
+export function settleCarriedPlace(
+  pid: string,
+  place: MangaProgressEntry,
+  readable: MangaChapter[],
+  chapters: MangaChapter[],
+  label: (chapter: MangaChapter) => string,
+): boolean {
+  const reached = chapterNumberKey(place.chapterNumber);
+  if (place.chapterId || !place.completed || reached == null) return false;
+  // A source may skip that very chapter: the last one before it was read too.
+  const target = resolveReaderChapters(readable)
+    .filter((chapter) => Number(chapterNumberKey(chapter.chapter) ?? Infinity) <= Number(reached))
+    .at(-1);
+  const plan = target && readThroughPlan(chapters, target);
+  if (!target || !plan || !recordMangaChaptersRead(pid, place.id, plan.ids)) return false;
+  moveOn(pid, place, target, plan.next, label, place);
+  return true;
+}
+
+/** Whether a place that only knows its chapter's number can be gone on with here. */
+export function hasCarriedChapter(place: MangaProgressEntry, readable: MangaChapter[]): boolean {
+  const number = chapterNumberKey(place.chapterNumber);
+  return number != null && readable.some((c) => chapterNumberKey(c.chapter) === number);
+}
+
+/**
  * Marks one chapter read by hand. Was it the one being read, the next one is up. Like
  * every mark made by hand this stays here: only reading tells AniList, MAL or a server.
  */
@@ -76,8 +107,10 @@ function moveOn(
   target: MangaChapter,
   next: MangaChapter | undefined,
   label: (chapter: MangaChapter) => string,
+  kept?: MangaProgressEntry,
 ): void {
   updateMangaTitleProgress(pid, {
+    ...kept,
     ...manga,
     chapterId: (next ?? target).id,
     chapterNumber: (next ?? target).chapter,
@@ -86,6 +119,6 @@ function moveOn(
     totalPages: next ? 0 : Math.max(0, target.pages),
     completed: !next,
     upNext: !!next,
-    updatedAt: Date.now(),
+    updatedAt: kept?.updatedAt ?? Date.now(),
   });
 }

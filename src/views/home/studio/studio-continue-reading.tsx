@@ -294,7 +294,7 @@ function MangaPoster({
   const line =
     entry.titleStatus === "caught-up"
       ? t("Caught up")
-      : entry.completed
+      : entry.completed && entry.chapterId
         ? t("Chapter read")
         : entry.upNext
           ? t("{label} · Up Next", { label: entry.chapterLabel })

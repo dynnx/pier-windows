@@ -17,7 +17,7 @@ const togetherSimple: Record<string, string> = {
     "Rooms work without setting anything up. Your own relay only helps if your network blocks them, or if a friend has an older Pier.",
   "Use my own relay": "Use my own relay",
   "Set up a relay": "Set up a relay",
-  "Invite Harbor friends": "Invite Harbor friends",
+  "Invite friends": "Invite friends",
   "Room options": "Room options",
   "Send a friend the code or the link.": "Send a friend the code or the link.",
   "Room open": "Room open",

@@ -3,6 +3,7 @@ import { Bell, BellRing, Clock } from "lucide-react";
 import { useT, useUiLanguage } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
 import { ensureDesktopNotifyPermission } from "@/lib/calendar";
+import { alertsLimit } from "@/lib/page-notices";
 import type { SportsReminderChannel } from "@/lib/sports/reminder-state";
 import { useView } from "@/lib/view";
 import type { SportsGame } from "@/lib/sports/espn-types";
@@ -127,7 +128,7 @@ export function SportsReminderButton({ game }: { game: SportsGame }) {
           <p>
             {chosen.map((channel) => channelName[channel]).join(" + ")}
             {chosen.length > 0 && " · "}
-            {t("Keep Pier open to deliver reminders.")}
+            {alertsLimit() ?? t("Keep Pier open to deliver reminders.")}
           </p>
           <button className="sh-button primary" disabled={!chosen.length} onClick={save}>
             {t("Save reminder")}

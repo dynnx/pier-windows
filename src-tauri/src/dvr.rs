@@ -373,7 +373,7 @@ pub async fn dvr_default_dir(app: AppHandle) -> Result<String, String> {
     Ok(dir.to_string_lossy().to_string())
 }
 
-/// Moves one recording to the Trash. Only a recording: an absolute path to a `.ts` file. One that
+/// Moves one recording to the Trash (the Recycle Bin on Windows). Only a recording: an absolute path to a `.ts` file. One that
 /// is already gone counts as done.
 #[tauri::command]
 pub async fn dvr_trash(path: String) -> Result<(), String> {
@@ -396,9 +396,94 @@ pub async fn dvr_trash(path: String) -> Result<(), String> {
             Err("could not move to the Trash".into())
         }
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(windows)]
+    {
+        tokio::task::spawn_blocking(move || recycle(&p)).await.map_err(|e| e.to_string())?
+    }
+    #[cfg(not(any(target_os = "macos", windows)))]
     {
         Err("not available here".into())
+    }
+}
+
+/// The path as the Windows shell reads it: it refuses the `\\?\` form.
+#[cfg(any(windows, test))]
+fn shell_path(path: &str) -> String {
+    if let Some(share) = path.strip_prefix(r"\\?\UNC\") {
+        return format!(r"\\{share}");
+    }
+    path.strip_prefix(r"\\?\").unwrap_or(path).to_string()
+}
+
+/// Moves a file to the Recycle Bin. `RecycleItem` only ever recycles: where there is no bin (a
+/// network drive) it fails, while a shell delete would quietly remove the file for good.
+#[cfg(windows)]
+fn recycle(path: &Path) -> Result<(), String> {
+    use windows::core::HSTRING;
+    use windows::Win32::System::Com::{CoInitializeEx, CoUninitialize, COINIT_APARTMENTTHREADED};
+    use windows::Win32::UI::Shell::{
+        BHID_Transfer, FOLDERID_RecycleBinFolder, IShellItem, ITransferSource, SHCreateItemFromParsingName,
+        SHGetKnownFolderItem, KF_FLAG_DEFAULT, TSF_NORMAL,
+    };
+    let path = path.to_path_buf();
+    // A thread of its own, so the COM mode of a pooled thread does not matter.
+    std::thread::spawn(move || {
+        let name = HSTRING::from(shell_path(path.to_str().ok_or("not a recording")?));
+        let recycled = unsafe {
+            CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok().map_err(|e| e.to_string())?;
+            let recycled = (|| -> windows::core::Result<()> {
+                let item: IShellItem = SHCreateItemFromParsingName(&name, None)?;
+                let source: ITransferSource = item.GetParent()?.BindToHandler(None, &BHID_Transfer)?;
+                let bin: IShellItem = SHGetKnownFolderItem(&FOLDERID_RecycleBinFolder, KF_FLAG_DEFAULT, None)?;
+                source.RecycleItem(&item, &bin, TSF_NORMAL.0 as u32)?;
+                Ok(())
+            })();
+            CoUninitialize();
+            recycled
+        };
+        recycled.map_err(|e| format!("could not move to the Recycle Bin: {e}"))?;
+        if path.exists() {
+            return Err("could not move to the Recycle Bin".into());
+        }
+        Ok(())
+    })
+    .join()
+    .map_err(|_| "could not move to the Recycle Bin".to_string())?
+}
+
+#[cfg(test)]
+mod trash_tests {
+    use super::*;
+
+    #[test]
+    fn the_shell_gets_an_ordinary_path() {
+        assert_eq!(shell_path(r"\\?\C:\Videos\a.ts"), r"C:\Videos\a.ts");
+        assert_eq!(shell_path(r"\\?\UNC\nas\tv\a.ts"), r"\\nas\tv\a.ts");
+        assert_eq!(shell_path(r"C:\Videos\a.ts"), r"C:\Videos\a.ts");
+    }
+
+    #[tokio::test]
+    async fn only_recordings_are_moved() {
+        let dir = std::env::temp_dir().join(format!("harbor-dvr-trash-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let other = dir.join("notes.txt");
+        std::fs::write(&other, "keep").unwrap();
+        assert!(dvr_trash(other.to_string_lossy().into()).await.is_err());
+        assert!(other.exists());
+        assert!(dvr_trash("a.ts".into()).await.is_err(), "a relative path");
+        assert!(dvr_trash(dir.join("gone.ts").to_string_lossy().into()).await.is_ok());
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    /// Puts one small file in the real Recycle Bin: `cargo test --lib recycles_for_real -- --ignored`.
+    #[cfg(windows)]
+    #[tokio::test]
+    #[ignore]
+    async fn recycles_for_real() {
+        let file = std::env::temp_dir().join(format!("pier-recycle-{}.ts", std::process::id()));
+        std::fs::write(&file, "x").unwrap();
+        dvr_trash(file.to_string_lossy().into()).await.unwrap();
+        assert!(!file.exists());
     }
 }
 

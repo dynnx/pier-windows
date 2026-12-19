@@ -79,7 +79,7 @@ export function AccountStub() {
   const tabs = [
     { id: "you" as const, label: t("Your profile") },
     { id: "profiles" as const, label: t("Profiles") },
-    { id: "harbor" as const, label: t("Harbor account") },
+    { id: "harbor" as const, label: t("Pier account") },
     { id: "provider" as const, label: t("Account provider") },
     ...(isNuvio
       ? [{ id: "nuvio" as const, label: t("Nuvio") }]
@@ -142,9 +142,7 @@ export function AccountStub() {
       }
       setRestrictedModal({
         title: t("Accessible for primary profile"),
-        description: t(
-          "Harbor master cloud account management is restricted to the primary profile.",
-        ),
+        description: t("Pier account settings are restricted to the primary profile."),
       });
       return;
     }

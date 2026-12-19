@@ -20,7 +20,7 @@ export function queueCollectionPublication<T>(
   const result = previous.then(async () => {
     if (!isMembershipProfileCurrent(profile) || (token != null && authToken() !== token))
       throw new Error(
-        "The active profile or Harbor account changed. Reopen the collection action.",
+        "The active profile or community account changed. Reopen the collection action.",
       );
     return operation();
   });

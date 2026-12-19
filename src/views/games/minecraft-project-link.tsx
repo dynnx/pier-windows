@@ -15,7 +15,7 @@ export function MinecraftProjectLink({ url, children }: { url: string; children:
         onClick={(event) => {
           if (!isTauri()) return;
           event.preventDefault();
-          void import("@tauri-apps/plugin-opener")
+          void import("@/lib/open-link")
             .then(({ openUrl }) => openUrl(url))
             .catch(() => setFailed(true));
         }}

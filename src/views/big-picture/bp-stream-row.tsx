@@ -33,6 +33,7 @@ import { episodeLabel } from "@/lib/local-library/player-src";
 import { useSettings } from "@/lib/settings";
 import { formatBytes } from "@/lib/together/source-descriptor";
 import { SFX } from "@/lib/sfx";
+import { isYoutubeRow } from "@/lib/streams/trust";
 import type { ScoredStream } from "@/lib/streams/types";
 import type { PlayEpisode } from "@/lib/view";
 import {
@@ -479,7 +480,8 @@ export function BpStreamRow({
   const detail = detailLine(rawDescription, streamSummaryParts(stream), headline);
   const external = !stream.url && !stream.infoHash && Boolean(stream.externalUrl);
   const p2p = !cached && !external && stream.infoHash != null;
-  const needsCache = !cached && !external && !stream.url && stream.infoHash == null;
+  const youtube = isYoutubeRow(stream);
+  const needsCache = !cached && !external && !youtube && !stream.url && stream.infoHash == null;
   const label = `${download ? t("Download") : t("Play")} ${quality} ${headline}`;
 
   if (studio) {
@@ -568,6 +570,8 @@ export function BpStreamRow({
               </StudioState>
             ) : p2p ? (
               <StudioState icon={<Share2 size={16} strokeWidth={2.2} />}>{t("P2P")}</StudioState>
+            ) : youtube ? (
+              <StudioState>{t("Plays in Pier")}</StudioState>
             ) : needsCache ? (
               <StudioState icon={<Download size={16} strokeWidth={2.2} />}>
                 {t("Cache")}
@@ -707,6 +711,8 @@ export function BpStreamRow({
             <Share2 size={14} strokeWidth={2.4} />
             {t("P2P")}
           </span>
+        ) : youtube ? (
+          <span className={PILL}>{t("Plays in Pier")}</span>
         ) : needsCache ? (
           <span className={PILL}>
             <Download size={14} strokeWidth={2.4} />

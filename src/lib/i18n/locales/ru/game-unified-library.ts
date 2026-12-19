@@ -93,7 +93,7 @@ export default {
   "games.unified.playtime.most": "Больше записанного времени",
   "games.unified.playtime.steam": "{time} в Steam",
   "games.unified.playtime.zeroSteam": "В Steam нет записанного времени игры",
-  "games.unified.playtime.zeroHarbor": "В Harbor нет записанного времени игры",
+  "games.unified.playtime.zeroHarbor": "В Pier нет записанного времени игры",
   "games.unified.playtime.unknownHint":
     "Время игры аккаунта Steam недоступно или этот источник его не предоставляет.",
   "games.unified.playtime.note":

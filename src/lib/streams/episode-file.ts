@@ -10,6 +10,7 @@ import {
 
 const VIDEO_EXT_RE = /\.(mkv|mp4|avi|mov|m4v|webm|ts|flv|wmv|m2ts|mpg|mpeg|ogv|3gp)(\?|#|$)/i;
 const SEASON_DIR_RE = /^(?:season|s)[ ._-]*0*(\d{1,3})$/i;
+const SAMPLE_RE = /(?:^|[\\/ ._[(-])sample(?=$|[\\/ ._\])-])/i;
 const BARE_EPISODE_RE = /^(?:e|ep|episode)?[ ._-]*0*(\d{1,4})(?=$|[ ._-])/i;
 
 function pathSegments(name: string): string[] {
@@ -65,19 +66,17 @@ export function episodeVariantMatch(text: string, season: number | null, episode
 
 export function matchEpisodeFileIndex(names: string[], hint: EpisodeHint | undefined): number {
   if (!hint || hint.season == null || hint.episode == null) return -1;
-  const re = episodeFileRegex(hint.season, hint.episode);
-  for (let i = 0; i < names.length; i++) {
-    const name = names[i] ?? "";
-    if (!VIDEO_EXT_RE.test(name)) continue;
+  const { season, episode } = hint;
+  const re = episodeFileRegex(season, episode);
+  const matches = (name: string) => {
+    if (!VIDEO_EXT_RE.test(name)) return false;
     const span = fileEpisodeSpan(name);
-    if (span) {
-      if (episodeSpanContains(span, hint.season, hint.episode)) return i;
-      continue;
-    }
-    if (isRejectedEpisodeNotation(name)) continue;
-    if (re.test(baseName(name))) return i;
-  }
-  return -1;
+    if (span) return episodeSpanContains(span, season, episode);
+    return !isRejectedEpisodeNotation(name) && re.test(baseName(name));
+  };
+  // A pack often lists a short sample of the episode before the episode itself.
+  const full = names.findIndex((name) => !SAMPLE_RE.test(name ?? "") && matches(name ?? ""));
+  return full >= 0 ? full : names.findIndex((name) => matches(name ?? ""));
 }
 
 export type EpisodeFilePick<T> =

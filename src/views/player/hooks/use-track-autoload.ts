@@ -1227,7 +1227,9 @@ function isLoopback(url: string): boolean {
 }
 
 function canResolveVideoHash(src: PlayerSrc): boolean {
-  return !!src.url && !src.url.startsWith("blob:") && !isLoopback(src.url);
+  return (
+    !!src.url && !/^(blob|torrent|recording|saved):/.test(src.url) && !isLoopback(src.url)
+  );
 }
 
 function raceTimeout<T>(p: Promise<T>, ms: number): Promise<T | null> {

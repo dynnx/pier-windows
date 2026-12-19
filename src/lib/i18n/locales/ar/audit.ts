@@ -182,8 +182,7 @@ const audit: Record<string, string> = {
     "كل المصادر الأخرى عبر خادمك الخاص (Suwayomi)",
   "Expand {title} image": "تكبير صورة {title}",
   "Getting manga sources into Pier": "إضافة مصادر المانغا إلى Pier",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "يتضمن Pier أيضًا بيئة تشغيل تجريبية للإضافات. إذا أردت كتابة إضافة مصدر، فراجع {path} في مستودع Harbor. لا تثبّت إلا إضافات من مستودعات تثق بها.",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "يتضمن Pier أيضًا بيئة تشغيل تجريبية للإضافات. إذا أردت كتابة إضافة مصدر، فراجع {path} في مستودع Pier. لا تثبّت إلا إضافات من مستودعات تثق بها.",
   "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
     "لا يأتي Pier بأي مانغا أو أدوات كشط، فهو قارئ فقط. أنت تضيف المصادر، ومحتوى تلك المصادر يخص الجهات التي تديرها لا Pier. توجد طريقتان لإضافة المصادر.",
   "Import failed": "فشل الاستيراد",
@@ -220,8 +219,7 @@ const audit: Record<string, string> = {
   "didn't see that coming": "لم أتوقع ذلك",
   "no way 😂": "غير معقول 😂",
   "this scene is wild": "هذا المشهد لا يُصدَّق",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "يفتح الملف الشخصي للمستخدم المسجّل دخوله في Harbor فور تحميل معرّفه. ويُرجع true عند بدء الانتقال وfalse خلاف ذلك.",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "يفتح الملف الشخصي للمستخدم المسجّل دخوله في المجتمع فور تحميل معرّفه. ويُرجع true عند بدء الانتقال وfalse خلاف ذلك.",
   "AI search failed.": "فشل البحث بالذكاء الاصطناعي.",
   "Add a debrid provider in Settings first.": "أضف أولًا موفّر خدمة debrid في الإعدادات.",
   "Cancelled.": "أُلغيت العملية.",

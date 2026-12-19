@@ -1713,7 +1713,9 @@ function DetailContent({
     };
   }, [detail, isAnime, settings.tmdbKey, settings.region]);
 
-  const rawTitle = sourceText.title ?? detail?.title ?? meta.name;
+  // A page opened from a link starts with only an id, so its name comes from the catalog.
+  const rawTitle =
+    (sourceText.title ?? detail?.title ?? meta.name) || cinemetaFull?.name || meta.name;
   const title = isAnime ? stripFranchiseSuffix(rawTitle) : rawTitle;
   const poster =
     sourceText.poster ??
@@ -2082,6 +2084,7 @@ function DetailContent({
     () => ({
       ...meta,
       name: title,
+      poster: meta.poster ?? poster,
       alternateTitles: [
         ...new Set(
           [
@@ -2113,6 +2116,7 @@ function DetailContent({
     [
       meta,
       title,
+      poster,
       capstanMeta?.kind,
       logo,
       backdrop,
@@ -3537,7 +3541,7 @@ function DetailContent({
                   icon={<Star size={18} strokeWidth={2} fill={isFav ? "currentColor" : "none"} />}
                 />
                 <HeroActionOverflow
-                  meta={meta}
+                  meta={playMeta}
                   isFav={isFav}
                   onToggleFavorite={() => toggleFavorite(favoriteInput)}
                   hasTrailer={!!trailerCandidate}
@@ -3803,7 +3807,7 @@ function DetailContent({
                   )}
                   {actionStage >= 1 ? (
                     <HeroActionOverflow
-                      meta={meta}
+                      meta={playMeta}
                       isFav={isFav}
                       onToggleFavorite={() =>
                         toggleFavorite({
@@ -3935,7 +3939,7 @@ function DetailContent({
                           </button>
                         </HoverTooltip>
                       )}
-                      {meta.type === "movie" && <EpisodeDownloadButton meta={meta} variant="bar" />}
+                      {meta.type === "movie" && <EpisodeDownloadButton meta={playMeta} variant="bar" />}
                     </>
                   )}
                   {(meta.type === "series" || isAnime) && (

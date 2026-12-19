@@ -5,7 +5,7 @@ import type {
   MangaTag,
   SearchAllOpts,
 } from "@/lib/manga/types";
-import { aggregateSubProviders } from "@/lib/manga/sources";
+import { aggregateSubProviders, providerById } from "@/lib/manga/sources";
 import type { SourceAnswer } from "@/lib/manga/catalogue-title";
 import { failureOf, untilSlow } from "@/lib/manga/source-failure";
 
@@ -51,8 +51,7 @@ function parseId(id: string): { source: string; orig: string } {
 }
 
 function subById(sourceId: string): MangaProvider {
-  const subs = aggregateSubProviders();
-  return subs.find((s) => s.id === sourceId) ?? EMPTY_PROVIDER;
+  return providerById(sourceId) ?? EMPTY_PROVIDER;
 }
 
 export function routeById(id: string): { provider: MangaProvider; orig: string } | null {
@@ -60,7 +59,7 @@ export function routeById(id: string): { provider: MangaProvider; orig: string }
   if (i === -1) return null;
   const source = id.slice(0, i);
   const orig = id.slice(i + SEP.length);
-  const provider = aggregateSubProviders().find((s) => s.id === source);
+  const provider = providerById(source);
   return provider ? { provider, orig } : null;
 }
 

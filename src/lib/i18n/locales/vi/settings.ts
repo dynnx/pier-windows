@@ -2,11 +2,11 @@ const settings: Record<string, string> = {
   "Smooth scrolling": "Cuộn mượt",
   "Eases mouse-wheel scrolling instead of jumping line by line. Turn off if you prefer an instant response or notice any lag.":
     "Giúp thao tác cuộn bằng con lăn chuột mượt hơn thay vì nhảy từng dòng. Hãy tắt nếu bạn muốn phản hồi tức thì hoặc thấy bị giật.",
-  "Sign in to Harbor": "Đăng nhập Harbor",
-  "Create Harbor account": "Tạo tài khoản Harbor",
+  "Sign in to the community": "Đăng nhập cộng đồng",
+  "Create community account": "Tạo tài khoản cộng đồng",
   "Claim your handle": "Đăng ký tên định danh",
   "Reset password (recovery key)": "Đặt lại mật khẩu (khóa khôi phục)",
-  "Sign out of Harbor account": "Đăng xuất khỏi tài khoản Harbor",
+  "Sign out of the community account": "Đăng xuất khỏi tài khoản cộng đồng",
   "Verified status": "Trạng thái xác minh",
   "Settings for this profile (shared or independent)":
     "Cài đặt cho hồ sơ này (dùng chung hoặc độc lập)",
@@ -536,8 +536,7 @@ const settings: Record<string, string> = {
   "Push upcoming releases to Discord or Telegram. Pick which calendars feed the notifications.":
     "Gửi thông báo về các nội dung sắp phát hành đến Discord hoặc Telegram. Chọn lịch dùng để tạo thông báo.",
   "Report a bug": "Báo lỗi",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Gửi báo cáo lỗi trực tiếp đến đội ngũ Harbor. Khuyến khích đính kèm ảnh chụp hoặc bản ghi màn hình.",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "Gửi báo cáo lỗi trực tiếp đến đội ngũ cộng đồng. Khuyến khích đính kèm ảnh chụp hoặc bản ghi màn hình.",
   "Show Rotten Tomatoes score on cards": "Hiện điểm Rotten Tomatoes trên thẻ",
   "Fresh tomatoes for 60% and up, splat for anything under.":
     "Cà chua tươi cho điểm từ 60% trở lên, cà chua vỡ cho điểm thấp hơn.",
@@ -605,7 +604,7 @@ const settings: Record<string, string> = {
   "Reveal the show or movie artwork.": "Hiện hình ảnh của phim bộ hoặc phim điện ảnh.",
   Legal: "Pháp lý",
   "Made with": "Được tạo nên bằng",
-  "by Harbor contributors": "bởi những người đóng góp cho Harbor",
+  "by Harbor contributors": "bởi những người đóng góp cho Pier",
   "Know more": "Tìm hiểu thêm",
   "A special thank you to the team at Stremio-Addons. Please consider supporting them.":
     "Đặc biệt cảm ơn đội ngũ Stremio-Addons. Hãy cân nhắc ủng hộ họ.",
@@ -1108,8 +1107,7 @@ const settings: Record<string, string> = {
   "For users who want to deploy themselves or already have a wrangler workflow.":
     "Dành cho người dùng muốn tự triển khai hoặc đã có quy trình làm việc với wrangler.",
   "Install wrangler and authenticate:": "Cài đặt wrangler và xác thực:",
-  "Save the worker source. Copy {code1} from the Harbor repo into a new directory as {code2}.":
-    "Lưu mã nguồn worker. Sao chép {code1} từ kho mã Harbor vào một thư mục mới dưới tên {code2}.",
+  "Save the worker source. Copy {code1} from the Pier repo into a new directory as {code2}.": "Lưu mã nguồn worker. Sao chép {code1} từ kho mã Pier vào một thư mục mới dưới tên {code2}.",
   "Save this {code} next to it:": "Lưu {code} này bên cạnh tệp đó:",
   "Deploy:": "Triển khai:",
   "Note the URL Cloudflare returns. It looks like {code}.":
@@ -1216,11 +1214,9 @@ const settings: Record<string, string> = {
   "Step zoom in to crop baked-in black bars (Zoom mode).":
     "Phóng to từng mức để cắt các dải đen có sẵn trong video (chế độ Thu phóng).",
   Screenshot: "Chụp màn hình",
-  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Harbor.":
-    "Lưu khung hình hiện tại (chỉ video, không có phụ đề) dưới dạng PNG vào Pictures/Harbor.",
+  "Save the current frame (video only, no subtitles) as a PNG to Pictures/Pier.": "Lưu khung hình hiện tại (chỉ video, không có phụ đề) dưới dạng PNG vào Pictures/Pier.",
   "Record GIF": "Quay GIF",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "Bắt đầu hoặc dừng quay GIF từ video (không có phụ đề). Lưu vào Pictures/Harbor.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "Bắt đầu hoặc dừng quay GIF từ video (không có phụ đề). Lưu vào Pictures/Pier.",
   "Jump back by the Back seek step set under Behavior.":
     "Lùi theo khoảng tua lùi được đặt trong Hành vi.",
   "Jump forward by the Forward seek step set under Behavior.":
@@ -1790,8 +1786,7 @@ const settings: Record<string, string> = {
   "Repair now": "Sửa ngay",
   "Web build": "Bản web",
   "Where your data lives": "Nơi lưu dữ liệu của bạn",
-  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Harbor servers never see any of it. Clearing your browser data wipes it.":
-    "Mọi thứ bạn lưu tại đây đều nằm trong trình duyệt này: thông tin đăng nhập Stremio, khóa API, tiến độ xem, bộ nhớ đệm của trình chọn và các mẹo đã bỏ qua. Máy chủ Harbor không bao giờ thấy bất kỳ dữ liệu nào trong số đó. Việc xóa dữ liệu trình duyệt sẽ xóa sạch tất cả.",
+  "Everything you save here stays in this browser. Your Stremio login, API keys, watch progress, picker cache, dismissed tips. Pier never sees any of it. Clearing your browser data wipes it.": "Mọi thứ bạn lưu tại đây đều nằm trong trình duyệt này: thông tin đăng nhập Stremio, khóa API, tiến độ xem, bộ nhớ đệm của trình chọn và các mẹo đã bỏ qua. Máy chủ Pier không bao giờ thấy bất kỳ dữ liệu nào trong số đó. Việc xóa dữ liệu trình duyệt sẽ xóa sạch tất cả.",
   "The web build can't run mpv, the trickplay generator, the local bandwidth probe, or your own Cloudflare relay. If you want HDR passthrough, TrueHD or DTS-HD audio, and smoother seeking, grab the desktop app.":
     "Bản web không thể chạy mpv, trình tạo trickplay, công cụ đo băng thông cục bộ hoặc relay Cloudflare riêng của bạn. Nếu muốn truyền thẳng HDR, âm thanh TrueHD hoặc DTS-HD và tua mượt hơn, hãy tải ứng dụng máy tính.",
   "Get Pier for desktop": "Tải Pier cho máy tính",
@@ -1807,8 +1802,7 @@ const settings: Record<string, string> = {
   "Testing…": "Đang kiểm tra…",
   "Relay version {version}. Update available.": "Relay phiên bản {version}. Có bản cập nhật.",
   "Relay is current (v{version}).": "Relay đã được cập nhật (v{version}).",
-  "Harbor's public relay updates automatically; nothing to do.":
-    "Relay công khai của Harbor tự động cập nhật, bạn không cần làm gì.",
+  "The public relay updates automatically; nothing to do.": "Relay công khai của cộng đồng tự động cập nhật, bạn không cần làm gì.",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Triển khai lại để nhận các bản sửa lỗi Xem cùng nhau mới nhất. Biểu ngữ trong ứng dụng sẽ biến mất khi phiên bản mới hoạt động.",
   "Running the latest Watch Together protocol.": "Đang chạy giao thức Xem cùng nhau mới nhất.",
@@ -1831,9 +1825,8 @@ const settings: Record<string, string> = {
   "Enter an existing relay URL:": "Nhập URL relay hiện có:",
   "Only enter URLs for relays you operate or trust. A relay only carries Watch Together sync messages (play, pause, seek). Nothing else passes through it.":
     "Chỉ nhập URL của relay do bạn vận hành hoặc tin cậy. Relay chỉ truyền các thông báo đồng bộ Xem cùng nhau (phát, tạm dừng, tua). Không có dữ liệu nào khác đi qua relay.",
-  "Hit your daily quota? Use Harbor's public relay, or host your own.":
-    "Đã hết hạn mức hằng ngày? Hãy dùng relay công khai của Harbor hoặc tự lưu trữ relay.",
-  "Use Harbor's public relay": "Dùng relay công khai của Harbor",
+  "Hit your daily quota? Use the public relay, or host your own.": "Đã hết hạn mức hằng ngày? Hãy dùng relay công khai của cộng đồng hoặc tự lưu trữ relay.",
+  "Use the public relay": "Dùng relay công khai của cộng đồng",
   "Documentation: run your own relay": "Tài liệu: tự chạy relay",
   "Install failed": "Cài đặt thất bại",
   "Installed via {label}": "Đã cài đặt qua {label}",
@@ -2035,7 +2028,7 @@ const settings: Record<string, string> = {
     "Chờ quá trình tải lên hoàn tất. URL relay sẽ được ghi vào",
   "in Pier settings.": "trong phần cài đặt Pier.",
   "Save the worker source. Copy": "Lưu mã nguồn worker. Sao chép",
-  "from the Harbor repo into a new directory as": "từ kho mã Harbor vào một thư mục mới với tên",
+  "from the Pier repo into a new directory as": "từ kho mã Pier vào một thư mục mới với tên",
   "Save this": "Lưu nội dung này",
   "next to it:": "bên cạnh tệp đó:",
   "Note the URL Cloudflare returns. It looks like": "Ghi lại URL do Cloudflare trả về. URL có dạng",

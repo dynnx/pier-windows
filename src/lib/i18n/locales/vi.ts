@@ -153,7 +153,7 @@ const vi: Record<string, string> = {
   ...gameHub,
   ...floatingPlayer,
   ...gameAntiCheat,
-  "Translations": "Bản dịch",
+  Translations: "Bản dịch",
   "Translating…": "Đang dịch…",
   "Showing {lang}": "Đang hiển thị {lang}",
   "Show all": "Hiển thị tất cả",
@@ -439,8 +439,7 @@ const vi: Record<string, string> = {
   "Refract personal API key": "Khóa API cá nhân của Refract",
   "Verifying...": "Đang xác minh…",
   "Connect Refract": "Kết nối Refract",
-  "Refract key saved in Pier's secret store":
-    "Khóa Refract đã được lưu trong kho bảo mật của Pier",
+  "Refract key saved in Pier's secret store": "Khóa Refract đã được lưu trong kho bảo mật của Pier",
   "Sync watched history and watchlist": "Đồng bộ lịch sử xem và danh sách muốn xem",
   "Send watched history and watchlist changes from Pier to Refract. Only the primary Pier profile is synced.":
     "Gửi lịch sử xem và các thay đổi trong danh sách muốn xem từ Pier đến Refract. Chỉ hồ sơ chính của Pier được đồng bộ.",
@@ -497,6 +496,7 @@ const vi: Record<string, string> = {
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
+  ...mangaImport,
   ...bpSettingsLook,
   ...menuPosition,
   ...studioShell,
@@ -509,6 +509,7 @@ const vi: Record<string, string> = {
   ...appleMusic,
   ...studioLivetv,
   ...studioPlayer,
+  ...serverPlayer,
   ...studioReader,
   ...studioNotify,
   ...studioDownloads,
@@ -516,9 +517,13 @@ const vi: Record<string, string> = {
   ...studioPlugins,
   ...addonsPage,
   ...catchUp,
+  ...homeTiles,
   ...studioSettings,
   ...studioHarborExtras,
   ...studioGames,
+  ...worksWith,
+  ...community,
+  ...youtubePlayer,
 };
 
 export default vi;
@@ -540,6 +545,7 @@ import studioMusic from "./vi/studio-music";
 import appleMusic from "./vi/apple-music";
 import studioLivetv from "./vi/studio-livetv";
 import studioPlayer from "./vi/studio-player";
+import serverPlayer from "./vi/server-player";
 import studioReader from "./vi/studio-reader";
 import studioNotify from "./vi/studio-notify";
 import studioDownloads from "./vi/studio-downloads";
@@ -547,10 +553,15 @@ import studioAssistant from "./vi/studio-assistant";
 import studioPlugins from "./vi/studio-plugins";
 import addonsPage from "./vi/addons-page";
 import catchUp from "./vi/catch-up";
+import homeTiles from "./vi/home-tiles";
 import studioSettings from "./vi/studio-settings";
 import studioHarborExtras from "./vi/studio-harbor-extras";
 import studioGames from "./vi/studio-games";
 import googleTvStudio from "./vi/google-tv-studio";
 import googleTvAddons from "./vi/google-tv-addons";
 import togetherSimple from "./vi/together-simple";
+import mangaImport from "./vi/manga-import";
 import bpSettingsLook from "./vi/bp-settings-look";
+import worksWith from "./vi/works-with";
+import community from "./vi/community";
+import youtubePlayer from "./vi/youtube-player";

@@ -13,7 +13,7 @@ import {
 
 /** What an add-on is for. These are the filters on the Add-ons page. */
 export type AddonCover =
-  "video" | "anime" | "manga" | "books" | "subtitles" | "live" | "sports" | "sites";
+  "video" | "anime" | "manga" | "comics" | "books" | "subtitles" | "live" | "sports" | "sites";
 
 /** The family an add-on was made for. Its label is the small text beside the name. */
 export type AddonFamily =

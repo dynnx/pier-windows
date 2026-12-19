@@ -311,7 +311,7 @@ const wired: Record<string, string> = {
   "HEVC unsupported": "HEVC非対応",
   "HTML and CSS are each capped at 16,384 characters.": "HTMLとCSSはそれぞれ16,384文字までです。",
   "Pier Reader": "Pier Reader",
-  "Harbor Staff": "Harborスタッフ",
+  "Staff": "コミュニティスタッフ",
   "Pier eBook": "Pier eBook",
   "Pier found something at this address that looked like a Roku, but it didn't respond like one. The device may be offline or another product picked up the same broadcast.":
     "このアドレスでRokuらしきデバイスが見つかりましたが、Rokuとして応答しませんでした。デバイスがオフラインか、別の製品が同じブロードキャストに反応した可能性があります。",
@@ -325,7 +325,7 @@ const wired: Record<string, string> = {
     "Pierはffmpegを使い、ストリームをテレビで再生できる形式に変換します。一度インストールすれば、Pierが自動的に検出します。",
   "Pier {version} downloaded but did not install on its own.":
     "Pier {version}はダウンロードされましたが、自動ではインストールされませんでした。",
-  "Harbor, from a public domain frame": "Harbor、パブリックドメインのフレームより",
+  "From a public domain frame": "パブリックドメインのフレームより",
   "Help & feedback": "ヘルプとフィードバック",
   "Here for the late-night sci-fi": "深夜のSFを楽しみに来ました",
   Hiatus: "休載中",
@@ -632,7 +632,7 @@ const wired: Record<string, string> = {
   "Rate this pack": "このパックを評価",
   "Rate this theme": "このテーマを評価",
   "Rate {count} stars": "{count}つ星で評価",
-  "Re-sync from your Harbor profile picture": "Harborのプロフィール画像から再同期",
+  "Re-sync from your profile picture": "コミュニティのプロフィール画像から再同期",
   "Read EPUB, text, Markdown, and HTML books already on this device.":
     "このデバイスにあるEPUB、テキスト、Markdown、HTML形式の書籍を読めます。",
   "Read chapter with Edge TTS": "Edge TTSで章を読み上げ",
@@ -755,7 +755,7 @@ const wired: Record<string, string> = {
   "Send this title to your Pier app": "このタイトルをPierアプリに送信",
   "Sends only the chapter you open to DeepSeek. Volumes, chapters, and metadata stay unchanged.":
     "DeepSeekに送信されるのは、開いたチャプターだけです。巻、チャプター、メタデータは変更されません。",
-  "Set a Harbor profile picture first": "先にHarborのプロフィール画像を設定してください",
+  "Set a profile picture first": "先にコミュニティのプロフィール画像を設定してください",
   "Set on <html>. Use them to scope styles to a specific layout/card/button choice.":
     "<html>に設定します。特定のレイアウト、カード、ボタンの選択肢にスタイルの適用範囲を限定するために使用します。",
   "Set on the root. Override any to swap typography.":
@@ -799,8 +799,7 @@ const wired: Record<string, string> = {
   "Show them anyway": "それでも表示",
   "Show translation": "翻訳を表示",
   "Show up to 6 of your lists on your profile": "プロフィールに最大6件のリストを表示",
-  "Show your Harbor profile picture on the community":
-    "コミュニティにHarborのプロフィール画像を表示",
+  "Show your profile picture on the community": "コミュニティにコミュニティのプロフィール画像を表示",
   "Shows as a bubble on your profile": "プロフィールにバブルとして表示されます",
   "Shows in the browser tab; defaults to your avatar":
     "ブラウザーのタブに表示されます。デフォルトはアバターです",
@@ -1486,8 +1485,7 @@ const wired: Record<string, string> = {
   "Seek back 10 seconds": "10秒戻る",
   "Seek forward 10 seconds": "10秒進む",
   "Select renderer": "レンダラーを選択",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "上記の情報をHarborチームに直接送信します。キーやライブラリデータは送信されません。",
+  "Sends the context above straight to the team. No keys or library data.": "上記の情報をコミュニティチームに直接送信します。キーやライブラリデータは送信されません。",
   "Sent. Thanks for the help!": "送信しました。ご協力ありがとうございます！",
   "Set as a backdrop": "背景に設定",
   "Share diagnostics": "診断情報を共有",
@@ -1554,7 +1552,7 @@ const wired: Record<string, string> = {
     "directdlエンドポイントを使用し、キャッシュ済みのものはキューをスキップします。",
   "Uses up to 150 MB": "最大150 MBを使用",
   VS: "VS",
-  "Verified Harbor Staff": "Harbor認定スタッフ",
+  "Verified staff": "コミュニティ認定スタッフ",
   Versions: "バージョン",
   "Versions ({count})": "バージョン（{count}）",
   "View {title}": "{title}を表示",
@@ -1808,8 +1806,7 @@ const wired: Record<string, string> = {
   "Theme is missing a name.": "テーマ名がありません。",
   "This file isn't a Pier theme.": "このファイルはPierテーマではありません。",
   "This file isn't a readable theme.": "このテーマファイルは読み込めません。",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "このリンクは、Pierが管理または安全性を保証していない外部サイトに移動します。続行する前にアドレスを十分に確認し、Pier以外では決してHarborのパスワードを入力しないでください。",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "このリンクは、Pierが管理または安全性を保証していない外部サイトに移動します。続行する前にアドレスを十分に確認し、Pier以外では決してPierのパスワードを入力しないでください。",
   "This theme file is missing a name.": "このテーマファイルには名前がありません。",
   "This theme file is missing its colors.": "このテーマファイルには配色がありません。",
   "This theme is missing a color ({color}).": "このテーマにはカラー（{color}）がありません。",

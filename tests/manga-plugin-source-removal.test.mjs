@@ -142,6 +142,17 @@ function sourceHarness(store) {
       "./sources/opds": { makeOpdsProvider: () => ({}) },
       "@/lib/own-servers/progress": { queueReadingProgress: () => {} },
       "@/lib/own-servers/store": { ownServer: () => undefined, releaseOwnServer: () => {} },
+      "./comics/free-comics": {
+        FREE_COMICS_ID: "free-comics",
+        FREE_COMICS_NAME: "Free comics",
+        FREE_COMICS_SITE: "https://archive.org",
+        freeComicsProvider: { id: "free-comics" },
+      },
+      "./comics/holds": {
+        freeComicsOn: () => false,
+        holdsOf: () => "manga",
+        subscribeHolds: noopSub,
+      },
       "./sources/suwayomi/model": { makeServer: () => ({}) },
       "./sources/suwayomi/source-events": { subscribeSuwayomiSourcesChanged: noopSub },
     },

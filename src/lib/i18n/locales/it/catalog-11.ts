@@ -275,8 +275,7 @@ const catalog11: Record<string, string> = {
   "Seek back 10 seconds": "Torna indietro di 10 secondi",
   "Seek forward 10 seconds": "Vai avanti di 10 secondi",
   "Select renderer": "Seleziona il renderer",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "Invia il contesto qui sopra direttamente al team di Harbor. Nessuna chiave né dato della libreria.",
+  "Sends the context above straight to the team. No keys or library data.": "Invia il contesto qui sopra direttamente al team della community. Nessuna chiave né dato della libreria.",
   "Sent. Thanks for the help!": "Inviato. Grazie per l'aiuto!",
   "Services on the TV": "Servizi sulla TV",
   "Set as a backdrop": "Imposta come sfondo",
@@ -345,7 +344,7 @@ const catalog11: Record<string, string> = {
     "Usa l'endpoint directdl, che evita la coda per tutto ciò che è già nella cache.",
   "Uses up to 150 MB": "Utilizza fino a 150 MB",
   VS: "VS",
-  "Verified Harbor Staff": "Membro verificato dello staff di Harbor",
+  "Verified staff": "Membro verificato dello staff della community",
   Versions: "Versioni",
   "Versions ({count})": "Versioni ({count})",
   "View {title}": "Visualizza {title}",

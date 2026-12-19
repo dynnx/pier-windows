@@ -110,11 +110,11 @@ export async function readBlob(
         // Only bypass the browser after the alternate transport proves usable.
         // A transient HTTP failure or two failed transports must be retryable.
         if (corsFailed) corsBlocked.add(origin);
-        if (dev) console.info("[manga-upscale] pixels via Harbor fetch");
+        if (dev) console.info("[manga-upscale] pixels via Pier fetch");
         return blob;
       }
     } catch (error) {
-      if (dev) console.warn("[manga-upscale] Harbor fetch failed", error);
+      if (dev) console.warn("[manga-upscale] Pier fetch failed", error);
     } finally {
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     }

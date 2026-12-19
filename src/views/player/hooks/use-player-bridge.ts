@@ -26,6 +26,7 @@ import { isLocalEngineUrl } from "@/lib/stremio-server";
 import { withoutInitialBufferGate } from "@/lib/player/buffer-profile";
 import { mpvDiskCache } from "@/lib/player/disk-cache";
 import { pickBridge } from "../player-utils";
+import { youtubeFrameId } from "@/lib/player/youtube-frame";
 
 function snapChangedIgnoringClock(a: PlayerSnapshot, b: PlayerSnapshot): boolean {
   return (
@@ -163,10 +164,17 @@ export function usePlayerBridge(params: {
     if (svpOn) void svpEnsureRunning().catch(() => {});
   }, [svpOn]);
   const isLiveLike = isLivePlaybackSrc(src);
-  const externalMpv = externalMpvEnabled(settings);
-  const chosenEngine =
-    isLiveLike && !src.notWebReady ? "html5" : autoFallbackTried ? "mpv" : settings.playerEngine;
-  const bridgeKey = `${chosenEngine}|${anime4kOn}|${embedActive}|${linuxHdrWindow}|${linuxHdrEmbedded}|${anime4kOn ? settings.playerAnime4kShaders.join(",") : ""}|${generalShaderKey(settings)}|${svpOn}|${svpOn ? settings.svpVpyPath : ""}|${externalMpv ? `ext:${settings.playerExternalMpvPath}:${settings.playerExternalMpvArgs}` : ""}`;
+  const externalMpv = externalMpvEnabled(settings) && !src.forAirPlay;
+  const chosenEngine = youtubeFrameId(src.url)
+    ? "youtube"
+    : isLiveLike && !src.notWebReady
+      ? "html5"
+      : autoFallbackTried
+        ? "mpv"
+        : src.forAirPlay
+          ? "html5"
+          : settings.playerEngine;
+  const bridgeKey = `${chosenEngine}|${src.forAirPlay ? "airplay|" : ""}${anime4kOn}|${embedActive}|${linuxHdrWindow}|${linuxHdrEmbedded}|${anime4kOn ? settings.playerAnime4kShaders.join(",") : ""}|${generalShaderKey(settings)}|${svpOn}|${svpOn ? settings.svpVpyPath : ""}|${externalMpv ? `ext:${settings.playerExternalMpvPath}:${settings.playerExternalMpvArgs}` : ""}`;
   const [bridgeReady, setBridgeReady] = useState(false);
   useEffect(() => {
     if (svpPending || anime4kPending || linuxHdrPending) return;
@@ -270,13 +278,20 @@ export function usePlayerBridge(params: {
   useEffect(() => {
     if (engine !== "html5") return;
     if (autoFallbackTried) return;
-    if (settings.playerEngine !== "auto") return;
+    if (settings.playerEngine !== "auto" && !src.forAirPlay) return;
     if (snap.errorCode !== "decode" && snap.errorCode !== "codec" && !snap.noAudio) return;
     (async () => {
       const probe = await probeMpv();
       if (probe.available) setAutoFallbackTried(true);
     })();
-  }, [engine, autoFallbackTried, snap.errorCode, snap.noAudio, settings.playerEngine]);
+  }, [
+    engine,
+    autoFallbackTried,
+    snap.errorCode,
+    snap.noAudio,
+    settings.playerEngine,
+    src.forAirPlay,
+  ]);
 
   useEffect(() => {
     if (!bridgeReady || engine !== "mpv") return;

@@ -27,9 +27,9 @@ use windows::{
     },
 };
 
-const DEV_ID: &str = "app.harbor.dev";
-const SHORTCUT_DIR: &str = "Harbor Development";
-const SHORTCUT_NAME: &str = "Harbor.lnk";
+const DEV_ID: &str = "io.github.dynnx.harborplus.dev";
+const SHORTCUT_DIR: &str = "Pier Development";
+const SHORTCUT_NAME: &str = "Pier.lnk";
 static DEV_IDENTITY: OnceLock<String> = OnceLock::new();
 
 fn app_model_key() -> PROPERTYKEY {
@@ -108,7 +108,7 @@ fn save(path: &Path, exe: &Path) -> windows::core::Result<()> {
             link.SetWorkingDirectory(&HSTRING::from(folder.as_os_str()))?;
         }
         link.SetIconLocation(&executable, 0)?;
-        link.SetDescription(&HSTRING::from("Harbor development notifications"))?;
+        link.SetDescription(&HSTRING::from("Pier development notifications"))?;
     }
     let store: IPropertyStore = link.cast()?;
     let text = unsafe { SHStrDupW(&HSTRING::from(DEV_ID))? };
@@ -143,7 +143,7 @@ fn register(exe: &Path) -> windows::core::Result<()> {
         // different application, or a different Harbor working tree.
         return Err(windows::core::Error::from(std::io::Error::new(
             std::io::ErrorKind::AlreadyExists,
-            "Harbor development notification shortcut is occupied",
+            "Pier development notification shortcut is occupied",
         )));
     }
     let temporary = folder.join(format!(".harbor-toast-{}.lnk", uuid::Uuid::new_v4()));
@@ -165,7 +165,7 @@ fn register(exe: &Path) -> windows::core::Result<()> {
         })? {
             return Err(windows::core::Error::from(std::io::Error::new(
                 std::io::ErrorKind::InvalidData,
-                "Harbor development notification shortcut failed verification",
+                "Pier development notification shortcut failed verification",
             )));
         }
         Ok(())

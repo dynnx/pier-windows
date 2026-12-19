@@ -16,7 +16,7 @@ import { useProfiles } from "./profiles";
 import { useT } from "./i18n";
 import { mangaContextSource } from "./manga-context-actions";
 import { markMangaChapterRead, markMangaReadThrough, readThroughPlan } from "./manga/read-through";
-import { activeMangaSourceId, listMangaSources } from "./manga/sources";
+import { activeMangaSourceId, knownMangaSources } from "./manga/sources";
 import { downloadChapter, mangaDownloadStatus } from "./manga-downloads";
 import type { MangaChapter, MangaSummary } from "./manga/types";
 import type { ContextAction } from "./context-actions";
@@ -34,7 +34,7 @@ export function useMangaChapterContext<T extends HTMLElement>(
   const { settings } = useSettings();
   const { activeId } = useProfiles();
   const source = useMemo(
-    () => mangaContextSource(chapter.id, listMangaSources(), activeMangaSourceId()),
+    () => mangaContextSource(chapter.id, knownMangaSources(), activeMangaSourceId()),
     [chapter.id],
   );
   const latest = useRef({ manga, chapter, onRead, activeId, readThroughChapters });
@@ -56,7 +56,7 @@ export function useMangaChapterContext<T extends HTMLElement>(
       latest.current.manga.id === mangaId &&
       latest.current.activeId === profile &&
       (!source ||
-        listMangaSources().some(
+        knownMangaSources().some(
           (item) =>
             item.id === source.id && item.baseUrl === source.baseUrl && item.kind === source.kind,
         )) &&
@@ -179,7 +179,7 @@ export function useMangaChapterContext<T extends HTMLElement>(
         const status = mangaDownloadStatus(chapterId).status;
         const available =
           source &&
-          listMangaSources().some((s) => s.id === source.id && s.baseUrl === source.baseUrl);
+          knownMangaSources().some((s) => s.id === source.id && s.baseUrl === source.baseUrl);
         const native = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
         if (native && (available || status === "done")) {
           actions.push({

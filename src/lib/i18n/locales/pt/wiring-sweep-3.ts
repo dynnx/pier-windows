@@ -367,8 +367,7 @@ const wiringSweep3: Record<string, string> = {
   "Report sent": "Relatório enviado",
   "Thanks. Tracked as {id}.": "Obrigado. Registrado como {id}.",
   "Could not send: {message}": "Não foi possível enviar: {message}",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "Envia o contexto acima diretamente para a equipe do Harbor. Não inclui chaves nem dados da biblioteca.",
+  "Sends the context above straight to the team. No keys or library data.": "Envia o contexto acima diretamente para a equipe da comunidade. Não inclui chaves nem dados da biblioteca.",
   "Technical detail": "Detalhes técnicos",
   "Copy to clipboard": "Copiar para a área de transferência",
   "Choose where to open this link": "Escolha onde abrir este link",
@@ -390,7 +389,7 @@ const wiringSweep3: Record<string, string> = {
   "Resolving manifest": "Resolvendo o manifesto",
   "Added to Pier": "Adicionado ao Pier",
   "Saved to your library.": "Salvo na sua biblioteca.",
-  "Verified Harbor Staff": "Membro verificado da equipe do Harbor",
+  "Verified staff": "Membro verificado da equipe da comunidade",
   "Diagnostics request": "Solicitação de diagnóstico",
   "Sharing your diagnostics for issue #{ticket}. Your session tokens, API keys, and passwords are removed before anything leaves your device.":
     "Compartilhando seus dados de diagnóstico referentes à issue #{ticket}. Seus tokens de sessão, chaves de API e senhas são removidos antes que qualquer dado saia do seu dispositivo.",

@@ -18,6 +18,7 @@ import {
   isOwnServerKind,
   listMangaSources,
   removeMangaSource,
+  sourceHolds,
   sourceIconUrl,
   subscribeMangaSources,
   type MangaSource,
@@ -27,6 +28,7 @@ import { installedPluginsSync } from "@/lib/manga/plugins";
 import { isSeanimePlugin } from "@/lib/manga/seanime/manifest";
 import { CARD, INPUT, PRIMARY_BTN } from "./manga-sources-panel/shared";
 import { MangaReadingOptions } from "./manga-options";
+import { FreeComicsRow, HoldsChoice } from "./manga-sources-panel/holds-choice";
 import { SourceIcon, type SourceIconType } from "./manga-sources-panel/source-icon";
 import { RecommendedSources } from "./manga-sources-panel/recommended-sources";
 import { useSeanimeUpdate } from "./manga-sources-panel/use-seanime";
@@ -173,6 +175,7 @@ function CustomRow({
               <Pencil size={17} strokeWidth={2} />
             </button>
           )}
+          <HoldsChoice id={source.id} name={source.name} holds={sourceHolds(source)} />
           <button
             type="button"
             onClick={() => void remove()}
@@ -309,7 +312,10 @@ function ByosOption({
 export function MangaSourcesView({
   onBack,
   onOpenManga,
+  start,
 }: {
+  /** The list the add-on search opens on. */
+  start: "manga" | "comics";
   onBack: () => void;
   onOpenManga?: (id: string) => void;
 }) {
@@ -399,6 +405,8 @@ export function MangaSourcesView({
         </div>
       )}
 
+      <FreeComicsRow />
+
       <RecommendedSources />
 
       <div className="flex flex-col gap-3">
@@ -421,7 +429,7 @@ export function MangaSourcesView({
       </div>
 
       <SuwayomiWorkspace onOpen={onOpenManga} />
-      <ExtensionsSection />
+      <ExtensionsSection start={start} />
       <PluginGuide />
       <SetupGuide />
     </div>

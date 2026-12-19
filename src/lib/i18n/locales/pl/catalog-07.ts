@@ -3,7 +3,7 @@ const catalog07: Record<string, string> = {
   "Jina API key (optional)": "Klucz API Jina (opcjonalnie)",
   "Jina Reader": "Jina Reader",
   Join: "Dołącz",
-  "Join Harbor": "Dołącz do Harbor",
+  "Join the community": "Dołącz do społeczności",
   "Join group": "Dołącz do grupy",
   "Join the same network your TV is on, not the guest one.":
     "Połącz się z tą samą siecią co telewizor, a nie z siecią dla gości.",
@@ -186,8 +186,7 @@ const catalog07: Record<string, string> = {
   "Leave Big Picture": "Opuść Big Picture",
   "Leave Big Picture and open settings": "Opuść tryb Big Picture i otwórz ustawienia",
   "Leave a comment. No links.": "Dodaj komentarz. Bez linków.",
-  "Leave blank to use Harbor's own community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.":
-    "Pozostaw to pole puste, aby używać serwera społeczności Harbor. Wpisz URL, aby zamiast niego używać własnego serwera. Poniższy tryb prywatny w obu przypadkach blokuje wszelką komunikację.",
+  "Leave blank to use the shared community server. Enter a URL to point at your own server instead. Private mode below stops all contact either way.": "Pozostaw to pole puste, aby używać serwera społeczności. Wpisz URL, aby zamiast niego używać własnego serwera. Poniższy tryb prywatny w obu przypadkach blokuje wszelką komunikację.",
   "Leave empty to use your RPDB key above. Or paste":
     "Pozostaw puste, aby użyć powyższego klucza RPDB. Możesz też wkleić",
   "Leave everything below it alone. Scroll down, click {b1}, then {b2}. Copy the long string it shows you (you only see it once) and bring it back here.":
@@ -200,8 +199,7 @@ const catalog07: Record<string, string> = {
     "Pozostaw wyraźny aktualnie oglądany odcinek i rozmywaj tylko kolejne.",
   "Leave the show?": "Opuścić serial?",
   "Leave the video": "Opuść odtwarzacz",
-  "Leave this blank to use Harbor's own community server, or enter the address of a server you run yourself.":
-    "Pozostaw to pole puste, aby użyć własnego serwera społeczności Harbor, lub wpisz adres samodzielnie uruchomionego serwera.",
+  "Leave this blank to use the shared community server, or enter the address of a server you run yourself.": "Pozostaw to pole puste, aby użyć własnego serwera społeczności, lub wpisz adres samodzielnie uruchomionego serwera.",
   "Leave what you're watching?": "Opuścić oglądany materiał?",
   "Leave without saving?": "Opuścić bez zapisywania?",
   Left: "Do lewej",

@@ -218,6 +218,44 @@ export function recordMangaProgress(pid: string, entry: MangaProgressEntry): voi
   });
 }
 
+/**
+ * Places brought from another app or device. All in one write, and nothing is told to a
+ * server or counted as reading done today.
+ */
+export function placeMangaProgress(pid: string, entries: MangaProgressEntry[]): void {
+  const placed = new Map(entries.filter((e) => e.id && e.title).map((e) => [e.id, e]));
+  if (placed.size === 0) return;
+  const rest = listMangaProgress(pid).filter((held) => {
+    const next = placed.get(held.id);
+    if (next && held.manualTitleStatus && held.titleStatus === "completed")
+      placed.set(held.id, { ...next, titleStatus: "completed", manualTitleStatus: true });
+    return !next;
+  });
+  writeAllProgress(pid, [...placed.values(), ...rest]);
+}
+
+export function dropMangaProgress(pid: string, ids: string[]): void {
+  const gone = new Set(ids);
+  writeAllProgress(
+    pid,
+    listMangaProgress(pid).filter((held) => !gone.has(held.id)),
+  );
+}
+
+function writeAllProgress(pid: string, list: MangaProgressEntry[]): void {
+  const base = keyFor(pid);
+  if (isSharded(base)) {
+    const shards = new Map<string, MangaProgressEntry[]>();
+    for (let i = 0; i < SHARDS; i++) shards.set(`${base}.bucket.${i}`, []);
+    for (const entry of list) shards.get(shardKey(base, entry.id))!.push(entry);
+    for (const [key, held] of shards) {
+      const raw = JSON.stringify(held);
+      if (localStorage.getItem(key) !== raw) persistCritical(key, raw);
+    }
+  } else write(pid, list);
+  notify();
+}
+
 /** Status-only edits never manufacture chapter progress or push to a server. */
 export function updateMangaTitleProgress(pid: string, entry: MangaProgressEntry): void {
   saveMangaProgress(pid, entry);

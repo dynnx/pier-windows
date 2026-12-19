@@ -2,11 +2,11 @@ import type { DownloadItem } from "@/lib/download/downloads-store";
 import type { MangaDownloadGroup } from "@/lib/manga-downloads";
 import type { MangaChapter } from "@/lib/manga/model";
 
-/** A film, show or manga with everything of it that is saved on this device. */
+/** A film, show, manga or book with everything of it that is saved on this device. */
 export type SavedTitle = {
   key: string;
-  kind: "video" | "manga";
-  /** The catalogue id a video or manga goes by. */
+  kind: "video" | "manga" | "book";
+  /** The catalogue id a video or manga goes by, or the book's. */
   id: string;
   title: string;
   poster?: string;
@@ -41,6 +41,25 @@ export function savedVideos(items: readonly DownloadItem[]): SavedTitle[] {
             : undefined,
       })),
   }));
+}
+
+/** Books saved as EPUB, newest first; the same book saved twice is the newer copy. */
+export function savedBooks(items: readonly DownloadItem[]): SavedTitle[] {
+  const books = new Map<string, SavedTitle>();
+  const newestFirst = items
+    .filter((item) => item.status === "done" && item.kind === "ebook" && item.format === "epub")
+    .sort((a, b) => b.startedAt - a.startedAt);
+  for (const item of newestFirst)
+    if (!books.has(item.metaId))
+      books.set(item.metaId, {
+        key: `b:${item.metaId}`,
+        kind: "book",
+        id: item.metaId,
+        title: item.title,
+        poster: item.poster ?? undefined,
+        parts: [{ id: item.id, label: item.title }],
+      });
+  return [...books.values()];
 }
 
 /** Chapters as the reader takes them. One still downloading can't be read yet. */

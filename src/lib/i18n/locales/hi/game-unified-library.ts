@@ -89,7 +89,7 @@ export default {
   "games.unified.playtime.most": "सबसे अधिक दर्ज समय",
   "games.unified.playtime.steam": "Steam पर {time}",
   "games.unified.playtime.zeroSteam": "Steam पर खेलने का समय दर्ज नहीं है",
-  "games.unified.playtime.zeroHarbor": "Harbor में खेलने का समय दर्ज नहीं है",
+  "games.unified.playtime.zeroHarbor": "Pier में खेलने का समय दर्ज नहीं है",
   "games.unified.playtime.unknownHint":
     "Steam खाते का खेलने का समय उपलब्ध नहीं है या यह स्रोत खेलने का समय नहीं बताता।",
   "games.unified.playtime.note":

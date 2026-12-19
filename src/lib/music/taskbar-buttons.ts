@@ -1,8 +1,13 @@
 import { invoke } from "@tauri-apps/api/core";
-import { listen } from "@tauri-apps/api/event";
+import { emit, listen } from "@tauri-apps/api/event";
 import { isMusicLiked } from "./liked";
 import { setMusicWindowTitle } from "./window-title";
-import { clearMediaControls, mediaKeyGate, updateMediaControls } from "@/lib/media-session";
+import {
+  clearMediaControls,
+  mediaKeyGate,
+  publishedStepSec,
+  updateMediaControls,
+} from "@/lib/media-session";
 import { subscribeVideoMediaKeyOwner, videoOwnsMediaKeys } from "@/lib/player/media-key-owner";
 import {
   getMusicState,
@@ -18,13 +23,34 @@ import {
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 const EVENT = "harbor://taskbar-button";
 const MEDIA_KEY_EVENT = "harbor://media-key";
+const SEEK_RELATIVE_EVENT = "harbor://media-seek-relative";
+const SEEK_ABSOLUTE_EVENT = "harbor://media-seek-absolute";
 const STEP_SECONDS = 30;
 
 let muted = 0;
 let lastPushed = "";
 let lastArt = "";
 
+/** While a video is open the taskbar buttons are its own, sent on as media keys. */
+function runVideo(action: string): void {
+  const step = publishedStepSec();
+  if (action === "toggle") void emit(MEDIA_KEY_EVENT, "playpause");
+  else if (action === "next" || action === "previous") void emit(MEDIA_KEY_EVENT, action);
+  else if (action === "back") void emit(SEEK_RELATIVE_EVENT, -step);
+  else if (action === "forward") void emit(SEEK_RELATIVE_EVENT, step);
+}
+
+function seekTo(seconds: number): void {
+  const state = getMusicState();
+  if (videoOwnsMediaKeys() || !state.current || !Number.isFinite(seconds)) return;
+  seekMusic(Math.min(state.duration || Infinity, Math.max(0, seconds)));
+}
+
 function run(action: string): void {
+  if (videoOwnsMediaKeys()) {
+    runVideo(action);
+    return;
+  }
   const state = getMusicState();
   if (!state.current) return;
   switch (action) {
@@ -161,7 +187,11 @@ export function startMusicTaskbarButtons(): () => void {
   if (!IS_TAURI) return () => {};
   let stop: (() => void) | null = null;
   let live = true;
-  let stopKeys: (() => void) | null = null;
+  const stopKeys: Array<() => void> = [];
+  const keep = (unlisten: () => void) => {
+    if (live) stopKeys.push(unlisten);
+    else unlisten();
+  };
   void listen<string>(EVENT, (event) => run(event.payload))
     .then((unlisten) => {
       if (live) stop = unlisten;
@@ -169,10 +199,15 @@ export function startMusicTaskbarButtons(): () => void {
     })
     .catch(() => {});
   void listen<string>(MEDIA_KEY_EVENT, (event) => mediaKey(event.payload))
-    .then((unlisten) => {
-      if (live) stopKeys = unlisten;
-      else unlisten();
-    })
+    .then(keep)
+    .catch(() => {});
+  void listen<number>(SEEK_ABSOLUTE_EVENT, (event) => seekTo(event.payload))
+    .then(keep)
+    .catch(() => {});
+  void listen<number>(SEEK_RELATIVE_EVENT, (event) =>
+    seekTo(getMusicState().currentTime + event.payload),
+  )
+    .then(keep)
     .catch(() => {});
   const unsubscribe = subscribeMusic(push);
   // Video takes ownership while its player is mounted. Once it closes,
@@ -193,7 +228,6 @@ export function startMusicTaskbarButtons(): () => void {
     if (!videoOwnsMediaKeys()) clearMediaControls();
     stop?.();
     stop = null;
-    stopKeys?.();
-    stopKeys = null;
+    for (const unlisten of stopKeys.splice(0)) unlisten();
   };
 }

@@ -1,5 +1,6 @@
 import { isTauri } from "@tauri-apps/api/core";
 import { isAndroidTv } from "@/lib/platform";
+import { savesOnServer } from "@/lib/server/saved";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
 import { getMangaReadingPrefs } from "./reading-prefs";
 import type { MangaChapter } from "./model";
@@ -57,7 +58,7 @@ export function afterChapterFinished(
 ): void {
   const { saveAhead, deleteRead } = getMangaReadingPrefs();
   // A TV stick has no room to spare, and nowhere to look after downloads.
-  if (!isTauri() || isAndroidTv() || (!saveAhead && !deleteRead)) return;
+  if (!(isTauri() || savesOnServer()) || isAndroidTv() || (!saveAhead && !deleteRead)) return;
   queue = queue
     .then(async () => {
       const [downloads, progress, { mangaContextSource }, sources] = await Promise.all([
@@ -74,7 +75,7 @@ export function afterChapterFinished(
       for (const chapter of chaptersToSave(chapters, finishedId, saveAhead, (id) => read.has(id))) {
         const source = mangaContextSource(
           chapter.id,
-          sources.listMangaSources(),
+          sources.knownMangaSources(),
           sources.activeMangaSourceId(),
         );
         // Comics from a folder are on this computer already.

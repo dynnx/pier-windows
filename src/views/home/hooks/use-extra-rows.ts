@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Meta } from "@/lib/cinemeta";
 import { HIDDEN_GEMS_ROW, SEASON_ANIME_ROW } from "@/lib/home-defaults";
-import { isRowHidden } from "@/lib/home-customization";
+import { isRowHidden, type HomeRowCustomization } from "@/lib/home-customization";
 import { useIsStudio } from "@/chrome/studio/use-studio";
 import { useTabLocked } from "@/lib/parental";
 import { jikanAiringNow, stripFranchiseSuffix } from "@/lib/providers/jikan";
@@ -39,9 +39,12 @@ const hiddenGems = (key: string): ExtraSpec => ({
 });
 
 /** Rows that load on their own, and only while they are switched on in "Customize home". */
-export function useExtraRows(defaults: boolean): { leading: HomeRow[]; trailing: HomeRow[] } {
+export function useExtraRows(
+  defaults: boolean,
+  homeRows: Pick<HomeRowCustomization, "hidden" | "shown">,
+): { leading: HomeRow[]; trailing: HomeRow[] } {
   const { settings } = useSettings();
-  const { tmdbKey: key, region, homeRows, hideContent } = settings;
+  const { tmdbKey: key, region, hideContent } = settings;
   const sports = useHomeSportsWanted();
   const mangaLocked = useTabLocked("manga");
   const animeLocked = useTabLocked("anime");

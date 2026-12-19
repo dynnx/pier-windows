@@ -1,0 +1,26 @@
+const mangaImport: Record<string, string> = {
+  "Import from another app": "Impor dari aplikasi lain",
+  "Choose backup": "Pilih cadangan",
+  "Brings over the manga you follow and the chapter you reached in each.": "Membawa manga yang kamu ikuti dan bab terakhir yang kamu baca di masing-masing.",
+  "Works with Mihon, Tachiyomi and the apps based on them, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi and Tachimanga.": "Bisa dipakai dengan Mihon, Tachiyomi dan aplikasi turunannya, Suwayomi, Aidoku, Paperback, Kotatsu, Mangayomi, dan Tachimanga.",
+  "Make a backup in the other app, then choose that file here. What is already in your library stays as it is.": "Buat cadangan di aplikasi lain, lalu pilih berkasnya di sini. Yang sudah ada di pustakamu tidak berubah.",
+  "Finding your manga: {done} of {total}": "Mencari mangamu: {done} dari {total}",
+  "Reading the backup": "Membaca cadangan",
+  "A big library takes a few minutes. Keep Pier open.": "Pustaka besar butuh beberapa menit. Biarkan Pier tetap terbuka.",
+  "Added to your library": "Ditambahkan ke pustakamu",
+  "Already in your library": "Sudah ada di pustakamu",
+  "Reading places brought over": "Posisi baca yang dibawa",
+  "Kotatsu only saves how far you are in percent, so each chapter is a close guess.": "Kotatsu hanya menyimpan kemajuan dalam persen, jadi babnya adalah perkiraan yang mendekati.",
+  "Categories are not brought over.": "Kategori tidak ikut dibawa.",
+  "Not found. You can still search for these.": "Tidak ditemukan. Kamu masih bisa mencarinya.",
+  "Adult titles and novels, which Pier does not list with manga.": "Judul dewasa dan novel, yang tidak ditampilkan Pier bersama manga.",
+  "Pier does not know this file. Choose a backup made by one of the apps above.": "Pier tidak mengenali berkas ini. Pilih cadangan dari salah satu aplikasi di atas.",
+  "This backup is damaged. Make a new one and try again.": "Cadangan ini rusak. Buat yang baru lalu coba lagi.",
+  "This backup has a password. Make one without a password and try again.": "Cadangan ini memakai kata sandi. Buat yang tanpa kata sandi lalu coba lagi.",
+  "This file is too big to be a library backup.": "Berkas ini terlalu besar untuk cadangan pustaka.",
+  "There is no manga in this backup.": "Tidak ada manga di cadangan ini.",
+  "The import did not finish, so nothing was added. Check your connection and try again.": "Impor tidak selesai dan tidak ada yang ditambahkan. Periksa koneksimu lalu coba lagi.",
+  "Your library is saved. Add a manga source to start reading.": "Pustakamu sudah tersimpan. Tambahkan sumber manga untuk mulai membaca.",
+};
+
+export default mangaImport;

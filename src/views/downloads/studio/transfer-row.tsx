@@ -5,6 +5,7 @@ import { IconButton } from "@/components/studio";
 import { useContextMenu } from "@/lib/context-menu";
 import { downloadCapabilities, type DownloadItem } from "@/lib/download/downloads-store";
 import { useT } from "@/lib/i18n";
+import { isSavedUrl } from "@/lib/server/saved";
 import { useSettings } from "@/lib/settings";
 import { useDownloadItemActions } from "../download-actions";
 import { fmtBytes, fmtEta, fmtSpeed } from "../downloads-format";
@@ -13,6 +14,7 @@ import { folderName } from "./format";
 
 /** The name a transfer is shown by: its file name, else its title. */
 export function transferName(d: DownloadItem): string {
+  if (isSavedUrl(d.path)) return [d.title, d.subtitle].filter(Boolean).join(" · ");
   return (d.path && folderName(d.path)) || d.title;
 }
 

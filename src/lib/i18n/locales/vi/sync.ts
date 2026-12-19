@@ -28,13 +28,11 @@ const sync: Record<string, string> = {
   "Shows earlier messages over the video": "Hiển thị các tin nhắn trước trên video",
   "Prompts guests to choose instead of auto-matching":
     "Yêu cầu khách chọn thay vì tự động ghép nguồn",
-  "Harbor's public relay has not rolled out the latest protocol yet.":
-    "Relay công khai của Harbor chưa được cập nhật lên giao thức mới nhất.",
+  "The public relay has not rolled out the latest protocol yet.": "Relay công khai của cộng đồng chưa được cập nhật lên giao thức mới nhất.",
   "It updates automatically; nothing to do.": "Relay sẽ tự động cập nhật, bạn không cần làm gì.",
   "Relay outdated. Your self-hosted relay is running an older version.":
     "Relay đã lỗi thời. Relay tự lưu trữ của bạn đang chạy phiên bản cũ hơn.",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Triển khai lại relay để nhận các bản sửa lỗi Xem cùng nhau mới nhất. Relay công khai của Harbor tự động cập nhật.",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.": "Triển khai lại relay để nhận các bản sửa lỗi Xem cùng nhau mới nhất. Relay công khai của cộng đồng tự động cập nhật.",
   "Open relay settings": "Mở cài đặt relay",
   "Start a room first.": "Hãy tạo phòng trước.",
   "Once you're in a room you can copy a link that joins anyone instantly: it sets the relay URL and the room code in one click.":

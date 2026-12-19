@@ -3,7 +3,14 @@ import type { MangaListing } from "@/lib/manga/directory";
 import type { MangaChapter, MangaSummary } from "@/lib/manga/model";
 import { linkListing, placesFor } from "@/lib/manga/reading-links";
 import { preferredSource, rememberSource } from "@/lib/manga/reading-prefs";
-import { aggregateSubProviders, ensureMangaSources } from "@/lib/manga/sources";
+import { comicIdOf } from "@/lib/manga/comics/listing";
+import {
+  aggregateSubProviders,
+  ensureMangaSources,
+  isComicTitle,
+  ownerOf,
+  providerById,
+} from "@/lib/manga/sources";
 import {
   bestSource,
   checkSource,
@@ -49,7 +56,18 @@ export type BpMangaTitleState = {
 export function useBpMangaTitle(listing: MangaListing): BpMangaTitleState {
   const { sources, any, ready } = useBpMangaSourceList();
   const progress = useMangaProgressList();
-  const places = useMemo(() => placesFor(listing, progress), [listing, progress]);
+  // A comic is read where it was found: no other source is asked for one of the same name.
+  const comic = comicIdOf(listing);
+  const places = useMemo(
+    () =>
+      comic
+        ? progress.filter((entry) => entry.id === comic)
+        : placesFor(
+            listing,
+            progress.filter((entry) => !isComicTitle(entry.id, entry.sourceId)),
+          ),
+    [listing, progress, comic],
+  );
   const [rows, setRows] = useState<SourceRow[]>([]);
   const [hand, setHand] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -66,7 +84,8 @@ export function useBpMangaTitle(listing: MangaListing): BpMangaTitleState {
     hitAt.current = 0;
     void ensureMangaSources().then(() => {
       if (stopped) return;
-      const list = aggregateSubProviders();
+      const one = comic ? providerById(ownerOf(comic) ?? "") : undefined;
+      const list = comic ? (one ? [one] : []) : aggregateSubProviders();
       providers.current = new Map(list.map((p) => [p.id, p]));
       const fresh = (id: string) => {
         const hit = cache.get(`${listing.key}|${id}`);
@@ -104,7 +123,7 @@ export function useBpMangaTitle(listing: MangaListing): BpMangaTitleState {
     };
     // places only name copies already known; a page turn must not ask every source again.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [listing.key, names, signature, attempt]);
+  }, [listing.key, names, signature, attempt, comic]);
 
   const settled = rows.length > 0 && rows.every((row) => row.state.kind !== "looking");
   const found = rows.filter((row) => row.state.kind === "found");
@@ -172,7 +191,7 @@ export function useBpMangaTitle(listing: MangaListing): BpMangaTitleState {
     rows,
     settled,
     ready,
-    any,
+    any: comic ? !ready || !!providerById(ownerOf(comic) ?? "") : any,
     language,
     chosen,
     places,

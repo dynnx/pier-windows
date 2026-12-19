@@ -16,6 +16,9 @@ const stored = new Map<string, string>();
   removeItem: (key: string) => void stored.delete(key),
 };
 
+// Torrents start early only for somebody who said yes to direct connections for good.
+stored.set("harbor.settings", JSON.stringify({ p2pAutoConsent: true }));
+
 const prewarm = await import("../src/lib/streams/p2p-prewarm.ts");
 
 type Added = { info_hash: string; stream_base: string; already_managed: boolean; files: [] };

@@ -1,14 +1,17 @@
 import { normalizeReleaseTag } from "./github-release-format";
 import { payloadVersionFor } from "./installer-plan";
 import type { HandoffPlan, HandoffProbe } from "./handoff";
-import { RELEASES_URL } from "./release-links";
+import { IS_HARBOR_PLUS, RELEASES_URL } from "./release-links";
 
 export type LatestRelease = {
   channel: "beta" | "stable";
   /** This platform's download, opened when the update cannot install in place. */
   url: string | null;
   handoff: HandoffPlan | null;
-  /** macOS and the Linux AppImage install the Tauri update directly; Windows goes through Shipyard. */
+  /**
+   * macOS and the Linux AppImage install the Tauri update directly; Windows goes through
+   * Shipyard, except Pier, whose own setup file is the Tauri update.
+   */
   inPlace: boolean;
 };
 
@@ -39,7 +42,7 @@ export function readLatestRelease(
     : "";
   const channel = normalizeReleaseTag(tag)?.channel ?? "stable";
   let handoff: HandoffPlan | null = null;
-  if (probe?.supported && probe.managed && key === "windows-x86_64") {
+  if (!IS_HARBOR_PLUS && probe?.supported && probe.managed && key === "windows-x86_64") {
     const entry = object(object(manifest?.installer)?.[key]) as Entry | null;
     const signature = typeof entry?.signature === "string" ? entry.signature.trim() : "";
     const payloadVersion = payloadVersionFor(version);
@@ -62,5 +65,6 @@ export function readLatestRelease(
       };
     }
   }
-  return { channel, url, handoff, inPlace: !!probe && !key.startsWith("windows-") };
+  const inPlace = !!probe && (IS_HARBOR_PLUS || !key.startsWith("windows-"));
+  return { channel, url, handoff, inPlace };
 }

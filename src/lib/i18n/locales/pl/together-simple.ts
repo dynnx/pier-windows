@@ -17,7 +17,7 @@ const togetherSimple: Record<string, string> = {
     "Pokoje działają bez żadnej konfiguracji. Własny serwer pośredniczący przydaje się tylko wtedy, gdy twoja sieć je blokuje albo znajomy ma starszego Pier.",
   "Use my own relay": "Użyj własnego serwera pośredniczącego",
   "Set up a relay": "Skonfiguruj serwer pośredniczący",
-  "Invite Harbor friends": "Zaproś znajomych z Harbora",
+  "Invite friends": "Zaproś znajomych ze społecznościa",
   "Room options": "Opcje pokoju",
   "Send a friend the code or the link.": "Wyślij znajomemu kod lub link.",
   "Room open": "Pokój otwarty",

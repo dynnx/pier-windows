@@ -317,7 +317,7 @@ pub async fn ytmusic_embed(app: AppHandle, geom: crate::mpv::MpvGeometry) -> Res
                 // default, silently. Anything it wants to pop out (a share link, a policy page)
                 // belongs in the user's real browser, not a chromeless child of Harbor.
                 .on_new_window(|url, _features| {
-                    let _ = tauri_plugin_opener::open_url(url.as_str(), None::<&str>);
+                    let _ = crate::web_link::open(url.as_str());
                     tauri::webview::NewWindowResponse::Deny
                 })
                 .focused(false)

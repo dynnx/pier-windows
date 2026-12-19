@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { close, minimize, toggleMaximize, useMaximized } from "@/lib/window";
+import { close, minimize, toggleMaximize, useMaximized, windowButton } from "@/lib/window";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 
@@ -15,10 +15,7 @@ export function WindowControls() {
       <Ctl label={t("chrome.minimize")} onClick={minimize}>
         <path d="M3 6.5h7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
       </Ctl>
-      <Ctl
-        label={maxed ? t("chrome.restore") : t("chrome.maximize")}
-        onClick={() => void toggleMaximize()}
-      >
+      <Ctl label={maxed ? t("chrome.restore") : t("chrome.maximize")} onClick={toggleMaximize}>
         {maxed ? (
           <>
             <rect
@@ -70,6 +67,7 @@ function Ctl({
       aria-label={label}
       title={label}
       onClick={onClick}
+      data-window-button={windowButton(onClick)}
       data-tauri-drag-region="false"
       className={`flex h-9 w-9 items-center justify-center rounded-full bg-elevated/85 text-ink-muted ring-1 ring-edge-soft/60 backdrop-blur-md transition-colors hover:text-ink ${
         danger ? "hover:bg-danger hover:text-white" : "hover:bg-raised"

@@ -1,7 +1,7 @@
 import type { PlayerSrc } from "@/lib/view";
 
 export function safeName(s: string): string {
-  return s.replace(/[<>:"/\\|?*\x00-\x1F]/g, "_").slice(0, 80) || "Harbor";
+  return s.replace(/[<>:"/\\|?*\x00-\x1F]/g, "_").slice(0, 80) || "Pier";
 }
 
 export function formatStamp(d: Date): string {
@@ -35,23 +35,23 @@ export function captureBaseTitle(src: PlayerSrc): string {
   return src.meta.name;
 }
 
-/** Pictures/Harbor, or `custom` when the user chose a folder for this kind of capture. */
+/** Pictures/Pier, or `custom` when the user chose a folder for this kind of capture. */
 export async function captureDir(custom?: string): Promise<string | null> {
   if (typeof window === "undefined" || !("__TAURI_INTERNALS__" in window)) return null;
   if (custom?.trim()) return custom.trim();
   try {
     const pathMod = await import("@tauri-apps/api/path");
     const pictures = await pathMod.pictureDir();
-    return await pathMod.join(pictures, "Harbor");
+    return await pathMod.join(pictures, "Pier");
   } catch {
     return null;
   }
 }
 
-/** Short name for a toast: "Pictures/Harbor" for the default folder, else the folder's last part. */
+/** Short name for a toast: "Pictures/Pier" for the default folder, else the folder's last part. */
 export function captureDirLabel(dir: string | null, custom?: string): string {
   if (!dir) return "downloads";
-  if (!custom?.trim()) return "Pictures/Harbor";
+  if (!custom?.trim()) return "Pictures/Pier";
   return (
     dir
       .replace(/[\\/]+$/, "")

@@ -25,7 +25,7 @@ const COLLECTION_ICON: Record<string, LucideIcon> = {
   eisner: Award,
 };
 import { requestShareToDm } from "@/lib/social/share-dm";
-import { hasAnyMangaSource } from "@/lib/manga/sources";
+import { hasAnyMangaSource, isComicTitle } from "@/lib/manga/sources";
 import { isPortableMangaId } from "@/lib/manga/portable-title";
 import { useT } from "@/lib/i18n";
 import { setPrivateReading, usePrivateReading } from "@/lib/manga/private-reading";
@@ -59,6 +59,7 @@ import {
   chapterSourceIdFromId,
 } from "@/lib/manga/chapter-identity";
 import { isCatalogueId, type SourceAnswer } from "@/lib/manga/catalogue-title";
+import { hasCarriedChapter, settleCarriedPlace } from "@/lib/manga/read-through";
 import { linkedListing, placesFor } from "@/lib/manga/reading-links";
 import {
   mangaReadingLanguage,
@@ -85,6 +86,7 @@ import {
 import { ChapterList } from "./manga-detail/chapter-list";
 import { SourcePicker } from "./manga-detail/source-picker";
 import { sourceFailureLine } from "./source-words";
+import { useCarriedChapter } from "./manga-detail/use-carried-chapter";
 import { readingId, useSourceChoice } from "./manga-detail/use-source-choice";
 import { MangaAddToListButton } from "./manga-detail/add-to-list-button";
 import { RateButton } from "@/components/ratings/rate-button";
@@ -272,6 +274,8 @@ export function MangaDetail({
   downloadRequest?: number;
 }) {
   const t = useT();
+  // Nothing that is looked up by name for a manga is right for a comic.
+  const comic = isComicTitle(mangaId);
   const privateReading = usePrivateReading();
   const { activeId } = useProfiles();
   const pid = activeId ?? "default";
@@ -366,12 +370,23 @@ export function MangaDetail({
   );
   const titleId = readingId(mangaId, progress, choice.source, choice.rows);
   const mangaMeta = { id: titleId, title: detail?.title ?? "", cover: detail?.cover };
+  useCarriedChapter({
+    mangaId,
+    shown: readable,
+    all: chapters,
+    looking: chaptersPending,
+    ready: choice.source !== null,
+    open: (start, page) => openReader(start.chapters, start.index, page),
+  });
   const readIds = useReadMangaChapterIds(titleId);
   const readElsewhere = useMemo(
     () => new Set(chapters.filter((c) => readIds.has(c.id)).map(chapterGroupKey)),
     [chapters, readIds],
   );
-  const muInfo = useMangaUpdates(detail?.title, isPortableMangaId(mangaId) ? mangaId : undefined);
+  const muInfo = useMangaUpdates(
+    comic ? undefined : detail?.title,
+    isPortableMangaId(mangaId) ? mangaId : undefined,
+  );
 
   useEffect(() => {
     let alive = true;
@@ -514,7 +529,7 @@ export function MangaDetail({
     // for files on a person's own server. Those keep their own cover.
     // An id without a source in it belongs to the source being browsed.
     const sourceId = favoriteSourceId ?? (isCatalogueId(mangaId) ? "" : activeMangaSourceId());
-    if (!detail?.title || ownServer(sourceId)) return;
+    if (!detail?.title || comic || ownServer(sourceId)) return;
     let cancelled = false;
     mangaBackdrop(detail.title).then((url) => {
       if (!cancelled) setBackdrop(url);
@@ -522,13 +537,13 @@ export function MangaDetail({
     return () => {
       cancelled = true;
     };
-  }, [detail?.title, mangaId, favoriteSourceId]);
+  }, [detail?.title, mangaId, favoriteSourceId, comic]);
 
   useEffect(() => {
     if (privateReading || !detail?.title) return;
     return pushActivityHint({
       details: `Browsing ${detail.title}`,
-      state: "Manga",
+      state: comic ? "Comics" : "Manga",
       kind: "manga",
       id: mangaId,
       largeImage: detail.cover,
@@ -583,9 +598,10 @@ export function MangaDetail({
       !chapters.length
     )
       return;
-    const next = reconcileTitleProgress(progress, chapters, detail, muInfo?.completed, (c) =>
-      c.chapter == null ? (c.title ?? t("Oneshot")) : t("Chapter {n}", { n: c.chapter }),
-    );
+    const label = (c: MangaChapter) =>
+      c.chapter == null ? (c.title ?? t("Oneshot")) : t("Chapter {n}", { n: c.chapter });
+    if (settleCarriedPlace(pid, progress, readable, chapters, label)) return;
+    const next = reconcileTitleProgress(progress, chapters, detail, muInfo?.completed, label);
     if (next) updateMangaTitleProgress(pid, next);
   }, [
     privateReading,
@@ -593,14 +609,16 @@ export function MangaDetail({
     detailPending,
     detail,
     progress,
+    readable,
     chapters,
     muInfo?.completed,
     pid,
   ]);
   const titleStatus = progress?.titleStatus;
   const canResume =
-    !!progress?.chapterId &&
+    !!progress &&
     !progress.completed &&
+    (!!progress.chapterId || hasCarriedChapter(progress, readable)) &&
     titleStatus !== "completed" &&
     titleStatus !== "caught-up";
   const coverage = useMemo(
@@ -625,7 +643,7 @@ export function MangaDetail({
   const unanswered = choice.rows.some((row) => row.state.kind === "failed");
 
   const enriched = enrichManga(detail, muInfo);
-  const collections = collectionsForTitle(detail?.title);
+  const collections = comic ? [] : collectionsForTitle(detail?.title);
   const chipCollections = collections.filter((c) => !badgeArtFor(c.id));
   const awardArtCount = collections.length - chipCollections.length;
   const descMaxWidth = awardArtCount
@@ -707,7 +725,7 @@ export function MangaDetail({
         </div>
 
         <div className="absolute bottom-6 end-12 z-20">
-          <CollectionBadges title={detail?.title} size={84} />
+          {!comic && <CollectionBadges title={detail?.title} size={84} />}
         </div>
 
         <div className="relative z-10 px-12 pt-24 pb-8">
@@ -941,7 +959,7 @@ export function MangaDetail({
                   altTitle={detail?.altTitle}
                   cover={detail?.cover}
                 />
-                {detail && (
+                {detail && !comic && (
                   <button
                     type="button"
                     aria-label={t("Find on your sources")}
@@ -1001,7 +1019,7 @@ export function MangaDetail({
         </div>
       </div>
 
-      {detail?.title && (
+      {detail?.title && !comic && (
         <MangaAdaptationCard
           title={detail.title}
           info={muInfo}
@@ -1056,7 +1074,7 @@ export function MangaDetail({
         />
       </div>
 
-      {detail?.title && (
+      {detail?.title && !comic && (
         <MangaRecommendedRail mangaId={mangaId} title={detail.title} onOpen={onOpenManga} />
       )}
 

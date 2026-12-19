@@ -17,7 +17,7 @@ const togetherSimple: Record<string, string> = {
     "Phòng hoạt động mà không cần thiết lập gì. Relay riêng chỉ có ích nếu mạng của bạn chặn phòng, hoặc nếu bạn bè dùng Pier cũ hơn.",
   "Use my own relay": "Dùng relay của riêng tôi",
   "Set up a relay": "Thiết lập relay",
-  "Invite Harbor friends": "Mời bạn bè trên Harbor",
+  "Invite friends": "Mời bạn bè trên cộng đồng",
   "Room options": "Tùy chọn phòng",
   "Send a friend the code or the link.": "Gửi mã hoặc liên kết cho bạn bè.",
   "Room open": "Phòng đang mở",

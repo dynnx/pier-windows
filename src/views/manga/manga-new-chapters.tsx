@@ -12,11 +12,18 @@ import {
 } from "@/lib/manga/new-chapters";
 import { useMangaFavorites } from "@/lib/manga-favorites";
 import { readMangaChapterSet, useMangaProgressList } from "@/lib/manga-progress";
+import { onShelf } from "@/lib/manga/sources";
 import { useProfiles } from "@/lib/profiles";
 import { useMangaContext } from "@/lib/use-manga-context";
 
 /** Titles being read or saved that have chapters waiting. */
-export function MangaNewChapters({ onOpen }: { onOpen: (mangaId: string) => void }) {
+export function MangaNewChapters({
+  onOpen,
+  shelf = "manga",
+}: {
+  onOpen: (mangaId: string) => void;
+  shelf?: "manga" | "comics";
+}) {
   const t = useT();
   const { activeId } = useProfiles();
   const pid = activeId ?? "default";
@@ -29,6 +36,7 @@ export function MangaNewChapters({ onOpen }: { onOpen: (mangaId: string) => void
     () =>
       readUpdates(pid)
         .updates.flatMap((update) => {
+          if (!onShelf(shelf, update.id)) return [];
           const place = progress.find((entry) => entry.id === update.id);
           if (!place && !favorites.has(update.id)) return [];
           const unread = unreadOf(update, readMangaChapterSet(pid, update.id), place);
@@ -36,7 +44,7 @@ export function MangaNewChapters({ onOpen }: { onOpen: (mangaId: string) => void
         })
         .sort((a, b) => b.update.foundAt - a.update.foundAt),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [raw, pid, progress, favorites],
+    [raw, pid, progress, favorites, shelf],
   );
   const scrollRef = useRef<HTMLDivElement>(null);
   if (waiting.length === 0) return null;

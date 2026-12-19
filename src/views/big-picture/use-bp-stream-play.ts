@@ -58,7 +58,7 @@ export function useBpStreamPlay(params: {
 }): BpStreamPlay {
   const { meta, episode, s, autoPlay, attempt, resume, intent, onPick } = params;
   const { settings, update } = useSettings();
-  const { openPlayer } = useView();
+  const { openPlayer, player } = useView();
   const kid = useActiveKid();
   const {
     snapshot: roomSnapshot,
@@ -133,6 +133,7 @@ export function useBpStreamPlay(params: {
     previousPlayback: s.previousPlayback,
     sourceEntry: s.sourceEntry,
     isCached: s.isCached,
+    debrids: s.debrids,
     addons: s.addons,
     hasStrongAddon,
     isTorrentioStream,
@@ -222,6 +223,7 @@ export function useBpStreamPlay(params: {
     pipelineDone: s.done,
     firstResultAt: s.firstResultAt,
     isCached: s.isCached,
+    debrids: s.debrids,
     p2pAutoConsent,
     preferredLangs: s.preferredLangs,
     hasStrongAddon,
@@ -258,6 +260,13 @@ export function useBpStreamPlay(params: {
     const timer = window.setTimeout(() => setAutoCancelled(true), AUTO_GIVEUP_MS);
     return () => window.clearTimeout(timer);
   }, [autoActive]);
+
+  // Closing what started by itself ends the automatic pick, so the list shows and not "Connecting".
+  const startedRef = useRef(false);
+  useEffect(() => {
+    if (player) startedRef.current = autoFiredRef.current;
+    else if (startedRef.current) setAutoCancelled(true);
+  }, [player]);
 
   useEffect(() => {
     if (!autoPlay || !s.done) return;

@@ -377,7 +377,7 @@ const catalogSymbols: Record<string, string> = {
   "{name} is over 100 MB.": "{name} का आकार 100 MB से अधिक है.",
   "{name} is taken": "{name} पहले से इस्तेमाल में है",
   "{name} left the video": "{name} वीडियो से बाहर निकले",
-  "{name} on Harbor": "Harbor पर {name}",
+  "{name} on Pier": "Pier पर {name}",
   "{name} reached {count} five-star ratings": "{name} को {count} पाँच-स्टार रेटिंग मिलीं",
   "{name} started watching": "{name} ने देखना शुरू किया",
   "{name} wants you here": "आपको {name} ने यहाँ बुलाया है",

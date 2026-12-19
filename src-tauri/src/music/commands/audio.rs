@@ -181,11 +181,16 @@ pub async fn music_export_filtered(
         .unwrap_or("m4a")
         .to_string();
     let target = source.with_extension(format!("filtered.{extension}"));
-    let status = tokio::process::Command::new(&ffmpeg)
+    let mut command = tokio::process::Command::new(&ffmpeg);
+    command
         .args(["-hide_banner", "-loglevel", "error", "-y", "-i"])
         .arg(&source)
         .args(["-af", &chain, "-vn", "-map_metadata", "0"])
         .arg(&target)
+        .stdin(std::process::Stdio::null());
+    #[cfg(windows)]
+    command.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+    let status = command
         .status()
         .await
         .map_err(|error| format!("ffmpeg: {error}"))?;

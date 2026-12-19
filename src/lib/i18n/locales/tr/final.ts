@@ -184,8 +184,7 @@ const finalResidual: Record<string, string> = {
   "Theme is missing a name.": "Temanın adı eksik.",
   "This file isn't a Pier theme.": "Bu dosya bir Pier teması değil.",
   "This file isn't a readable theme.": "Bu dosya okunabilir bir tema değil.",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "Bu bağlantı, Pier'in denetlemediği veya güvenilirliğini garanti etmediği harici bir siteye yönlendiriyor. Devam etmeden önce adresi üç kez kontrol edin ve Harbor parolanızı Pier dışında hiçbir yere girmeyin.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "Bu bağlantı, Pier'in denetlemediği veya güvenilirliğini garanti etmediği harici bir siteye yönlendiriyor. Devam etmeden önce adresi üç kez kontrol edin ve Pier parolanızı Pier dışında hiçbir yere girmeyin.",
   "This theme file is missing a name.": "Bu tema dosyasının adı eksik.",
   "This theme file is missing its colors.": "Bu tema dosyasının renkleri eksik.",
   "This theme is missing a color ({color}).": "Bu temada bir renk eksik ({color}).",

@@ -1,5 +1,13 @@
 // Words from many screens that had no translation yet, caught up on 2026-12-18.
 const catchUp: Record<string, string> = {
+  "Close Harbor and reopen Pier to bring over your profiles and sign-ins.":
+    "Schließe Harbor und öffne Pier erneut, um deine Profile und Anmeldungen zu übernehmen.",
+  "Close Harbor and reopen Pier to bring over the rest of your sign-ins and settings.":
+    "Schließe Harbor und öffne Pier erneut, um deine restlichen Anmeldungen und Einstellungen zu übernehmen.",
+  "If it does not show up, allow Pier on private networks in Windows Firewall.":
+    "Wenn er nicht erscheint, erlaube Pier in der Windows-Firewall für private Netzwerke.",
+  "Another app on this PC is using port {WEB_PORT}, so Pier can't be opened from other devices. Close that app, then check again.":
+    "Eine andere App auf diesem PC nutzt Port {WEB_PORT}, daher lässt sich Pier nicht von anderen Geräten öffnen. Schließe diese App und prüfe es erneut.",
   "open Pier": "Pier öffnen",
   "Pier is locked": "Pier ist gesperrt",
   Unlock: "Entsperren",
@@ -53,6 +61,10 @@ const catchUp: Record<string, string> = {
   "Lock Pier": "Pier sperren",
   "Asks for Touch ID, your password or your profile's PIN when Pier opens.":
     "Fragt beim Öffnen von Pier nach Touch ID, deinem Passwort oder der PIN deines Profils.",
+  "Asks for Windows Hello or your profile's PIN when Pier opens.":
+    "Fragt beim Öffnen von Pier nach Windows Hello oder der PIN deines Profils.",
+  "The window and taskbar icon changes right away. Shortcuts and pinned icons keep the usual one.":
+    "Das Fenster- und das Taskleistensymbol ändern sich sofort. Verknüpfungen und angeheftete Symbole behalten das übliche.",
   "Asks for your profile's PIN when Pier opens.":
     "Fragt beim Öffnen von Pier nach der PIN deines Profils.",
   "Give your profile a PIN first.": "Lege zuerst eine PIN für dein Profil fest.",
@@ -156,7 +168,7 @@ const catchUp: Record<string, string> = {
     "{n} Quellen ausgeblendet: gefälscht, unpassend oder außerhalb deiner Grenzen",
   "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.":
     "Pier kann im Browser Torrents nicht selbst öffnen. Füge in den Einstellungen TorBox oder einen anderen Debrid-Dienst hinzu oder wähle eine andere Quelle.",
-  "Harbor community": "Harbor-Community",
+  "Community": "Community",
   "Enter this code at github.com/login/device": "Gib diesen Code unter github.com/login/device ein",
   "Copy code and open GitHub": "Code kopieren und GitHub öffnen",
   "Copied. Paste it on GitHub; Pier goes on by itself.":
@@ -165,14 +177,30 @@ const catchUp: Record<string, string> = {
     "Melde dich einmal auf jedem Gerät an, dann bleiben deine Profile, Einstellungen, Designs, Teams und Listen überall gleich.",
   "Everything is kept in a secret gist of your own GitHub account.":
     "Alles liegt in einem geheimen Gist deines eigenen GitHub-Kontos.",
-  "The original Harbor's own sign-in, only for public profiles and shared themes.":
-    "Die Anmeldung des ursprünglichen Harbor, nur für öffentliche Profile und geteilte Designs.",
+  "Only for public profiles and shared themes. This sign-in is run by harborcommunity.site and is separate from your Pier account.": "Nur für öffentliche Profile und geteilte Designs. Diese Anmeldung wird von harborcommunity.site betrieben und ist von deinem Pier-Konto getrennt.",
   "Some recordings could not be moved to the Trash.":
     "Einige Aufnahmen konnten nicht in den Papierkorb gelegt werden.",
   "Move {n} to the Trash": "{n} in den Papierkorb legen",
   "Move to the Trash": "In den Papierkorb legen",
-  "A relay is optional: Watch Together works without one. Listen together needs one, and uses Harbor's if you have none.":
-    "Ein Relay ist optional: „Gemeinsam schauen“ funktioniert ohne. „Zusammen hören“ braucht eines und nutzt das von Harbor, wenn du keines hast.",
+  "A relay is optional: Watch Together works without one. Listen together needs one, and uses the public one if you have none.": "Ein Relay ist optional: „Gemeinsam schauen“ funktioniert ohne. „Zusammen hören“ braucht eines und nutzt das der Community, wenn du keines hast.",
+  "Some recordings could not be moved to the Recycle Bin.":
+    "Einige Aufnahmen konnten nicht in den Papierkorb gelegt werden.",
+  "Move {n} to the Recycle Bin": "{n} in den Papierkorb legen",
+  "Move to the Recycle Bin": "In den Papierkorb legen",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here: Windows has no AirPlay. Use a Chromecast, Roku or DLNA TV, or Pier on the Apple TV.":
+    "Apple TVs und AirPlay-2-Fernseher, die einen Code verlangen, stehen hier nicht: Windows hat kein AirPlay. Nimm einen Chromecast-, Roku- oder DLNA-Fernseher oder Pier auf dem Apple TV.",
+  "This PC can't make subtitles from the sound.":
+    "Dieser PC kann keine Untertitel aus dem Ton erstellen.",
+  "This PC can't turn {language} speech into text.":
+    "Dieser PC kann Gesprochenes auf {language} nicht in Text umwandeln.",
+  "To write subtitles from the sound, Pier needs the Whisper speech files. That is one download of about {size} MB, for all languages. The sound is turned into text on this PC and goes nowhere else. Download them now?":
+    "Um Untertitel aus dem Ton zu schreiben, braucht Pier die Whisper-Sprachdateien. Das ist ein einziger Download von etwa {size} MB für alle Sprachen. Der Ton wird auf diesem PC in Text umgewandelt und geht nirgendwo sonst hin. Jetzt herunterladen?",
+  "When a video has no subtitles, Subling asks whether to write them from what is said. You can always start it yourself in Subling's subtitle menu. The sound never leaves this PC.":
+    "Wenn ein Video keine Untertitel hat, fragt Subling, ob es sie aus dem Gesprochenen schreiben soll. Du kannst es jederzeit selbst im Untertitelmenü von Subling starten. Der Ton verlässt diesen PC nie.",
+  "Delete the speech files ({size} MB)": "Sprachdateien löschen ({size} MB)",
+  "Subtitles are being made right now. Stop them first, then delete the files.":
+    "Gerade werden Untertitel erstellt. Beende das zuerst und lösche dann die Dateien.",
+  "The speech files couldn't be deleted.": "Die Sprachdateien konnten nicht gelöscht werden.",
 };
 
 export default catchUp;

@@ -12,6 +12,7 @@ import { Poster, usePosterChain } from "@/components/poster";
 import { useSessionState } from "@/lib/session-state";
 import { useScrollMemory } from "@/lib/view";
 import { setOfflineByChoice, useOfflineByChoice } from "@/lib/offline-mode";
+import { savesOnServer } from "@/lib/server/saved";
 import { useSettings } from "@/lib/settings";
 import {
   downloadsSnapshot,
@@ -28,6 +29,7 @@ import { StreamingNowButton } from "./downloads/streaming-now";
 import { Recordings } from "./downloads/recordings";
 import { DownloadRow } from "./downloads/download-row";
 import { SaveLocationChip } from "./downloads/save-location";
+import { ServerSpace } from "./downloads/server-space";
 import { AutoDownloadButton, AutoDownloadModal } from "./downloads/auto-download-modal";
 import { fmtBytes, fmtSpeed } from "./downloads/downloads-format";
 import {
@@ -184,7 +186,7 @@ function ClassicDownloadsView({ active }: { active: boolean }) {
             <StreamingNowButton active={active} />
             <AutoDownloadButton />
             <OfflineSwitch />
-            <SaveLocationChip />
+            {savesOnServer() ? <ServerSpace /> : <SaveLocationChip />}
           </div>
         </header>
 

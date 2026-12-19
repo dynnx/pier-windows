@@ -5,7 +5,17 @@ import { useT } from "@/lib/i18n";
 import { useView } from "@/lib/view";
 import { useContextMenu } from "@/lib/context-menu";
 
-export function MangaRow({ items, onClose }: { items: MangaSummary[]; onClose: () => void }) {
+type Item = MangaSummary & { sourceName?: string };
+
+export function MangaRow({
+  items,
+  onClose,
+  label = "Manga",
+}: {
+  items: Item[];
+  onClose: () => void;
+  label?: "Manga" | "Comics";
+}) {
   const { openManga } = useView();
   const t = useT();
   if (items.length === 0) return null;
@@ -19,11 +29,11 @@ export function MangaRow({ items, onClose }: { items: MangaSummary[]; onClose: (
     <section>
       <h3 className="mb-3 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-subtle">
         <BookOpen size={11} strokeWidth={2.2} />
-        {t("Manga")}
+        {t(label)}
       </h3>
       <div className="grid min-w-0 gap-1">
         {items.slice(0, 8).map((m) => (
-          <MangaRowItem key={m.id} manga={m} onOpen={open} />
+          <MangaRowItem key={m.id} manga={m} label={m.sourceName ?? label} onOpen={open} />
         ))}
       </div>
     </section>
@@ -32,9 +42,11 @@ export function MangaRow({ items, onClose }: { items: MangaSummary[]; onClose: (
 
 function MangaRowItem({
   manga,
+  label,
   onOpen,
 }: {
   manga: MangaSummary;
+  label: string;
   onOpen: (m: MangaSummary) => void;
 }) {
   const t = useT();
@@ -78,7 +90,7 @@ function MangaRowItem({
         {meta && <span className="truncate text-[12.5px] text-ink-muted">{meta}</span>}
         <span className="flex items-center gap-1 text-[12px] text-ink-subtle">
           <BookOpen size={11} strokeWidth={2.2} />
-          {manga.lastChapter ? `${t("Manga")} · ${manga.lastChapter}` : t("Manga")}
+          {manga.lastChapter ? `${t(label)} · ${manga.lastChapter}` : t(label)}
         </span>
       </div>
     </button>

@@ -1,10 +1,10 @@
-import { ListPlus, RotateCcw, Plus, SlidersHorizontal } from "lucide-react";
+import { LayoutGrid, ListPlus, RotateCcw, Plus, SlidersHorizontal } from "lucide-react";
 import { PencilOutlineIcon } from "@/components/icons/pencil-outline";
 import { useEffect, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
 import type { HomeRowCustomization } from "@/lib/home-customization";
 
-const pillClass =
+export const pillClass =
   "flex h-8 items-center gap-1.5 rounded-md border border-edge-soft/40 bg-canvas/80 px-2.5 text-[12px] font-medium text-ink-muted backdrop-blur-md transition-colors hover:bg-canvas hover:text-ink";
 
 export function CustomizeBar({
@@ -14,6 +14,8 @@ export function CustomizeBar({
   onToggleEdit,
   onReset,
   onAddSource,
+  onAddTile,
+  onToggleBanner,
   availableListRows,
   onAddListRow,
   onTogglePlaySquare,
@@ -28,6 +30,10 @@ export function CustomizeBar({
   onToggleEdit: () => void;
   onReset: () => void;
   onAddSource?: () => void;
+  /** Opens the Home of the user's own tiles. */
+  onAddTile?: () => void;
+  /** Switches the banner at the top of Home on or off. */
+  onToggleBanner?: () => void;
   availableListRows?: { id: string; name: string }[];
   onAddListRow?: (id: string) => void;
   onTogglePlaySquare?: () => void;
@@ -61,15 +67,30 @@ export function CustomizeBar({
     customization.order.length > 0 ||
     customization.hidden.length > 0 ||
     Object.keys(customization.renamed).length > 0;
+  const bannerOn = !customization.hidden.includes("hero");
   const canAddList = editMode && !!onAddListRow && (availableListRows?.length ?? 0) > 0;
   const canOptions = editMode && !!onTogglePlaySquare;
 
   return (
-    <div className="flex items-center justify-end gap-2">
+    <div
+      className={`flex items-center gap-2 ${editMode ? "flex-wrap justify-center" : "justify-end"}`}
+    >
       {editMode && hasChanges && (
         <button onClick={onReset} className={pillClass}>
           <RotateCcw size={12} strokeWidth={2.2} />
           {t("Reset")}
+        </button>
+      )}
+      {editMode && onToggleBanner && (
+        <button
+          type="button"
+          role="switch"
+          aria-checked={bannerOn}
+          onClick={onToggleBanner}
+          className={pillClass}
+        >
+          {t("Top banner")}
+          <Knob on={bannerOn} />
         </button>
       )}
       {canAddList && (
@@ -139,6 +160,12 @@ export function CustomizeBar({
           {t("Add Source")}
         </button>
       )}
+      {editMode && onAddTile && (
+        <button onClick={onAddTile} className={pillClass}>
+          <LayoutGrid size={12} strokeWidth={2.2} />
+          {t("Add tile")}
+        </button>
+      )}
       <button
         onClick={onToggleEdit}
         className={`flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[12px] font-medium backdrop-blur-md transition-colors ${
@@ -161,11 +188,18 @@ function OptionToggle({ label, on, onClick }: { label: string; on: boolean; onCl
       className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-md px-2.5 text-start text-[12.5px] font-medium text-ink-muted transition-colors hover:bg-elevated hover:text-ink"
     >
       <span>{label}</span>
-      <span
-        className={`flex h-5 w-9 shrink-0 items-center rounded-full px-0.5 transition-colors ${on ? "justify-end bg-accent" : "justify-start bg-edge"}`}
-      >
-        <span className="h-4 w-4 rounded-full bg-canvas shadow-sm" />
-      </span>
+      <Knob on={on} />
     </button>
+  );
+}
+
+function Knob({ on }: { on: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`flex h-5 w-9 shrink-0 items-center rounded-full px-0.5 transition-colors ${on ? "justify-end bg-accent" : "justify-start bg-edge"}`}
+    >
+      <span className="h-4 w-4 rounded-full bg-canvas shadow-sm" />
+    </span>
   );
 }

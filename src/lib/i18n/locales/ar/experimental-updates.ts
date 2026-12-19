@@ -34,11 +34,9 @@ export default {
   Beta: "بيتا",
   Stable: "مستقر",
   "Test upcoming changes": "اختبر التغييرات القادمة",
-  "Available to Harbor accounts with a Tester, Moderator, Admin, or Dev badge.":
-    "متاح لحسابات Harbor التي تحمل شارة المختبِر أو المشرف أو المسؤول أو المطوّر.",
+  "Available to community accounts with a Tester, Moderator, Admin, or Dev badge.": "متاح لحسابات المجتمع التي تحمل شارة المختبِر أو المشرف أو المسؤول أو المطوّر.",
   "Return to a regular build": "العودة إلى إصدار عادي",
-  "Experimental access requires a Harbor account with a Tester, Moderator, Admin, or Dev badge.":
-    "يتطلب الوصول إلى الإصدارات التجريبية حساب Harbor يحمل شارة المختبِر أو المشرف أو المسؤول أو المطوّر.",
+  "Experimental access requires a community account with a Tester, Moderator, Admin, or Dev badge.": "يتطلب الوصول إلى الإصدارات التجريبية حساب المجتمع يحمل شارة المختبِر أو المشرف أو المسؤول أو المطوّر.",
   "Public test builds for anyone who wants to try upcoming fixes. No invitation or special account is needed.":
     "إصدارات اختبار عامة لكل من يريد تجربة الإصلاحات القادمة. لا تحتاج إلى دعوة أو حساب خاص.",
   "These builds may crash or change your settings. Back up Pier before installing. Downloads and installation still require your approval.":
@@ -75,8 +73,7 @@ export default {
     "تغيّر الإصدار التجريبي المبكر أثناء التحقق. تحقّق مجددًا قبل التنزيل.",
   "Couldn't check experimental builds. Check your connection and try again.":
     "تعذّر التحقق من الإصدارات التجريبية المبكرة. تحقّق من اتصالك وحاول مجددًا.",
-  "Couldn't verify your Harbor account access. Check your connection and try again.":
-    "تعذّر التحقق من صلاحية حساب Harbor. تحقّق من اتصالك وحاول مجددًا.",
+  "Couldn't verify your community account access. Check your connection and try again.": "تعذّر التحقق من صلاحية حساب المجتمع. تحقّق من اتصالك وحاول مجددًا.",
   "Pier Shipyard did not finish updating Pier. Check for updates to try again.":
     "لم يُكمل مثبّت Pier التحديث. تحقّق من التحديثات للمحاولة مجددًا.",
 };

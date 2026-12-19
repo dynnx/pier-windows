@@ -343,6 +343,7 @@ export function SearchOverlay() {
         live: currentResults.liveTv.length,
         anime: currentResults.anime.length,
         manga: currentResults.manga.length,
+        comics: currentResults.comics.length,
         music: currentResults.music.length,
         ebooks: currentResults.ebooks.length,
         sports: currentResults.sports.length,
@@ -652,6 +653,11 @@ export function SearchOverlay() {
               )}
               <AnimeRow items={showKind("anime") ? currentResults.anime : []} onClose={commit} />
               <MangaRow items={showKind("manga") ? currentResults.manga : []} onClose={commit} />
+              <MangaRow
+                label="Comics"
+                items={showKind("comics") ? currentResults.comics : []}
+                onClose={commit}
+              />
               <MusicRow items={showKind("music") ? currentResults.music : []} onClose={commit} />
               <EBookRow items={showKind("ebooks") ? currentResults.ebooks : []} onClose={commit} />
               <SportsRow items={showKind("sports") ? currentResults.sports : []} onClose={commit} />

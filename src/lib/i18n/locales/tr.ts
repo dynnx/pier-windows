@@ -133,7 +133,7 @@ const tr: Record<string, string> = {
   ...gameHub,
   ...floatingPlayer,
   ...gameAntiCheat,
-  "Translations": "Çeviriler",
+  Translations: "Çeviriler",
   "Translating…": "Çevriliyor…",
   "Showing {lang}": "{lang} gösteriliyor",
   "Show all": "Tümünü göster",
@@ -457,6 +457,7 @@ const tr: Record<string, string> = {
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
+  ...mangaImport,
   ...bpSettingsLook,
   ...menuPosition,
   ...studioShell,
@@ -469,6 +470,7 @@ const tr: Record<string, string> = {
   ...appleMusic,
   ...studioLivetv,
   ...studioPlayer,
+  ...serverPlayer,
   ...studioReader,
   ...studioNotify,
   ...studioDownloads,
@@ -476,9 +478,13 @@ const tr: Record<string, string> = {
   ...studioPlugins,
   ...addonsPage,
   ...catchUp,
+  ...homeTiles,
   ...studioSettings,
   ...studioHarborExtras,
   ...studioGames,
+  ...worksWith,
+  ...community,
+  ...youtubePlayer,
 };
 
 export default tr;
@@ -500,6 +506,7 @@ import studioMusic from "./tr/studio-music";
 import appleMusic from "./tr/apple-music";
 import studioLivetv from "./tr/studio-livetv";
 import studioPlayer from "./tr/studio-player";
+import serverPlayer from "./tr/server-player";
 import studioReader from "./tr/studio-reader";
 import studioNotify from "./tr/studio-notify";
 import studioDownloads from "./tr/studio-downloads";
@@ -507,10 +514,15 @@ import studioAssistant from "./tr/studio-assistant";
 import studioPlugins from "./tr/studio-plugins";
 import addonsPage from "./tr/addons-page";
 import catchUp from "./tr/catch-up";
+import homeTiles from "./tr/home-tiles";
 import studioSettings from "./tr/studio-settings";
 import studioHarborExtras from "./tr/studio-harbor-extras";
 import studioGames from "./tr/studio-games";
 import googleTvStudio from "./tr/google-tv-studio";
 import googleTvAddons from "./tr/google-tv-addons";
 import togetherSimple from "./tr/together-simple";
+import mangaImport from "./tr/manga-import";
 import bpSettingsLook from "./tr/bp-settings-look";
+import worksWith from "./tr/works-with";
+import community from "./tr/community";
+import youtubePlayer from "./tr/youtube-player";

@@ -2740,7 +2740,8 @@
           abort() {}
         };
       }
-      if (globalThis.__SL_CTX) return null;
+      // Pier in a browser has the browser's own, where the page may use the microphone.
+      if (globalThis.__SL_CTX && !(globalThis.__slBrowser && globalThis.isSecureContext)) return null;
       return globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition || null;
     }
 
@@ -3129,7 +3130,7 @@
         }
       }
       if (this.shadow !== d) return;
-      this.shadowStatus(rec ? 'Your turn: say it the same way' : 'Your turn: say it aloud', !!rec);
+      this.shadowStatus(rec ? 'Your turn: say it the same way' : globalThis.__slBrowser && !globalThis.isSecureContext ? 'Your turn: say it aloud. Recording you needs https or localhost.' : 'Your turn: say it aloud', !!rec);
       runMeter();
       clearTimeout(d.timer);
       d.timer = setTimeout(() => {

@@ -37,6 +37,13 @@ import { makeKavitaProvider } from "./sources/kavita";
 import { makeOpdsProvider } from "./sources/opds";
 import { queueReadingProgress } from "@/lib/own-servers/progress";
 import { ownServer, releaseOwnServer, type OwnServer } from "@/lib/own-servers/store";
+import {
+  FREE_COMICS_ID,
+  FREE_COMICS_NAME,
+  FREE_COMICS_SITE,
+  freeComicsProvider,
+} from "./comics/free-comics";
+import { freeComicsOn, holdsOf, subscribeHolds, type Holds } from "./comics/holds";
 
 export type MangaSourceKind =
   | "suwayomi"
@@ -47,7 +54,8 @@ export type MangaSourceKind =
   | "mangadex"
   | "komga"
   | "kavita"
-  | "opds";
+  | "opds"
+  | "free-comics";
 
 /** The kinds that are a person's own library server, kept in own-servers/store. */
 export function isOwnServerKind(kind?: MangaSourceKind): kind is "komga" | "kavita" | "opds" {
@@ -80,6 +88,7 @@ const listeners = new Set<() => void>();
 subscribeCommunity(() => notify());
 subscribePlugins(() => notify());
 subscribeMangayomiSources(() => notify());
+subscribeHolds(() => notify());
 // A Suwayomi extension install/update/uninstall changes which sources back the
 // merged feed, so re-notify the view (bumping its sourceTick) to re-request the
 // popular hero/rail instead of waiting for a manual remount.
@@ -266,10 +275,11 @@ export function hasConfiguredMangaSources(): boolean {
 
 export function listMangaSources(): MangaSource[] {
   const subs = configuredSources();
+  const manga = subs.filter(holdsManga);
   const out: MangaSource[] = [];
-  if (subs.length >= 2) {
+  if (manga.length >= 2) {
     // A Suwayomi server hosts many sources, so "All" pairs whole servers here, not sources.
-    const allServers = subs.every((s) => s.kind === "suwayomi");
+    const allServers = manga.every((s) => s.kind === "suwayomi");
     out.push({
       id: "all",
       name: allServers ? "All Servers" : "All Sources",
@@ -282,8 +292,56 @@ export function listMangaSources(): MangaSource[] {
 }
 
 export function hasAnyMangaSource(): boolean {
-  return configuredSources().length > 0;
+  return configuredSources().some(holdsManga);
 }
+
+/** What a source has: manga, comics or both. */
+export function sourceHolds(source: MangaSource): Holds {
+  return holdsOf({ id: source.id, name: source.name, kind: source.kind, site: source.baseUrl });
+}
+
+const holdsManga = (source: MangaSource): boolean => sourceHolds(source) !== "comics";
+
+const FREE_COMICS: MangaSource = {
+  id: FREE_COMICS_ID,
+  name: FREE_COMICS_NAME,
+  baseUrl: FREE_COMICS_SITE,
+  builtin: true,
+  kind: "free-comics",
+};
+
+/** Every source a title can come from, with the built-in comics library. */
+export function knownMangaSources(): MangaSource[] {
+  return freeComicsOn() ? [...listMangaSources(), FREE_COMICS] : listMangaSources();
+}
+
+/** The reader's own sources first, the built-in library last. */
+export function comicSources(): MangaSource[] {
+  return knownMangaSources().filter((s) => s.id !== "all" && sourceHolds(s) !== "manga");
+}
+
+/** The source named at the front of a routed id, or the one the title was kept with. */
+export function ownerOf(id: string, sourceId?: string): string | undefined {
+  const at = id.indexOf("::");
+  return at > 0 ? id.slice(0, at) : sourceId;
+}
+
+/** Which shelf a title belongs on. One whose source is gone goes by that source's name. */
+export function titleHolds(id: string, sourceId?: string): Holds {
+  const owner = ownerOf(id, sourceId);
+  if (!owner || owner === "all") return "manga";
+  const source = configuredSources().find((s) => s.id === owner);
+  return source ? sourceHolds(source) : holdsOf({ id: owner, name: owner });
+}
+
+export const onShelf = (shelf: "manga" | "comics", id: string, sourceId?: string): boolean => {
+  const holds = titleHolds(id, sourceId);
+  return holds === "both" || holds === shelf;
+};
+
+/** A title that only comics sources have: no AniList, no manga extras, read left to right. */
+export const isComicTitle = (id: string, sourceId?: string): boolean =>
+  titleHolds(id, sourceId) === "comics";
 
 setSuwayomiBaseResolver((sourceId) => {
   const src = configuredSources().find((s) => s.id === sourceId);
@@ -302,19 +360,18 @@ export function activeMangaSourceId(): string {
   const list = listMangaSources();
   try {
     const v = localStorage.getItem(ACTIVE_KEY);
-    if (v && list.some((s) => s.id === v)) return v;
+    if (v && list.some((s) => s.id === v && (v === "all" || holdsManga(s)))) return v;
   } catch {
     /* noop */
   }
-  return list[0]?.id ?? "";
+  return list.find((s) => s.id === "all" || holdsManga(s))?.id ?? "";
 }
 
 export function activeMangaSource(): MangaSource {
   const list = listMangaSources();
   const id = activeMangaSourceId();
   return (
-    list.find((s) => s.id === id) ??
-    list[0] ?? { id: "", name: "No source", baseUrl: "", builtin: true }
+    list.find((s) => s.id === id) ?? { id: "", name: "No source", baseUrl: "", builtin: true }
   );
 }
 
@@ -338,6 +395,7 @@ function providerForSource(src: MangaSource, background = false): MangaProvider 
     const make = { komga: makeKomgaProvider, kavita: makeKavitaProvider, opds: makeOpdsProvider };
     return { ...make[src.kind](server), id: src.id };
   }
+  if (src.kind === "free-comics") return freeComicsProvider;
   return EMPTY_PROVIDER;
 }
 
@@ -351,10 +409,25 @@ export function sourceIconUrl(s: MangaSource): string | undefined {
   }
 }
 
+/** The sources the manga side asks. Those that only have comics are asked by comicProviders. */
 export function aggregateSubProviders(background = false): MangaProvider[] {
   return configuredSources()
+    .filter(holdsManga)
     .map((s) => providerForSource(s, background))
     .filter((p) => p.id !== "");
+}
+
+export function comicProviders(): Array<{ source: MangaSource; provider: MangaProvider }> {
+  return comicSources()
+    .map((source) => ({ source, provider: providerForSource(source) }))
+    .filter(({ provider }) => provider.id !== "");
+}
+
+/** The provider of any one source, whatever it holds. */
+export function providerById(id: string, background = false): MangaProvider | undefined {
+  const source = knownMangaSources().find((s) => s.id === id && id !== "all");
+  const provider = source && providerForSource(source, background);
+  return provider?.id ? provider : undefined;
 }
 
 const EMPTY_PROVIDER: MangaProvider = {

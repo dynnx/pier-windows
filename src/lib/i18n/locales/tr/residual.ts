@@ -261,8 +261,7 @@ const residual: Record<string, string> = {
   "Seek back 10 seconds": "10 saniye geri sar",
   "Seek forward 10 seconds": "10 saniye ileri sar",
   "Select renderer": "Oynatma hedefini seçin",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "Yukarıdaki bağlamı doğrudan Harbor ekibine gönderir. Anahtarlar veya Kütüphane verileri gönderilmez.",
+  "Sends the context above straight to the team. No keys or library data.": "Yukarıdaki bağlamı doğrudan topluluk ekibine gönderir. Anahtarlar veya Kütüphane verileri gönderilmez.",
   "Sent. Thanks for the help!": "Gönderildi. Yardımınız için teşekkürler!",
   "Set as a backdrop": "Arka plan olarak ayarla",
   "Share diagnostics": "Tanılama verilerini paylaş",
@@ -330,7 +329,7 @@ const residual: Record<string, string> = {
     "Önbellekte bulunan içerikleri kuyruğa eklemeyi atlayan directdl uç noktasını kullanır.",
   "Uses up to 150 MB": "En fazla 150 MB kullanır",
   VS: "KARŞI",
-  "Verified Harbor Staff": "Doğrulanmış Harbor ekip üyesi",
+  "Verified staff": "Doğrulanmış topluluk ekip üyesi",
   Versions: "Sürümler",
   "Versions ({count})": "Sürümler ({count})",
   "View {title}": "{title} içeriğini görüntüle",

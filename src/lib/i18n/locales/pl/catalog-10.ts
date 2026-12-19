@@ -267,7 +267,7 @@ const catalog10: Record<string, string> = {
   "Rating saved": "Ocena została zapisana",
   Ratings: "Oceny",
   "Ratings count from {movie}+ votes, {tv}+ for TV": "Oceny od {movie}+ głosów, dla TV od {tv}+",
-  "Ratings need a Harbor account": "Ocenianie wymaga konta Harbor",
+  "Ratings need a community account": "Ocenianie wymaga konta społeczności",
   "Raw Nerve": "Żywy nerw",
   "Re-apply to the window and taskbar now": "Zastosuj ponownie do okna i paska zadań",
   "Re-authenticate": "Uwierzytelnij ponownie",
@@ -280,8 +280,7 @@ const catalog10: Record<string, string> = {
     "Ponownie uruchom wdrożenie lub wklej prawidłowy adres URL",
   "Re-runs the welcome flow and clears every dismissed tip.":
     "Ponownie uruchamia ekran powitalny i przywraca wszystkie odrzucone wskazówki.",
-  "Re-sync from your Harbor profile picture":
-    "Zsynchronizuj ponownie ze zdjęciem profilowym Harbor",
+  "Re-sync from your profile picture": "Zsynchronizuj ponownie ze zdjęciem profilowym społeczności",
   "Re-test": "Przetestuj ponownie",
   Reach: "Zasięg ramion",
   "Reach HTTP sources with harbor.http(url, opts), binary gRPC sources with harbor.grpc(url, protobufBytes, opts), and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
@@ -390,8 +389,7 @@ const catalog10: Record<string, string> = {
   "Rede aberta": "Telewizja niekodowana",
   Redeploy: "Wdróż ponownie",
   "Redeploy instructions": "Instrukcja ponownego wdrożenia",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Wdróż go ponownie, aby uzyskać najnowsze poprawki funkcji wspólnego oglądania. Publiczny przekaźnik Harbor aktualizuje się automatycznie.",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.": "Wdróż go ponownie, aby uzyskać najnowsze poprawki funkcji wspólnego oglądania. Publiczny przekaźnik społeczności aktualizuje się automatycznie.",
   "Redeploy relay": "Wdróż przekaźnik ponownie",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Wdróż ponownie, aby uzyskać najnowsze poprawki Watch Together. Baner w aplikacji zniknie, gdy nowa wersja zacznie działać.",

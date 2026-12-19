@@ -157,7 +157,7 @@ const pt: Record<string, string> = {
   ...gameHub,
   ...floatingPlayer,
   ...gameAntiCheat,
-  "Translations": "Traduções",
+  Translations: "Traduções",
   "Translating…": "Traduzindo…",
   "Showing {lang}": "Mostrando {lang}",
   "Show all": "Mostrar tudo",
@@ -505,6 +505,7 @@ const pt: Record<string, string> = {
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
+  ...mangaImport,
   ...bpSettingsLook,
   ...menuPosition,
   ...studioShell,
@@ -517,6 +518,7 @@ const pt: Record<string, string> = {
   ...appleMusic,
   ...studioLivetv,
   ...studioPlayer,
+  ...serverPlayer,
   ...studioReader,
   ...studioNotify,
   ...studioDownloads,
@@ -524,9 +526,13 @@ const pt: Record<string, string> = {
   ...studioPlugins,
   ...addonsPage,
   ...catchUp,
+  ...homeTiles,
   ...studioSettings,
   ...studioHarborExtras,
   ...studioGames,
+  ...worksWith,
+  ...community,
+  ...youtubePlayer,
 };
 
 export default pt;
@@ -548,6 +554,7 @@ import studioMusic from "./pt/studio-music";
 import appleMusic from "./pt/apple-music";
 import studioLivetv from "./pt/studio-livetv";
 import studioPlayer from "./pt/studio-player";
+import serverPlayer from "./pt/server-player";
 import studioReader from "./pt/studio-reader";
 import studioNotify from "./pt/studio-notify";
 import studioDownloads from "./pt/studio-downloads";
@@ -555,10 +562,15 @@ import studioAssistant from "./pt/studio-assistant";
 import studioPlugins from "./pt/studio-plugins";
 import addonsPage from "./pt/addons-page";
 import catchUp from "./pt/catch-up";
+import homeTiles from "./pt/home-tiles";
 import studioSettings from "./pt/studio-settings";
 import studioHarborExtras from "./pt/studio-harbor-extras";
 import studioGames from "./pt/studio-games";
 import googleTvStudio from "./pt/google-tv-studio";
 import googleTvAddons from "./pt/google-tv-addons";
 import togetherSimple from "./pt/together-simple";
+import mangaImport from "./pt/manga-import";
 import bpSettingsLook from "./pt/bp-settings-look";
+import worksWith from "./pt/works-with";
+import community from "./pt/community";
+import youtubePlayer from "./pt/youtube-player";

@@ -32,8 +32,7 @@ const catalog09: Record<string, string> = {
     "엄격한 원격 스트리밍이 켜져 있는 동안에는 자체 테스트를 사용할 수 없습니다. 이 기기에서 P2P로 작은 테스트 파일을 다운로드합니다.",
   Send: "보내기",
   "Send a bug report": "버그 신고 보내기",
-  "Send a bug report straight to the Harbor team. Screenshots and screen recordings welcome.":
-    "Harbor 팀에 버그 신고를 바로 보냅니다. 스크린샷과 화면 녹화를 첨부해 주세요.",
+  "Send a bug report straight to the team. Screenshots and screen recordings welcome.": "커뮤니티 팀에 버그 신고를 바로 보냅니다. 스크린샷과 화면 녹화를 첨부해 주세요.",
   "Send audio to specific speakers, headphones or a receiver. System default follows Windows.":
     "특정 스피커, 헤드폰 또는 리시버로 오디오를 출력합니다. 시스템 기본값은 Windows 설정을 따릅니다.",
   "Send code": "코드 보내기",
@@ -55,8 +54,7 @@ const catalog09: Record<string, string> = {
   "Sending…": "전송 중…",
   "Sends only the chapter you open to DeepSeek. Volumes, chapters, and metadata stay unchanged.":
     "열어 본 챕터만 DeepSeek로 전송합니다. 권, 챕터 및 메타데이터는 변경되지 않습니다.",
-  "Sends the context above straight to the Harbor team. No keys or library data.":
-    "위 정보를 Harbor 팀에 바로 보냅니다. 키나 라이브러리 데이터는 포함되지 않습니다.",
+  "Sends the context above straight to the team. No keys or library data.": "위 정보를 커뮤니티 팀에 바로 보냅니다. 키나 라이브러리 데이터는 포함되지 않습니다.",
   Sent: "전송됨",
   "Sent {n} to Trakt": "{n}개를 Trakt로 전송함",
   "Sent. Check your channel.": "전송했습니다. 채널을 확인하세요.",
@@ -110,7 +108,7 @@ const catalog09: Record<string, string> = {
   "Session ID or v4 access token": "세션 ID 또는 v4 액세스 토큰",
   "Set PIN": "PIN 설정",
   "Set a 4-digit PIN": "4자리 PIN 설정",
-  "Set a Harbor profile picture first": "먼저 Harbor 프로필 사진을 설정하세요",
+  "Set a profile picture first": "먼저 커뮤니티 프로필 사진을 설정하세요",
   "Set a PIN": "PIN 설정",
   "Set a PIN for {name}": "{name}의 PIN 설정",
   "Set a course": "항로 설정",
@@ -248,10 +246,8 @@ const catalog09: Record<string, string> = {
   "Short seek (Shift + arrows)": "짧게 탐색(Shift + 방향키)",
   "Short seek back": "짧게 뒤로 탐색",
   "Short seek forward": "짧게 앞으로 탐색",
-  "Short version: don't. Harbor takes no donations and no cut of anything on this page.":
-    "요약하면, 기부하지 마세요. Harbor는 기부를 받지 않으며 이 페이지의 어떤 항목에서도 수익을 배분받지 않습니다.",
-  "Short version: don't. Harbor takes no donations.":
-    "요약하면, 기부하지 마세요. Harbor는 기부를 받지 않습니다.",
+  "Short version: don't. Pier takes no donations and no cut of anything on this page.": "요약하면, 기부하지 마세요. Pier는 기부를 받지 않으며 이 페이지의 어떤 항목에서도 수익을 배분받지 않습니다.",
+  "Short version: don't. Pier takes no donations.": "요약하면, 기부하지 마세요. Pier는 기부를 받지 않습니다.",
   "Short {word} {n} seconds": "짧게 {word} {n}초",
   Shortcuts: "단축키",
   Shots: "슈팅",
@@ -433,7 +429,7 @@ const catalog09: Record<string, string> = {
     "Anime 페이지에 AniList 목록을 레일로 표시하고, 에피소드를 끝까지 볼 때마다 시청 진행 상황을 동기화하며, AniList 아바타를 Pier 프로필 사진으로 사용할 수 있습니다. anilist.co에서 무료로 이용할 수 있습니다.",
   "Show your AniList profile picture as your Pier avatar.":
     "AniList 프로필 사진을 Pier 아바타로 표시합니다.",
-  "Show your Harbor profile picture on the community": "커뮤니티에 Harbor 프로필 사진 표시",
+  "Show your profile picture on the community": "커뮤니티에 커뮤니티 프로필 사진 표시",
   "Show your Letterboxd card": "Letterboxd 카드 표시",
   "Show your Simkl card": "Simkl 카드 표시",
   "Show your favourite games, books and music on your profile":
@@ -506,8 +502,8 @@ const catalog09: Record<string, string> = {
   "Sign in from the sidebar after saving. Library and addons stay separate.":
     "저장한 후 사이드바에서 로그인하세요. 라이브러리와 애드온은 별도로 유지됩니다.",
   "Sign in to": "서비스에 로그인",
-  "Sign in to Harbor": "Harbor에 로그인",
-  "Sign in to Harbor to check availability.": "이용 가능 여부를 확인하려면 Harbor에 로그인하세요.",
+  "Sign in to the community": "커뮤니티에 로그인",
+  "Sign in to the community to check availability.": "이용 가능 여부를 확인하려면 커뮤니티에 로그인하세요.",
   "Sign in to Stremio": "Stremio에 로그인",
   "Sign in to Stremio first so Pier knows which watchlist to sync.":
     "Pier에서 동기화할 관심 목록을 확인할 수 있도록 먼저 Stremio에 로그인하세요.",
@@ -541,8 +537,7 @@ const catalog09: Record<string, string> = {
   "Sign in to sync your library, watch progress, and addons.":
     "로그인하여 라이브러리, 시청 진도, 애드온을 동기화하세요.",
   "Sign in to upload a custom image.": "사용자 지정 이미지를 업로드하려면 로그인하세요.",
-  "Sign in to your Harbor account first. Imported ratings are saved to your profile.":
-    "먼저 Harbor 계정에 로그인하세요. 가져온 평점은 프로필에 저장됩니다.",
+  "Sign in to your community account first. Imported ratings are saved to your profile.": "먼저 커뮤니티 계정에 로그인하세요. 가져온 평점은 프로필에 저장됩니다.",
   "Sign in with": "다음으로 로그인",
   "Sign in with Discord": "Discord로 로그인",
   "Sign in with Stremio": "Stremio로 로그인",
@@ -550,18 +545,17 @@ const catalog09: Record<string, string> = {
   "Sign in with email": "이메일로 로그인",
   "Sign in, or make an account": "로그인 또는 계정 만들기",
   "Sign out": "로그아웃",
-  "Sign out of Harbor": "Harbor에서 로그아웃",
-  "Sign out of Harbor account": "Harbor 계정에서 로그아웃",
+  "Sign out of the community": "커뮤니티에서 로그아웃",
+  "Sign out of the community account": "커뮤니티 계정에서 로그아웃",
   "Sign-in failed": "로그인 실패",
   "Sign-in failed.": "로그인에 실패했습니다.",
   "Signed in as {name}": "{name}(으)로 로그인됨",
   "Signed in as {username}": "{username}(으)로 로그인됨",
-  "Signed in to Harbor": "Harbor에 로그인됨",
-  "Signed in to your Harbor account": "Harbor 계정에 로그인됨",
+  "Signed in to the community": "커뮤니티에 로그인됨",
+  "Signed in to your community account": "커뮤니티 계정에 로그인됨",
   "Signed in. Your library is on the TV.": "로그인되었습니다. 라이브러리가 TV에 표시됩니다.",
-  "Signed out of Harbor": "Harbor에서 로그아웃됨",
-  "Signing in to your Harbor account. Your profiles will appear in a moment.":
-    "Harbor 계정에 로그인 중입니다. 잠시 후 프로필이 표시됩니다.",
+  "Signed out of the community": "커뮤니티에서 로그아웃됨",
+  "Signing in to your community account. Your profiles will appear in a moment.": "커뮤니티 계정에 로그인 중입니다. 잠시 후 프로필이 표시됩니다.",
   "Signing in...": "로그인 중...",
   "Signing in…": "로그인 중…",
   "Signing the TV in to Stremio, Trakt, AniList and the metadata keys. Scan the code with your phone from the TV itself.":
@@ -702,8 +696,7 @@ const catalog09: Record<string, string> = {
   "Something unexpected went wrong. Nothing may have been written. Retry to re-check.":
     "예기치 않은 오류가 발생했습니다. 변경 사항이 저장되지 않았을 수 있습니다. 다시 시도하여 확인하세요.",
   "Something went wrong on the way there.": "이동하는 중 문제가 발생했습니다.",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
-    "Harbor에 연결하는 중 문제가 발생했습니다. 연결 상태를 확인하고 다시 시도하세요.",
+  "Something went wrong reaching Pier. Check your connection and try again.": "Pier에 연결하는 중 문제가 발생했습니다. 연결 상태를 확인하고 다시 시도하세요.",
   "Something went wrong.": "문제가 발생했습니다.",
   Song: "노래",
   "Song ID provider": "노래 식별 제공업체",
@@ -822,8 +815,7 @@ const catalog09: Record<string, string> = {
     "여기서 시작하세요. 거의 모두가 사용하는 애드온입니다.",
   "Start import": "가져오기 시작",
   "Start of manga": "만화 시작",
-  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Harbor.":
-    "자막 없이 동영상의 GIF 녹화를 시작하거나 중지합니다. Pictures/Harbor에 저장됩니다.",
+  "Start or stop recording a GIF of the video (no subtitles). Saves to Pictures/Pier.": "자막 없이 동영상의 GIF 녹화를 시작하거나 중지합니다. Pictures/Pier에 저장됩니다.",
   "Start over": "처음부터 다시",
   "Start playback": "재생 시작",
   "Start recording": "녹화 시작",
@@ -975,8 +967,7 @@ const catalog09: Record<string, string> = {
     "{cap}Mbps를 넘는 스트림은 캐시된 경우에도 순위가 낮아집니다.",
   Stremio: "Stremio",
   "Stremio ID": "Stremio ID",
-  "Stremio Supporters get a special badge on their Harbor profile.":
-    "Stremio 후원자는 Harbor 프로필에 특별 배지를 받습니다.",
+  "Stremio Supporters get a special badge on their profile.": "Stremio 후원자는 커뮤니티 프로필에 특별 배지를 받습니다.",
   "Stremio account": "Stremio 계정",
 };
 

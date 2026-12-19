@@ -1,4 +1,4 @@
-import { harborServer } from "@/lib/server/info";
+import { harborServer, serverCan } from "@/lib/server/info";
 import {
   hdrBadge,
   qualityConfidence,
@@ -13,6 +13,7 @@ import { addonOnlyMetadata } from "@/lib/metadata-policy";
 import type { Addon } from "@/lib/addons";
 import type { DebridSlug, ScoredStream, Stream, Tier } from "@/lib/streams/types";
 import { hasCachedMarker, hasUncachedMarker } from "@/lib/streams/cached";
+import { isYoutubeRow } from "@/lib/streams/trust";
 import type { PlayEpisode } from "@/lib/view";
 import { parseKitsuId } from "@/lib/providers/kitsu";
 import { splitFranchiseDisplaySeason } from "@/lib/streams/anime-identity-core";
@@ -412,9 +413,22 @@ export function streamIsCached(
   s: ScoredStream,
   debrids: ReadonlyArray<{ slug: DebridSlug }>,
 ): boolean {
+  if (isYoutubeRow(s)) return true;
   if (s.url != null && !s.infoHash && !hasUncachedMarker(s)) return true;
   if (debrids.some((d) => s.cached[d.slug] === true || s.inLibrary[d.slug] === true)) return true;
   return hasCachedMarker(s);
+}
+
+/**
+ * Real-Debrid and AllDebrid no longer say beforehand which torrents they hold. Asking for the file is the only
+ * way to find out, so automatic play may try one that nobody marked as missing.
+ */
+export function debridMayHold(
+  s: ScoredStream,
+  debrids: ReadonlyArray<{ slug: DebridSlug }>,
+): boolean {
+  if (!s.infoHash || hasUncachedMarker(s)) return false;
+  return debrids.some((d) => (d.slug === "rd" || d.slug === "ad") && s.cached[d.slug] !== false);
 }
 
 const DEBRID_FAIL_CODES = new Set([
@@ -440,6 +454,11 @@ const ACTIONABLE_PROVIDER_CODES = new Set([
   "rate-limited",
   "traffic-limit",
 ]);
+
+/** The account itself needs a look, or this torrent doesn't hold the episode: no other way helps. */
+export function debridNeedsAttention(code: string): boolean {
+  return SELECTION_FAIL_CODES.has(code) || ACTIONABLE_PROVIDER_CODES.has(code);
+}
 
 export function isDebridFailure(
   code: string,
@@ -506,6 +525,7 @@ export type PlayErrorCode =
   | "addon-not-configured"
   | "external-url-only"
   | "youtube-only"
+  | "youtube-download"
   | "nzb-needs-external-player"
   | "unauthorized"
   | "not-premium"
@@ -546,6 +566,7 @@ const KNOWN_PLAY_ERROR_CODES: Record<string, true> = {
   "addon-not-configured": true,
   "external-url-only": true,
   "youtube-only": true,
+  "youtube-download": true,
   "nzb-needs-external-player": true,
   unauthorized: true,
   "not-premium": true,
@@ -641,7 +662,7 @@ export function translatePickerError(t: Translate, error: PickerError): string {
         "Pier's peer-to-peer engine is warming up. This clears on its own in a few seconds, then Play works.",
       );
     case "direct-torrent-disabled":
-      if (harborServer())
+      if (harborServer() && !serverCan("torrents"))
         return t(
           "Pier in a browser can't open torrents by itself. Add TorBox or another debrid service in Settings, or pick another source.",
         );
@@ -654,6 +675,8 @@ export function translatePickerError(t: Translate, error: PickerError): string {
       return t("This addon isn't fully configured. Open its setup page and finish the wizard.");
     case "external-url-only":
       return t("This source only opens in an external browser, not in Pier's player.");
+    case "youtube-download":
+      return t("YouTube videos can be watched, but not downloaded.");
     case "youtube-only":
       return t("This is a YouTube link, not a video file. Open it in a browser instead.");
     case "nzb-needs-external-player":

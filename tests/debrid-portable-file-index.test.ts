@@ -399,10 +399,14 @@ function resolveModule() {
     "@/lib/torrent/stremio-stream": {
       ...stremioStream,
       directTorrentEnabled: () => false,
+      mayGoDirect: () => false,
       engineP2pEligible: () => false,
       localTorrentAllowed: () => false,
     },
     "@/lib/stremio-server": {},
+    "@/lib/platform": { isAndroid: () => false, isWeb: () => false },
+    "@/lib/player/youtube-frame": { youtubeFrameWorks: () => false },
+    "./youtube": { isBorrowedYoutubeLink: () => false },
     "./episode-file": episodeFile,
     "./selection": selection,
   });

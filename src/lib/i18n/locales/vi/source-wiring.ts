@@ -300,20 +300,19 @@ const sourceWiring: Record<string, string> = {
   "Theme author. Your published themes are tied to this account.":
     "Tác giả giao diện. Các giao diện đã đăng của bạn được liên kết với tài khoản này.",
   "Change password": "Đổi mật khẩu",
-  "Set a Harbor profile picture first": "Trước tiên, hãy đặt ảnh hồ sơ Harbor",
-  "Re-sync from your Harbor profile picture": "Đồng bộ lại từ ảnh hồ sơ Harbor",
+  "Set a profile picture first": "Trước tiên, hãy đặt ảnh hồ sơ cộng đồng",
+  "Re-sync from your profile picture": "Đồng bộ lại từ ảnh hồ sơ cộng đồng",
   "Update photo": "Cập nhật ảnh",
   "Remove community photo": "Xóa ảnh cộng đồng",
   "Remove your community photo": "Xóa ảnh cộng đồng của bạn",
-  "Show your Harbor profile picture on the community":
-    "Hiển thị ảnh hồ sơ Harbor của bạn trong cộng đồng",
+  "Show your profile picture on the community": "Hiển thị ảnh hồ sơ cộng đồng của bạn trong cộng đồng",
   "Use my photo": "Dùng ảnh của tôi",
   "Current password": "Mật khẩu hiện tại",
   "Password updated": "Đã cập nhật mật khẩu",
   "Update password": "Cập nhật mật khẩu",
   "GPU shaders that sharpen lines and clean up gradients on anime as it plays. Pick a mode, Pier handles the shaders.":
     "Shader GPU giúp làm sắc nét đường nét và làm mượt dải chuyển màu của anime khi phát. Chọn một chế độ, Pier sẽ xử lý shader.",
-  "Harbor, from a public domain frame": "Harbor, từ một khung hình thuộc phạm vi công cộng",
+  "From a public domain frame": "Từ một khung hình thuộc phạm vi công cộng",
   "One-time setup downloads the shader pack (about 1 MB) into Pier. No files to hunt down.":
     "Trong lần thiết lập đầu tiên, gói shader (khoảng 1 MB) sẽ được tải xuống Pier. Không cần tự tìm tệp.",
   "Downloading shaders…": "Đang tải shader xuống…",
@@ -741,7 +740,7 @@ const sourceWiring: Record<string, string> = {
   "New badge unlocked": "Đã mở khóa huy hiệu mới",
   "Congrats! Tap to view your badges.": "Chúc mừng! Nhấn để xem huy hiệu của bạn.",
   "{staff} requested your diagnostics": "{staff} đã yêu cầu dữ liệu chẩn đoán của bạn",
-  "Harbor Staff": "Nhân viên Harbor",
+  "Staff": "Nhân viên cộng đồng",
   "New profile comment": "Bình luận hồ sơ mới",
   "Mute / Unmute": "Tắt tiếng / Bật tiếng",
   "The eBook download was canceled.": "Đã hủy tải eBook xuống.",

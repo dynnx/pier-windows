@@ -9,7 +9,7 @@ import { SHORT_PLAYBACK_SEC } from "@/lib/dead-streams";
 import { savePlayback } from "@/lib/playback-history";
 import { resolveStream } from "@/lib/streams/resolve";
 import type { ScoredStream } from "@/lib/streams/types";
-import { registerStreamProxy, unregisterStreamProxy } from "@/lib/stream-proxy";
+import { proxyLink, unregisterStreamProxy } from "@/lib/stream-proxy";
 import { playbackStartupProfile } from "@/lib/player/startup-profile";
 import { resolvePlaybackRedirect } from "@/lib/streams/playback-redirect";
 import type { PlayerSrc } from "@/lib/view";
@@ -107,7 +107,7 @@ export function useStreamSwitcher(params: {
         true,
         false,
         hint,
-        true,
+        undefined,
         true,
         selection,
       );
@@ -134,9 +134,9 @@ export function useStreamSwitcher(params: {
       }
       let nextProxySessionId: string | null = null;
       const hasProxyHeaders = !!r.data.headers && Object.keys(r.data.headers).length > 0;
-      if (hasProxyHeaders) {
+      if (hasProxyHeaders || r.data.audioUrl) {
         try {
-          const proxied = await registerStreamProxy(r.data.url, r.data.headers);
+          const proxied = await proxyLink(r.data);
           playUrl = proxied.url;
           nextProxySessionId = proxied.sessionId;
         } catch {

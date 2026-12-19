@@ -113,8 +113,7 @@ const appFill: Record<string, string> = {
     "O navio está zarpando. Obrigado por assistir com o Pier, agora é hora de dar ouvidos aos adultos.",
   "Use your Pier color": "Usar sua cor do Pier",
   "{n} in your library": "{n} na sua biblioteca",
-  "These avatars are Harbor originals. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.":
-    "Estes avatares são originais do Harbor. Os pacotes importados ficam armazenados apenas neste dispositivo: você escolhe o que vai neles e é responsável por esse conteúdo.",
+  "These avatars come with Pier. Imported packs are stored only on this device: you choose what goes in them, and you are responsible for that content.": "Estes avatares são originais do Pier. Os pacotes importados ficam armazenados apenas neste dispositivo: você escolhe o que vai neles e é responsável por esse conteúdo.",
   "Import images": "Importar imagens",
   "Pick one or many images. They collect in an Uploads set in your library. PNG, JPG, WebP, and GIF all work.":
     "Escolha uma ou várias imagens. Elas ficam reunidas em um conjunto Uploads na sua biblioteca. PNG, JPG, WebP e GIF funcionam.",
@@ -587,9 +586,9 @@ const appFill: Record<string, string> = {
   "Season {n} has started": "A temporada {n} começou",
   "S{s} E{e} is out now": "T{s} E{e} já disponível",
   "{n} new episodes are out": "{n} novos episódios disponíveis",
-  "Harbor account": "Conta Harbor",
-  "Your handle across Harbor, and your verified status.":
-    "Seu nome de usuário em todo o Harbor e seu status de verificação.",
+  "Community account": "Conta da comunidade",
+  "Pier account": "Conta Pier",
+  "Your handle across Pier, and your verified status.": "Seu nome de usuário em todo o Pier e seu status de verificação.",
   Titles: "Títulos",
   "No titles found in this collection.": "Nenhum título encontrado nesta coleção.",
   ID: "ID",

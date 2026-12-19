@@ -54,9 +54,9 @@ const chrome: Record<string, string> = {
   "profile.switch": "Alternar perfil",
   "profile.primary": "Principal",
   "profile.signedIn": "Conectado ao Stremio",
-  "Signed in to Harbor": "Conectado ao Harbor",
-  "Signed out of Harbor": "Desconectado do Harbor",
-  "Sign out of Harbor": "Sair do Harbor",
+  "Signed in to the community": "Conectado à comunidade",
+  "Signed out of the community": "Desconectado da comunidade",
+  "Sign out of the community": "Sair da comunidade",
   "profile.fallback": "Perfil",
   "welcome.title": "Bem-vindo ao Pier",
   "welcome.subtitle":

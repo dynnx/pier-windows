@@ -1,6 +1,7 @@
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { FolderOpen, Tv } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { recordsOnServer } from "@/lib/dvr/server";
 import type { EpgProgram } from "@/lib/iptv/types";
 import {
   buildChoices,
@@ -47,6 +48,7 @@ export function NewRecordingView({
     durationSec: number;
     channelName: string;
     programTitle: string | null;
+    later?: { startsAtMs: number; endsAtMs: number };
   }) => Promise<void>;
   getDefaultDir: () => Promise<string>;
 }) {
@@ -61,10 +63,11 @@ export function NewRecordingView({
   const [dir, setDir] = useState<string>(() => readLastDir());
   const [filename, setFilename] = useState(() => suggestFilename(channelName, currentProgram));
   const [busy, setBusy] = useState(false);
+  const onServer = recordsOnServer();
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (dir) return;
+    if (dir || onServer) return;
     let cancelled = false;
     getDefaultDir()
       .then((d) => {
@@ -74,11 +77,11 @@ export function NewRecordingView({
     return () => {
       cancelled = true;
     };
-  }, [getDefaultDir, dir]);
+  }, [getDefaultDir, dir, onServer]);
 
   const chosen = choices.find((c) => c.kind === selectedKind) ?? choices[choices.length - 1];
   const durationSec = selectedKind === "custom" ? customMinutes * 60 : chosen.durationSec;
-  const canStart = !!dir && durationSec >= 60 && !busy;
+  const canStart = (onServer || !!dir) && durationSec >= 60 && !busy;
 
   const handleBrowse = async () => {
     const picked = await openDialog({ directory: true, multiple: false, defaultPath: dir });
@@ -100,6 +103,10 @@ export function NewRecordingView({
         durationSec,
         channelName,
         programTitle: chosen.programTitle,
+        later:
+          onServer && selectedKind === "next" && nextProgram
+            ? { startsAtMs: nextProgram.startMs, endsAtMs: nextProgram.endMs }
+            : undefined,
       });
     } catch (e) {
       setError(prettifyError(String(e), t));
@@ -133,6 +140,7 @@ export function NewRecordingView({
           </div>
         </Section>
 
+        {!onServer && (
         <Section icon={<FolderOpen size={14} strokeWidth={2.1} />} label={t("Save to")}>
           <div className="flex items-center gap-2">
             <div className="flex h-10 flex-1 items-center truncate rounded-lg border border-edge-soft bg-canvas/60 px-3 text-[13px] text-ink-muted">
@@ -153,6 +161,7 @@ export function NewRecordingView({
             className="h-10 rounded-lg border border-edge-soft bg-canvas/60 px-3 text-[13px] text-ink outline-none transition-colors focus:border-edge"
           />
         </Section>
+        )}
       </div>
       <Footer>
         <div className="flex min-w-0 flex-1 flex-col text-[12px]">
@@ -161,7 +170,11 @@ export function NewRecordingView({
               {error}
             </span>
           ) : (
-            <span className="text-ink-subtle">{t("Saved as .ts (works in mpv, VLC, ffmpeg)")}</span>
+            <span className="text-ink-subtle">
+              {onServer
+                ? t("The server records this, also when Pier is closed.")
+                : t("Saved as .ts (works in mpv, VLC, ffmpeg)")}
+            </span>
           )}
         </div>
         <button

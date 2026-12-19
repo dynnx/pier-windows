@@ -221,6 +221,7 @@ function pickerHarness(
     "@/lib/download/season-download": { downloadSeasonFromPack() {} },
     "@/lib/download/season-pack": { isDownloadableSeasonPack: () => false },
     "./picker-utils": {
+      debridMayHold: () => false,
       formatStreamQuality: () => "1080p",
       isDebridFailure: () => false,
       playError: (code: string) => ({ code }),

@@ -222,7 +222,7 @@ const coverage: Record<string, string> = {
   "Interface sounds": "Töne der Benutzeroberfläche",
   Interrupted: "Unterbrochen",
   Invert: "Umkehren",
-  "Join Harbor": "Harbor beitreten",
+  "Join the community": "Der Community beitreten",
   "Jump back in": "Weiterschauen",
   Keep: "Behalten",
   "Keep the clock on screen when the player is not fullscreen.":
@@ -459,13 +459,12 @@ const coverage: Record<string, string> = {
   "Shown on the card and at the top of the page.":
     "Wird auf der Karte und oben auf der Seite angezeigt.",
   Shows: "Serien",
-  "Sign in to Harbor to check availability.":
-    "Melde dich bei Harbor an, um die Verfügbarkeit zu prüfen.",
+  "Sign in to the community to check availability.": "Melde dich bei der Community an, um die Verfügbarkeit zu prüfen.",
   "Sign in to pick up where you left off.":
     "Anmelden, um dort weiterzumachen, wo du aufgehört hast.",
   "Sign in to upload a custom image.": "Melde dich an, um ein eigenes Bild hochzuladen.",
   "Signed in as {username}": "Angemeldet als {username}",
-  "Signed in to your Harbor account": "Bei deinem Harbor-Konto angemeldet",
+  "Signed in to your community account": "Bei deinem Community-Konto angemeldet",
   Silent: "Stumm",
   Size: "Größe",
   "Skip the launch": "Start überspringen",
@@ -682,8 +681,7 @@ const coverage: Record<string, string> = {
     "Alles andere über deinen eigenen Server (Suwayomi)",
   "Expand {title} image": "Bild zu {title} vergrößern",
   "Getting manga sources into Pier": "Manga-Quellen in Pier einrichten",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Pier bietet außerdem eine experimentelle Plugin-Laufzeit. Wenn du ein Quellen-Plugin entwickeln möchtest, findest du unter {path} im Harbor-Repository weitere Informationen. Installiere nur Plugins aus Repositorys, denen du vertraust.",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "Pier bietet außerdem eine experimentelle Plugin-Laufzeit. Wenn du ein Quellen-Plugin entwickeln möchtest, findest du unter {path} im Pier-Repository weitere Informationen. Installiere nur Plugins aus Repositorys, denen du vertraust.",
   "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
     "Pier enthält weder Manga noch Scraper. Es ist eine Lese-App. Du stellst die Quellen bereit, und für deren Inhalte ist der jeweilige Betreiber verantwortlich, nicht Pier. Quellen lassen sich auf zwei Arten hinzufügen.",
   "Import failed": "Import fehlgeschlagen",
@@ -726,8 +724,7 @@ const coverage: Record<string, string> = {
   heard: "gehört",
   of: "von",
   orig: "Orig.",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "Öffnet sofort das eigene Harbor-Profil des angemeldeten Nutzers, sobald dessen Benutzername geladen ist. Gibt true zurück, wenn die Navigation beginnt, andernfalls false.",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "Öffnet sofort das eigene Community-Profil des angemeldeten Nutzers, sobald dessen Benutzername geladen ist. Gibt true zurück, wenn die Navigation beginnt, andernfalls false.",
   "AI search failed.": "KI-Suche fehlgeschlagen.",
   "Add a debrid provider in Settings first.":
     "Füge zuerst unter Einstellungen einen Debrid-Anbieter hinzu.",

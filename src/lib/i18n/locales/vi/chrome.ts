@@ -54,9 +54,9 @@ const chrome: Record<string, string> = {
   "profile.switch": "Chuyển hồ sơ",
   "profile.primary": "Chính",
   "profile.signedIn": "Đã đăng nhập vào Stremio",
-  "Signed in to Harbor": "Đã đăng nhập vào Harbor",
-  "Signed out of Harbor": "Đã đăng xuất khỏi Harbor",
-  "Sign out of Harbor": "Đăng xuất khỏi Harbor",
+  "Signed in to the community": "Đã đăng nhập vào cộng đồng",
+  "Signed out of the community": "Đã đăng xuất khỏi cộng đồng",
+  "Sign out of the community": "Đăng xuất khỏi cộng đồng",
   "profile.fallback": "Hồ sơ",
   "welcome.title": "Chào mừng đến với Pier",
   "welcome.subtitle":

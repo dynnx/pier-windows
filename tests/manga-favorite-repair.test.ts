@@ -74,7 +74,7 @@ async function fixture() {
     "./manga/favorites-cleanup": favoritesCleanup,
     "./manga/sources": {
       activeMangaSourceId: () => "unrelated",
-      listMangaSources: () => [
+      knownMangaSources: () => [
         { id: "alpha", kind: "suwayomi", baseUrl: "https://fixture.invalid/alpha" },
       ],
     },

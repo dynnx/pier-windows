@@ -104,12 +104,12 @@ const fits = (key: string, value: Json): boolean =>
   bytes(JSON.stringify(value)) <= (isBig(key) ? MAX_BIG_VALUE : MAX_VALUE);
 
 /** Items as they came over the network or from disk; a clock ahead of this one is held back. */
-export function readItems(raw: unknown, now: number): SyncItems {
+export function readItems(raw: unknown, now: number, max = MAX_ITEMS): SyncItems {
   const items: SyncItems = {};
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return items;
   let count = 0;
   for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
-    if (count >= MAX_ITEMS) break;
+    if (count >= max) break;
     const row = value as Partial<SyncItem> | null;
     if (!validKey(key) || key === "__proto__" || !row || typeof row !== "object") continue;
     if (typeof row.at !== "number" || !Number.isFinite(row.at) || row.at < 0) continue;

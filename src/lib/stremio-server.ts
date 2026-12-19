@@ -54,7 +54,8 @@ export function isBundledEngineUrl(url: string | undefined | null): boolean {
 
 export function isLocalEngineUrl(url: string | undefined | null): boolean {
   if (!url) return false;
-  return /^https?:\/\/(127\.0\.0\.1|localhost):\d+\/stream\//i.test(url);
+  // "torrent://" is the same engine on Pier Server.
+  return /^(https?:\/\/(127\.0\.0\.1|localhost):\d+\/stream|torrent:\/)\//i.test(url);
 }
 
 let probeCache: { ok: boolean; at: number; base: string } | null = null;

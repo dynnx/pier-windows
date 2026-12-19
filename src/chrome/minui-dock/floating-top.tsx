@@ -12,7 +12,7 @@ import { useSearchActions } from "@/lib/search-context";
 import { useSettings } from "@/lib/settings";
 import { getThemeById } from "@/lib/theme";
 import { useView } from "@/lib/view";
-import { close, minimize, toggleMaximize } from "@/lib/window";
+import { close, minimize, toggleMaximize, windowButton } from "@/lib/window";
 
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -154,6 +154,7 @@ function WinBtn({
     <button
       type="button"
       onClick={onClick}
+      data-window-button={windowButton(onClick)}
       aria-label={label}
       title={label}
       className={`flex h-9 w-9 items-center justify-center rounded-full border border-edge-soft bg-surface text-ink-muted shadow-[0_2px_6px_-4px_rgba(15,15,18,0.18)] transition-all hover:-translate-y-px ${danger ? "hover:border-danger/40 hover:text-danger" : "hover:border-edge hover:text-ink"}`}

@@ -7,6 +7,7 @@ import { Play } from "@/components/icons/play-filled";
 import type { Meta } from "@/lib/cinemeta";
 import {
   downloadCapabilities,
+  SHOW_FILE_LABEL,
   useDownloads,
   type DownloadItem,
 } from "@/lib/download/downloads-store";
@@ -239,7 +240,7 @@ function DownloadRow({ d, t, onOpen }: { d: DownloadItem; t: T; onOpen: () => vo
               </RowBtn>
             )}
             {caps?.reveal && (
-              <RowBtn label={t("Show in folder")} onClick={() => run("reveal")} disabled={pending}>
+              <RowBtn label={t(SHOW_FILE_LABEL)} onClick={() => run("reveal")} disabled={pending}>
                 <FolderOpen size={14} strokeWidth={2} />
               </RowBtn>
             )}

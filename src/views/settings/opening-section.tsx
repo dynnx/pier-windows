@@ -3,6 +3,7 @@ import { systemUnlockAvailable } from "@/components/app-lock";
 import { Dropdown } from "@/components/dropdown";
 import { useT } from "@/lib/i18n";
 import { useParental } from "@/lib/parental";
+import { isWindowsDesktop } from "@/lib/platform";
 import { useSettings } from "@/lib/settings";
 import { START_PAGES, startPageOf, type StartPage } from "@/lib/start-page";
 import { Section, ToggleRow } from "./shared";
@@ -36,7 +37,9 @@ export function OpeningSection() {
         label={t("Lock Pier")}
         sub={
           system
-            ? t("Asks for Touch ID, your password or your profile's PIN when Pier opens.")
+            ? isWindowsDesktop()
+              ? t("Asks for Windows Hello or your profile's PIN when Pier opens.")
+              : t("Asks for Touch ID, your password or your profile's PIN when Pier opens.")
             : hasPin
               ? t("Asks for your profile's PIN when Pier opens.")
               : t("Give your profile a PIN first.")

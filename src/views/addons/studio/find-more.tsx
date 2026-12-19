@@ -2,14 +2,18 @@ import { useEffect, useMemo, useState } from "react";
 import { AddonLogo } from "@/components/addon-logo";
 import { Button, EmptyState, SectionHeader, Select } from "@/components/studio";
 import { coversOfPlugin, familyOfFormat, type AddonCover } from "@/lib/addons-store/link-kind";
+import { COMMUNITY_KINDS, COMMUNITY_LISTS } from "@/lib/addons-store/community-lists";
 import { useT } from "@/lib/i18n";
 import type { EntryView } from "@/lib/plugins";
 import { useCategories } from "@/lib/providers/stremio-addons";
 import { useSessionState } from "@/lib/session-state";
+import { normalizeRepoUrl, repoUrlCandidates } from "@/lib/streams/plugins/manifest";
 import { RecommendedSources } from "@/views/manga/manga-sources-panel/recommended-sources";
-import { Spinner, useRunner, type RepoItem } from "@/views/plugins/studio/shared";
+import { Spinner, canRunPlugins, useRunner, type RepoItem } from "@/views/plugins/studio/shared";
 import { BrowsePane } from "../browse-pane";
+import { CommunityBrowser } from "../community/community-browser";
 import { DiscoverPane } from "../discover-pane";
+import { WorksWith } from "../works-with";
 import { coversText, familyLabel } from "./words";
 
 type Sort = "picks" | "top" | "rising" | "new";
@@ -29,7 +33,22 @@ const categoryName = (t: ReturnType<typeof useT>, name: string) => {
 };
 
 /** The filters there is something to browse under. */
-export const BROWSABLE: AddonCover[] = ["video", "anime", "manga", "books", "subtitles", "live"];
+export const BROWSABLE: AddonCover[] = [
+  "video",
+  "anime",
+  "manga",
+  "comics",
+  "books",
+  "subtitles",
+  "live",
+  "sites",
+];
+
+/** A list that is also shown whole under the community add-ons isn't shown a second time. */
+const isCommunityList = (url: string): boolean =>
+  COMMUNITY_LISTS.some(
+    (list) => repoUrlCandidates(normalizeRepoUrl(list.url)).includes(url) || list.url === url,
+  );
 
 type Community = {
   installedIds: Set<string>;
@@ -76,25 +95,25 @@ export function FindMore({
     );
 
   const browses = !filter || !!CATEGORIES[filter];
+  const kind = COMMUNITY_KINDS.find((known) => known === filter) ?? null;
+  const hasCommunity = canRunPlugins() && (!filter || kind !== null);
   return (
     <div className="flex flex-col gap-10">
+      {!filter && !query && <WorksWith />}
       {filter === "manga" && <RecommendedSources />}
+      {hasCommunity && (
+        <CommunityBrowser place="addons" kinds={kind ? [kind] : null} search={query} />
+      )}
       <ListEntries
-        repos={repos}
+        repos={repos.filter(({ repo }) => !isCommunityList(repo.url))}
         filter={filter}
         search={query}
         title={t("From the lists you added")}
         empty={
-          browses ? null : (
+          browses || hasCommunity ? null : (
             <EmptyState
               className="py-14"
-              title={
-                query
-                  ? t("No add-ons match")
-                  : filter === "books"
-                    ? t("Pier has no list of book add-ons")
-                    : t("Nothing else to add here")
-              }
+              title={query ? t("No add-ons match") : t("Nothing else to add here")}
               description={query ? undefined : t("If you have a link to one, add it here.")}
               action={query ? undefined : <Button onClick={onAdd}>{t("Add a link")}</Button>}
             />
@@ -169,6 +188,7 @@ function Directory({
       </div>
       {picks ? (
         <DiscoverPane
+          worksWith={false}
           installedIds={installedIds}
           onOpen={onOpen}
           onCategorySelect={setCategory}

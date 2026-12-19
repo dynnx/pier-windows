@@ -32,14 +32,14 @@ export function AutoExhaustedModal({
         ? ` S${partSeason}E${String(episode.episode).padStart(2, "0")}`
         : ` S${episode.imdbSeason ?? episode.season}E${String(episode.imdbEpisode ?? episode.episode).padStart(2, "0")}`
     : "";
-  const subject = `Harbor: no working stream for ${title}${epSuffix}`;
+  const subject = `Pier: no working stream for ${title}${epSuffix}`;
   const body =
     `Title: ${title}${epSuffix}\n` +
     `IMDb: ${meta.id ?? ""}\n` +
     `Streams tried: ${triedCount}\n` +
     `\nWhat happened: Pier could not find a working stream automatically.\n` +
     `\n(Add any extra detail here)`;
-  const reportUrl = `https://github.com/HarborCommunity/Harbor/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const reportUrl = `https://github.com/dynnx/pier-mac/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   return (
     <main className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-black px-6">
       <div className="w-full max-w-md rounded-2xl bg-elevated p-8 ring-1 ring-edge-soft">

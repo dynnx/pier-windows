@@ -251,7 +251,7 @@ export function PreDownloadNextEpisode({
       }
       const activeTorrent = localEngineStreamRef(currentStreamUrl);
       const usesTorrentEngine =
-        shouldPreferP2pDownload(stream) || !stream.url || isHostedTorrentServerUrl(stream.url);
+        shouldPreferP2pDownload(stream, debrids) || !stream.url || isHostedTorrentServerUrl(stream.url);
       if (
         sharedPlaybackTorrentRisk(
           activeTorrent?.infoHash ?? null,
@@ -272,9 +272,9 @@ export function PreDownloadNextEpisode({
           debrids,
           ac.signal,
           true,
-          shouldPreferP2pDownload(stream),
+          shouldPreferP2pDownload(stream, debrids),
           { season: episode.season, episode: episode.episode },
-          true,
+          undefined,
           false,
           selectionContextForMetaType(meta.type, stream, {
             season: episode.season,
@@ -282,7 +282,7 @@ export function PreDownloadNextEpisode({
           }),
         );
         if (ac.signal.aborted || request !== requestRef.current) return;
-        if (!resolved.ok) {
+        if (!resolved.ok || resolved.via === "youtube") {
           fail(t("Could not prepare the next-episode download."));
           return;
         }

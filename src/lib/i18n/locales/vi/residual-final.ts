@@ -201,8 +201,7 @@ const residualFinal: Record<string, string> = {
   "That's a normal security setting. Use the button below to open it in your browser instead.":
     "Đây là cài đặt bảo mật bình thường. Hãy dùng nút bên dưới để mở trong trình duyệt.",
   "You're leaving Pier": "Bạn sắp rời Pier",
-  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Harbor password anywhere but Pier.":
-    "Liên kết này dẫn đến một trang web bên ngoài mà Pier không kiểm soát hoặc bảo chứng. Hãy kiểm tra kỹ địa chỉ ba lần trước khi tiếp tục và tuyệt đối không nhập mật khẩu Harbor ở bất kỳ đâu ngoài Pier.",
+  "This link goes to an external site that Pier does not control or vouch for. Triple-check the address before you continue, and never enter your Pier password anywhere but Pier.": "Liên kết này dẫn đến một trang web bên ngoài mà Pier không kiểm soát hoặc bảo chứng. Hãy kiểm tra kỹ địa chỉ ba lần trước khi tiếp tục và tuyệt đối không nhập mật khẩu Pier ở bất kỳ đâu ngoài Pier.",
   Destination: "Đích đến",
   "Only continue if you fully trust this link":
     "Chỉ tiếp tục nếu bạn hoàn toàn tin tưởng liên kết này",
@@ -274,8 +273,7 @@ const residualFinal: Record<string, string> = {
     "Mọi nguồn khác, thông qua máy chủ riêng của bạn (Suwayomi)",
   "Expand {title} image": "Phóng to ảnh của {title}",
   "Getting manga sources into Pier": "Thêm nguồn manga vào Pier",
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.":
-    "Pier cũng có môi trường chạy plugin thử nghiệm. Nếu muốn viết plugin nguồn, hãy xem {path} trong kho mã Harbor. Chỉ cài đặt plugin từ những kho mã bạn tin cậy.",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.": "Pier cũng có môi trường chạy plugin thử nghiệm. Nếu muốn viết plugin nguồn, hãy xem {path} trong kho mã Pier. Chỉ cài đặt plugin từ những kho mã bạn tin cậy.",
   "Pier ships no manga and no scrapers. It is a reader. You bring the sources, and what those sources contain belongs to whoever runs them, not to Pier. There are two ways to add sources.":
     "Pier không đi kèm manga hay trình thu thập dữ liệu nào. Đây là một ứng dụng đọc. Bạn tự thêm nguồn và nội dung trong các nguồn đó thuộc về bên vận hành nguồn, không phải Pier. Có hai cách để thêm nguồn.",
   "Import failed": "Nhập dữ liệu thất bại",
@@ -317,8 +315,7 @@ const residualFinal: Record<string, string> = {
   heard: "đã nghe",
   of: "trên",
   orig: "gốc",
-  "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.":
-    "Mở ngay hồ sơ Harbor của chính người dùng đã đăng nhập khi tên định danh của họ được tải xong. Trả về true khi bắt đầu điều hướng và false trong các trường hợp còn lại.",
+  "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.": "Mở ngay hồ sơ cộng đồng của chính người dùng đã đăng nhập khi tên định danh của họ được tải xong. Trả về true khi bắt đầu điều hướng và false trong các trường hợp còn lại.",
   "AI search failed.": "Tìm kiếm bằng AI thất bại.",
   "Add a debrid provider in Settings first.":
     "Trước tiên, hãy thêm nhà cung cấp debrid trong Cài đặt.",

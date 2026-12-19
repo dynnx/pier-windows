@@ -121,6 +121,11 @@ function pickFloor(
   return normal;
 }
 
+/** YouTube rows say things like "Stremio Player" where a release has its title. */
+export function isYoutubeRow(s: Pick<ParsedStream, "ytId" | "infoHash">): boolean {
+  return !!s.ytId && !s.infoHash;
+}
+
 function checkOne(
   s: ParsedStream,
   opts: TrustOptions,
@@ -163,6 +168,10 @@ function checkOne(
   ) {
     return "known-fake-group";
   }
+
+  // The add-on was asked for this very title and answers with YouTube's own video, whose name
+  // follows no release rules.
+  if (isYoutubeRow(s)) return null;
 
   if (s.size != null && s.size < TINY_STUB_FLOOR) {
     return "size-stub";
@@ -272,7 +281,13 @@ function checkOne(
     if (s.size < floor) return `episode-stub-too-small-for-${s.resolution}`;
   }
 
-  if (strict && opts.kind === "series" && !opts.isAnime && opts.expectedTitle && s.parsedTitle) {
+  if (
+    strict &&
+    opts.kind === "series" &&
+    !opts.isAnime &&
+    opts.expectedTitle &&
+    s.parsedTitle
+  ) {
     const titles = [opts.expectedTitle, ...(opts.expectedTitles ?? [])];
     if (
       !titles.some((title) => titleMatches(title, s.parsedTitle, s.year, opts.expectedYear ?? null))

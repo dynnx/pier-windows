@@ -1,3 +1,4 @@
+import { headersFromChannel } from "@/lib/iptv/channel-headers";
 import { useMemo } from "react";
 import { computeTvgIdCounts, epgProgramsForChannel } from "@/lib/iptv/epg-resolver";
 import { findCurrent } from "@/lib/iptv/xmltv";
@@ -46,6 +47,8 @@ export function LiveChannelDvr({
       url={url}
       channelName={channelName}
       channelLogo={channel?.logo ?? null}
+      channelId={channelId}
+      headers={channel ? headersFromChannel(channel) : undefined}
       currentProgram={current}
       nextProgram={next}
     />

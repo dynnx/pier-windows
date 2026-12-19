@@ -35,9 +35,8 @@ const profileFill: Record<string, string> = {
   "Add a review": "Adicionar uma crítica",
   "Edit your review": "Editar sua crítica",
   "Save changes": "Salvar alterações",
-  "Ratings need a Harbor account": "As avaliações exigem uma conta Harbor",
-  "Your Harbor account is separate from your Stremio sign in. Create one free or sign in from Settings.":
-    "Sua conta Harbor é separada do login no Stremio. Crie uma gratuitamente ou entre pelas Configurações.",
+  "Ratings need a community account": "As avaliações exigem uma conta da comunidade",
+  "Your community account is separate from your Stremio sign in. Create one free or sign in from Settings.": "Sua conta da comunidade é separada do login no Stremio. Crie uma gratuitamente ou entre pelas Configurações.",
   "Open account settings": "Abrir configurações da conta",
   "Save rating": "Salvar avaliação",
   "Rate this": "Avaliar",
@@ -57,8 +56,7 @@ const profileFill: Record<string, string> = {
     "Você está avaliando rápido demais, tente novamente em um momento",
   "Could not save your rating": "Não foi possível salvar sua avaliação",
   "Could not remove your rating": "Não foi possível remover sua avaliação",
-  "Couldn't reach Harbor, check your connection":
-    "Não foi possível conectar ao Harbor, verifique sua conexão",
+  "Couldn't reach Pier, check your connection": "Não foi possível conectar ao Pier, verifique sua conexão",
   "Pier is having trouble, try again in a moment":
     "O Pier está com problemas, tente novamente em um momento",
   Ratings: "Avaliações",
@@ -228,7 +226,7 @@ const profileFill: Record<string, string> = {
   Share: "Compartilhar",
   "Share profile": "Compartilhar perfil",
   "Profile link": "Link do perfil",
-  "{name} on Harbor": "{name} no Harbor",
+  "{name} on Pier": "{name} no Pier",
   "Removing...": "Removendo...",
   "Remove friend": "Remover amigo",
   "Accepting...": "Aceitando...",
@@ -247,8 +245,7 @@ const profileFill: Record<string, string> = {
   "Change banner": "Alterar banner",
   "Add banner": "Adicionar banner",
   "Could not load this profile": "Não foi possível carregar este perfil",
-  "Something went wrong reaching Harbor. Check your connection and try again.":
-    "Algo deu errado ao conectar ao Harbor. Verifique sua conexão e tente novamente.",
+  "Something went wrong reaching Pier. Check your connection and try again.": "Algo deu errado ao conectar ao Pier. Verifique sua conexão e tente novamente.",
   "No such captain": "Capitão não encontrado",
   "We could not find anyone at @{handle}. The handle may have changed or the profile was removed.":
     "Não encontramos ninguém em @{handle}. O nome de usuário pode ter mudado ou o perfil foi removido.",

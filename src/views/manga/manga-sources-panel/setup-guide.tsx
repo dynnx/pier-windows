@@ -52,7 +52,7 @@ ${t(
 
 ## ${t("Advanced: build a plugin")}
 ${t(
-  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Harbor repository. Only install plugins from repositories you trust.",
+  "Pier also has an experimental plugin runtime. If you want to write a source plugin, see {path} in the Pier repository. Only install plugins from repositories you trust.",
   { path: "docs/manga-plugins.md" },
 )}
 `;

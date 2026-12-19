@@ -42,8 +42,7 @@ export default {
   "games.minecraft.lifecycle.settings": "Includi comandi ed elenco server",
   "games.minecraft.lifecycle.exportNote":
     "Crea un file .mrpack portatile con le tue mod e la configurazione.",
-  "games.minecraft.lifecycle.privateNote":
-    "I dati dell’account Harbor, i file di esecuzione e i registri sono esclusi. Controlla le configurazioni delle mod prima di condividere.",
+  "games.minecraft.lifecycle.privateNote": "I dati dell’account Pier, i file di esecuzione e i registri sono esclusi. Controlla le configurazioni delle mod prima di condividere.",
   "games.minecraft.lifecycle.included": "File inclusi",
   "games.minecraft.lifecycle.referenced": "Riferimenti di download",
   "games.minecraft.lifecycle.referenceNote":

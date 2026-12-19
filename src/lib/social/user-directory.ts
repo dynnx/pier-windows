@@ -18,7 +18,7 @@ import type { DirectoryUser, DirectorySource } from "./directory-rank";
 import { dedupeDirectoryUsers } from "./directory-rank";
 
 export const DIRECTORY_LIMITATION =
-  "Harbor's API exposes no all-users endpoint, so this directory lists people reachable " +
+  "Pier's API exposes no all-users endpoint, so this directory lists people reachable " +
   "through public groups and friends-of-friends.";
 
 /** Groups fetched from discover (each page is one request). */

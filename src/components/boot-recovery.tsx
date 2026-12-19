@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { WindowsCaption } from "@/chrome/windows-caption";
+import { isWindowsDesktop } from "@/lib/platform";
 import { subscribeSecretsReady } from "@/lib/secret-store";
 import { startupMarkOnce } from "@/lib/startup-trace";
 
@@ -28,6 +30,7 @@ export function BootRecovery({
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#0a0a0a] px-6 text-white">
+      {isWindowsDesktop() && <WindowsCaption />}
       <div
         role="alert"
         className="w-full max-w-md rounded-2xl border border-white/10 bg-white/5 p-6 shadow-2xl"

@@ -1,6 +1,7 @@
 import { CircleStop, FolderOpen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useDvr } from "@/lib/dvr/provider";
+import { recordsOnServer } from "@/lib/dvr/server";
 import { useT } from "@/lib/i18n";
 import type { DvrSession } from "@/lib/dvr/types";
 
@@ -152,13 +153,15 @@ function SessionRow({
       )}
       {session.error && <p className="text-[11.5px] text-amber-300">{session.error}</p>}
       <div className="flex items-center gap-2">
-        <button
-          onClick={onReveal}
-          className="flex h-7 items-center gap-1 rounded-md bg-raised px-2 text-[11.5px] font-semibold text-ink-muted transition-colors hover:bg-raised/70 hover:text-ink"
-        >
-          <FolderOpen size={12} strokeWidth={2.2} />
-          {t("Show")}
-        </button>
+        {!recordsOnServer() && (
+          <button
+            onClick={onReveal}
+            className="flex h-7 items-center gap-1 rounded-md bg-raised px-2 text-[11.5px] font-semibold text-ink-muted transition-colors hover:bg-raised/70 hover:text-ink"
+          >
+            <FolderOpen size={12} strokeWidth={2.2} />
+            {t("Show")}
+          </button>
+        )}
         {isActive && onStop && (
           <button
             onClick={onStop}

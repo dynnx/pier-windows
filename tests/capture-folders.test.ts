@@ -10,7 +10,7 @@ const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "u
 
 test("capture toasts name the folder that was used", () => {
   assert.equal(captureDirLabel(null), "downloads");
-  assert.equal(captureDirLabel("C:\\Users\\me\\Pictures\\Harbor"), "Pictures/Harbor");
+  assert.equal(captureDirLabel("C:\\Users\\me\\Pictures\\Pier"), "Pictures/Pier");
   assert.equal(captureDirLabel("D:\\Clips\\Anime\\", "D:\\Clips\\Anime\\"), "Anime");
   assert.equal(captureDirLabel("/home/me/gifs", "/home/me/gifs"), "gifs");
 });

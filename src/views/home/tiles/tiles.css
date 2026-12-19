@@ -1,0 +1,31 @@
+/* A tile with nothing to show takes no room, so the next one moves up. */
+[data-home-tile]:not(:has(> *:not(:empty))) {
+  display: none;
+}
+
+.tile-banner-in {
+  animation: tile-banner-in 420ms ease both;
+}
+@keyframes tile-banner-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The board: a tile that was just added or changed shows itself for a moment. */
+.home-tile-fresh {
+  animation: home-tile-fresh 1600ms ease 1;
+}
+@keyframes home-tile-fresh {
+  0%,
+  60% {
+    border-color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-banner-in,
+  .home-tile-fresh {
+    animation: none;
+  }
+}

@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { DownloadItem } from "../src/lib/download/downloads-store.ts";
 import type { MangaDownloadGroup } from "../src/lib/manga-downloads.ts";
-import { savedChapters, savedManga, savedPlace, savedVideos } from "../src/lib/saved-titles.ts";
+import {
+  savedBooks,
+  savedChapters,
+  savedManga,
+  savedPlace,
+  savedVideos,
+} from "../src/lib/saved-titles.ts";
 
 const video = (id: string, over: Partial<DownloadItem>) =>
   ({
@@ -69,4 +75,20 @@ test("reading goes on at the saved chapter that comes next", () => {
   assert.equal(at("c5", "5", true), 2);
   assert.equal(at("elsewhere", "6"), 2);
   assert.equal(at("c8", "8", true), 2);
+});
+
+test("a book saved as EPUB is offered once, and a printed one not at all", () => {
+  const book = (id: string, over: Partial<DownloadItem>) =>
+    video(id, { kind: "ebook", format: "epub", metaId: "source:x:1", title: "Emma", ...over });
+  const items = [
+    book("old", { startedAt: 1 }),
+    book("new", { startedAt: 2 }),
+    book("print", { format: "pdf", metaId: "source:x:2" }),
+    book("half", { status: "downloading", metaId: "source:x:3" }),
+  ];
+  assert.deepEqual(
+    savedBooks(items).map((one) => [one.kind, one.parts[0].id]),
+    [["book", "new"]],
+  );
+  assert.deepEqual(savedVideos(items), []);
 });

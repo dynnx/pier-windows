@@ -2,9 +2,11 @@ import { memo, type ComponentProps, type RefObject } from "react";
 import { DrawCanvas, StrokesLayer, type Stroke } from "@/components/player/draw-canvas";
 import { cropTransform } from "./hooks/use-video-fill";
 import type { HoldSpeed } from "./hooks/use-hold-speed";
+import type { TouchSurface } from "./hooks/use-touch-gestures";
 import { StreamSwitcher } from "@/components/player/stream-switcher";
 import { StreamCheckPill } from "@/components/player/stream-check-pill";
 import { cannotDecode } from "@/lib/player/exo-video";
+import { youtubeFrameId } from "@/lib/player/youtube-frame";
 import { AdReportButton } from "@/components/player/ad-report-button";
 import { XrayOverlay } from "@/components/player/xray/xray-overlay";
 import { BufferingIndicator } from "@/components/player/buffering-indicator";
@@ -87,6 +89,7 @@ export type PlayerOverlayLayersProps = {
   onVolumeFeedback: (volume: number, muted: boolean) => void;
   onSpeedFeedback: (rate: number) => void;
   holdSpeed: HoldSpeed;
+  touch: TouchSurface;
   isLocalSrc: boolean;
   sourceFailed: boolean;
   swappingEp: boolean;
@@ -304,6 +307,7 @@ export const PlayerOverlayLayers = memo(function PlayerOverlayLayers(p: PlayerOv
         onDoubleClick={p.toggleFullscreen}
         onWheelVolume={p.onVolumeWheel}
         holdSpeed={p.holdSpeed}
+        touch={p.touch}
       />
       {p.subling && (
         <SublingLayer
@@ -546,6 +550,7 @@ export const PlayerOverlayLayers = memo(function PlayerOverlayLayers(p: PlayerOv
           compact={p.mpvEmbedWindowsActive}
           live={p.liveOverlay.isLive}
           unplayable={cannotDecode(p.snap.errorMessage)}
+          reason={youtubeFrameId(p.liveUrl) ? p.snap.errorMessage : null}
           onDismiss={
             p.streamPillVariant === "check"
               ? () => p.setStreamCheckOpen(false)

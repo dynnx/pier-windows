@@ -21,11 +21,14 @@ export function MediaStartPage({
   onSetup,
   actionLabel,
   actionRef,
+  onImport,
 }: {
   kind: MediaStartKind;
   onSetup: () => void;
   actionLabel?: string;
   actionRef?: Ref<HTMLButtonElement>;
+  /** Offers to bring a library over from another app. */
+  onImport?: () => void;
 }) {
   const t = useT();
   const routes =
@@ -100,6 +103,15 @@ export function MediaStartPage({
               )}
             <ArrowRight size={19} className="dir-icon" aria-hidden="true" />
           </button>
+          {onImport && (
+            <button
+              type="button"
+              className="ms-6 min-h-11 text-[15px] font-medium text-ink-muted transition-colors hover:text-ink"
+              onClick={onImport}
+            >
+              {t("Import from another app")}
+            </button>
+          )}
         </header>
         <div className="media-start-paths">
           <h2>{t("start.ways")}</h2>

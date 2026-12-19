@@ -816,7 +816,7 @@ const catalog: Record<string, string> = {
   Ratings: "Rating",
   "Ratings count from {movie}+ votes, {tv}+ for TV":
     "Jumlah rating dari {movie}+ suara, {tv}+ untuk TV",
-  "Ratings need a Harbor account": "Rating memerlukan akun Harbor",
+  "Ratings need a community account": "Rating memerlukan akun komunitas",
   "Raw Nerve": "Raw Nerve",
   "Re-apply to the window and taskbar now": "Terapkan ulang ke jendela dan bilah tugas sekarang",
   "Re-authenticate": "Autentikasi ulang",
@@ -828,7 +828,7 @@ const catalog: Record<string, string> = {
   "Re-run deploy or paste the correct URL": "Jalankan ulang deploy atau tempel URL yang benar",
   "Re-runs the welcome flow and clears every dismissed tip.":
     "Menjalankan ulang alur sambutan dan menghapus semua tips yang ditutup.",
-  "Re-sync from your Harbor profile picture": "Sinkronkan ulang dari foto profil Harbor Anda",
+  "Re-sync from your profile picture": "Sinkronkan ulang dari foto profil komunitas Anda",
   "Re-test": "Uji ulang",
   Reach: "Jangkauan",
   "Reach HTTP sources with harbor.http(url, opts), binary gRPC sources with harbor.grpc(url, protobufBytes, opts), and parse HTML with harbor.parseHtml(html). There is no fetch, DOM, or storage in the sandbox.":
@@ -945,8 +945,7 @@ const catalog: Record<string, string> = {
   "Rede aberta": "Jaringan terbuka",
   Redeploy: "Deploy ulang",
   "Redeploy instructions": "Petunjuk deploy ulang",
-  "Redeploy it to get the latest Watch Together fixes. Harbor's public relay updates on its own.":
-    "Deploy ulang untuk mendapatkan perbaikan Watch Together terbaru. Relay publik Harbor diperbarui secara otomatis.",
+  "Redeploy it to get the latest Watch Together fixes. The public relay updates on its own.": "Deploy ulang untuk mendapatkan perbaikan Watch Together terbaru. Relay publik komunitas diperbarui secara otomatis.",
   "Redeploy relay": "Deploy ulang relay",
   "Redeploy to pick up the latest Watch Together fixes. The in-app banner clears once the new version is live.":
     "Deploy ulang untuk mendapatkan perbaikan Watch Together terbaru. Banner dalam aplikasi akan hilang setelah versi baru aktif.",

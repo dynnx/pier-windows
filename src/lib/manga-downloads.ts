@@ -6,7 +6,22 @@ import {
 } from "@/lib/manga/sources/suwayomi/auth-registry";
 import { pageHeadersFor } from "./manga/plugins/adapter";
 import { finishPage } from "./manga/plugins/page-work";
+import {
+  changeServerChapters,
+  chaptersOnServer,
+  onServerChapterWork,
+  pauseServerBatch,
+  saveChapterOnServer,
+  saveChaptersOnServer,
+  serverBatch,
+  serverChapter,
+  serverChapterCount,
+  serverChapterGroups,
+  serverChapterPages,
+  subscribeServerChapters,
+} from "./manga/server-chapters";
 import { reportMangaDexPage } from "./manga/sources/mangadex";
+import { avoidReservedName } from "./download/filename";
 import { getDownloadUpscalePolicy } from "./manga/upscale/download-policy";
 import type { EnhancedPage } from "./manga/upscale/export-page";
 import {
@@ -174,6 +189,11 @@ function notify(changed?: string): void {
   for (const l of listeners) l(changed);
 }
 
+if (chaptersOnServer()) {
+  subscribeServerChapters(() => notify());
+  onServerChapterWork(() => notify());
+}
+
 export function subscribeMangaDownloads(cb: (changed?: string) => void): () => void {
   listeners.add(cb);
   return () => {
@@ -283,6 +303,7 @@ function naturalPageCompare(a: string, b: string): number {
    manifest recorded them) show up in the Downloads view. Returns how many
    chapters were imported. */
 export async function importMangaDownloadsFromDisk(): Promise<number> {
+  if (chaptersOnServer()) return 0;
   const { join } = await import("@tauri-apps/api/path");
   const { readDir } = await import("@tauri-apps/plugin-fs");
   const base = getMangaDownloadDir() || (await defaultMangaDownloadDir());
@@ -342,7 +363,7 @@ export async function setMangaDetails(
   title: string,
   cover?: string,
 ): Promise<void> {
-  if (!mangaId) return;
+  if (!mangaId || chaptersOnServer()) return;
   await mutateMeta((m) => {
     for (const [chapterId, rec] of Object.entries(m)) {
       if (rec.mangaId !== mangaId) continue;
@@ -396,6 +417,7 @@ function prettySlug(s: string): string {
 }
 
 export function listMangaDownloadGroups(): MangaDownloadGroup[] {
+  if (chaptersOnServer()) return serverChapterGroups("done");
   const manifest = readManifest();
   const meta = readMeta();
   const groups = new Map<string, MangaDownloadGroup>();
@@ -444,6 +466,7 @@ export function listMangaDownloadGroups(): MangaDownloadGroup[] {
 }
 
 export function listActiveMangaDownloadGroups(): MangaDownloadGroup[] {
+  if (chaptersOnServer()) return serverChapterGroups("active");
   // Include persisted interrupted downloads even before a retry has been started.
   for (const chapterId of Object.keys(readProg())) recOf(chapterId);
   const groups = new Map<string, MangaDownloadGroup>();
@@ -489,7 +512,7 @@ export function listActiveMangaDownloadGroups(): MangaDownloadGroup[] {
    fetches the rest. */
 let hydrationStarted = false;
 export function hydrateDownloadProgress(): void {
-  if (hydrationStarted) return;
+  if (hydrationStarted || chaptersOnServer()) return;
   hydrationStarted = true;
   const prog = readProg();
   void (async () => {
@@ -538,13 +561,17 @@ export function useMangaDownloadGroups(): MangaDownloadGroup[] {
 }
 
 export function useMangaDownloadsCount(): number {
-  const compute = () => Object.keys(readManifest()).filter((id) => !readProg()[id]).length;
+  const compute = () =>
+    chaptersOnServer()
+      ? serverChapterCount()
+      : Object.keys(readManifest()).filter((id) => !readProg()[id]).length;
   const [count, setCount] = useState(compute);
   useEffect(() => subscribeMangaDownloads(() => setCount(compute())), []);
   return count;
 }
 
 function recOf(chapterId: string): MangaDownloadRec {
+  if (chaptersOnServer()) return serverChapter(chapterId);
   const existing = runtime.get(chapterId);
   if (existing) return existing;
   const files = readManifest()[chapterId];
@@ -577,6 +604,7 @@ function setBatchRec(mangaId: string, patch: Partial<MangaDownloadBatchRec>): vo
 }
 
 export function mangaDownloadBatchStatus(mangaId: string): MangaDownloadBatchRec {
+  if (chaptersOnServer()) return serverBatch(mangaId);
   return batchRecOf(mangaId);
 }
 
@@ -593,6 +621,7 @@ function setChapterPaused(chapterId: string | undefined, paused: boolean): void 
 }
 
 export function pauseMangaDownloadBatch(mangaId: string): void {
+  if (chaptersOnServer()) return pauseServerBatch(mangaId, true);
   const control = batchControls.get(mangaId);
   if (!control || batchRecOf(mangaId).status !== "downloading") return;
   control.paused = true;
@@ -601,6 +630,7 @@ export function pauseMangaDownloadBatch(mangaId: string): void {
 }
 
 export function resumeMangaDownloadBatch(mangaId: string): void {
+  if (chaptersOnServer()) return pauseServerBatch(mangaId, false);
   const control = batchControls.get(mangaId);
   if (!control || batchRecOf(mangaId).status !== "paused") return;
   control.paused = false;
@@ -616,6 +646,7 @@ function waitForBatch(control?: BatchControl): Promise<void> {
 }
 
 export function pauseChapterDownload(chapterId: string): void {
+  if (chaptersOnServer()) return changeServerChapters("pause", [chapterId]);
   const rec = recOf(chapterId);
   if (rec.status !== "downloading") return;
   chapterGate(chapterId).paused = true;
@@ -624,6 +655,7 @@ export function pauseChapterDownload(chapterId: string): void {
 }
 
 export function resumeChapterDownload(chapterId: string): void {
+  if (chaptersOnServer()) return changeServerChapters("resume", [chapterId]);
   const rec = recOf(chapterId);
   if (rec.status !== "paused") return;
   const gate = chapterGate(chapterId);
@@ -635,6 +667,7 @@ export function resumeChapterDownload(chapterId: string): void {
 }
 
 export async function downloadedPages(chapterId: string): Promise<string[] | null> {
+  if (chaptersOnServer()) return serverChapterPages(chapterId);
   const files = readManifest()[chapterId];
   if (!files?.length || readProg()[chapterId]) return null;
   const { convertFileSrc } = await import("@tauri-apps/api/core");
@@ -700,7 +733,7 @@ function safeName(s: string): string {
     .trim()
     .replace(/[^\p{L}\p{N}._-]+/gu, "_")
     .replace(/^[._-]+|[._-]+$/g, "");
-  return cleaned.slice(0, 80) || "item";
+  return avoidReservedName(cleaned.slice(0, 80).replace(/[._-]+$/, "")) || "item";
 }
 
 /** Folder name for a manga: the sanitized title when meaningful, otherwise the id. */
@@ -986,6 +1019,7 @@ export function downloadChapter(
   chapterId: string,
   info?: MangaDownloadInfo,
 ): Promise<boolean> {
+  if (chaptersOnServer()) return saveChapterOnServer(mangaId, chapterId, info);
   return downloadChapterWithControl(mangaId, chapterId, info);
 }
 
@@ -1129,6 +1163,7 @@ export async function downloadAllChapters(
   mangaId: string,
   items: Array<{ chapterId: string; info?: MangaDownloadInfo }>,
 ): Promise<void> {
+  if (chaptersOnServer()) return saveChaptersOnServer(mangaId, items);
   const running = batchControls.get(mangaId);
   if (running?.promise) return running.promise;
 
@@ -1180,6 +1215,7 @@ export function cancelMangaDownload(chapterId: string): void {
 }
 
 export function deleteMangaDownload(chapterId: string): void {
+  if (chaptersOnServer()) return changeServerChapters("remove", [chapterId]);
   const active = chapterJobs.get(chapterId);
   chapterControllers.get(chapterId)?.abort();
   void import("./manga/upscale/queue")

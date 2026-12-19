@@ -1,3 +1,5 @@
+import { windowsTexts } from "../../windows";
+
 // Apple Music, played through the Music app.
 const appleMusic: Record<string, string> = {
   "music.appleMusic.title": "Apple Music-Mediathek",
@@ -33,6 +35,41 @@ const appleMusic: Record<string, string> = {
   "music.appleMusic.row.artist-albums": "Alben",
   "music.cast.appleMusic":
     "Apple Music läuft in der App „Musik“ und kann nicht aus Pier gesendet werden. Nutze AirPlay in „Musik“.",
+  "music.appleMusic.appOnly":
+    "Pier kann anzeigen und steuern, was die Apple Music-App spielt. Windows erlaubt es nicht, dort deine Mediathek zu lesen oder Titel zu starten. Dafür muss deine Musik in iTunes für Windows sein.",
+  "music.appleMusic.itunesEmpty":
+    "iTunes enthält keine Titel. Wenn du die Apple Music-App nutzt, liegt deine Mediathek jetzt dort, und Pier kann sie nicht lesen.",
+  "music.appleMusic.app.title": "Läuft in der Apple Music-App",
+  "music.appleMusic.app.nothing": "In der Apple Music-App läuft gerade nichts.",
+  "music.appleMusic.app.failed":
+    "Die Apple Music-App hat das nicht ausgeführt. Versuche es erneut.",
+  "music.appleMusic.app.open": "Apple Music öffnen",
 };
 
-export default appleMusic;
+/** iTunes takes the place of the Music app there. */
+export const onWindows: Record<string, string> = {
+  "music.appleMusic.intro":
+    "Durchsuche und spiele die Playlists, Titel und Alben aus iTunes auf diesem PC. Pier öffnet iTunes, um sie zu lesen.",
+  "music.appleMusic.audio":
+    "Apple Music läuft über iTunes. Equalizer, Überblendung, Lautsprecher und Downloads von Pier gelten dafür nicht.",
+  "music.appleMusic.empty":
+    "Deine iTunes-Mediathek ist noch leer. Füge in iTunes Titel oder Playlists hinzu und aktualisiere dann.",
+  "music.appleMusic.connecting":
+    "Deine iTunes-Mediathek wird gelesen. Bei einer großen kann das einige Minuten dauern.",
+  "music.appleMusic.missing":
+    "iTunes wurde auf diesem PC nicht gefunden. Pier liest und spielt deine Apple Music-Mediathek über iTunes für Windows.",
+  "music.appleMusic.unreachable":
+    "Pier konnte iTunes nicht erreichen. Öffne iTunes und versuche es erneut.",
+  "music.appleMusic.timeout":
+    "iTunes hat zu lange nicht geantwortet. Prüfe, ob es eine Meldung anzeigt, und versuche es erneut.",
+  "music.appleMusic.failed": "iTunes konnte das nicht ausführen. Versuche es erneut.",
+  "music.appleMusic.gone":
+    "Dieser Titel ist nicht mehr in deiner iTunes-Mediathek. Aktualisiere Apple Music.",
+  "music.appleMusic.wontStart":
+    "iTunes hat diesen Titel nicht gestartet. Öffne iTunes und prüfe, ob du angemeldet bist, dein Abo aktiv ist und der Titel dort läuft.",
+  "music.appleMusic.outside": "Apple Music läuft in iTunes und kann hier nicht verwendet werden.",
+  "music.cast.appleMusic":
+    "Apple Music läuft in iTunes und kann nicht aus Pier gesendet werden. Nutze AirPlay in iTunes.",
+};
+
+export default { ...appleMusic, ...windowsTexts(onWindows) };

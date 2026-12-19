@@ -1,10 +1,18 @@
 //! Apple Music through the Music app that comes with macOS. Apple only lets its own players decode
 //! Apple Music songs, so Harbor reads the library from that app and drives its playback; the sound
 //! never passes through Harbor's engines.
+#[cfg(not(windows))]
+mod bridge;
+#[cfg(windows)]
+#[path = "windows/mod.rs"]
 mod bridge;
 pub mod connector;
 mod follow;
+#[cfg(any(windows, test))]
+mod itunes_library;
 mod library;
+#[cfg(any(windows, test))]
+mod now_playing;
 mod playback;
 
 use library::{Library, Shelf, Song};
@@ -34,6 +42,8 @@ pub struct AppleMusic {
     connected: AtomicBool,
     library: RwLock<Arc<Library>>,
     read_at: Mutex<Option<Instant>>,
+    /// How long the last reading took, in milliseconds.
+    read_took: AtomicU64,
     reading: tokio::sync::Mutex<()>,
     covers: RwLock<HashSet<String>>,
     coverless: Mutex<HashSet<String>>,
@@ -50,6 +60,7 @@ impl AppleMusic {
             connected: AtomicBool::new(false),
             library: RwLock::default(),
             read_at: Mutex::default(),
+            read_took: AtomicU64::new(0),
             reading: tokio::sync::Mutex::default(),
             covers: RwLock::default(),
             coverless: Mutex::default(),
@@ -118,7 +129,10 @@ impl AppleMusic {
     /// Reads everything again, opening Music if it is closed.
     async fn read(&self) -> Result<Arc<Library>, String> {
         let _turn = self.reading.lock().await;
+        let started = Instant::now();
         let library = Arc::new(Library::parse(&bridge::library().await?)?);
+        self.read_took
+            .store(started.elapsed().as_millis() as u64, Ordering::SeqCst);
         self.save(&library)?;
         if let Ok(mut current) = self.library.write() {
             *current = library.clone();
@@ -149,16 +163,35 @@ impl AppleMusic {
         }
     }
 
+    /// A library that takes long to read is read less often.
+    fn fresh_for(&self) -> Duration {
+        FRESH_FOR.max(Duration::from_millis(
+            self.read_took.load(Ordering::SeqCst).saturating_mul(20),
+        ))
+    }
+
     /// The library for a page the listener opened: read again when Music is already open, and the
     /// last one otherwise, so browsing Harbor never launches another app.
-    async fn current(&self) -> Result<Arc<Library>, String> {
+    async fn current(self: &Arc<Self>, app: &AppHandle) -> Result<Arc<Library>, String> {
         let fresh = self
             .read_at
             .lock()
             .ok()
             .and_then(|read_at| *read_at)
-            .is_some_and(|read_at| read_at.elapsed() < FRESH_FOR);
+            .is_some_and(|read_at| read_at.elapsed() < self.fresh_for());
         if fresh || !bridge::running().await {
+            return Ok(self.library());
+        }
+        // iTunes can need minutes for a big library, so the page shows the last one meanwhile.
+        if cfg!(windows) && !self.library().songs.is_empty() {
+            if self.reading.try_lock().is_ok() {
+                let (state, app) = (self.clone(), app.clone());
+                tauri::async_runtime::spawn(async move {
+                    if state.connected() && state.read().await.is_ok() {
+                        let _ = app.emit(COVERS_EVENT, ());
+                    }
+                });
+            }
             return Ok(self.library());
         }
         match self.read().await {
@@ -293,6 +326,53 @@ impl AppleMusic {
     }
 }
 
+#[derive(Serialize)]
+pub struct StoreApp {
+    installed: bool,
+    #[cfg(windows)]
+    now: Option<now_playing::Playing>,
+}
+
+/// What the Apple Music app for Windows is doing. `have` names the song whose cover the interface
+/// already holds.
+#[tauri::command]
+pub async fn music_apple_app_state(have: Option<String>) -> Result<StoreApp, String> {
+    #[cfg(windows)]
+    {
+        let have = have.unwrap_or_default();
+        tokio::task::spawn_blocking(move || {
+            let installed = bridge::app::installed();
+            let now = installed.then(|| bridge::app::now(&have)).flatten();
+            StoreApp { installed, now }
+        })
+        .await
+        .map_err(|_| bridge::FAILED.to_string())
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = have;
+        Ok(StoreApp { installed: false })
+    }
+}
+
+#[tauri::command]
+pub async fn music_apple_app_control(action: String, value: Option<f64>) -> Result<(), String> {
+    #[cfg(windows)]
+    {
+        tokio::task::spawn_blocking(move || match action.as_str() {
+            "open" => bridge::app::open(),
+            action => bridge::app::control(action, value.unwrap_or(0.0)),
+        })
+        .await
+        .map_err(|_| bridge::FAILED.to_string())?
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = (action, value);
+        Err(bridge::missing().to_string())
+    }
+}
+
 /// The covers a first visit shows: the newest songs, then four for every playlist, then the rest of
 /// the library.
 fn shown_first(library: &Library) -> Vec<Song> {
@@ -324,7 +404,11 @@ fn asset_url(path: &std::path::Path) -> String {
             encoded.push_str(&format!("%{byte:02X}"));
         }
     }
-    format!("asset://localhost/{encoded}")
+    if cfg!(windows) {
+        format!("http://asset.localhost/{encoded}")
+    } else {
+        format!("asset://localhost/{encoded}")
+    }
 }
 
 #[cfg(test)]
@@ -355,9 +439,8 @@ mod tests {
 
     #[test]
     fn cover_addresses_escape_the_space_in_the_data_folder() {
-        assert_eq!(
-            asset_url(std::path::Path::new("/a b/c.jpg")),
-            "asset://localhost/%2Fa%20b%2Fc.jpg"
-        );
+        let address = asset_url(std::path::Path::new("/a b/c.jpg"));
+        assert!(address.ends_with("localhost/%2Fa%20b%2Fc.jpg"));
+        assert_eq!(address.starts_with("asset://"), !cfg!(windows));
     }
 }

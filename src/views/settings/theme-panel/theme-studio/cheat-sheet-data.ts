@@ -170,11 +170,11 @@ export const WINDOW_HARBOR: HarborApi[] = [
   },
   {
     call: "window.harbor.viewMyProfile()",
-    desc: "Open the signed-in user's own Harbor profile page.",
+    desc: "Open the signed-in user's own profile page.",
   },
   {
     call: "window.harbor.tryViewMyProfile()",
-    desc: "Open the signed-in user's own Harbor profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.",
+    desc: "Open the signed-in user's own profile immediately when its handle is loaded. Returns true when navigation starts and false otherwise.",
   },
   {
     call: "window.harbor.unreadCount()",

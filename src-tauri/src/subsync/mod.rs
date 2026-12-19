@@ -16,7 +16,7 @@ pub mod fingerprint;
 pub mod scorer;
 pub mod torrent_sync;
 pub(crate) mod url_guard;
-mod vad;
+pub(crate) mod vad;
 
 #[cfg(feature = "asr-whisper")]
 mod asr_whisper;

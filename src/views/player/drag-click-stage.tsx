@@ -1,4 +1,5 @@
 import type { HoldSpeed } from "./hooks/use-hold-speed";
+import type { TouchSurface } from "./hooks/use-touch-gestures";
 
 export function DragClickStage(props: {
   drawMode: boolean;
@@ -7,16 +8,21 @@ export function DragClickStage(props: {
   onDoubleClick: () => void;
   onWheelVolume?: (deltaY: number) => void;
   holdSpeed?: HoldSpeed;
+  touch?: TouchSurface;
 }) {
-  const { drawMode, pipMode, onClick, onDoubleClick, onWheelVolume, holdSpeed } = props;
+  const { drawMode, pipMode, onClick, onDoubleClick, onWheelVolume, holdSpeed, touch } = props;
   return (
     <div
+      ref={touch?.ref}
       data-player-click-stage
-      className="pointer-events-auto absolute inset-0 z-[3]"
+      data-touch-gestures={touch?.active || undefined}
+      className={`pointer-events-auto absolute inset-0 z-[3] ${touch?.active ? "touch-none select-none [-webkit-touch-callout:none]" : ""}`}
+      style={touch?.dim ? { backgroundColor: `rgb(0 0 0 / ${touch.dim})` } : undefined}
       onWheel={(e) => {
         if (drawMode || pipMode) return;
         if (e.ctrlKey || e.metaKey) return;
-        onWheelVolume?.(e.deltaY);
+        // A wheel tilted sideways says nothing about the sound.
+        if (e.deltaY) onWheelVolume?.(e.deltaY);
       }}
       onPointerDown={holdSpeed?.onPointerDown}
       onPointerUp={holdSpeed?.onPointerUp}

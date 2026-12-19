@@ -17,7 +17,7 @@ const togetherSimple: Record<string, string> = {
     "Räume funktionieren ohne Einrichtung. Ein eigenes Relay hilft nur, wenn dein Netzwerk sie blockiert oder ein Freund ein älteres Pier hat.",
   "Use my own relay": "Mein eigenes Relay verwenden",
   "Set up a relay": "Relay einrichten",
-  "Invite Harbor friends": "Harbor-Freunde einladen",
+  "Invite friends": "Community-Freunde einladen",
   "Room options": "Raumoptionen",
   "Send a friend the code or the link.": "Schick einem Freund den Code oder den Link.",
   "Room open": "Raum offen",
