@@ -19,7 +19,7 @@ This is the Windows version. There is also one for the [Mac](https://github.com/
 - **Profiles**, with a "Who's watching?" screen and a PIN if you want one.
 - **The same on every device:** sign in with GitHub, and your profiles and settings follow you.
 
-It has what the Mac version has, except Apple Music. This is the first version for Windows, so some things may not work right yet. If you find one, [tell me here](https://github.com/dynnx/pier-windows/issues).
+It has what the Mac version has, except Apple Music and AirPlay. This is the first version for Windows, so some things may not work right yet. If you find one, [tell me here](https://github.com/dynnx/pier-windows/issues).
 
 ## Install
 
