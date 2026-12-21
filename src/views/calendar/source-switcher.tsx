@@ -1,4 +1,4 @@
-import { Library, Globe, Sparkles, Star } from "lucide-react";
+import { CalendarDays, Library, Globe, Sparkles, Star } from "lucide-react";
 import type { ReactNode } from "react";
 import traktLogo from "@/assets/trakt.svg";
 import simklLogo from "@/assets/simkl.png";
@@ -20,6 +20,12 @@ const TraktGlyph = () => <img src={traktLogo} alt="" className="h-3.5 w-3.5 obje
 const SimklGlyph = () => <img src={simklLogo} alt="" className="h-3.5 w-3.5 object-contain" />;
 
 const OPTIONS: Option[] = [
+  {
+    id: "coming-up",
+    label: "Coming up",
+    icon: () => <CalendarDays size={13} strokeWidth={2.2} />,
+    hint: "Episodes, movies, games and chapters you follow",
+  },
   {
     id: "library",
     label: "My library",
@@ -46,7 +52,7 @@ const OPTIONS: Option[] = [
   },
   {
     id: "anticipated",
-    label: "Trakt anticipated",
+    label: "Most anticipated",
     icon: TraktGlyph,
     hint: "The most anticipated upcoming releases on Trakt",
   },
@@ -58,7 +64,7 @@ const OPTIONS: Option[] = [
   },
   {
     id: "simkl-anticipated",
-    label: "Simkl premieres",
+    label: "New premieres",
     icon: SimklGlyph,
     hint: "New shows and anime premiering this month, from Simkl",
   },
@@ -81,13 +87,16 @@ export function useSourceOptions({
   traktConnected,
   simklConnected,
   gamesAllowed = true,
+  comingUp = false,
 }: {
   traktConnected: boolean;
   simklConnected: boolean;
   gamesAllowed?: boolean;
+  comingUp?: boolean;
 }): Option[] {
   return OPTIONS.filter(
     (o) =>
+      (o.id !== "coming-up" || comingUp) &&
       (o.id !== "games" || gamesAllowed) &&
       (o.id !== "trakt" || traktConnected) &&
       (o.id !== "simkl" || simklConnected) &&

@@ -237,7 +237,7 @@ export function StudioSearchView({
       className={`fixed bottom-[var(--studio-dock-h,0px)] end-0 start-[var(--studio-rail-w)] top-0 z-[200] flex flex-col bg-canvas ${
         closing
           ? "pointer-events-none opacity-0 transition-opacity duration-150"
-          : "studio-anim-fade-in"
+          : "studio-page-enter"
       }`}
     >
       <div
@@ -365,7 +365,6 @@ export function StudioSearchView({
 
 function ResultSection({
   title,
-  source,
   count,
   cap = 14,
   min = 150,
@@ -389,7 +388,7 @@ function ResultSection({
           {title}
         </h3>
         <span className="text-[13px] text-ink-subtle">
-          {[source, t("{n} results", { n: count })].filter(Boolean).join(" · ")}
+          {count === 1 ? t("1 result") : t("{n} results", { n: count })}
         </span>
         {children.length > cap && (
           <Button variant="ghost" size="sm" className="ms-auto" onClick={() => setAll((v) => !v)}>
@@ -550,7 +549,7 @@ export function StudioSearchResults({
         count={show("movies") ? results.movies.length : 0}
       >
         {(show("movies") ? results.movies : []).map((m) => (
-          <StudioMetaCard key={m.id} meta={m} source="TMDB" onBeforeOpen={commit} />
+          <StudioMetaCard key={m.id} meta={m} source={null} onBeforeOpen={commit} />
         ))}
       </ResultSection>
       <ResultSection
@@ -559,7 +558,7 @@ export function StudioSearchResults({
         count={show("shows") ? results.series.length : 0}
       >
         {(show("shows") ? results.series : []).map((m) => (
-          <StudioMetaCard key={m.id} meta={m} source="TMDB" onBeforeOpen={commit} />
+          <StudioMetaCard key={m.id} meta={m} source={null} onBeforeOpen={commit} />
         ))}
       </ResultSection>
       {inGroup("watch") && !type && slots.collections}
@@ -571,13 +570,7 @@ export function StudioSearchResults({
         {(show("anime") ? results.anime : []).map((hit) => {
           const meta = animeHitMeta(hit);
           return (
-            <StudioMetaCard
-              key={meta.id}
-              meta={meta}
-              source="AniList"
-              exact
-              onBeforeOpen={commit}
-            />
+            <StudioMetaCard key={meta.id} meta={meta} source={null} exact onBeforeOpen={commit} />
           );
         })}
       </ResultSection>
@@ -644,7 +637,6 @@ export function StudioSearchResults({
                 title={hit.title}
                 subtitle={hit.subtitle}
                 image={hit.artwork}
-                source={kind === "artist" ? undefined : "Deezer"}
                 onOpen={() => openMusic(hit)}
               />
             ))}
@@ -654,7 +646,7 @@ export function StudioSearchResults({
       {groupsShown.map((g) => (
         <ResultSection key={g.id} title={g.name} count={g.metas.length}>
           {g.metas.map((m) => (
-            <StudioMetaCard key={m.id} meta={m} source={g.name} onBeforeOpen={commit} />
+            <StudioMetaCard key={m.id} meta={m} source={null} onBeforeOpen={commit} />
           ))}
         </ResultSection>
       ))}

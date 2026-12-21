@@ -13,6 +13,8 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HarborLoader } from "@/components/harbor-loader";
 import type { Meta } from "@/lib/cinemeta";
+import { offerAfterFailure } from "@/lib/debrid/stop-flow";
+import { videoKey } from "@/lib/torrent/direct-gate";
 import { useDebridClients } from "@/lib/debrid/registry";
 import { invalidatePreparedDebridLink } from "@/lib/debrid/playback-preparation";
 import type { PanelCorner } from "@/lib/player-chrome";
@@ -318,7 +320,7 @@ export function EpisodePanel({
       replacePlayerSrc(download);
     }, playNormally);
   };
-  const handlePickStream = async (stream: ScoredStream) => {
+  const handlePickStream = async (stream: ScoredStream, direct = false): Promise<void> => {
     if (!pickingFor || roomGuest) return;
     if (!stream.url && stream.externalUrl) return;
     const ep = pickingFor;
@@ -342,7 +344,7 @@ export function EpisodePanel({
         debrids,
         ac.signal,
         true,
-        false,
+        direct,
         hint,
         undefined,
         true,
@@ -351,6 +353,15 @@ export function EpisodePanel({
       if (ac.signal.aborted) return;
       if (!r.ok) {
         setResolvingFor(null);
+        if (direct) return;
+        const next = await offerAfterFailure({
+          failure: r,
+          stream,
+          debrids,
+          video: videoKey(playbackMeta, ep),
+          signal: ac.signal,
+        });
+        if (next === "again" || next === "direct") void handlePickStream(stream, next === "direct");
         return;
       }
       markPlaybackTrace(playbackTraceId, "resolve-ready");
@@ -454,7 +465,7 @@ export function EpisodePanel({
     setDownloadError(null);
     setDownloadNotice(null);
   };
-  const handleDownloadStream = async (stream: ScoredStream) => {
+  const handleDownloadStream = async (stream: ScoredStream, direct = false): Promise<void> => {
     const ep = downloadFor;
     if (!ep || resolvingFor) return;
     if (!stream.url && stream.externalUrl) {
@@ -491,7 +502,7 @@ export function EpisodePanel({
         debrids,
         ac.signal,
         true,
-        shouldPreferP2pDownload(stream, debrids),
+        direct || shouldPreferP2pDownload(stream, debrids),
         { season: ep.season, episode: ep.episode },
         undefined,
         false,
@@ -502,6 +513,20 @@ export function EpisodePanel({
       );
       if (ac.signal.aborted) return;
       if (!result.ok) {
+        setResolvingFor(null);
+        const next = direct
+          ? null
+          : await offerAfterFailure({
+              failure: result,
+              stream,
+              debrids,
+              video: videoKey(playbackMeta, ep),
+              signal: ac.signal,
+              saving: true,
+            });
+        if (next === "again" || next === "direct")
+          void handleDownloadStream(stream, next === "direct");
+        if (next) return;
         setDownloadError(t("Couldn't prepare this download. Try another source."));
         return;
       }

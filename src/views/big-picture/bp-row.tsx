@@ -242,6 +242,7 @@ function BpRowBody({
     };
     if (cards === "big" && i === 0)
       return <BpLogoCard key={key} {...shared} index={i} size="big" />;
+    if (cards === "wide") return <BpLogoCard key={key} {...shared} index={i} />;
     if (cards === "big") return <BpTile key={key} {...shared} bare />;
     if (cards === "episodes" || cards === "days") {
       const Card = cards === "days" ? BpAnimeDayCard : BpAnimeEpisodeCard;

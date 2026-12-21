@@ -4,7 +4,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useSettings } from "@/lib/settings";
 import type { Anime4kMode } from "@/lib/player/anime4k-modes";
 import {
-  anime4kPicked,
+  anime4kPickRuns,
   smartPictureOn,
   type Anime4kChoice,
 } from "@/views/player/hooks/use-anime4k";
@@ -30,9 +30,9 @@ export function Anime4kIndicator({
   // Smart picture runs an Anime4K pass of its own; the badge would name a mode
   // nobody chose.
   const enabled =
-    (!smartPictureOn(settings) || anime4kPicked(override)) &&
+    (!smartPictureOn(settings) || anime4kPickRuns(override)) &&
     settings.playerAnime4kIndicator &&
-    (settings.playerAnime4k === true || anime4kPicked(override)) &&
+    (settings.playerAnime4k === true || anime4kPickRuns(override)) &&
     !!settings.playerAnime4kFolder &&
     chromeVisible &&
     engine === "mpv" &&

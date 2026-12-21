@@ -141,7 +141,9 @@ export function recordNotice(input: Omit<LocalNotice, "id" | "createdAt" | "read
 
 /** Guesses the kind of a notice raised through the shared system notification helper. */
 export function kindForDeepLink(deepLink?: string): LocalNoticeKind {
-  return deepLink?.startsWith("harbor://detail/") ? "release" : "alert";
+  return deepLink?.startsWith("harbor://detail/") && !deepLink.startsWith("harbor://detail/sports/")
+    ? "release"
+    : "alert";
 }
 
 export function markNoticesRead(ids?: readonly string[]): void {

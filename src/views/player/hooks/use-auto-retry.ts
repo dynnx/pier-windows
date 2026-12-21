@@ -30,6 +30,7 @@ import type { Meta } from "@/lib/cinemeta";
 import type { PlayerSrc, PlayEpisode, PickerOptions } from "@/lib/view";
 import { isPlaybackActorCurrent } from "@/lib/playback-history";
 import { continuationAppliesToSource } from "@/lib/player/continue-playback";
+import { tvCastLive } from "@/lib/tv-cast/guard";
 import { playerLoadIdentity } from "@/lib/player/load-identity";
 import {
   BLACK_SCREEN_GRACE_MS,
@@ -89,6 +90,8 @@ export function useAutoRetry(params: {
   isP2pEngine: boolean;
   engineStats: EngineStats | null;
   activeUrlRef?: RefObject<string | null>;
+  /** Takes over when a debrid link dies in mid-video. False: it isn't one. */
+  onLinkDied?: () => boolean;
 }) {
   const {
     bridgeRef,
@@ -104,6 +107,7 @@ export function useAutoRetry(params: {
     isP2pEngine,
     engineStats,
     activeUrlRef,
+    onLinkDied,
   } = params;
   // A same-source reload targets what is playing now (a manual swap or transcode); src headers belong to src.url only.
   const reloadTarget = () => {
@@ -301,7 +305,7 @@ export function useAutoRetry(params: {
 
   const triggerAutoRetry = useCallback(
     (reason: string, terminalFailure = false, unplayable = false) => {
-      if (autoRetriedRef.current) return;
+      if (autoRetriedRef.current || tvCastLive()) return;
       const continuation = src.continuation;
       if (
         continuation &&
@@ -440,7 +444,10 @@ export function useAutoRetry(params: {
       triggerAutoRetry("saved source failed before playback");
       return;
     }
-    if (playedPastStartRef.current || getPlaybackPosition() > 5) return;
+    if (playedPastStartRef.current || getPlaybackPosition() > 5) {
+      onLinkDied?.();
+      return;
+    }
     if (isP2pEngine && !engineFailure && Date.now() - urlAtRef.current < ENGINE_LOAD_ERROR_GRACE_MS)
       return;
     const recoveryBridge = bridgeRef.current;
@@ -700,6 +707,7 @@ export function useAutoRetry(params: {
       return;
     }
     if (!resumedAfterTruncatedRef.current) return;
+    if (onLinkDied?.()) return;
     triggerAutoRetry("stream ended prematurely again after reload");
   }, [
     snap.status,

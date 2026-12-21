@@ -129,7 +129,7 @@ export function BpFacts({ detail, onOpen }: { detail: TmdbDetail; onOpen: () => 
                 className={`w-[clamp(118px,12vw,220px)] shrink-0 ${
                   studio
                     ? "text-[clamp(14px,2vh,22px)] text-ink-muted"
-                    : "text-[clamp(13px,1.45vh,17px)] font-bold uppercase tracking-[0.15em] text-ink-subtle"
+                    : "text-[clamp(11px,1.45vh,17px)] font-bold uppercase tracking-[0.15em] text-ink-subtle"
                 }`}
               >
                 {label}
@@ -150,7 +150,7 @@ export function BpFacts({ detail, onOpen }: { detail: TmdbDetail; onOpen: () => 
             className={`flex items-center gap-[clamp(9px,0.8vw,15px)] pt-[clamp(4px,0.6vh,10px)] text-ink-muted ${
               studio
                 ? "text-[clamp(14px,2vh,22px)] font-medium"
-                : "text-[clamp(13px,1.78vh,20px)] font-semibold"
+                : "text-[clamp(12.5px,1.78vh,20px)] font-semibold"
             }`}
           >
             <Info size={20} strokeWidth={2.1} className="shrink-0" />

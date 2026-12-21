@@ -1,9 +1,9 @@
 import { Bell, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { AnchoredMenu } from "@/components/anchored-menu";
-import { emitListToast } from "@/components/lists/list-toast";
+import { emitUndoToast } from "@/components/lists/list-toast";
 import { useT } from "@/lib/i18n";
-import { removeReminder, useReminders, type ReminderEntry } from "@/lib/reminders";
+import { removeReminder, setReminder, useReminders, type ReminderEntry } from "@/lib/reminders";
 
 function summary(entry: ReminderEntry, t: ReturnType<typeof useT>): string {
   const parts: string[] = [];
@@ -93,7 +93,7 @@ export function RemindersManagerButton({
                     onClick={(e) => {
                       e.stopPropagation();
                       removeReminder(r.id);
-                      emitListToast(t("Reminder removed"));
+                      emitUndoToast(t("Reminder removed"), () => setReminder(r));
                     }}
                     aria-label={t("Remove reminder")}
                     className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-subtle transition-colors hover:bg-canvas/60 hover:text-danger"

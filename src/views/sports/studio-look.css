@@ -1,0 +1,336 @@
+/* The Sports screens in Studio: one lettering for titles, one corner for pictures and cards, plain
+ * lists with thin lines, and one solid white button on a screen. */
+:root[data-theme-layout="studio"] .sports-hub .sh-masthead h1,
+:root[data-theme-layout="studio"]
+  :is(.sports-hub, .sh-team-profile, .sh-setup)
+  :is(
+    .sfp-head h2,
+    .sh-section-head h2,
+    .hot-heading h2,
+    .hot-section-title h3,
+    .hot-week h3,
+    .emr-head h2,
+    .sh-team-profile-copy h2,
+    .sh-team-schedule h3
+  ) {
+  font-family: var(--studio-font-title, var(--font-display));
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+:root[data-theme-layout="studio"]
+  .sports-hub
+  :is(.sfp-head, .sh-section-head, .hot-heading, .hot-section-title)
+  :is(h2, h3) {
+  margin-top: 0;
+  font-size: var(--studio-text-section);
+  line-height: 28px;
+}
+
+/* About 36px between sections, 12px from a title to what is under it. */
+:root[data-theme-layout="studio"] .sports-hub :is(.sfp-section, .sh-section, .sh-match-center) {
+  margin-block: 0 36px;
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-section-head {
+  align-items: center;
+  min-height: 32px;
+  margin-bottom: 12px;
+}
+:root[data-theme-layout="studio"] .sports-hub .sfp-head {
+  min-height: 32px;
+  margin-bottom: 4px;
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-footer {
+  margin-bottom: 40px;
+}
+
+/* No small wide capitals. */
+:root[data-theme-layout="studio"]
+  :is(.sports-hub, .sh-team-profile, .sh-setup)
+  :is(
+    .uppercase,
+    .sh-eyebrow,
+    .hot-eyebrow,
+    .hot-week time small,
+    .sh-carousel-picks small,
+    .sh-broadcast-copy > small,
+    .sh-f1-table-head,
+    .sh-fight-sections h4,
+    .sh-hero-kicker
+  ) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Pictures and cards. */
+:root[data-theme-layout="studio"]
+  .sports-hub
+  :is(
+    .sh-clip-art,
+    .sh-playoff-card,
+    .sh-explore-sport,
+    .sh-event-card,
+    .hot-poster,
+    .hot-week,
+    .emr-card,
+    .emr-empty
+  ) {
+  border-color: transparent;
+  border-radius: 6px;
+}
+:root[data-theme-layout="studio"] .sports-hub :is(.sh-clip-art, .hot-poster) {
+  position: relative;
+  overflow: hidden;
+}
+:root[data-theme-layout="studio"] .sports-hub :is(.sh-clip-art, .hot-poster)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  pointer-events: none;
+}
+:root[data-theme-layout="studio"]
+  .sports-hub
+  :is(.sh-playoff-card, .sh-explore-sport, .sh-event-card, .hot-week) {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+:root[data-theme-layout="studio"] .sports-hub .hot-reason {
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+/* Chosen filters are raised, not white: white is for the one main action. */
+:root[data-theme-layout="studio"]
+  .sports-hub
+  :is(.sh-match-sport-pills, .sh-match-league-pills, .sh-board-filters, .hot-filters > div)
+  button {
+  min-height: 32px;
+  padding: 0 12px;
+  border-color: transparent;
+  border-radius: var(--studio-radius-pill);
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+:root[data-theme-layout="studio"]
+  .sports-hub
+  :is(.sh-match-sport-pills, .sh-match-league-pills, .sh-board-filters, .hot-filters > div)
+  button[aria-pressed="true"] {
+  background: var(--color-elevated);
+  color: var(--color-ink);
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-board-toolbar {
+  margin-bottom: 12px;
+}
+:root[data-theme-layout="studio"]
+  .sports-hub
+  :is(.sh-board-search, .sh-explore-search, .sh-league-select, .hot-filters > label) {
+  border-radius: 6px;
+}
+
+/* Leagues on Live now and Schedule: plain lists, lined up with the titles above them. */
+:root[data-theme-layout="studio"] .sports-hub .sh-league-board {
+  margin-bottom: 24px;
+  border-radius: 0;
+  background: transparent;
+}
+:root[data-theme-layout="studio"] .sports-hub :is(.sh-league-heading-row, .sh-league-heading) {
+  background: transparent;
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-league-heading-row {
+  border-bottom: 1px solid var(--color-edge);
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-league-heading {
+  padding: 10px 0;
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-fixture {
+  min-height: 56px;
+  padding: 8px 0;
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-fixture:first-of-type {
+  border-top-color: transparent;
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-fixture:hover {
+  background: var(--color-surface);
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-fixture-time {
+  align-self: center;
+  width: 104px;
+  font-size: 13px;
+  font-weight: 500;
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-fixture-match > b {
+  padding: 0;
+  background: none;
+  font-size: 17px;
+  font-weight: 650;
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-fixture-match .sh-team-logo {
+  width: 26px;
+  height: 26px;
+}
+.sports-hub .sh-fixture .sh-team-logo img {
+  filter: drop-shadow(0 0 0.6px color-mix(in srgb, var(--color-ink) 70%, transparent));
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-league-heading .sh-live {
+  padding: 0;
+  background: none;
+  color: var(--color-danger);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-league-heading-row > :not(.sh-league-heading) {
+  margin-inline-end: 0;
+  padding-inline: 16px 0;
+  background: none;
+  color: var(--color-ink-muted);
+}
+:root[data-theme-layout="studio"]
+  .sports-hub
+  .sh-league-heading-row
+  > :not(.sh-league-heading):hover {
+  color: var(--color-ink);
+}
+
+/* The note about Live TV is one quiet line. */
+:root[data-theme-layout="studio"] .sports-hub .sports-no-provider {
+  margin-bottom: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* Quiet until pointed at or reached by keyboard. */
+:root[data-theme-layout="studio"] .sports-hub .sfp-link {
+  color: var(--color-ink-subtle);
+}
+:root[data-theme-layout="studio"] .sports-hub .sfp-link:is(:hover, :focus-visible) {
+  color: var(--color-ink);
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-section-head .sh-text-button {
+  color: var(--color-ink-subtle);
+  text-decoration: none;
+}
+:root[data-theme-layout="studio"]
+  .sports-hub
+  .sh-section-head
+  .sh-text-button:is(:hover, :focus-visible) {
+  color: var(--color-ink);
+}
+:root[data-theme-layout="studio"] .sports-hub * {
+  scrollbar-width: none;
+}
+:root[data-theme-layout="studio"] .sports-hub .sh-clip-art b {
+  background: none;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+}
+
+/* Titles and controls outside the hub: the game page, the team page and Personalize. */
+:root[data-theme-layout="studio"]
+  :is(
+    .sh-setup-head h2,
+    .sh-team-profile-intro h2,
+    .sh-team-profile-body h3,
+    .sh-match-page h1,
+    .sh-match-page h2,
+    .sh-match-page h3,
+    .sh-watch-heading strong
+  ) {
+  font-family: var(--studio-font-title, var(--font-display));
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+:root[data-theme-layout="studio"] .sh-setup-head .sh-eyebrow {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root[data-theme-layout="studio"]
+  :is(.sh-team-profile, .sh-setup-foot, .sh-setup-body, .sh-match-page)
+  :is(.sh-button, .sh-watch-play) {
+  min-height: 36px;
+  padding-block: 0;
+  border-radius: var(--studio-radius-pill);
+}
+
+/* The game page: open sections under thin lines in place of stacked boxes. */
+:root[data-theme-layout="studio"]
+  .sh-match-page
+  :is(.sh-full-score, .sh-watch-panel, .sh-field-preview, .sh-where-watch, .sh-match-disclosure) {
+  margin-block: 0;
+  border: 0;
+  border-top: 1px solid var(--color-edge);
+  border-radius: 0;
+  background: transparent;
+}
+:root[data-theme-layout="studio"] .sh-match-page :is(.sh-watch-panel, .sh-where-watch) {
+  padding: 24px 0;
+}
+:root[data-theme-layout="studio"]
+  .sh-match-page
+  :is(.sh-full-score, .sh-field-preview, .sh-match-disclosure)
+  > summary {
+  padding-inline: 0;
+  border-radius: 0;
+  background: transparent;
+}
+:root[data-theme-layout="studio"]
+  .sh-match-page
+  :is(.sh-detail-score .sh-live, .sh-field-preview b.is-live) {
+  padding: 0;
+  background: none;
+  color: var(--color-danger);
+}
+
+/* Personalize: plain rows under thin lines. */
+:root[data-theme-layout="studio"] .sh-setup-body :is(.sh-odds-option, .sh-row-options) {
+  margin-block: 0;
+  padding-inline: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-edge);
+  border-radius: 0;
+  background: transparent;
+}
+:root[data-theme-layout="studio"] .sh-setup-body .sh-row-options {
+  margin-bottom: 16px;
+}
+:root[data-theme-layout="studio"] .sh-setup-body .sh-row-options > summary {
+  padding-inline: 0;
+}
+
+/* Play by play: plain rows with a thin line between them, like every other list. */
+:root[data-theme-layout="studio"] .sh-plays {
+  gap: 0;
+}
+:root[data-theme-layout="studio"] .sh-play {
+  min-height: 56px;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--color-edge-soft);
+  border-radius: 0;
+  background: none;
+}
+:root[data-theme-layout="studio"] .sh-play:first-child {
+  border-top: 0;
+}
+:root[data-theme-layout="studio"] .sh-play-time {
+  justify-content: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme-layout="studio"] .sh-play-icon {
+  background: none;
+  box-shadow: none;
+  color: var(--color-ink-muted);
+}
+:root[data-theme-layout="studio"] .sh-moment {
+  padding: 2px 0;
+  border-radius: 0;
+  background: none;
+}

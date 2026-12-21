@@ -15,6 +15,8 @@ import { openUrl } from "@/lib/window";
 import { useIsStudio } from "@/chrome/studio/use-studio";
 import { Button } from "@/components/studio";
 import { useT } from "@/lib/i18n";
+import { BrowseCard, CARD_GRID, CardSkeletons } from "./studio/browse-card";
+import { categoryName } from "./studio/words";
 
 export type BrowseMode = "top" | "new" | "rising";
 
@@ -32,6 +34,7 @@ export function CommunityBrowseList({
   installedIds,
   onOpen,
   onChange,
+  grid = false,
 }: {
   mode: BrowseMode;
   category?: string | null;
@@ -40,6 +43,8 @@ export function CommunityBrowseList({
   installedIds: Set<string>;
   onOpen: (manifestId: string) => void;
   onChange?: () => void;
+  /** Cards in a grid, as Studio's Browse shows them. */
+  grid?: boolean;
 }) {
   if (mode === "rising")
     return (
@@ -50,10 +55,12 @@ export function CommunityBrowseList({
         installedIds={installedIds}
         onOpen={onOpen}
         onChange={onChange}
+        grid={grid}
       />
     );
   return (
     <ApiSortedList
+      grid={grid}
       mode={mode}
       category={category ?? null}
       search={search ?? null}
@@ -66,6 +73,7 @@ export function CommunityBrowseList({
 }
 
 function ApiSortedList({
+  grid,
   mode,
   category,
   search,
@@ -74,6 +82,7 @@ function ApiSortedList({
   onOpen,
   onChange,
 }: {
+  grid: boolean;
   mode: "top" | "new";
   category: string | null;
   search: string | null;
@@ -145,24 +154,27 @@ function ApiSortedList({
   }, [loadMore, exhausted, items.length]);
 
   return (
-    <div className={studio ? STUDIO_LIST : LIST}>
-      {items.map((a) => {
-        const r = risingEntryFor(rising, a);
-        return (
-          <CommunityRow
-            key={a.uuid}
-            addon={a}
-            installed={isInstalled(a, installedIds)}
-            showRising={r != null}
-            risingDelta={r?.recentStars}
-            risingWindow={1}
-            showNew={mode === "new" && isNewlyAdded(a.createdAt)}
-            onOpen={onOpen}
-            onChange={onChange}
-          />
-        );
-      })}
-      {items.length === 0 && loading && <SkeletonRows />}
+    <div className={grid ? "flex flex-col gap-3" : studio ? STUDIO_LIST : LIST}>
+      <Cards grid={grid}>
+        {items.map((a) => {
+          const r = risingEntryFor(rising, a);
+          return (
+            <CommunityRow
+              grid={grid}
+              key={a.uuid}
+              addon={a}
+              installed={isInstalled(a, installedIds)}
+              showRising={r != null}
+              risingDelta={r?.recentStars}
+              risingWindow={1}
+              showNew={mode === "new" && isNewlyAdded(a.createdAt)}
+              onOpen={onOpen}
+              onChange={onChange}
+            />
+          );
+        })}
+      </Cards>
+      {items.length === 0 && loading && (grid ? <CardSkeletons /> : <SkeletonRows />)}
       <div ref={sentinelRef} className="h-px w-full" aria-hidden />
       {loading && items.length > 0 && (
         <div className="flex items-center justify-center py-4 text-ink-subtle">
@@ -182,6 +194,7 @@ function ApiSortedList({
 }
 
 function RisingList({
+  grid,
   category,
   search,
   allowAdult,
@@ -189,6 +202,7 @@ function RisingList({
   onOpen,
   onChange,
 }: {
+  grid: boolean;
   category: string | null;
   search: string | null;
   allowAdult: boolean;
@@ -217,19 +231,22 @@ function RisingList({
   });
   if (officialFiltered.length > 0) {
     return (
-      <div className={studio ? STUDIO_LIST : LIST}>
-        {officialFiltered.map((a) => (
-          <CommunityRow
-            key={a.uuid}
-            addon={a}
-            installed={isInstalled(a, installedIds)}
-            showRising
-            risingDelta={a.recentStars}
-            risingWindow={1}
-            onOpen={onOpen}
-            onChange={onChange}
-          />
-        ))}
+      <div className={grid ? "flex flex-col gap-3" : studio ? STUDIO_LIST : LIST}>
+        <Cards grid={grid}>
+          {officialFiltered.map((a) => (
+            <CommunityRow
+              grid={grid}
+              key={a.uuid}
+              addon={a}
+              installed={isInstalled(a, installedIds)}
+              showRising
+              risingDelta={a.recentStars}
+              risingWindow={1}
+              onOpen={onOpen}
+              onChange={onChange}
+            />
+          ))}
+        </Cards>
       </div>
     );
   }
@@ -259,44 +276,53 @@ function RisingList({
     );
   }
   return (
-    <div className={studio ? STUDIO_LIST : LIST}>
-      {movers.map((m) => {
-        const synthetic = {
-          uuid: m.community.uuid,
-          slug: m.community.slug,
-          url: m.community.url,
-          manifestUrl: m.community.manifestUrl,
-          manifest: {
-            id: m.community.manifestId ?? "",
-            name: m.community.name ?? m.community.slug,
-            description: m.community.description ?? "",
-            logo: m.community.logo,
-            background: m.community.background,
-          },
-          stars: m.community.stars,
-          categories: m.community.categories,
-          configureUrl: null,
-          createdAt: m.community.createdAt,
-          updatedAt: m.community.updatedAt,
-        } as unknown as SAAddon;
-        return (
-          <CommunityRow
-            key={m.community.uuid}
-            addon={synthetic}
-            installed={isInstalled(synthetic, installedIds)}
-            showRising
-            risingDelta={m.delta}
-            risingWindow={m.windowDays}
-            onOpen={onOpen}
-            onChange={onChange}
-          />
-        );
-      })}
+    <div className={grid ? "flex flex-col gap-3" : studio ? STUDIO_LIST : LIST}>
+      <Cards grid={grid}>
+        {movers.map((m) => {
+          const synthetic = {
+            uuid: m.community.uuid,
+            slug: m.community.slug,
+            url: m.community.url,
+            manifestUrl: m.community.manifestUrl,
+            manifest: {
+              id: m.community.manifestId ?? "",
+              name: m.community.name ?? m.community.slug,
+              description: m.community.description ?? "",
+              logo: m.community.logo,
+              background: m.community.background,
+            },
+            stars: m.community.stars,
+            categories: m.community.categories,
+            configureUrl: null,
+            createdAt: m.community.createdAt,
+            updatedAt: m.community.updatedAt,
+          } as unknown as SAAddon;
+          return (
+            <CommunityRow
+              grid={grid}
+              key={m.community.uuid}
+              addon={synthetic}
+              installed={isInstalled(synthetic, installedIds)}
+              showRising
+              risingDelta={m.delta}
+              risingWindow={m.windowDays}
+              onOpen={onOpen}
+              onChange={onChange}
+            />
+          );
+        })}
+      </Cards>
     </div>
   );
 }
 
+/** Studio's Browse puts the cards in a grid; the lists keep their rows. */
+function Cards({ grid, children }: { grid: boolean; children: React.ReactNode }) {
+  return grid ? <ul className={CARD_GRID}>{children}</ul> : <>{children}</>;
+}
+
 function CommunityRow({
+  grid = false,
   addon,
   installed,
   showRising,
@@ -306,6 +332,7 @@ function CommunityRow({
   onOpen,
   onChange,
 }: {
+  grid?: boolean;
   addon: SAAddon;
   installed: boolean;
   showRising: boolean;
@@ -329,8 +356,8 @@ function CommunityRow({
       onOpen(m.id);
     } else openUrl(addon.url);
   };
-  const install = async (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const install = async (e?: React.MouseEvent) => {
+    e?.stopPropagation();
     if (!m?.id || busy) return;
     const hints = (
       m as { behaviorHints?: { configurable?: boolean; configurationRequired?: boolean } }
@@ -349,6 +376,31 @@ function CommunityRow({
       setBusy(false);
     }
   };
+
+  if (grid)
+    return (
+      <BrowseCard
+        icon={
+          <AddonLogo addonId={m?.id ?? addon.slug} addonName={name} manifestLogo={logo} size="xl" />
+        }
+        art={(m as { background?: string } | undefined)?.background || undefined}
+        glow={logo ?? undefined}
+        name={name}
+        stars={addon.stars}
+        badge={
+          showRising && risingDelta != null ? `+${risingDelta}` : showNew ? t("New") : undefined
+        }
+        about={description}
+        chips={addon.categories.map((c) => categoryName(t, c.name))}
+        family={t("Stremio")}
+        added={installed}
+        working={busy}
+        blocked={busy}
+        onOpen={open}
+        onAdd={m?.id ? () => void install() : undefined}
+        addLabel={t("Add {name}", { name })}
+      />
+    );
 
   if (studio)
     return (

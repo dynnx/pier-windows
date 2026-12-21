@@ -105,7 +105,10 @@ export function MangaMatchPicker({
             <X size={16} />
           </button>
         </div>
-        <label className="flex h-11 items-center gap-2 rounded-full border border-edge-soft bg-canvas/60 px-4 focus-within:border-ink-subtle">
+        <label
+          data-search-box=""
+          className="flex h-11 items-center gap-2 rounded-full border border-edge-soft bg-canvas/60 px-4 focus-within:border-ink-subtle"
+        >
           <Search size={16} className="shrink-0 text-ink-subtle" />
           <input
             value={query}

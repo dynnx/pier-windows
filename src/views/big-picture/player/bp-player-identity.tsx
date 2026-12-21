@@ -58,7 +58,7 @@ export function BpPlayerIdentity({ playback }: { playback: BpPlayback }) {
         <p className="line-clamp-1 text-[clamp(13px,1.75vh,19px)] text-ink-muted">{source}</p>
       )}
       {!studio && quiet.length > 0 && (
-        <p className="line-clamp-1 text-[clamp(13px,1.6vh,18px)] font-medium text-ink-subtle">
+        <p className="line-clamp-1 text-[clamp(12px,1.6vh,18px)] font-medium text-ink-subtle">
           {quiet.join("  ·  ")}
         </p>
       )}
@@ -67,7 +67,7 @@ export function BpPlayerIdentity({ playback }: { playback: BpPlayback }) {
           className={
             studio
               ? "text-[clamp(13px,1.75vh,19px)] font-medium text-ink-muted"
-              : "text-[clamp(13px,1.4vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-muted"
+              : "text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-muted"
           }
         >
           {t("Casting")}

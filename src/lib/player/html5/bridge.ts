@@ -59,6 +59,7 @@ import {
   type SubtitleSelectionOrigin,
 } from "@/lib/player/subtitle-selection";
 import { PreparedSubtitleSeedBatch } from "@/lib/subtitles/seed-batch";
+import { subtitlesBeside } from "@/lib/download/keep-subtitles";
 import { isSafeProviderSubtitleUrl } from "@/lib/subtitles/provider-url";
 
 let DOCUMENT_PIP_KNOWN_BROKEN = false;
@@ -908,6 +909,7 @@ export function createHtml5Bridge(): PlayerBridge {
       const loadRevision = mediaRevision;
       const Hls = needsLibrary && isHls && !src.systemHls ? (await import("hls.js")).default : null;
       const mpegts = needsLibrary && isTs ? (await import("mpegts.js")).default : null;
+      const seeds = [...(src.subtitles ?? []), ...(await subtitlesBeside(src.url))];
       if (!video || loadRevision !== mediaRevision) return;
       if (isExoVideo(video)) {
         // ExoPlayer reads every format itself and starts at the right place.
@@ -957,14 +959,14 @@ export function createHtml5Bridge(): PlayerBridge {
       snap.subStartSec = 0;
       snap.secondarySubText = "";
       snap.subDelaySec = 0;
-      if (src.subtitles?.length) {
+      if (seeds.length) {
         const seedRevision = mediaRevision;
         const seedTracks: SubTrack[] = [];
-        for (let i = 0; i < src.subtitles.length; i++) {
-          const s = src.subtitles[i];
+        for (let i = 0; i < seeds.length; i++) {
+          const s = seeds[i];
           if (s.trustedSource !== true && !isSafeProviderSubtitleUrl(s.url)) continue;
           const track: SubTrack = {
-            id: s.id ?? `seed-${i}`,
+            id: ("id" in s && s.id) || `seed-${i}`,
             url: s.url,
             originalUrl: s.url,
             lang: s.lang,

@@ -18,8 +18,10 @@ import {
   type TrailerInfo,
 } from "@/lib/trailer";
 import { useT } from "@/lib/i18n";
+import { useIsStudio } from "@/chrome/studio/use-studio";
 import { useView } from "@/lib/view";
 import { useHeroContext } from "@/lib/context-menu";
+import { useLivingArt } from "@/lib/living-color";
 import { observe, usePageVisible } from "@/lib/visibility";
 import { useTrailerVideo } from "@/lib/use-trailer-video";
 import { resolveTrailerCandidates } from "@/lib/trailer-resolver";
@@ -45,6 +47,7 @@ export function CinemaHero({
   eyebrow?: string;
 }) {
   const t = useT();
+  const studio = useIsStudio();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -75,6 +78,8 @@ export function CinemaHero({
   useEffect(() => {
     if (active >= slides.length) setActive(0);
   }, [slides.length, active]);
+
+  useLivingArt(slides[active]?.background ?? slides[active]?.poster, inViewport && pageVisible);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -140,7 +145,19 @@ export function CinemaHero({
 
   if (slides.length === 0) {
     return (
-      <section className="harbor-bleed-stremio relative h-[78vh] min-h-[640px] animate-pulse bg-elevated/30" />
+      <section
+        aria-hidden
+        className="harbor-bleed-stremio relative h-[78vh] min-h-[640px] animate-pulse bg-elevated/30"
+      >
+        {studio && (
+          <div className="absolute inset-x-20 bottom-28 flex flex-col gap-4">
+            <div className="h-3.5 w-36 rounded-md bg-elevated" />
+            <div className="h-16 w-80 rounded-lg bg-elevated" />
+            <div className="h-3.5 w-[420px] max-w-full rounded-md bg-elevated" />
+            <div className="h-11 w-36 rounded-full bg-elevated" />
+          </div>
+        )}
+      </section>
     );
   }
 
@@ -313,23 +330,23 @@ function CinemaSlide({
           alt=""
           decoding="async"
           fetchPriority={active ? "high" : "low"}
-          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+          className="living-fade absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
           style={{ opacity: wantsPlayback && videoReady ? 0 : 1 }}
         />
       )}
       {trailerInfo && (
         <div
-          className="pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-700"
+          className="living-fade pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-700"
           style={{ opacity: wantsPlayback && videoReady ? 1 : 0 }}
         >
           <div ref={slot} className="absolute inset-0" />
         </div>
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/70 via-30% to-transparent" />
+      <div className="living-fade absolute inset-0 bg-gradient-to-t from-canvas via-canvas/70 via-30% to-transparent" />
       <MetaAwardsCorner meta={meta} imdbId={resolvedImdb} />
-      <div className="absolute inset-y-0 start-0 w-3/5 bg-gradient-to-r from-canvas/95 via-canvas/55 to-transparent rtl:bg-gradient-to-l" />
+      <div className="living-fade absolute inset-y-0 start-0 w-3/5 bg-gradient-to-r from-canvas/95 via-canvas/55 to-transparent rtl:bg-gradient-to-l" />
 
-      <div className="relative flex h-full items-end pb-28 ps-20 pe-20">
+      <div className="relative flex h-full items-end pb-28 px-[var(--page-hero-x,5rem)]">
         <div className="flex max-w-[640px] flex-col gap-5">
           <span className="text-[11px] font-bold uppercase tracking-[0.42em] text-ink-subtle">
             {t(eyebrow)}
@@ -371,6 +388,7 @@ function CinemaSlide({
               onClick={() =>
                 openPicker(meta, smartPlayEpisode(meta), { autoPlay: settings.instantPlay })
               }
+              data-hero-action=""
               className="flex h-12 items-center gap-2.5 rounded-md bg-ink px-7 text-[14.5px] font-semibold text-canvas transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
             >
               <Play size={17} fill="currentColor" />
@@ -378,6 +396,7 @@ function CinemaSlide({
             </button>
             <button
               onClick={() => openMeta(meta)}
+              data-hero-action=""
               className="flex h-12 items-center gap-2.5 rounded-md bg-canvas/80 px-6 text-[14.5px] font-medium text-ink transition-colors duration-200 hover:bg-canvas/95"
             >
               <Info size={16} strokeWidth={2} />

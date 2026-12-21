@@ -9,6 +9,7 @@ import {
   takeItems,
   type HomeCarry,
 } from "../src/lib/cloud/home-layout";
+import { settingsLine } from "../src/lib/cloud/settings-lines";
 import { DEFAULT } from "../src/lib/settings/defaults";
 import type { Settings } from "../src/lib/settings/types";
 import { canonical, emptyBook, look, merge, type Json } from "../src/lib/tv-link/sync";
@@ -36,7 +37,8 @@ const KITSU: InstalledAddon = {
   } as unknown as InstalledAddon["manifest"],
 };
 
-function webDevice(rows: Partial<Settings["homeRows"]> = {}, addons = [KITSU]) {
+// tvApp: the Google TV app's line, which carries the banner, added rows and tiles itself.
+function webDevice(rows: Partial<Settings["homeRows"]> = {}, addons = [KITSU], tvApp = false) {
   let settings: Settings = { ...DEFAULT, homeRows: { ...DEFAULT.homeRows, ...rows } };
   let carry: HomeCarry = { known: [], plain: [] };
   let updates = 0;
@@ -49,10 +51,12 @@ function webDevice(rows: Partial<Settings["homeRows"]> = {}, addons = [KITSU]) {
     addons: () => addons,
     carry: () => carry,
     saveCarry: (next) => (carry = next),
-  });
+  }, { tvApp });
   return {
     line,
     rows: () => settings.homeRows,
+    settings: () => settings,
+    change: (patch: Partial<Settings>) => (settings = { ...settings, ...patch }),
     set: (patch: Partial<Settings["homeRows"]>) =>
       (settings = { ...settings, homeRows: { ...settings.homeRows, ...patch } }),
     read: () => canonical(line.read()!),
@@ -219,4 +223,117 @@ test("the order keeps rows the sender never heard of, after the ones they follow
   assert.deepEqual(next.home.order, ["x", "b", "a", "mine"]);
   assert.deepEqual(next.home.hidden, []);
   assert.deepEqual(next.known, ["a", "b", "mine", "x", "gone"].sort());
+});
+
+const KITSU_ROW = "org.example.kitsu-anime-kitsu-anime-trending";
+const KITSU_SHARED = "addon:org.example.kitsu:anime:kitsu-anime-trending";
+
+test("the banner, an added row and the tiles travel under the shared names", () => {
+  const source = {
+    id: "s1",
+    title: "Space",
+    folders: [
+      {
+        id: "f",
+        title: "Space",
+        coverImageUrl: null,
+        focusGifUrl: null,
+        tileShape: "POSTER" as const,
+        sources: [{ title: "Space", provider: "tmdb", mediaType: "MOVIE" }],
+      },
+    ],
+    later: "a field from a newer app",
+  };
+  const a = webDevice({
+    heroSource: KITSU_ROW,
+    customSources: [source],
+    tiles: [
+      { id: "t1", kind: "banner", size: "full", source: "picks" },
+      { id: "t2", kind: "row", size: "half", source: KITSU_ROW, look: "wide" },
+      { id: "t3", kind: "page", size: "third", source: "manga" },
+    ],
+    tilesOn: true,
+  }, [KITSU], true);
+  a.change({ heroFeed: "simkl" });
+  const sent = JSON.parse(a.read()) as Record<string, Json>;
+  assert.equal(sent["key|home|banner"], KITSU_SHARED);
+  assert.equal(sent["key|home|feed"], "simkl");
+  assert.equal((sent["key|home|tiles"] as { source: string }[])[1].source, KITSU_SHARED);
+  assert.equal(sent["key|home|tilesOn"], true);
+
+  const b = webDevice({}, [KITSU], true);
+  const round = pair(a, b);
+  round(1000);
+  round(2000);
+  assert.equal(b.rows().heroSource, KITSU_ROW);
+  assert.equal(b.settings().heroFeed, "simkl");
+  assert.deepEqual(b.rows().customSources, [source]);
+  assert.deepEqual(b.rows().tiles, a.rows().tiles);
+  assert.equal(b.rows().tilesOn, true);
+
+  // Back to the normal Home keeps the tiles, and a removed row is gone on both.
+  b.set({ tilesOn: false, customSources: [], heroSource: null });
+  b.change({ heroFeed: "trending" });
+  round(3000);
+  round(4000);
+  assert.equal(a.rows().tilesOn, false);
+  assert.equal(a.rows().tiles?.length, 3);
+  assert.deepEqual(a.rows().customSources, []);
+  assert.equal(a.rows().heroSource, null);
+  assert.equal(a.settings().heroFeed, "trending");
+  const before = a.updates();
+  round(5000);
+  assert.equal(a.updates(), before);
+});
+
+test("a tile whose addon is missing here is kept and goes out again unchanged", () => {
+  const b = webDevice({}, [], true);
+  const tiles = [{ id: "t1", kind: "row", size: "full", source: KITSU_SHARED }];
+  b.write(JSON.stringify({ "key|home|tiles": tiles, "key|home|tilesOn": true }));
+  assert.deepEqual(b.rows().tiles, tiles);
+  assert.deepEqual((JSON.parse(b.read()) as Record<string, Json>)["key|home|tiles"], tiles);
+});
+
+test("what came while this app had no place for it is placed afterwards", () => {
+  const b = webDevice({}, [KITSU], true);
+  const book = emptyBook();
+  look(book, [b.line], 1000);
+  book.items["key|home|feed"] = { at: 900, v: "trakt" };
+  look(book, [b.line], 2000);
+  assert.equal(b.settings().heroFeed, "trakt");
+});
+
+test("the shared settings leave the tiles alone, also when an older app sends its own", () => {
+  const tiles = [{ id: "t1", kind: "continue" as const, size: "full" as const }];
+  let settings: Settings = {
+    ...DEFAULT,
+    homeRows: { ...DEFAULT.homeRows, hidden: ["cw"], tiles, tilesOn: true },
+  };
+  const line = settingsLine(
+    () => settings,
+    (patch) => (settings = { ...settings, ...patch }),
+  );
+  const sent = line.read()!["set|web|homeRows"] as Record<string, Json>;
+  assert.equal("tiles" in sent || "tilesOn" in sent, false);
+  line.write({ "set|web|homeRows": { ...sent, hidden: [], tiles: [], tilesOn: false } });
+  assert.deepEqual(settings.homeRows.hidden, []);
+  assert.deepEqual(settings.homeRows.tiles, tiles);
+  assert.equal(settings.homeRows.tilesOn, true);
+});
+
+test("somebody's own lists on Home travel as rows that are switched on", () => {
+  const a = webDevice({}, [KITSU], true);
+  const b = webDevice({}, [KITSU], true);
+  const round = pair(a, b);
+  a.set({ listRows: ["l2", "l1"] });
+  assert.equal(
+    a.read(),
+    canonical({ "key|home|shown|list-l1": true, "key|home|shown|list-l2": true }),
+  );
+  round(1000);
+  assert.deepEqual([...b.rows().listRows!].sort(), ["l1", "l2"]);
+  assert.deepEqual(b.rows().shown ?? [], []);
+  b.set({ listRows: ["l1"] });
+  round(2000);
+  assert.deepEqual(a.rows().listRows, ["l1"]);
 });

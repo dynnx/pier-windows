@@ -53,7 +53,7 @@ export const BP_RANK_CELL_HEIGHT = `calc(${bpBoxCss(RANK_BOX)} * 246 / 228)`;
 // full ink) and under a ranked cell (top-rank-card.tsx, subtle), off the art. One line here rather than two, so a row
 // keeps its height on the television canvas.
 const CAPTION =
-  "pointer-events-none block truncate text-start text-[clamp(13px,1.85vh,20px)] leading-[1.3]";
+  "pointer-events-none block truncate text-start text-[clamp(12.5px,1.85vh,20px)] leading-[1.3]";
 
 const SHAPE = {
   poster: { ratio: "2 / 3", box: BP_TILE_BOX.poster, art: 1 },
@@ -230,7 +230,7 @@ function BpTileBody({
       {inArt && (
         <span
           data-bp-tile-title
-          className={`pointer-events-none absolute inset-x-0 bottom-0 line-clamp-2 px-2.5 pb-2 text-start text-[clamp(13px,1.4vh,16px)] font-semibold leading-tight text-ink transition-opacity duration-[var(--bp-focus-fade)] group-data-[bp-focus=true]:opacity-100 ${
+          className={`pointer-events-none absolute inset-x-0 bottom-0 line-clamp-2 px-2.5 pb-2 text-start text-[clamp(10.5px,1.4vh,16px)] font-semibold leading-tight text-ink transition-opacity duration-[var(--bp-focus-fade)] group-data-[bp-focus=true]:opacity-100 ${
             art.url ? "opacity-0" : "opacity-100"
           }`}
         >

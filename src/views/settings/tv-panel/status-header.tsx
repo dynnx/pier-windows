@@ -131,12 +131,14 @@ export function TvStatusHeader() {
         }
         desc={t(read.line)}
       >
-        <SButton
-          onClick={pushTvNow}
-          disabled={!ready || !scoped || !status.armed || !!read.fix || status.phase === "pushing"}
-        >
-          {status.phase === "pushing" ? t("Syncing…") : t("Sync now")}
-        </SButton>
+        {!read.fix && (
+          <SButton
+            onClick={pushTvNow}
+            disabled={!ready || !scoped || !status.armed || status.phase === "pushing"}
+          >
+            {status.phase === "pushing" ? t("Syncing…") : t("Sync now")}
+          </SButton>
+        )}
         {read.fix && (
           <SButton
             variant="primary"

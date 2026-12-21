@@ -3,6 +3,7 @@ import { Sparkles } from "lucide-react";
 import { registerStudioRailAction } from "@/chrome/studio/rail-actions";
 import { pushBackHandler } from "@/lib/back-intercept";
 import { useView } from "@/lib/view";
+import { isPierWeb } from "@/lib/web/flag";
 import { AssistantRunnerContext } from "./assistant-context";
 import { AssistantPage } from "./assistant-page";
 import { AssistantPanel } from "./assistant-panel";
@@ -15,6 +16,11 @@ import { useAssistantRunner } from "./use-assistant-run";
  * full-screen picker covers the app; the assistant keeps its state and any running reply.
  */
 export function AssistantHost({ hidden }: { hidden: boolean }) {
+  // Pier in a browser can't reach most AI services on its own, so it has no Assistant.
+  return isPierWeb() ? null : <AssistantHostShown hidden={hidden} />;
+}
+
+function AssistantHostShown({ hidden }: { hidden: boolean }) {
   const runner = useAssistantRunner();
   const { mode } = useAssistantUi();
   const { topPath } = useView();

@@ -1,3 +1,5 @@
+import { filmLanguageOf } from "@/lib/first-run/films";
+import { useSettings } from "@/lib/settings";
 import { useBpT } from "../../bp-i18n";
 import { BpDecisionNote, BpDecisionScroll, BpTick } from "../bp-step-parts";
 import { useBpOnboardFacts } from "../use-bp-onboard-facts";
@@ -8,6 +10,8 @@ type Line = { key: string; on: boolean; text: string };
 export function BpStepDone() {
   const t = useBpT();
   const facts = useBpOnboardFacts();
+  const { settings } = useSettings();
+  const learning = settings.sublingTv.on ? filmLanguageOf(settings.sublingTv.learning) : null;
 
   const lines: Line[] = [
     {
@@ -45,6 +49,15 @@ export function BpStepDone() {
           : t("No subtitle languages set"),
     },
   ];
+  if (learning) {
+    lines.push({
+      key: "learning",
+      on: true,
+      text: t("firstRun.ready.learning", {
+        language: languageLabel(learning, settings.uiLanguage),
+      }),
+    });
+  }
   if (facts.tastePicks > 0) {
     lines.push({ key: "taste", on: true, text: t("{n} titles you like", { n: facts.tastePicks }) });
   }
@@ -68,4 +81,12 @@ export function BpStepDone() {
       />
     </BpDecisionScroll>
   );
+}
+
+function languageLabel(code: string, ui: string): string {
+  try {
+    return new Intl.DisplayNames([ui, "en"], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
 }

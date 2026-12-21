@@ -190,7 +190,7 @@ function PluginCatalogs({
   return (
     <Root
       ref={scrollRef as RefObject<HTMLDivElement>}
-      className={embedded ? "" : "flex-1 overflow-y-auto px-12 pb-24 pt-28"}
+      className={embedded ? "" : "flex-1 overflow-y-auto px-[var(--page-x,3rem)] pb-24 pt-28"}
     >
       <div {...(embedded ? {} : contentDrag)} className="flex flex-col gap-8">
         <header className="flex items-center justify-end gap-6">
@@ -231,6 +231,7 @@ function PluginCatalogs({
               className="absolute start-3.5 top-1/2 -translate-y-1/2 text-ink-subtle"
             />
             <input
+              data-search-box=""
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("Search the plugins for a title")}

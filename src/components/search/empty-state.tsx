@@ -29,6 +29,7 @@ const TV_GENRE_FOR_MOVIE: Record<string, number> = {
 import { useInstallFeatures } from "@/lib/features/install";
 import { useParental } from "@/lib/parental";
 import { useT } from "@/lib/i18n";
+import { useIsStudio } from "@/chrome/studio/use-studio";
 import { useSearch } from "@/lib/search-context";
 import { useSettings } from "@/lib/settings";
 import { surpriseMe } from "@/lib/surprise-me";
@@ -95,6 +96,7 @@ export function EmptyState({
   const { locked, hiddenTabs } = useParental();
   const { settings } = useSettings();
   const t = useT();
+  const studio = useIsStudio();
   const [surpriseBusy, setSurpriseBusy] = useState(false);
   const [genreBrowse, setGenreBrowse] = useState<string | null>(null);
   const [trending, setTrending] = useState<Meta[]>([]);
@@ -464,37 +466,39 @@ export function EmptyState({
         </section>
       )}
 
-      <section>
-        <Title>{t("Jump to")}</Title>
-        <div className="flex flex-wrap gap-2">
-          {visibleJumps.map((j) => (
-            <button
-              key={j.view}
-              onClick={() => {
-                setView(j.view);
-                onClose();
-              }}
-              className="group flex h-12 items-center gap-2.5 rounded-full border border-edge-soft bg-elevated/50 px-5 text-[14.5px] font-semibold text-ink transition-all hover:border-edge hover:bg-elevated active:scale-[0.97]"
-            >
-              <span className="flex h-5 w-5 items-center justify-center text-ink-muted transition-colors group-hover:text-accent">
-                {j.icon}
-              </span>
-              {t(j.label)}
-            </button>
-          ))}
-          {!hiddenTabs.liveTv && (
-            <button
-              onClick={() => onOpenGuide()}
-              className="group flex h-12 items-center gap-2.5 rounded-full border border-edge-soft bg-elevated/50 px-5 text-[14.5px] font-semibold text-ink transition-all hover:border-edge hover:bg-elevated active:scale-[0.97]"
-            >
-              <span className="flex h-5 w-5 items-center justify-center text-ink-muted transition-colors group-hover:text-accent">
-                <NavGlyph name="guide" className="h-[22px] w-[22px]" />
-              </span>
-              {t("TV Guide")}
-            </button>
-          )}
-        </div>
-      </section>
+      {!studio && (
+        <section>
+          <Title>{t("Jump to")}</Title>
+          <div className="flex flex-wrap gap-2">
+            {visibleJumps.map((j) => (
+              <button
+                key={j.view}
+                onClick={() => {
+                  setView(j.view);
+                  onClose();
+                }}
+                className="group flex h-12 items-center gap-2.5 rounded-full border border-edge-soft bg-elevated/50 px-5 text-[14.5px] font-semibold text-ink transition-all hover:border-edge hover:bg-elevated active:scale-[0.97]"
+              >
+                <span className="flex h-5 w-5 items-center justify-center text-ink-muted transition-colors group-hover:text-accent">
+                  {j.icon}
+                </span>
+                {t(j.label)}
+              </button>
+            ))}
+            {!hiddenTabs.liveTv && (
+              <button
+                onClick={() => onOpenGuide()}
+                className="group flex h-12 items-center gap-2.5 rounded-full border border-edge-soft bg-elevated/50 px-5 text-[14.5px] font-semibold text-ink transition-all hover:border-edge hover:bg-elevated active:scale-[0.97]"
+              >
+                <span className="flex h-5 w-5 items-center justify-center text-ink-muted transition-colors group-hover:text-accent">
+                  <NavGlyph name="guide" className="h-[22px] w-[22px]" />
+                </span>
+                {t("TV Guide")}
+              </button>
+            )}
+          </div>
+        </section>
+      )}
 
       <section>
         <Title>{t("Try a genre")}</Title>

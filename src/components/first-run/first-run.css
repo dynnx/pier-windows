@@ -1,0 +1,121 @@
+/* The first run (components/first-run). Motion only; colours and type come from the theme. */
+
+.fr-serif {
+  font-family: var(--studio-font-title, var(--font-display));
+}
+.fr-sys {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Apple SD Gothic Neo", "Microsoft YaHei",
+    sans-serif;
+}
+
+.fr-kb {
+  animation: fr-kb 30s ease-in-out infinite alternate;
+  transition: opacity 0.9s ease;
+}
+@keyframes fr-kb {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.07) translate(1%, -1%);
+  }
+}
+
+.fr-rise > * {
+  animation: fr-rise 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.fr-rise > :nth-child(2) {
+  animation-delay: 50ms;
+}
+.fr-rise > :nth-child(3) {
+  animation-delay: 100ms;
+}
+.fr-rise > :nth-child(4) {
+  animation-delay: 150ms;
+}
+.fr-rise > :nth-child(n + 5) {
+  animation-delay: 200ms;
+}
+@keyframes fr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.fr-layer {
+  animation: fr-layer-in 0.6s ease both;
+}
+@keyframes fr-layer-in {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+}
+
+.fr-title-in {
+  animation: fr-title-in 1.1s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes fr-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(8px);
+  }
+}
+
+.fr-swap {
+  animation: fr-swap 0.35s ease both;
+}
+@keyframes fr-swap {
+  from {
+    opacity: 0;
+  }
+}
+
+.fr-card-in {
+  animation: fr-card-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes fr-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+.fr-word-card {
+  animation: fr-word-card 0.16s ease-out both;
+}
+@keyframes fr-word-card {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.fr-out {
+  animation: fr-out 0.6s ease both;
+  pointer-events: none;
+}
+@keyframes fr-out {
+  to {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-kb,
+  .fr-rise > *,
+  .fr-layer,
+  .fr-title-in,
+  .fr-swap,
+  .fr-card-in,
+  .fr-word-card,
+  .fr-out {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

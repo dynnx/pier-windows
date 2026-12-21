@@ -185,7 +185,7 @@ export function BpPlayerScrub({
         className={`flex items-center justify-between gap-[clamp(10px,1vw,20px)] tabular-nums ${
           studio
             ? "text-[clamp(13.5px,1.85vh,20px)] font-medium text-ink-muted"
-            : "text-[clamp(13px,1.6vh,18px)] font-semibold text-ink-subtle"
+            : "text-[clamp(12px,1.6vh,18px)] font-semibold text-ink-subtle"
         }`}
       >
         <span className={pending === null && !studio ? "" : "text-ink"}>{fmtTime(position)}</span>

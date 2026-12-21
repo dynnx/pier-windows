@@ -25,6 +25,7 @@ export function BpWorksWith() {
         {LIBRARIES_FROM.join(", ")}
       </p>
       <p className={NOTE}>
+        {t("Import it on the iPhone, the Mac or in the browser. With sync on, it shows up here too.")}{" "}
         {t(WORKS_WITH_NOTES.mihon)}
         {!runsCloudStream() && ` ${t(WORKS_WITH_NOTES.cloudStream)}`}
       </p>

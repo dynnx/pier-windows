@@ -92,3 +92,9 @@ export function linkErrorText(t: T, error: unknown): string {
       );
   }
 }
+
+/** The directory writes its categories in lower case. */
+export const categoryName = (t: T, name: string) => {
+  const title = name.replace(/\b(tv|http|nsfw)\b/gi, (word) => word.toUpperCase());
+  return t(title[0].toUpperCase() + title.slice(1));
+};

@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "خدمة Debrid غير متاحة",
+  "Your video is paused and your place is saved.": "الفيديو متوقف مؤقتًا وموضعك محفوظ.",
+  "Your debrid service isn't answering right now.": "خدمة debrid لديك لا تستجيب الآن.",
+  "Check your internet connection.": "تحقق من اتصالك بالإنترنت.",
+  "Debrid doesn't have this one": "هذا غير موجود لدى debrid",
+  "Pick another source, or play it without debrid.": "اختر مصدرًا آخر، أو شغّله بدون debrid.",
+  "Pick another source.": "اختر مصدرًا آخر.",
+  "Check your debrid sign-in": "تحقق من تسجيل دخولك إلى debrid",
+  "Debrid couldn't open this one": "تعذر على debrid فتح هذا",
+  "No debrid service linked": "لا توجد خدمة debrid مرتبطة",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "خيار «عدم التشغيل أبدًا بدون debrid» مفعّل. اربط خدمة debrid من الإعدادات، أو أوقفه لتشغيل التورنت بدونها.",
+  "Debrid is back": "عادت خدمة Debrid",
+  "You're back online": "عاد اتصالك بالإنترنت",
+  "Your place is saved.": "موضعك محفوظ.",
+  "You can play it now.": "يمكنك تشغيله الآن.",
+  "Trying again…": "جارٍ إعادة المحاولة…",
+  "Play without debrid": "التشغيل بدون debrid",
+  "Download without debrid": "التنزيل بدون debrid",
+  "Playing without debrid lets other people sharing this file see your IP address.": "بدون debrid يمكن للآخرين الذين يشاركون هذا الملف رؤية عنوان IP الخاص بك.",
+  "Never play without debrid": "عدم التشغيل أبدًا بدون debrid",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "لا يعمل التورنت إلا عبر خدمة debrid لديك، فلا يرى أحد ممن يشاركون الملف عنوان IP الخاص بك.",
+  "The key was rejected. Check that it was copied in full.": "رُفض المفتاح. تأكد من نسخه كاملًا.",
+  "This account has no active premium subscription.": "لا يملك هذا الحساب اشتراكًا مميزًا نشطًا.",
+  "This account has used up its traffic for now.": "استنفد هذا الحساب حصته من البيانات حاليًا.",
+  "The service is rate limiting requests. Try again in a moment.": "الخدمة تحدّ من عدد الطلبات. حاول مجددًا بعد لحظات.",
+  "The service couldn't produce a download link for this file.": "تعذر على الخدمة إنشاء رابط تنزيل لهذا الملف.",
+  "It sent an answer Pier couldn't read.": "أرسلت الخدمة ردًا لم يتمكن Pier من قراءته.",
+};
+
+export default debridStop;

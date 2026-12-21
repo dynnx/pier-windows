@@ -18,6 +18,12 @@ const community: Record<string, string> = {
   "No comics source is on.": "Chưa bật nguồn comic nào.",
   "Manage sources": "Quản lý nguồn",
   "Adding…": "Đang thêm…",
+  "No add-ons match": "Không có tiện ích bổ sung phù hợp",
+  "Reading the list…": "Đang đọc danh sách…",
+  "Movies and TV": "Phim và TV",
+  "Stremio add-ons": "Tiện ích bổ sung Stremio",
+  "If you have a link to one, add it here.": "Nếu bạn có liên kết, hãy thêm vào đây.",
+  "Nothing else to add here": "Không còn gì khác để thêm ở đây",
 };
 
 export default community;

@@ -6,13 +6,7 @@ import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
 import type { Meta } from "@/lib/cinemeta";
 import { useContextMenu } from "@/lib/context-menu";
-
-function animeHitMetaId(hit: AnimeHit): string {
-  if (hit.kitsuId) return `kitsu:${hit.kitsuId}`;
-  if (hit.malId) return `mal:${hit.malId}`;
-  if (hit.anilistId) return `anilist:${hit.anilistId}`;
-  return `mal:${hit.malId}`;
-}
+import { animeHitMetaId } from "./anime-hit-meta";
 
 export function AnimeRow({ items, onClose }: { items: AnimeHit[]; onClose: () => void }) {
   const { openMeta } = useView();

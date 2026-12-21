@@ -2,6 +2,7 @@ import tmdbMark from "@/assets/addon-logos/tmdb.png";
 
 export type BpOnboardStepId =
   | "language"
+  | "watch"
   | "phone"
   | "tmdb"
   | "stremio"
@@ -47,6 +48,14 @@ export const BP_ONBOARD_STEPS: readonly BpOnboardStep[] = [
     primary: "Continue",
   },
   {
+    id: "watch",
+    eyebrow: "firstRun.chapter.watch",
+    headline: "firstRun.bp.headline",
+    body: "firstRun.bp.body",
+    focus: "decision",
+    primary: "Continue",
+  },
+  {
     id: "phone",
     eyebrow: "Your phone",
     headline: "Finish setup on your phone",
@@ -82,9 +91,8 @@ export const BP_ONBOARD_STEPS: readonly BpOnboardStep[] = [
     eyebrow: "Community account",
     headline: "Create a community account",
     body: "Sync your profile, themes, lists and friends. You can do this any time.",
-    focus: "skip",
+    focus: "primary",
     primary: "Continue",
-    skip: "Later",
   },
   {
     id: "layout",

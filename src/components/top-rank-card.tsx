@@ -81,6 +81,7 @@ export const TopRankCard = memo(function TopRankCard({ meta, rank }: { meta: Met
     >
       <span
         aria-hidden
+        data-rank-number
         className="pointer-events-none absolute top-0 flex h-full items-center text-transparent"
         style={{
           insetInlineStart: rank === 1 ? "18%" : "-3%",

@@ -27,7 +27,7 @@ export function BpSubtitlePreview({ languages }: { languages: string[] }) {
         />
         <span className="absolute inset-x-0 bottom-[9%] flex justify-center px-[8%]">
           <span
-            className="text-center text-[clamp(10px,1.5vh,19px)] [[data-bp-studio]_&]:text-[clamp(13px,1.9vh,23px)] font-semibold leading-snug text-ink"
+            className="text-center text-[clamp(10px,1.5vh,19px)] [[data-bp-studio]_&]:text-[clamp(12px,1.9vh,23px)] font-semibold leading-snug text-ink"
             style={{ textShadow: "0 2px 6px rgba(0,0,0,0.9)" }}
           >
             {t("This is how a subtitle will look.")}
@@ -46,7 +46,7 @@ export function BpSubtitlePreview({ languages }: { languages: string[] }) {
               <img src={src} alt="" className="h-full w-full object-cover" />
               {i === 0 && (
                 <span
-                  className="absolute inset-0 flex items-center justify-center text-[clamp(8px,1vh,12px)] [[data-bp-studio]_&]:text-[clamp(13px,1.5vh,17px)] font-bold text-ink"
+                  className="absolute inset-0 flex items-center justify-center text-[clamp(8px,1vh,12px)] [[data-bp-studio]_&]:text-[clamp(11px,1.5vh,17px)] font-bold text-ink"
                   style={{ background: "color-mix(in oklab, var(--bp-void) 62%, transparent)" }}
                 >
                   1

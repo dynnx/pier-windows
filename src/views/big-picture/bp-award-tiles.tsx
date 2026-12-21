@@ -29,14 +29,16 @@ const STUDIO_TITLE =
   "line-clamp-2 text-[clamp(14.5px,2.1vh,23px)] font-medium leading-tight text-ink";
 const META =
   "truncate text-[clamp(10px,1.32vh,15px)] font-bold uppercase tracking-[0.15em] text-ink-subtle";
-const STUDIO_META = "truncate text-[clamp(13px,1.75vh,19px)] text-ink-muted";
+const STUDIO_META = "truncate text-[clamp(12.5px,1.75vh,19px)] text-ink-muted";
 
 export function BpAwardTile({
   summary,
+  autofocus,
   onOpen,
   onFocus,
 }: {
   summary: BpAwardSummary;
+  autofocus?: boolean;
   onOpen: (type: AwardType) => void;
   onFocus?: (tint: string) => void;
 }) {
@@ -47,6 +49,7 @@ export function BpAwardTile({
       type="button"
       data-bp-focusable
       data-bp-tile
+      data-bp-autofocus={autofocus ? "true" : undefined}
       data-bp-restore-key={`bp-award:${summary.type}`}
       onFocus={() => onFocus?.(summary.tint)}
       onClick={() => {
@@ -145,6 +148,8 @@ export function BpAwardsBand({
   onTint?: (tint: string) => void;
 }) {
   const t = useBpT();
+  // Studio opens Discover here. The classic page opens on the Discovery Queue above it.
+  const studio = useBpStudio();
   useBundledAwardsVersion();
   const summaries = bpAwardSummaries();
   const sources = allAwardSources();
@@ -156,8 +161,14 @@ export function BpAwardsBand({
         data-bp-scroll-x
         className="flex gap-[clamp(9px,0.85vw,17px)] overflow-x-auto px-[var(--bp-gutter)] pt-[clamp(22px,2.6vh,40px)] pb-[60px] -mb-[38px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {summaries.map((s) => (
-          <BpAwardTile key={s.type} summary={s} onOpen={onOpenAward} onFocus={onTint} />
+        {summaries.map((s, i) => (
+          <BpAwardTile
+            key={s.type}
+            summary={s}
+            autofocus={studio && i === 0}
+            onOpen={onOpenAward}
+            onFocus={onTint}
+          />
         ))}
         <span className="flex shrink-0 items-center px-[clamp(4px,0.4vw,9px)]">
           <BpChipDivider />

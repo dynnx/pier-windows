@@ -4,6 +4,7 @@ import {
   Ban,
   Check,
   ClipboardCopy,
+  EyeOff,
   Clock,
   FolderOpen,
   HardDrive,
@@ -393,6 +394,16 @@ export function P2PPowerToolsSection() {
                 ? t("Disabled while strict remote streaming is on")
                 : undefined
           }
+        />
+
+        <ToggleRow
+          label={t("Never play without debrid")}
+          sub={t(
+            "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.",
+          )}
+          leading={<EyeOff size={18} strokeWidth={2.2} />}
+          value={settings.neverWithoutDebrid}
+          onChange={(v) => update({ neverWithoutDebrid: v })}
         />
 
         <ToggleRow

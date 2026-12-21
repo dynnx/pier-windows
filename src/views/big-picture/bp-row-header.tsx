@@ -117,7 +117,7 @@ export const BP_ROW_TITLE =
 // Styled after desktop's "See all" (views/home/customizable-rows.tsx): a small
 // subtle label sitting right after the title rather than out at the far edge.
 const SEE_ALL =
-  "invisible -my-[10px] flex min-h-[44px] shrink-0 items-center gap-[clamp(2px,0.2vw,4px)] rounded-[var(--bp-r-xs)] px-[clamp(9px,0.8vw,16px)] text-[clamp(13px,1.6vh,18px)] font-medium text-ink-subtle opacity-0 transition-[opacity,visibility,background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] [[data-bp-row-focus]_&]:visible [[data-bp-row-focus]_&]:opacity-100 motion-reduce:transition-none";
+  "invisible -my-[10px] flex min-h-[44px] shrink-0 items-center gap-[clamp(2px,0.2vw,4px)] rounded-[var(--bp-r-xs)] px-[clamp(9px,0.8vw,16px)] text-[clamp(12.5px,1.6vh,18px)] font-medium text-ink-subtle opacity-0 transition-[opacity,visibility,background-color,color] duration-[var(--bp-dur-fast)] ease-[var(--bp-ease)] [[data-bp-row-focus]_&]:visible [[data-bp-row-focus]_&]:opacity-100 motion-reduce:transition-none";
 
 // The restore key is lead-namespaced so bpRailStep's first-card fallback steps
 // over it if the visibility gate above is ever loosened. It is never written to

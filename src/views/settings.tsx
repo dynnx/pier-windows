@@ -15,7 +15,7 @@ import { groupForSection, TOP_GROUPS } from "./settings/groups";
 import { requestTracker } from "./settings/tracker-request";
 import { SubTabsProvider, type SubTabReg } from "./settings/sub-tabs";
 import { SettingsSidebar } from "./settings/settings-sidebar";
-import { tabsFor } from "./settings/tab-registry";
+import { canonicalTab, tabsFor } from "./settings/tab-registry";
 import {
   applySettingsTabRequest,
   glideSettingsToTop,
@@ -180,7 +180,7 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   account: {
     label: "Account",
-    sub: "Your Stremio sign-in. Library, watch progress, and addons sync from here.",
+    sub: "Your profile and how Pier syncs between your devices.",
   },
   library: {
     label: "Library & metadata",
@@ -370,7 +370,7 @@ export function Settings({ visible = true }: { visible?: boolean }) {
   const { settingsSectionRequest, topKind, chromeHidden: viewChromeHidden } = useView();
   const TRACKER_IDS = ["trakt", "anilist", "mal", "simkl", "letterboxd"];
   const resolveSection = (id: SectionId | null | undefined): SectionId => {
-    if (!id) return "account";
+    if (!id) return "basics";
     if (TRACKER_IDS.includes(id)) {
       requestTracker(id);
       return "trackers";
@@ -461,7 +461,7 @@ export function Settings({ visible = true }: { visible?: boolean }) {
     // to any of them opens Trackers on that tab instead of an id nothing renders.
     const isTracker = (TRACKER_IDS as string[]).includes(id);
     const target = isTracker ? ("trackers" as SectionId) : id;
-    const wantTab = isTracker ? (tab ?? id) : tab;
+    const wantTab = isTracker ? (tab ?? id) : canonicalTab(target, tab);
     pendingTab.current = wantTab ? { section: target, tab: wantTab } : null;
     if (target === active && applySettingsTabRequest(subRegRef.current, pendingTab.current)) {
       pendingTab.current = null;
@@ -479,7 +479,7 @@ export function Settings({ visible = true }: { visible?: boolean }) {
   const openPage = (id: SectionId, tab?: string) => {
     selectFromRail(id, tab);
     setPendingAnchor(null);
-    setPendingPage({ section: id, tab });
+    setPendingPage({ section: id, tab: canonicalTab(id, tab) });
   };
 
   useEffect(() => {

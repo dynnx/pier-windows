@@ -3,7 +3,8 @@
 .festive-overlay {
   position: fixed;
   inset: 0;
-  z-index: 70;
+  /* Over the background, under everything the page draws. */
+  z-index: -5;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
@@ -73,6 +74,150 @@
   }
   to {
     transform: translate3d(calc(-0.5 * var(--drift)), var(--fall), 0);
+  }
+}
+/* Halloween: a low moon, and bats crossing it once in a while. */
+.season-moon {
+  position: absolute;
+  top: 12%;
+  right: 9%;
+  width: 150px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 36%,
+    rgb(255 214 150 / 0.17),
+    rgb(214 120 40 / 0.11) 70%
+  );
+  box-shadow: 0 0 120px 30px rgb(220 120 40 / 0.08);
+}
+.season-bats {
+  position: absolute;
+  inset: 0 0 0 calc(-1 * var(--tile));
+  background-repeat: repeat-x;
+  background-size: var(--tile) 900px;
+  will-change: transform;
+  animation: season-bats var(--time) linear infinite;
+}
+.season-bats-far {
+  --tile: 1500px;
+  --time: 95s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1500' height='900' fill='%23000' fill-opacity='0.55'%3E%3Cpath transform='translate(120 150) scale(0.6) rotate(-8)' d='M0 8C5 2 10 1 14 5C15 3 16 2 17 4L18 2L20 4L22 2L23 4C24 2 25 3 26 5C30 1 35 2 40 8C35 6 31 8 29 12C26 9 23 10 20 15C17 10 14 9 11 12C9 8 5 6 0 8Z'/%3E%3Cpath transform='translate(190 190) scale(0.45) rotate(6)' d='M0 8C5 2 10 1 14 5C15 3 16 2 17 4L18 2L20 4L22 2L23 4C24 2 25 3 26 5C30 1 35 2 40 8C35 6 31 8 29 12C26 9 23 10 20 15C17 10 14 9 11 12C9 8 5 6 0 8Z'/%3E%3Cpath transform='translate(760 300) scale(0.5) rotate(-4)' d='M0 8C5 2 10 1 14 5C15 3 16 2 17 4L18 2L20 4L22 2L23 4C24 2 25 3 26 5C30 1 35 2 40 8C35 6 31 8 29 12C26 9 23 10 20 15C17 10 14 9 11 12C9 8 5 6 0 8Z'/%3E%3Cpath transform='translate(1180 110) scale(0.55) rotate(9)' d='M0 8C5 2 10 1 14 5C15 3 16 2 17 4L18 2L20 4L22 2L23 4C24 2 25 3 26 5C30 1 35 2 40 8C35 6 31 8 29 12C26 9 23 10 20 15C17 10 14 9 11 12C9 8 5 6 0 8Z'/%3E%3C/svg%3E");
+}
+.season-bats-near {
+  --tile: 2100px;
+  --time: 70s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2100' height='900' fill='%23000' fill-opacity='0.75'%3E%3Cpath transform='translate(300 230) scale(1.1) rotate(-6)' d='M0 8C5 2 10 1 14 5C15 3 16 2 17 4L18 2L20 4L22 2L23 4C24 2 25 3 26 5C30 1 35 2 40 8C35 6 31 8 29 12C26 9 23 10 20 15C17 10 14 9 11 12C9 8 5 6 0 8Z'/%3E%3Cpath transform='translate(420 170) scale(0.8) rotate(10)' d='M0 8C5 2 10 1 14 5C15 3 16 2 17 4L18 2L20 4L22 2L23 4C24 2 25 3 26 5C30 1 35 2 40 8C35 6 31 8 29 12C26 9 23 10 20 15C17 10 14 9 11 12C9 8 5 6 0 8Z'/%3E%3Cpath transform='translate(1500 420) scale(1.2) rotate(4)' d='M0 8C5 2 10 1 14 5C15 3 16 2 17 4L18 2L20 4L22 2L23 4C24 2 25 3 26 5C30 1 35 2 40 8C35 6 31 8 29 12C26 9 23 10 20 15C17 10 14 9 11 12C9 8 5 6 0 8Z'/%3E%3C/svg%3E");
+}
+@keyframes season-bats {
+  to {
+    transform: translate3d(var(--tile), 0, 0);
+  }
+}
+
+/* Summer: fireflies that rise slowly and glow on and off. */
+.season-glow {
+  position: absolute;
+  inset: 0 calc(-1 * var(--drift)) calc(-1 * var(--fall));
+  background-size: var(--tile) var(--fall);
+  will-change: transform, opacity;
+  animation:
+    season-rise var(--time) linear infinite,
+    season-pulse var(--pulse) ease-in-out infinite alternate;
+}
+.season-glow-far {
+  --tile: 620px;
+  --fall: 680px;
+  --drift: 40px;
+  --time: 60s;
+  --pulse: 3.7s;
+  background-image:
+    radial-gradient(
+      circle at 351px 174px,
+      rgb(255 214 130 / 0.6) 1.3px,
+      rgb(255 180 80 / 0.15) 2.9px,
+      transparent 5.9px
+    ),
+    radial-gradient(
+      circle at 424px 69px,
+      rgb(255 214 130 / 0.6) 1.3px,
+      rgb(255 180 80 / 0.15) 2.9px,
+      transparent 5.9px
+    ),
+    radial-gradient(
+      circle at 94px 568px,
+      rgb(255 214 130 / 0.6) 1.3px,
+      rgb(255 180 80 / 0.15) 2.9px,
+      transparent 5.9px
+    ),
+    radial-gradient(
+      circle at 116px 394px,
+      rgb(255 214 130 / 0.6) 1.3px,
+      rgb(255 180 80 / 0.15) 2.9px,
+      transparent 5.9px
+    ),
+    radial-gradient(
+      circle at 79px 539px,
+      rgb(255 214 130 / 0.6) 1.3px,
+      rgb(255 180 80 / 0.15) 2.9px,
+      transparent 5.9px
+    ),
+    radial-gradient(
+      circle at 239px 58px,
+      rgb(255 214 130 / 0.6) 1.3px,
+      rgb(255 180 80 / 0.15) 2.9px,
+      transparent 5.9px
+    );
+}
+.season-glow-near {
+  --tile: 900px;
+  --fall: 940px;
+  --drift: 60px;
+  --time: 46s;
+  --pulse: 5.3s;
+  background-image:
+    radial-gradient(
+      circle at 108px 464px,
+      rgb(255 214 130 / 0.75) 2.1px,
+      rgb(255 180 80 / 0.19) 4.6px,
+      transparent 9.5px
+    ),
+    radial-gradient(
+      circle at 448px 91px,
+      rgb(255 214 130 / 0.75) 2.1px,
+      rgb(255 180 80 / 0.19) 4.6px,
+      transparent 9.5px
+    ),
+    radial-gradient(
+      circle at 266px 112px,
+      rgb(255 214 130 / 0.75) 2.1px,
+      rgb(255 180 80 / 0.19) 4.6px,
+      transparent 9.5px
+    ),
+    radial-gradient(
+      circle at 584px 454px,
+      rgb(255 214 130 / 0.75) 2.1px,
+      rgb(255 180 80 / 0.19) 4.6px,
+      transparent 9.5px
+    ),
+    radial-gradient(
+      circle at 80px 866px,
+      rgb(255 214 130 / 0.75) 2.1px,
+      rgb(255 180 80 / 0.19) 4.6px,
+      transparent 9.5px
+    );
+}
+@keyframes season-rise {
+  50% {
+    transform: translate3d(calc(-1 * var(--drift)), calc(-0.5 * var(--fall)), 0);
+  }
+  to {
+    transform: translate3d(0, calc(-1 * var(--fall)), 0);
+  }
+}
+@keyframes season-pulse {
+  from {
+    opacity: 0.35;
   }
 }
 .festive-overlay[data-paused] * {

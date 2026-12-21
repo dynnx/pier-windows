@@ -192,7 +192,7 @@ export function QueueView() {
 
   return (
     <main ref={rootRef} className="harbor-queue-page min-w-0 flex-1 overflow-hidden pb-12 pt-20">
-      <div className="mx-auto flex h-full min-w-0 max-w-[1180px] flex-col gap-5 px-6 sm:px-12">
+      <div className="mx-auto flex h-full min-w-0 max-w-[1180px] flex-col gap-5 px-6 sm:px-[var(--page-x,3rem)]">
         <header className="harbor-queue-head flex shrink-0 items-baseline gap-3">
           <h1 className="studio-xt-title font-display text-[20px] font-medium tracking-tight text-ink">
             {t("Discovery Queue")}
@@ -421,7 +421,7 @@ function QueueSkeleton({ loading, hasKey }: { loading: boolean; hasKey: boolean 
     );
   }
   return (
-    <div className="flex h-full min-h-[300px] items-center justify-center rounded-2xl border border-edge-soft bg-elevated/30 px-12 py-16 text-center">
+    <div className="flex h-full min-h-[300px] items-center justify-center rounded-2xl border border-edge-soft bg-elevated/30 px-[var(--page-x,3rem)] py-16 text-center">
       {!hasKey ? (
         <p className="max-w-[60ch] text-[15px] text-ink-muted">
           {t("Add a TMDB key in Settings to unlock the full discovery feed.")}

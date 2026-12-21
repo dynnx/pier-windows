@@ -7,7 +7,7 @@ import {
 } from "@/lib/player/anime4k-modes";
 import { metaIsAnime } from "@/lib/player/anime-src";
 import { mpvExtraOptionKeys } from "@/lib/player/mpv-tuning";
-import { isWindowsDesktop } from "@/lib/platform";
+import { isAndroidTv, isWindowsDesktop } from "@/lib/platform";
 import {
   shaderCompanionProps,
   splitShaderChainAroundUpscaler,
@@ -37,6 +37,12 @@ export function anime4kPicked(c: Anime4kChoice): c is Anime4kMode {
   return c !== "auto" && c !== "off";
 }
 
+/** Whether a mode picked by name runs whatever the settings say. */
+export function anime4kPickRuns(c: Anime4kChoice): c is Anime4kMode {
+  // PARITY-DRIFT: on Mac/Windows a mode picked by name runs on any title; on the Google TV app only-on-anime and Smart picture still decide.
+  return anime4kPicked(c) && !isAndroidTv();
+}
+
 /** Anime4K may run for this title: enabled, and either unrestricted or actually anime. */
 export function anime4kWantedFor(settings: Settings, src: PlayerSrc): boolean {
   return (
@@ -63,7 +69,7 @@ export function smartPlanFor(
   c: Anime4kChoice,
   size?: VideoSize,
 ): SmartPlan | null {
-  if (!smartPictureOn(settings) || anime4kPicked(c)) return null;
+  if (!smartPictureOn(settings) || anime4kPickRuns(c)) return null;
   const anime = !!src.isAnime || metaIsAnime(src.meta);
   const width = size?.width ?? 0;
   const height = size?.height ?? 0;
@@ -143,8 +149,7 @@ export function anime4kShadersFor(
   c: Anime4kChoice,
   dims?: Anime4kDims,
 ): string[] {
-  if (c === "off" || (c === "auto" && !anime4kWantedFor(settings, src)))
-    return [];
+  if (c === "off" || (!anime4kPickRuns(c) && !anime4kWantedFor(settings, src))) return [];
   const tier = gatedTier(settings);
   if (c === "auto") {
     return anime4kChain(
@@ -210,9 +215,7 @@ export function useAnime4k(
     height: videoSourceHeight,
   };
   const smart = smartPlanFor(settings, src, choice, size);
-  const wanted = smart
-    ? true
-    : anime4kPicked(choice) || anime4kWantedFor(settings, src);
+  const wanted = smart ? true : anime4kPickRuns(choice) || anime4kWantedFor(settings, src);
   const dims: Anime4kDims = {
     srcWidth: videoSourceWidth,
     displayWidth: displayWidthPx(videoWidth),
@@ -271,7 +274,8 @@ export function useAnime4k(
     };
   }, []);
   const setMode = (c: string) => {
-    if (!anime4kPicked(c as Anime4kChoice) || settings.playerAnime4kFolder) {
+    // PARITY-DRIFT: the Google TV app never fetches the shader files from the player.
+    if (isAndroidTv() || !anime4kPicked(c as Anime4kChoice) || settings.playerAnime4kFolder) {
       update({ playerAnime4kOverride: c });
       return;
     }
@@ -300,11 +304,17 @@ export function useAnime4k(
   // The keyboard's "on": the usual choice where it applies, or the default mode by name elsewhere.
   const turnOn = () =>
     setMode(
-      smartPictureOn(settings) ||
+      // PARITY-DRIFT: on the Google TV app "on" is always the usual (automatic) choice.
+      isAndroidTv() ||
+        smartPictureOn(settings) ||
         (settings.playerAnime4kFolder && anime4kWantedFor(settings, src))
         ? "auto"
         : settings.playerAnime4kMode || "A",
     );
 
-  return { mode: displayMode, setMode, turnOn, available: true };
+  // PARITY-DRIFT: on the Google TV app the menu is there only where Anime4K can run (set up, and
+  // anime while only-on-anime is set); on Mac/Windows it works on any title.
+  const available = isAndroidTv() ? smart !== null || (!!settings.playerAnime4kFolder && wanted) : true;
+
+  return { mode: displayMode, setMode, turnOn, available };
 }

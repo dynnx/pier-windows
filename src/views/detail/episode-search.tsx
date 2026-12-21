@@ -20,6 +20,7 @@ export function EpisodeSearch({
         className="pointer-events-none absolute start-3.5 text-ink-subtle"
       />
       <input
+        data-search-box=""
         type="text"
         value={query}
         onChange={(e) => onQuery(e.target.value)}

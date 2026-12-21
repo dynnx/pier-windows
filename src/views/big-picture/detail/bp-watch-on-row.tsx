@@ -40,7 +40,7 @@ export function BpWatchOnRow({ providers }: { providers: WatchProvider[] }) {
               className={`text-ink ${
                 studio
                   ? "pe-[4px] text-[clamp(13.5px,1.95vh,21px)] font-medium"
-                  : "text-[clamp(13px,1.62vh,19px)] font-semibold"
+                  : "text-[clamp(12px,1.62vh,19px)] font-semibold"
               }`}
             >
               {p.name}

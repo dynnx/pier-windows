@@ -24,7 +24,7 @@ export function Header({ filter }: { filter: MetaFilter }) {
     );
   }
   return (
-    <div className="relative px-12 pb-10 pt-28">
+    <div className="relative px-[var(--page-x,3rem)] pb-10 pt-28">
       <div className="flex items-center gap-2.5">
         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-elevated/70 text-ink-muted">
           <Icon size={16} strokeWidth={2} />

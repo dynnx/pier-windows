@@ -41,7 +41,7 @@ const SOURCES: SourceMeta[] = [
     label: "My library",
     description: "Episodes and movies from shows you've saved on Stremio.",
     icon: () => <Library size={19} strokeWidth={2} />,
-    prereq: (_s, { authKey }) => (authKey ? null : "Sign in to Stremio first."),
+    prereq: (_s, { authKey }) => (authKey ? null : "Needs a connected Stremio account."),
   },
   {
     id: "all",

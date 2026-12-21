@@ -173,7 +173,7 @@ export function ComicsHome({
             size={16}
             className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-ink-subtle"
           />
-          <input
+          <input data-search-box=""
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

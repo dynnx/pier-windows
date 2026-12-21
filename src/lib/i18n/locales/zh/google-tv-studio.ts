@@ -3,6 +3,9 @@ const googleTvStudio: Record<string, string> = {
   "Pier classic": "Pier 经典",
   "Quiet and dark, with a slim icon rail. Pier's default look.":
     "安静的深色外观，配一条细图标栏。Pier 的默认外观。",
+  "Near black and quiet. Pier's default look.": "接近纯黑，安静沉稳。Pier 的默认外观。",
+  "Studio grey": "Studio 灰",
+  "The softer grey Studio had at first.": "Studio 最初使用的柔和灰色。",
   "Pier's original look.": "Pier 最初的外观。",
   "Studio's typeface. One quiet sans everywhere.":
     "Studio 的字体。处处使用同一款素净的无衬线字体。",

@@ -22,7 +22,7 @@ export function canBeSecondarySub(track: TrackInfo | null | undefined): boolean 
   return !!track && !isImageSubTrack(track);
 }
 
-export function isImageSubTrack(track: TrackInfo | null | undefined): boolean {
+export function isImageSubTrack(track: Pick<TrackInfo, "codec"> | null | undefined): boolean {
   if (!track) return false;
   const codec = (track.codec ?? "").toUpperCase();
   return (

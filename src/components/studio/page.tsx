@@ -1,10 +1,12 @@
-import { forwardRef, type ReactNode } from "react";
+import { forwardRef, type ReactNode, type Ref } from "react";
 import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { useT } from "@/lib/i18n";
 
 /**
- * The top of a Studio page: a 22px title, an optional grey line under it, actions on the right
+ * The top of a Studio page: the title, an optional grey line under it, actions on the right
  * and an optional row below (tabs or filters). `sticky` keeps it pinned while the page scrolls.
+ * It plays the one page entrance (`studio-page-enter`), which starts again each time a parked
+ * page is shown.
  */
 export function PageHeader({
   title,
@@ -12,6 +14,11 @@ export function PageHeader({
   actions,
   children,
   sticky = false,
+  inset = true,
+  as: Tag = "header",
+  titleRef,
+  focusableTitle = false,
+  titleClassName = "",
   className = "",
 }: {
   title: ReactNode;
@@ -20,17 +27,28 @@ export function PageHeader({
   /** A row under the title, for example UnderlineTabs. */
   children?: ReactNode;
   sticky?: boolean;
+  /** Adds the page padding. Off for a page whose own column is already padded. */
+  inset?: boolean;
+  /** "div" when it sits inside another header. */
+  as?: "header" | "div";
+  titleRef?: Ref<HTMLHeadingElement>;
+  /** Makes the title a focus target (tabIndex -1) for pages that move focus to it. */
+  focusableTitle?: boolean;
+  titleClassName?: string;
   className?: string;
 }) {
   return (
-    <header
-      className={`${sticky ? "sticky top-0 z-20 bg-canvas/95 backdrop-blur-md" : ""} px-[var(--studio-page-x)] pt-[var(--studio-page-top)] ${className}`}
+    <Tag
+      data-studio-page-header=""
+      className={`studio-page-enter ${sticky ? "sticky top-0 z-20 bg-canvas/95 backdrop-blur-md" : ""} ${inset ? "px-[var(--studio-page-x)] pt-[var(--studio-page-top)]" : ""} ${className}`}
     >
       <div className="flex items-start gap-4">
         <div className="min-w-0 flex-1">
           <h1
+            ref={titleRef}
+            tabIndex={focusableTitle ? -1 : undefined}
             data-studio-heading="page"
-            className="truncate text-[length:var(--studio-text-title)] font-semibold leading-8 tracking-[-0.01em] text-ink"
+            className={`truncate text-[length:var(--studio-text-title)] font-semibold leading-8 tracking-[-0.01em] text-ink outline-none ${titleClassName}`}
           >
             {title}
           </h1>
@@ -39,7 +57,7 @@ export function PageHeader({
         {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
       </div>
       {children && <div className="mt-5">{children}</div>}
-    </header>
+    </Tag>
   );
 }
 
@@ -126,6 +144,7 @@ export const SearchField = forwardRef<
   const text = placeholder ?? t("common.search");
   return (
     <label
+      data-search-box=""
       className={`group flex items-center gap-2 rounded-full bg-elevated px-3.5 text-ink-muted transition-colors focus-within:bg-raised focus-within:text-ink hover:bg-raised ${
         size === "sm" ? "h-8" : "h-9"
       } ${className}`}

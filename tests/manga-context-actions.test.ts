@@ -529,6 +529,7 @@ test("existing chapter downloader keeps provider headers, rejects unsupported pa
     "./manga/upscale/download-policy": {
       getDownloadUpscalePolicy: () => ({ enabled: false, quality: "fast", autoDownload: true }),
     },
+    "@/lib/download/tv-room": { roomInside: async () => true },
     "./manga/download-integrity": downloadIntegrity,
     "@/lib/manga/sources/suwayomi/auth-registry": { isSuwayomiServerUrl: () => false },
     "./manga/sources/mangadex": { reportMangaDexPage() {} },

@@ -19,6 +19,7 @@ import { useSettings } from "@/lib/settings";
 import { useTitleLogo } from "@/lib/title-logo";
 import { useView } from "@/lib/view";
 import { useHeroContext } from "@/lib/context-menu";
+import { useLivingArt } from "@/lib/living-color";
 import { observe, usePageVisible } from "@/lib/visibility";
 import { useHeroLogos } from "./anime-hero/use-hero-logos";
 import { MalLogo } from "./icons/mal-logo";
@@ -79,6 +80,8 @@ export function AnimeHero({
     if (active >= slides.length && slides.length > 0) setActive(0);
   }, [slides.length, active]);
 
+  useLivingArt(slides[active]?.background ?? slides[active]?.poster, inView && visible);
+
   const malRating = useMalRating(slides[active]);
   const pinnedLogo = useTitleLogo(slides[active]?.id);
   const contextMeta = slides[active] ?? slides[0];
@@ -101,7 +104,7 @@ export function AnimeHero({
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="absolute inset-0 z-0 overflow-hidden">
+      <div className="living-fade absolute inset-0 z-0 overflow-hidden">
         {slides.map((m, i) => {
           if (!windowIdx.has(i)) return null;
           if (!m.background && !m.poster) return null;
@@ -137,7 +140,7 @@ export function AnimeHero({
         />
       </div>
 
-      <div className="relative z-10 flex min-h-[520px] items-end px-20 pt-24 pb-10">
+      <div className="relative z-10 flex min-h-[520px] items-end px-[var(--page-hero-x,5rem)] pt-24 pb-10">
         <div
           className="flex max-w-[520px] flex-col gap-5"
           style={{ transition: `opacity ${FADE_MS}ms ease-out` }}
@@ -149,7 +152,7 @@ export function AnimeHero({
           />
           {!findTopAward(current.name, parseAwardYear(current.releaseInfo), current.id) &&
             trendingByMetaId?.[current.id] && (
-              <TrendingBadge source={trendingByMetaId[current.id]} />
+              <TrendingBadge />
             )}
           <HeroLogo title={current.name} logo={logo} />
           <HeroTags meta={current} />
@@ -199,6 +202,8 @@ export function AnimeHero({
         </div>
       </div>
 
+      {/* Studio starts the text 32px from the edge, where these would sit on the buttons; its
+          pips beside Top Picks change the slide instead, as on Home. */}
       {slides.length > 1 && (
         <>
           <NavArrow
@@ -206,19 +211,22 @@ export function AnimeHero({
             onClick={prev}
             label={t("Previous")}
             size={38}
-            className="absolute start-2 top-1/2 z-30 h-14 w-14 -translate-y-1/2 opacity-25 transition-opacity group-hover:opacity-100"
+            className="absolute start-2 top-1/2 z-30 h-14 w-14 -translate-y-1/2 opacity-25 transition-opacity group-hover:opacity-100 [[data-theme-layout=studio]_&]:hidden"
           />
           <NavArrow
             dir="right"
             onClick={next}
             label={t("Next")}
             size={38}
-            className="absolute end-2 top-1/2 z-30 h-14 w-14 -translate-y-1/2 opacity-25 transition-opacity group-hover:opacity-100"
+            className="absolute end-2 top-1/2 z-30 h-14 w-14 -translate-y-1/2 opacity-25 transition-opacity group-hover:opacity-100 [[data-theme-layout=studio]_&]:hidden"
           />
         </>
       )}
 
-      <div className="relative z-10 flex flex-col gap-5 px-12 pb-12" data-saved={savedTick}>
+      <div
+        className="relative z-10 flex flex-col gap-5 px-[var(--page-x,3rem)] pb-12"
+        data-saved={savedTick}
+      >
         <div className="flex items-end justify-between gap-4">
           <h2 className="text-[20px] font-medium tracking-tight text-ink">
             {t("Top Picks for You")}
@@ -256,8 +264,8 @@ export function AnimeHero({
 
 export function AnimeHeroSkeleton() {
   return (
-    <section className="relative -mx-12 -mt-28" aria-hidden>
-      <div className="absolute inset-0 z-0 overflow-hidden">
+    <section className="relative -mx-[var(--page-x,3rem)] -mt-28" aria-hidden>
+      <div className="living-fade absolute inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-elevated/45 via-surface/30 to-canvas" />
         <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-[var(--color-canvas)] from-0% via-[color-mix(in_oklch,var(--color-canvas),transparent_50%)] via-55% to-[color-mix(in_oklch,var(--color-canvas),transparent_92%)] to-100%" />
         <div
@@ -268,7 +276,7 @@ export function AnimeHeroSkeleton() {
           }}
         />
       </div>
-      <div className="relative z-10 flex min-h-[520px] items-end px-12 pt-24 pb-10">
+      <div className="relative z-10 flex min-h-[520px] items-end px-[var(--page-x,3rem)] pt-24 pb-10">
         <div className="flex max-w-[520px] flex-col gap-5">
           <div className="h-4 w-40 animate-pulse rounded-full bg-elevated/50" />
           <div className="h-16 w-[360px] max-w-full animate-pulse rounded-2xl bg-elevated/50" />
@@ -284,7 +292,7 @@ export function AnimeHeroSkeleton() {
           </div>
         </div>
       </div>
-      <div className="relative z-10 flex flex-col gap-5 px-12 pb-12">
+      <div className="relative z-10 flex flex-col gap-5 px-[var(--page-x,3rem)] pb-12">
         <div className="h-5 w-44 animate-pulse rounded-full bg-elevated/45" />
         <div className="flex gap-4 overflow-hidden">
           {Array.from({ length: 7 }).map((_, i) => (
@@ -367,13 +375,13 @@ function CrunchyrollBadge({ name, year, id }: { name: string; year?: number; id?
   );
 }
 
-function TrendingBadge({ source }: { source: string }) {
+function TrendingBadge() {
   const t = useT();
   return (
     <div className="inline-flex items-center gap-2 self-start">
       <TrendingUp size={16} strokeWidth={2.4} className="shrink-0 text-accent" />
       <span className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-ink">
-        {t("Trending on {source}", { source })}
+        {t("Trending now")}
       </span>
     </div>
   );

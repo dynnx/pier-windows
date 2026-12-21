@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CheckCheck, CloudOff, KeyRound, type LucideIcon } from "lucide-react";
 import { Play } from "@/components/icons/play-filled";
+import { isAndroidTv } from "@/lib/platform";
 import { bpCardArt } from "../bp-art";
 import { useBpT } from "../bp-i18n";
 import { BpsBadge, BpsButton, BpsButtonRow, BpsEmptyState, BpsSkeleton, bpsFocus } from "../studio";
@@ -188,7 +189,8 @@ export function BpQueueStudioBand({
   const [shown, setShown] = useState<string | null>(null);
   return (
     <button
-      {...bpsFocus({ onSelect: onOpen, autofocus: true, restoreKey: "bp-lead:queue" })}
+      // PARITY-DRIFT: the Google TV app stopped focusing the lead card on its own, the Mac still does
+      {...bpsFocus({ onSelect: onOpen, autofocus: !isAndroidTv(), restoreKey: "bp-lead:queue" })}
       data-bp-tile="wide"
       aria-label={label}
       className="relative flex w-full items-center overflow-hidden bg-surface text-start"

@@ -72,6 +72,9 @@ export const BpMangaSearch = lazy(() =>
 export const BpMangaTitle = lazy(() =>
   import("./manga/bp-manga-title").then((m) => ({ default: m.BpMangaTitle })),
 );
+export const BpMangaLists = lazy(() =>
+  import("./manga/bp-manga-lists").then((m) => ({ default: m.BpMangaLists })),
+);
 export const BpMangaSources = lazy(() =>
   import("./manga/bp-manga-sources").then((m) => ({ default: m.BpMangaSources })),
 );
@@ -97,6 +100,12 @@ export const BpAudiobooks = lazy(() =>
 );
 export const BpBooks = lazy(() =>
   import("./books/bp-books").then((m) => ({ default: m.BpBooks })),
+);
+export const BpDownloads = lazy(() =>
+  import("./downloads/bp-downloads").then((m) => ({ default: m.BpDownloads })),
+);
+export const BpOfflineSwitch = lazy(() =>
+  import("./offline/bp-offline").then((m) => ({ default: m.BpOfflineSwitch })),
 );
 export const BpPhone = lazy(() => import("./phone/bp-phone").then((m) => ({ default: m.BpPhone })));
 export const BpNotices = lazy(() =>

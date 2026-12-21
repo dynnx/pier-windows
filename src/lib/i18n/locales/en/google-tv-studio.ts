@@ -3,6 +3,9 @@ const googleTvStudio: Record<string, string> = {
   "Pier classic": "Pier classic",
   "Quiet and dark, with a slim icon rail. Pier's default look.":
     "Quiet and dark, with a slim icon rail. Pier's default look.",
+  "Near black and quiet. Pier's default look.": "Near black and quiet. Pier's default look.",
+  "Studio grey": "Studio grey",
+  "The softer grey Studio had at first.": "The softer grey Studio had at first.",
   "Pier's original look.": "Pier's original look.",
   "Studio's typeface. One quiet sans everywhere.": "Studio's typeface. One quiet sans everywhere.",
   "Nothing saved yet": "Nothing saved yet",
@@ -32,6 +35,8 @@ const googleTvStudio: Record<string, string> = {
     "Start a room, or join one with the code a friend gives you.",
   "Friends type {code} in Pier, under Watch together.":
     "Friends type {code} in Pier, under Watch together.",
+  Streaming: "Streaming",
+  "Coming soon": "Coming soon",
 };
 
 export default googleTvStudio;

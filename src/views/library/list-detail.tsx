@@ -404,12 +404,11 @@ export function ListDetail({
 function EmptyList() {
   const t = useT();
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-edge-soft bg-canvas/30 px-8 py-16 text-center">
-      <Layers size={26} strokeWidth={1.6} className="text-ink-subtle" />
-      <h2 className="text-[15px] font-semibold text-ink">{t("Nothing here yet")}</h2>
-      <p className="max-w-md text-[13px] leading-relaxed text-ink-muted">
-        {t('Add titles with the search above, or hit "Add to list" on any movie or show\'s page.')}
-      </p>
-    </div>
+    <EmptyState
+      title={t("Nothing here yet")}
+      description={t(
+        'Add titles with the search above, or hit "Add to list" on any movie or show\'s page.',
+      )}
+    />
   );
 }

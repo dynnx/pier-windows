@@ -182,14 +182,14 @@ export function PeopleView({ init }: { init: PeopleInit }) {
             />
           </>
         ) : (
-          <header className="studio-xt-top studio-xt-px flex flex-col justify-end px-12 pb-6 pt-28">
+          <header className="studio-xt-top studio-xt-px flex flex-col justify-end px-[var(--page-x,3rem)] pb-6 pt-28">
             <h1 className="studio-xt-title font-display text-[76px] font-medium leading-[0.95] tracking-tight text-ink">
               {t("Top People")}
             </h1>
           </header>
         )}
 
-        <div className="flex flex-wrap items-start justify-between gap-3 px-12">
+        <div className="flex flex-wrap items-start justify-between gap-3 px-[var(--page-x,3rem)]">
           <PeopleSourceSwitch
             source={source}
             sources={sources}
@@ -199,11 +199,11 @@ export function PeopleView({ init }: { init: PeopleInit }) {
           <PeopleJumpIndex bands={bands} scrollRef={scrollRef} />
         </div>
 
-        <div className="px-12">
+        <div className="px-[var(--page-x,3rem)]">
           <BornToday manifest={manifest} onOpenPerson={openPerson} />
         </div>
 
-        <div className="px-12 pb-6 pt-6">
+        <div className="px-[var(--page-x,3rem)] pb-6 pt-6">
           <PeopleRankList
             key={`${source}:${dept}:${country ?? "all"}:${genre ?? "all"}`}
             status={status}
@@ -226,7 +226,7 @@ export function PeopleView({ init }: { init: PeopleInit }) {
           />
         </div>
 
-        <div className="sticky bottom-0 z-30 px-12 pb-4 pt-3">
+        <div className="sticky bottom-0 z-30 px-[var(--page-x,3rem)] pb-4 pt-3">
           <div
             className={`rounded-2xl px-5 transition-colors duration-250 ease-out motion-reduce:transition-none ${
               solid

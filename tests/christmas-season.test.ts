@@ -25,9 +25,26 @@ test("Christmas and Spooktober never share a day, so Home shows one invitation",
 
 test("a stored Christmas banner choice loads only when it is one of the three", () => {
   const load = (value: unknown) =>
-    parseStoredSettings(JSON.stringify({ christmasBanner: value })).settings.christmasBanner;
+    parseStoredSettings(JSON.stringify({ christmasBanner: value, _seasonalOptInV1: true })).settings
+      .christmasBanner;
   for (const value of ["disabled", "small", "below-hero"]) assert.equal(load(value), value);
   for (const value of ["junk", "", 1, true, null, ["small"], { small: true }])
-    assert.equal(load(value), undefined, JSON.stringify(value));
-  assert.equal(parseStoredSettings("{}").settings.christmasBanner, undefined);
+    assert.equal(load(value), "disabled", JSON.stringify(value));
+  // Off until asked for: Pier offers it when December comes round.
+  assert.equal(parseStoredSettings("{}").settings.christmasBanner, "disabled");
+});
+
+test("the seasonal look switches off once for profiles from before it was opt-in", () => {
+  const old = parseStoredSettings(
+    JSON.stringify({ festiveSnow: true, festiveCountdown: true, christmasBanner: "small" }),
+  ).settings;
+  assert.equal(old.festiveSnow, false);
+  assert.equal(old.festiveCountdown, false);
+  assert.equal(old.christmasBanner, "disabled");
+  assert.equal(old.spooktoberBanner, "disabled");
+  const chosen = parseStoredSettings(
+    JSON.stringify({ festiveSnow: true, christmasBanner: "small", _seasonalOptInV1: true }),
+  ).settings;
+  assert.equal(chosen.festiveSnow, true);
+  assert.equal(chosen.christmasBanner, "small");
 });

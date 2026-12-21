@@ -1,3 +1,4 @@
+import { ArtworkButton } from "@/components/artwork-button";
 import { useLocalBackCapability } from "@/lib/use-local-back-capability";
 import {
   ArrowUp,
@@ -906,7 +907,7 @@ export function EBookView() {
     return (
       <main
         data-ebook-page
-        className="bg-canvas flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24"
+        className="bg-canvas flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24"
       >
         <EBookSourcesView onBack={() => setScreen("browse")} />
       </main>
@@ -925,7 +926,7 @@ export function EBookView() {
     return (
       <main
         data-ebook-page
-        className="bg-canvas flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24"
+        className="bg-canvas flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24"
       >
         <button
           type="button"
@@ -1031,7 +1032,7 @@ export function EBookView() {
         <EBookCardMenuContext.Provider value={openCardMenu}>
           <main
             data-ebook-page
-            className="bg-canvas flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24"
+            className="bg-canvas flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24"
           >
             <button
               type="button"
@@ -1190,7 +1191,7 @@ export function EBookView() {
             }}
           />
 
-          <div className="flex w-full flex-col gap-9 px-12 pt-8">
+          <div className="flex w-full flex-col gap-9 px-[var(--page-x,3rem)] pt-8">
             {rails.map((rail) => (
               <EBookRail
                 key={`${rail.title}:${providerId}`}
@@ -1302,7 +1303,10 @@ export function EBookView() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <div className="contents">
-                <label className="flex h-12 min-w-0 max-w-sm flex-1 items-center gap-3 rounded-2xl border border-edge-soft bg-elevated/45 px-4 text-ink-muted focus-within:border-edge focus-within:bg-elevated/70">
+                <label
+                  data-search-box=""
+                  className="flex h-12 min-w-0 max-w-sm flex-1 items-center gap-3 rounded-2xl border border-edge-soft bg-elevated/45 px-4 text-ink-muted focus-within:border-edge focus-within:bg-elevated/70"
+                >
                   <Search size={18} />
                   <input
                     value={query}
@@ -2425,6 +2429,7 @@ function EBookChapterSection({
           className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-ink-subtle"
         />
         <input
+          data-search-box=""
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t("Search chapters...")}
@@ -3461,7 +3466,7 @@ function EBookDetails({
     { id: "more", label: t("More like this") },
   ];
   const studioHeader = (
-    <div className="relative -mx-12 -mt-24 overflow-hidden">
+    <div className="relative -mx-[var(--page-x,3rem)] -mt-24 overflow-hidden">
       <div aria-hidden className="absolute inset-0 z-0">
         {(ebook.banner || ebook.cover) && (
           <img
@@ -3478,7 +3483,7 @@ function EBookDetails({
         <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-canvas)] via-[color-mix(in_srgb,var(--color-canvas),transparent_30%)] to-[color-mix(in_srgb,var(--color-canvas),transparent_70%)]" />
         <div className="absolute inset-x-0 bottom-0 h-[75%] bg-gradient-to-t from-[var(--color-canvas)] to-transparent" />
       </div>
-      <div className="relative z-10 px-12 pb-6 pt-20">
+      <div className="relative z-10 px-[var(--page-x,3rem)] pb-6 pt-20">
         <IconButton
           label={t("Back")}
           icon={<ChevronLeft size={20} />}
@@ -3487,7 +3492,9 @@ function EBookDetails({
         />
         <div className="studio-anim-fade-up mt-6 flex flex-col gap-7 sm:flex-row sm:items-end">
           <div className="relative w-44 shrink-0 overflow-hidden rounded-xl shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] ring-1 ring-edge">
-            <Poster src={ebook.cover} seed={`ebook:${ebook.id}`} ratio="portrait" />
+            <ArtworkButton src={ebook.cover} title={ebook.title}>
+              <Poster src={ebook.cover} seed={`ebook:${ebook.id}`} ratio="portrait" />
+            </ArtworkButton>
             {readStatus && <EBookReadMark status={readStatus} />}
           </div>
           <div className="flex min-w-0 flex-1 flex-col items-start gap-3">
@@ -3672,13 +3679,13 @@ function EBookDetails({
       data-ebook-page
       ref={detailScrollRef}
       onContextMenu={onBackgroundContextMenu}
-      className="relative flex-1 overflow-y-auto overflow-x-hidden px-12 pb-20 pt-24"
+      className="relative flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-20 pt-24"
     >
       <div className="flex flex-col gap-10 pb-4">
         {studio ? (
           studioHeader
         ) : (
-          <div className="relative -mx-12 -mt-24 min-h-[360px] overflow-hidden">
+          <div className="relative -mx-[var(--page-x,3rem)] -mt-24 min-h-[360px] overflow-hidden">
             <div className="absolute inset-0 z-0">
               {(ebook.banner || ebook.cover) && (
                 <img
@@ -3709,7 +3716,7 @@ function EBookDetails({
                 }}
               />
             </div>
-            <div className="relative z-10 px-12 pt-24 pb-8">
+            <div className="relative z-10 px-[var(--page-x,3rem)] pt-24 pb-8">
               <button
                 type="button"
                 onClick={onBack}
@@ -3722,12 +3729,14 @@ function EBookDetails({
                   <div className="ebook-details-book-cover">
                     <div className="ebook-details-book-rear" aria-hidden="true" />
                     <div className="ebook-details-book-pages" aria-hidden="true" />
-                    <Poster
-                      src={ebook.cover}
-                      seed={`ebook:${ebook.id}`}
-                      ratio="portrait"
-                      className="ebook-details-book-poster"
-                    />
+                    <ArtworkButton src={ebook.cover} title={ebook.title}>
+                      <Poster
+                        src={ebook.cover}
+                        seed={`ebook:${ebook.id}`}
+                        ratio="portrait"
+                        className="ebook-details-book-poster"
+                      />
+                    </ArtworkButton>
                     <span className="ebook-details-book-spine" aria-hidden="true" />
                     {readStatus && <EBookReadMark status={readStatus} />}
                   </div>

@@ -85,7 +85,7 @@ export function BpSportsChips({
             action={
               <BpsButtonRow>
                 {note !== "" && (
-                  <span className="text-[clamp(13px,1.75vh,19px)] text-ink-muted">{note}</span>
+                  <span className="text-[clamp(12.5px,1.75vh,19px)] text-ink-muted">{note}</span>
                 )}
                 {onPersonalize && (
                   <BpsButton

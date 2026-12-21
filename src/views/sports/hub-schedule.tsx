@@ -1,3 +1,4 @@
+import { shortScore } from "@/lib/sports/front-page";
 import { CALENDAR_SOURCE, calendarDiscipline } from "@/lib/sports/calendar-sports";
 import { TeamProfileLink, teamIdentity } from "./team-profile-link";
 import { SportsFixturesSkeleton, SportsScheduleSkeleton } from "./sports-skeletons";
@@ -325,9 +326,9 @@ export function HubSchedule({
                             <span className="sh-fixture-vs">{t("vs")}</span>
                           ) : (
                             <>
-                              <span>{game.away.score}</span>
+                              <span>{shortScore(game.away.score)}</span>
                               <em>:</em>
-                              <span>{game.home.score}</span>
+                              <span>{shortScore(game.home.score)}</span>
                             </>
                           )}
                         </b>

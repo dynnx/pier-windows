@@ -41,17 +41,38 @@ function SeasonalBannerRow({
   );
 }
 
-/** "Seasonal events": one banner row for the season that is running, and nothing out of season. */
+/** The seasonal look is always here to pick; banners and the countdown only show in their season. */
 export function SeasonalEventsSection() {
   const t = useT();
   const { settings, update } = useSettings();
   const spooktoberSeason = isSpooktoberSeason();
   const christmasSeason = isChristmasSeason();
   const festiveSeason = isFestiveSeason();
-  if (!spooktoberSeason && !christmasSeason && !festiveSeason) return null;
   return (
-    <Section title={t("seasonal.settings.title")} subtitle={t("seasonal.settings.subtitle")}>
+    <Section title={t("Seasonal events")} subtitle={t("seasonal.settings.subtitle")}>
       <SettingGroup>
+        <SettingRow
+          label={t("Seasonal look")}
+          desc={t("Moves behind the page, never over a video or a book.")}
+        >
+          <Dropdown
+            value={settings.festiveSnow ? settings.seasonPick : "off"}
+            options={[
+              { value: "auto", label: t("Follow the calendar") },
+              { value: "winter", label: t("Winter") },
+              { value: "halloween", label: t("Halloween") },
+              { value: "summer", label: t("Summer") },
+              { value: "off", label: t("Off") },
+            ]}
+            onChange={(next) =>
+              update(
+                next === "off"
+                  ? { festiveSnow: false }
+                  : { festiveSnow: true, seasonPick: next as Settings["seasonPick"] },
+              )
+            }
+          />
+        </SettingRow>
         {spooktoberSeason && (
           <SeasonalBannerRow
             label={t("Spooktober banner")}
@@ -72,12 +93,6 @@ export function SeasonalEventsSection() {
         )}
         {festiveSeason && (
           <>
-            <ToggleRow
-              label={t("Falling snow")}
-              sub={t("Drifts over Pier until 6 January. Never over a video or a book.")}
-              value={settings.festiveSnow}
-              onChange={(festiveSnow) => update({ festiveSnow })}
-            />
             <ToggleRow
               label={t("Days until Christmas")}
               sub={t("A countdown on Home.")}

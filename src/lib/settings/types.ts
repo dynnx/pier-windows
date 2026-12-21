@@ -15,6 +15,7 @@ import type { SubtitleOffsetPosition, SubtitleOffsetSize } from "@/lib/player/su
 import type { BufferSizeId } from "@/lib/player/buffer-profile";
 import type { UiLanguage } from "@/lib/i18n/languages";
 import type { DisplaySelection } from "@/lib/monitors";
+import type { SublingTv } from "@/lib/subling/tv/config";
 
 export type StreamingService =
   | "netflix"
@@ -162,6 +163,11 @@ export type Settings = {
   festiveSnow: boolean;
   festiveCountdown: boolean;
   festivePalette: boolean;
+  /** Which seasonal look to show; `festiveSnow` is its on and off switch. */
+  seasonPick: "auto" | "winter" | "halloween" | "summer";
+  /** "Transparency": the background takes its colors from the artwork in front of you
+   *  (Studio only). Off by default, so the page stays plain black. */
+  livingColor: boolean;
   soundTheme: "none" | "glass" | "modern" | "retro" | "cinematic";
   sfxVolume: number;
   playerVolumeSfx: boolean;
@@ -413,6 +419,8 @@ export type Settings = {
   keepStreamDownloadsInBackground: boolean;
   deferTorrentEngine: boolean;
   p2pAutoConsent: boolean;
+  /** Torrents only play through a debrid service, never from other people directly. */
+  neverWithoutDebrid: boolean;
   streamMode: "both" | "addons" | "p2p";
   queueDrivesNav: boolean;
   streamCacheRetentionHours: number;
@@ -498,6 +506,8 @@ export type Settings = {
   sublingKeysFirst: boolean;
   /** Offer to make subtitles from the sound over a video that has none. */
   sublingOfferMade: boolean;
+  /** Subling on the TV (src/lib/subling/tv). Apart from sublingInPlayer, which is the Mac's. */
+  sublingTv: SublingTv;
   subHideSdh: boolean;
   secondarySubLang: string;
   subSecondaryPlacement: "top" | "bottom";
@@ -585,6 +595,8 @@ export type Settings = {
   _lineFreeOptInV1: boolean;
   /** One-time move of profiles still on the old default look to Studio. */
   _studioDefaultV1: boolean;
+  /** One-time switch-off of the seasonal look, which became opt-in (Pier offers it each season). */
+  _seasonalOptInV1: boolean;
   mpvExtraOptions: string;
   mpvInputConf: string;
   customGlslShaders: CustomFileItem[];
@@ -728,6 +740,12 @@ export type Settings = {
   sportsOnlyMyTeams: boolean;
   /** Notify 10 minutes before every game of a followed team. */
   sportsTeamReminders: boolean;
+  /** On a television: a banner when a followed game starts, scores or ends. */
+  sportsScoreAlerts: boolean;
+  /** Notify once when a followed team's game is tied or nearly so late on. Starts as sportsTeamReminders. */
+  sportsCloseGameAlerts: boolean;
+  /** A thin row of live scores at the top of every page. */
+  sportsScoreStrip: boolean;
   /** Scores and schedules need no provider; streams do. Off until asked for. */
   sportsWithoutProvider: boolean;
   hideSpoilers: boolean;
@@ -924,6 +942,7 @@ export type Settings = {
     };
   };
   calendarSource:
+    | "coming-up"
     | "library"
     | "all"
     | "trakt"
@@ -964,6 +983,8 @@ export type Settings = {
     channels: { discord: boolean; telegram: boolean; desktop: boolean };
   }>;
   downloadDir: string;
+  /** Only on a TV that has it: Home during a video shrinks it into a corner. */
+  pipOnHome: boolean;
   downloadCreateFolders: boolean;
   ebookDownloadDir: string;
   ebookDownloadCreateFolders: boolean;
@@ -993,11 +1014,12 @@ export type Settings = {
   iptvForceProxy: boolean;
   iptvEpgOffsetHours: number;
   sidebarCollapsed: boolean;
-  /** Studio: the menu panel is tucked away. The left edge of the window slides it out. */
+  /** Studio: the menu panel is folded down to its icon rail (on a phone it hides instead). */
   studioMenuHidden: boolean;
   /**
    * Studio: the menu as a floating panel, or Harbor's old full-height sidebar with the same pages.
    * Null is the classic menu. It belongs to this device, so it never syncs.
+   * On the Google TV app (Big Picture in Studio) it starts as "classic".
    */
   studioMenuStyle: "classic" | "floating" | null;
   /** Not used since the menu has four groups (2026-12-18); kept so saved settings still read. */
@@ -1006,6 +1028,8 @@ export type Settings = {
   studioRailHidden: string[];
   /** Posters of the last titles watched, at the end of Studio's menu. */
   studioRailRecents: boolean;
+  /** Studio's left menu: true keeps it open with names, false leaves icons until it has focus. */
+  studioRailOpen: boolean;
   showQuickGameLibrary: boolean;
   gamesOpenInLibrary: boolean;
   wrappedButton: boolean;

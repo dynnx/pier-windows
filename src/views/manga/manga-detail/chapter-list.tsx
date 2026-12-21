@@ -775,6 +775,7 @@ export function ChapterList({
           className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-ink-subtle"
         />
         <input
+          data-search-box=""
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("Search chapters...")}

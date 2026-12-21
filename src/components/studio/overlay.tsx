@@ -5,9 +5,8 @@ import { AnchoredMenu } from "@/components/anchored-menu";
 import { ModalShell, useEscape, useModalExit } from "@/components/modal-shell";
 import { useT } from "@/lib/i18n";
 
-/** The dark rounded card every Studio menu, popover and context menu sits on. */
-export const surfaceClass =
-  "rounded-[var(--studio-radius-lg)] border border-edge bg-elevated text-ink shadow-[var(--studio-shadow-pop)]";
+/** The dark rounded card every Studio menu, popover and context menu sits on (studio.css). */
+export const surfaceClass = "studio-sheet text-ink";
 
 /** A menu-like surface with Studio's look. Use inside Popover, or alone for a context menu. */
 export function MenuSurface({
@@ -73,11 +72,7 @@ export function MenuSeparator() {
 }
 
 export function MenuLabel({ children }: { children: ReactNode }) {
-  return (
-    <div className="px-2.5 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-subtle">
-      {children}
-    </div>
-  );
+  return <div className="px-2.5 pb-1 pt-2 text-[13px] font-medium text-ink-subtle">{children}</div>;
 }
 
 /**
@@ -161,7 +156,11 @@ export function Dialog({
           <div className="flex items-start gap-3 px-6 pb-3 pt-5">
             <div className="min-w-0 flex-1">
               {title && (
-                <h2 id={titleId} className="text-[17px] font-semibold leading-6 text-ink">
+                <h2
+                  id={titleId}
+                  data-studio-heading
+                  className="text-[17px] font-semibold leading-6 text-ink"
+                >
                   {title}
                 </h2>
               )}
@@ -224,7 +223,7 @@ export function Drawer({
         aria-modal="true"
         aria-label={label}
         onMouseDown={(e) => e.stopPropagation()}
-        className={`${side === "start" ? "studio-anim-drawer border-e" : "studio-anim-drawer-end border-s"} absolute bottom-[var(--studio-dock-h,0px)] top-0 flex flex-col border-edge bg-surface shadow-[var(--studio-shadow-panel)]`}
+        className={`${side === "start" ? "studio-anim-drawer border-e" : "studio-anim-drawer-end border-s"} studio-glass absolute bottom-[var(--studio-dock-h,0px)] top-0 flex flex-col border-edge bg-surface shadow-[var(--studio-shadow-panel)]`}
         style={{
           width: `min(${width}px, 100vw)`,
           ...(side === "start" ? { insetInlineStart: offset } : { insetInlineEnd: 0 }),

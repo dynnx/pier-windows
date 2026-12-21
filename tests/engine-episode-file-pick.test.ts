@@ -47,6 +47,11 @@ function engineResolver({ files: listed, remote = false, completed = null }: Eng
         return true;
       },
     },
+    "@/lib/torrent/direct-gate": {
+      DEBRID_ONLY: "debrid-only",
+      needsDirectYes: () => false,
+      directAllowedFor: () => true,
+    },
     "@/lib/torrent/stremio-stream": {
       ...stremioStream,
       createAndListFiles: async () => {

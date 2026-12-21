@@ -285,7 +285,7 @@ test("every text that comes from data has its own direction beside the app's wor
       "on the column's side",
     );
     assert.deepEqual(
-      [...group("Addon")!.querySelectorAll("button > bdi")].map((label) => label.textContent),
+      [...group("Add-on")!.querySelectorAll("button > bdi")].map((label) => label.textContent),
       ["All", "Comet (v2)", "Other"],
     );
     assert.equal(raw('[data-cell="from"] bdi'), "Comet (v2)");
@@ -494,11 +494,11 @@ test("an anime episode gets the groups its sources offer, with counts", async ()
     isAnime: true,
   });
   try {
-    assert.deepEqual(groupNames(), ["Release", "Audio", "Resolution", "Addon"]);
+    assert.deepEqual(groupNames(), ["Release", "Audio", "Resolution", "Add-on"]);
     assert.deepEqual(choices("Release"), ["All chosen", "Single episode3", "Batch1"]);
     assert.deepEqual(choices("Audio"), ["Any chosen", "Subbed2", "Dubbed1", "Dual1"]);
     assert.deepEqual(choices("Resolution"), ["Any chosen", "1080p3", "720p1"]);
-    assert.deepEqual(choices("Addon"), ["All chosen", "Comet2", "Torrentio2"]);
+    assert.deepEqual(choices("Add-on"), ["All chosen", "Comet2", "Torrentio2"]);
   } finally {
     await view.unmount();
   }

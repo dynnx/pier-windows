@@ -10,6 +10,7 @@ import * as playbackHistory from "../src/lib/playback-history";
 import * as continuation from "../src/lib/player/continue-playback";
 import * as subtitleChoice from "../src/lib/player/subtitle-choice";
 import * as trackPreferences from "../src/lib/player/track-preferences";
+import * as sublingLanguages from "../src/lib/subling/languages";
 import * as audioLanguage from "../src/lib/player/audio-language";
 import * as language from "../src/lib/subtitles/language";
 import { initialPlayerSnapshot, type PlayerStatus, type TrackInfo } from "../src/lib/player/bridge";
@@ -90,6 +91,7 @@ async function fixture(remembered = true) {
     "@/lib/player/mpv-properties": {},
     "@/lib/player/subtitle-delay-scope": { initialDelayForSelectedTrack: () => 0 },
     "@/lib/player/track-preferences": trackPreferences,
+    "@/lib/subling/languages": sublingLanguages,
     "@/lib/player/audio-language": audioLanguage,
     "@/lib/providers/original-language": { resolveOriginalLanguage: async () => "" },
     "@/lib/providers/tmdb": {},

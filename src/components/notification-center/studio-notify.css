@@ -3,7 +3,7 @@
 @keyframes studio-notify-in {
   from {
     opacity: 0;
-    transform: translateX(-6px);
+    transform: translateX(-6px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -23,11 +23,28 @@
 }
 
 .studio-notify-drawer {
-  animation: studio-notify-in 150ms var(--studio-ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+  border-radius: 16px;
+  transform-origin: left bottom;
+  animation: studio-notify-in 220ms var(--studio-ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+[dir="rtl"] .studio-notify-drawer {
+  transform-origin: right bottom;
+}
+
+/* Notices and Tasks: a dark track and a grey chip, not the white pill of the page tabs. */
+.studio-notify-tabs {
+  background: color-mix(in srgb, var(--color-ink) 5%, transparent);
+}
+.studio-notify-tabs > span[aria-hidden] {
+  background: var(--studio-on);
+}
+.studio-notify-tabs > [role="radio"][aria-checked="true"] {
+  color: var(--color-ink);
 }
 
 .studio-notify-drawer[data-closing] {
-  animation: studio-notify-in 110ms ease-in reverse both;
+  animation: studio-notify-in 120ms ease-in reverse both;
   pointer-events: none;
 }
 

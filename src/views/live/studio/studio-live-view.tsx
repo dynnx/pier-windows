@@ -456,8 +456,10 @@ export function StudioLiveView({ active }: { active: boolean }) {
         data-live-page
         className="media-start-scroll min-h-0 flex-1 overflow-y-auto"
       >
-        <PageHeader title={t("Live TV")} subtitle={subtitle} />
-        <div className="pt-6">
+        {/* Studio hides the start page's own heading (polish.css), so the page title lives here
+            as on every other Studio page. */}
+        <PageHeader title={t("Live TV")} />
+        <div className="pt-5">
           <PlaylistEmpty offerFree onSave={(entry) => addPlaylist(entry)} />
         </div>
       </main>

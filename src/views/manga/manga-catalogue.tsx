@@ -30,7 +30,8 @@ import { BrowseEmpty, SkeletonGrid } from "./manga-browse/states";
 import { PrivateReadingToggle } from "./private-reading-toggle";
 import { useListingCards } from "./use-listing-cards";
 
-const GRID = "repeat(auto-fill, minmax(150px, 1fr))";
+// Covers lead the page, so they get the room and the controls above them stay small.
+const GRID = "repeat(auto-fill, minmax(190px, 1fr))";
 const TYPING_MS = 350;
 
 function Chip({
@@ -52,10 +53,8 @@ function Chip({
       onClick={onClick}
       aria-pressed={active}
       disabled={disabled}
-      className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold transition-colors disabled:opacity-60 ${
-        active
-          ? "bg-ink text-canvas"
-          : "bg-elevated/40 text-ink-muted ring-1 ring-edge-soft/60 hover:bg-elevated hover:text-ink"
+      className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium transition-colors disabled:opacity-60 ${
+        active ? "bg-ink text-canvas" : "text-ink-muted hover:bg-elevated/60 hover:text-ink"
       }`}
     >
       {icon}
@@ -230,7 +229,7 @@ export function MangaCatalogue({
   const filters = filterCount(browse.filter);
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-[160px] max-w-sm flex-1">
           <Search
@@ -238,21 +237,22 @@ export function MangaCatalogue({
             className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-ink-subtle"
           />
           <input
+            data-search-box=""
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("Search manga...")}
-            className="w-full rounded-full bg-elevated/40 py-2.5 ps-10 pe-4 text-[13.5px] text-ink outline-none ring-1 ring-edge-soft/60 placeholder:text-ink-subtle focus:ring-edge"
+            className="w-full rounded-full bg-elevated/40 py-2 ps-10 pe-4 text-[13px] text-ink outline-none ring-1 ring-edge-soft/60 placeholder:text-ink-subtle focus:ring-edge"
           />
         </div>
         <div className="ms-auto flex flex-wrap items-center gap-2">
-          <PrivateReadingToggle />
+          <PrivateReadingToggle compact />
           <button
             type="button"
             onClick={onOpenDownloads}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-edge-soft bg-elevated/40 px-3 text-[13px] text-ink transition-colors hover:bg-elevated/70"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-elevated/40 px-2.5 text-[12.5px] text-ink transition-colors hover:bg-elevated/70"
           >
-            <ArrowDownToLine size={16} strokeWidth={2} />
+            <ArrowDownToLine size={15} strokeWidth={2} />
             {t("Downloads")}
             {downloads > 0 && (
               <span className="rounded-full bg-elevated px-2 py-0.5 text-[11.5px] font-semibold tabular-nums text-ink ring-1 ring-edge-soft">
@@ -263,18 +263,21 @@ export function MangaCatalogue({
           <button
             type="button"
             onClick={onBrowseSources}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-edge-soft bg-elevated/40 px-3 text-[13px] text-ink transition-colors hover:bg-elevated/70"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-elevated/40 px-2.5 text-[12.5px] text-ink transition-colors hover:bg-elevated/70"
           >
-            <Server size={16} strokeWidth={2} />
+            <Server size={15} strokeWidth={2} />
             {t("Browse one source")}
             <ChevronRight size={14} className="text-ink-subtle rtl:rotate-180" />
           </button>
-          <ManageServersButton onClick={onManageSources} className="shrink-0" />
+          <ManageServersButton
+            onClick={onManageSources}
+            className="shrink-0 !border-transparent !px-2 !py-1.5"
+          />
         </div>
       </div>
 
       {!found && (
-        <div className="flex flex-wrap items-center gap-2 border-b border-edge-soft/60 pb-4">
+        <div className="-mx-1 flex items-center gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Chip
             active={filtering || browse.shelf === "custom"}
             onClick={() => setFiltering((open) => !open)}
@@ -296,7 +299,7 @@ export function MangaCatalogue({
           >
             {t("Surprise me")}
           </Chip>
-          <span className="mx-1 h-5 w-px bg-edge-soft" />
+          <span className="mx-1.5 h-4 w-px shrink-0 bg-edge-soft" />
           {MANGA_SHELVES.map((shelf) => (
             <Chip
               key={shelf.id}
@@ -314,7 +317,7 @@ export function MangaCatalogue({
       )}
 
       {items.length > 0 ? (
-        <div className="grid gap-x-4 gap-y-7" style={{ gridTemplateColumns: GRID }}>
+        <div className="mt-2 grid gap-x-5 gap-y-8" style={{ gridTemplateColumns: GRID }}>
           {items.map((listing) => (
             <MangaCard key={listing.key} manga={card(listing)} onOpen={onOpen} />
           ))}

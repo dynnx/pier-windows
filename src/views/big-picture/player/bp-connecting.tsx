@@ -456,7 +456,7 @@ export function BpConnecting({
                 className={
                   studio
                     ? "text-[clamp(17px,2.5vh,28px)] font-semibold text-ink"
-                    : "text-[clamp(13px,1.65vh,19px)] font-bold uppercase tracking-[0.17em] text-ink"
+                    : "text-[clamp(12.5px,1.65vh,19px)] font-bold uppercase tracking-[0.17em] text-ink"
                 }
               >
                 {label}

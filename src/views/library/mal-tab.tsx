@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { fetchMalList, readCachedMalList } from "@/lib/mal/lists";
+import { EmptyState } from "@/components/studio";
 import { deleteListEntry, saveListEntry } from "@/lib/mal/mutations";
 import { useMal } from "@/lib/mal/provider";
 import type { MalListEntry, MalListStatus } from "@/lib/mal/types";
@@ -166,14 +167,12 @@ export function MalTab() {
   }
   if (entries.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-edge-soft bg-canvas/30 px-8 py-16 text-center">
-        <h2 className="text-[16px] font-semibold text-ink">{t("Your MyAnimeList is empty")}</h2>
-        <p className="max-w-md text-[13px] leading-relaxed text-ink-muted">
-          {t(
-            "Add anime to your MyAnimeList and they show up here, grouped by status and ready to edit.",
-          )}
-        </p>
-      </div>
+      <EmptyState
+        title={t("Your MyAnimeList is empty")}
+        description={t(
+          "Add anime to your MyAnimeList and they show up here, grouped by status and ready to edit.",
+        )}
+      />
     );
   }
 

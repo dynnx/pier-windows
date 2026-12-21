@@ -18,7 +18,14 @@ import { useSettings } from "@/lib/settings";
 import { useHideAnimeRows } from "@/lib/anime-hide";
 import { safeHomeRows } from "./bp-home-rows";
 
-export type BpCatalog = { rows: HomeRow[]; hero: Meta[]; loading: boolean; failed: boolean };
+export type BpCatalog = {
+  rows: HomeRow[];
+  /** Every row there is under its own name, hidden ones too, in the order nobody changed. */
+  all: HomeRow[];
+  hero: Meta[];
+  loading: boolean;
+  failed: boolean;
+};
 
 type Built = { rows: HomeRow[]; hero: Meta[] };
 
@@ -110,7 +117,7 @@ export function useBpCatalog(): BpCatalog {
     };
   }, [key, authKey]);
 
-  const ordered = useMemo(() => {
+  const every = useMemo(() => {
     const seen = new Set<string>();
     const all: HomeRow[] = [];
     for (const row of [...extra.before, ...built.rows, ...extra.after]) {
@@ -118,10 +125,14 @@ export function useBpCatalog(): BpCatalog {
       seen.add(row.key);
       all.push(row);
     }
-    return applyHomeRowCustomization(all, safeHomeRows(settings.homeRows), false);
-  }, [extra.before, extra.after, built.rows, settings.homeRows]);
+    return all;
+  }, [extra.before, extra.after, built.rows]);
 
-  const rows = useHideAnimeRows(ordered);
+  const all = useHideAnimeRows(every);
+  const rows = useMemo(
+    () => applyHomeRowCustomization(all, safeHomeRows(settings.homeRows), false),
+    [all, settings.homeRows],
+  );
   // Desktop takes its top ten off the first home row (views/home.tsx). Nothing in
   // the TV shell ever did, so isTop10 was permanently false and the top-ten mark
   // could not appear on Home however the user had it set. Keyed on the ids so a
@@ -131,5 +142,5 @@ export function useBpCatalog(): BpCatalog {
   const top10 = useMemo(() => lead, [leadKey]);
   useBpTop10Base(top10);
 
-  return { rows, hero: built.hero, loading, failed };
+  return { rows, all, hero: built.hero, loading, failed };
 }

@@ -16,7 +16,7 @@ export function SoundtrackRow({ album }: { album: FilmSoundtrack }) {
     <button
       type="button"
       onClick={open}
-      className="rounded-md text-ink underline-offset-4 transition-colors hover:text-accent hover:underline"
+      className="rounded-md text-start text-ink underline-offset-4 transition-colors hover:text-accent hover:underline"
     >
       {album.title}
     </button>

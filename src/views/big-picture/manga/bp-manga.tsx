@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { BookOpen, Library, Puzzle, Search, Shuffle, SlidersHorizontal } from "lucide-react";
+import { BookOpen, Library, ListChecks, Puzzle, Search, Shuffle, SlidersHorizontal } from "lucide-react";
 import { pushBigPicture } from "@/lib/big-picture";
 import {
   filterCount,
@@ -115,7 +115,7 @@ function BpMangaSide() {
   const held = sources.map((source) => source.id).join("|");
   const progress = useMangaProgressList();
   const favorites = useMangaFavorites();
-  const { reading, planned } = useBpMangaLists();
+  const { reading, planned, groups } = useBpMangaLists();
   const [draft, setDraft] = useState<MangaFilter | null>(null);
   const [surprising, setSurprising] = useState(false);
 
@@ -242,6 +242,14 @@ function BpMangaSide() {
                 restoreKey="manga:sources"
                 onSelect={() => pushBigPicture({ kind: "manga-sources" })}
               />
+              {groups.length > 0 && (
+                <BpChip
+                  label="AniList"
+                  icon={<ListChecks {...ICON} />}
+                  restoreKey="manga:lists"
+                  onSelect={() => pushBigPicture({ kind: "manga-lists" })}
+                />
+              )}
             </BpChipRow>
           </div>
 
@@ -265,7 +273,7 @@ function BpMangaSide() {
                     <span className="text-[clamp(15px,2.2vh,26px)] font-semibold text-ink">
                       {t("Add a source to start reading")}
                     </span>
-                    <span className="text-[clamp(13px,1.7vh,20px)] text-ink-subtle group-data-[bp-focus=true]:text-ink [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)]">
+                    <span className="text-[clamp(12px,1.7vh,20px)] text-ink-subtle group-data-[bp-focus=true]:text-ink [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)]">
                       {t(
                         "Pier lists the titles. Extensions such as {names} bring the chapters.",
                         {

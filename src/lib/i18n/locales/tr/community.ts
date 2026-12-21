@@ -17,6 +17,12 @@ const community: Record<string, string> = {
   "No comics source is on.": "Açık bir çizgi roman kaynağı yok.",
   "Manage sources": "Kaynakları yönet",
   "Adding…": "Ekleniyor…",
+  "No add-ons match": "Eşleşen eklenti yok",
+  "Reading the list…": "Liste okunuyor…",
+  "Movies and TV": "Filmler ve diziler",
+  "Stremio add-ons": "Stremio eklentileri",
+  "If you have a link to one, add it here.": "Bir bağlantın varsa buraya ekle.",
+  "Nothing else to add here": "Buraya eklenecek başka bir şey yok",
 };
 
 export default community;

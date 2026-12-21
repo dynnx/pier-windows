@@ -58,7 +58,7 @@ export function BpTasteDetail({ meta }: { meta: Meta | null }) {
         )}
 
         {(rating || facts.length > 0) && (
-          <span className="flex flex-wrap items-center gap-x-[clamp(8px,0.9vw,15px)] gap-y-[clamp(3px,0.4vh,7px)] text-[clamp(10px,1.35vh,15px)] [[data-bp-studio]_&]:text-[clamp(13px,1.6vh,18px)] font-semibold text-ink-subtle">
+          <span className="flex flex-wrap items-center gap-x-[clamp(8px,0.9vw,15px)] gap-y-[clamp(3px,0.4vh,7px)] text-[clamp(10px,1.35vh,15px)] [[data-bp-studio]_&]:text-[clamp(12px,1.6vh,18px)] font-semibold text-ink-subtle">
             {rating && (
               <span className="flex items-center gap-[clamp(5px,0.5vw,9px)] text-ink">
                 <ImdbIcon className="h-[1.45em] w-auto shrink-0" />
@@ -79,7 +79,7 @@ export function BpTasteDetail({ meta }: { meta: Meta | null }) {
         )}
 
         {meta.description && (
-          <span className="line-clamp-3 max-w-[46ch] text-[clamp(13px,1.4vh,16px)] [[data-bp-studio]_&]:text-[clamp(13px,1.65vh,19px)] leading-relaxed text-ink-subtle">
+          <span className="line-clamp-3 max-w-[46ch] text-[clamp(10.5px,1.4vh,16px)] [[data-bp-studio]_&]:text-[clamp(12px,1.65vh,19px)] leading-relaxed text-ink-subtle">
             {meta.description}
           </span>
         )}

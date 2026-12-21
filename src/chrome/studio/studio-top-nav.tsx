@@ -10,7 +10,7 @@ import {
   type RefObject,
 } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, Ellipsis, Lock, Search } from "lucide-react";
-import { AccountMenu } from "@/chrome/account-menu/account-menu";
+import { AccountMenu, type AccountActions } from "@/chrome/account-menu/account-menu";
 import { useSidebarNavigation } from "@/chrome/context-page-navigation";
 import { NavHiddenTray } from "@/chrome/nav-edit";
 import { useNavEditMode } from "@/chrome/nav-edit-mode";
@@ -96,6 +96,7 @@ export function StudioTopNav({ look }: { look: StudioTopStyle }) {
   const ruler = useRef<HTMLDivElement>(null);
   const profile = useRef<HTMLDivElement>(null);
   const openAccount = useRef<() => void>(() => {});
+  const accountActions = useRef<AccountActions | null>(null);
 
   const closeList = () => setList(null);
   const toggleList = (id: ListId) => (e: MouseEvent<HTMLElement>) => {
@@ -186,6 +187,7 @@ export function StudioTopNav({ look }: { look: StudioTopStyle }) {
             expanded: list?.id === "account",
             onToggle: toggleList("account"),
             openRef: openAccount,
+            actions: accountActions,
           }}
         />
       )}
@@ -377,6 +379,7 @@ export function StudioTopNav({ look }: { look: StudioTopStyle }) {
           live={live}
           settingsEntry={entries.find((entry) => entry.item.id === "settings")}
           openAccount={openAccount}
+          actions={accountActions}
           onCustomize={() => setCustomizing(true)}
           onClose={closeList}
           go={go}

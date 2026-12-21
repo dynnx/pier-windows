@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Delete, Laptop, LoaderCircle, MonitorSmartphone, Smartphone, Tv } from "lucide-react";
 import { SFX } from "@/lib/sfx";
 import { harborSender, type Harbor, type HarborKind } from "@/lib/tv-link/harbors";
@@ -190,12 +190,35 @@ export function BpPlayerHarbors({
   );
 }
 
-function HarborRow(props: { harbor: Harbor; waiting: boolean; onPick: () => void }) {
+/** Another Pier on the Wi-Fi. */
+export function HarborRow(props: { harbor: Harbor; waiting: boolean; onPick: () => void }) {
   const { harbor, waiting, onPick } = props;
   const t = useBpT();
-  const studio = useBpStudio();
   const Icon = ICONS[harbor.kind];
   const kind = t(HARBOR_KINDS[harbor.kind]);
+  return (
+    <ScreenRow
+      name={harbor.name}
+      detail={
+        harborSender.paired(harbor) ? kind : `${kind} · ${t("asks for a code the first time")}`
+      }
+      icon={<Icon size={22} strokeWidth={2.1} />}
+      waiting={waiting}
+      onPick={onPick}
+    />
+  );
+}
+
+/** A screen the film can go to. */
+export function ScreenRow(props: {
+  name: string;
+  detail: string;
+  icon: ReactNode;
+  waiting: boolean;
+  onPick: () => void;
+}) {
+  const { name, detail, icon, waiting, onPick } = props;
+  const studio = useBpStudio();
   return (
     <div data-bp-row style={{ containIntrinsicSize: "auto 96px" }}>
       <button
@@ -222,17 +245,15 @@ function HarborRow(props: { harbor: Harbor; waiting: boolean; onPick: () => void
               className="animate-spin motion-reduce:[animation-duration:2.4s]"
             />
           ) : (
-            <Icon size={22} strokeWidth={2.1} />
+            icon
           )}
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-[clamp(3px,0.4vh,7px)]">
           <span className="line-clamp-1 text-[clamp(14px,1.95vh,23px)] font-semibold leading-tight">
-            {harbor.name}
+            {name}
           </span>
-          <span className="line-clamp-1 text-[clamp(13px,1.6vh,18px)] font-medium opacity-65">
-            {harborSender.paired(harbor)
-              ? kind
-              : `${kind} · ${t("asks for a code the first time")}`}
+          <span className="line-clamp-1 text-[clamp(12px,1.6vh,18px)] font-medium opacity-65">
+            {detail}
           </span>
         </span>
       </button>
@@ -241,7 +262,13 @@ function HarborRow(props: { harbor: Harbor; waiting: boolean; onPick: () => void
 }
 
 /** A remote has no digits, so the code is picked on screen. */
-function CodeKeys({ busy, onCode }: { busy: boolean; onCode: (code: string) => Promise<void> }) {
+export function CodeKeys({
+  busy,
+  onCode,
+}: {
+  busy: boolean;
+  onCode: (code: string) => Promise<void>;
+}) {
   const t = useBpT();
   const studio = useBpStudio();
   const [code, setCode] = useState("");

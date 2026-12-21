@@ -1,6 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ClipboardCopy, LogIn } from "lucide-react";
-import stremioWordmark from "@/assets/stremio-wordmark.png";
 import nuvioLogo from "@/assets/nuvio.png";
 import { AuthModal } from "@/components/auth-modal";
 import { NuvioAuthModal } from "@/components/nuvio-auth-modal";
@@ -117,16 +116,19 @@ export function CWSection({
     };
   }, [items]);
 
-  const signInButton = signedIn ? null : (
-    <button
-      type="button"
-      onClick={() => setShowAuth(true)}
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-edge-soft px-3 py-1 text-[12.5px] font-medium text-ink-subtle transition-colors hover:bg-raised hover:text-ink"
-    >
-      <LogIn size={13} strokeWidth={2.2} />
-      {t("profile.signIn")}
-    </button>
-  );
+  // Pier keeps its own progress, so Stremio is an extra and the row doesn't ask for it up top.
+  // Nuvio is still asked for: choosing it as the account provider means wanting its history.
+  const signInButton =
+    signedIn || !isNuvio ? null : (
+      <button
+        type="button"
+        onClick={() => setShowAuth(true)}
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-edge-soft px-3 py-1 text-[12.5px] font-medium text-ink-subtle transition-colors hover:bg-raised hover:text-ink"
+      >
+        <LogIn size={13} strokeWidth={2.2} />
+        {t("profile.signIn")}
+      </button>
+    );
 
   const authModal = showAuth ? (
     isNuvio ? (
@@ -233,10 +235,16 @@ export function CWSection({
         </h3>
         {signInButton}
       </div>
-      <div className="flex items-center justify-center rounded-2xl border border-dashed border-edge px-6 py-14 text-center">
+      <div
+        className={
+          studio
+            ? "flex items-center py-1"
+            : "flex items-center justify-center rounded-2xl border border-dashed border-edge px-6 py-14 text-center"
+        }
+      >
         {signedIn ? (
           <p className="text-[15.5px] leading-relaxed text-ink-muted">
-            {t("Nothing in progress yet. Press Play on something.")}
+            {t("Press Play on anything and it shows up here.")}
           </p>
         ) : isNuvio ? (
           <div className="flex flex-col items-center gap-3">
@@ -253,23 +261,11 @@ export function CWSection({
             </button>
           </div>
         ) : (
-          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[15.5px] leading-relaxed text-ink-muted">
-            <span>{t("Sign in to")}</span>
-            <button
-              type="button"
-              onClick={() => setShowAuth(true)}
-              className="rounded-md transition-opacity hover:opacity-80"
-              aria-label={t("profile.signIn")}
-            >
-              <img
-                src={stremioWordmark}
-                alt="Stremio"
-                className="relative top-0.5 h-7 w-auto select-none grayscale invert"
-                draggable={false}
-              />
-            </button>
-            <span>{t("to bring in your library.")}</span>
-          </p>
+          <div className={`flex flex-col gap-1.5 ${studio ? "items-start" : "items-center"}`}>
+            <p className="text-[15.5px] leading-relaxed text-ink-muted">
+              {t("Press Play on anything and it shows up here.")}
+            </p>
+          </div>
         )}
       </div>
       {authModal}

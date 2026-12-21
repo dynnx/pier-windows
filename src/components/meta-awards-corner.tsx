@@ -160,7 +160,7 @@ function ClassicCorner({
       lines.push(`${item.wins} ${pluralizeNoun(item.type, item.wins)}`);
     } else if (item.nominations > 0) {
       lines.push(
-        `${item.nominations} ${pluralizeNoun(item.type, item.nominations)} ${item.nominations === 1 ? "nomination" : "nominations"}`,
+        `${item.nominations} ${NOUN_FOR[item.type] ?? "Award"} ${item.nominations === 1 ? "nomination" : "nominations"}`,
       );
     }
   }

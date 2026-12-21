@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Pause, Trash2 } from "lucide-react";
 import { Play } from "@/components/icons/play-filled";
 import { useT } from "@/lib/i18n";
+import { confirmAction } from "@/lib/confirm-action";
+import { agreeToDownload, directAllowedFor, neverWithoutDebrid } from "@/lib/torrent/direct-gate";
 import {
   torrentEnginePause,
   torrentEngineRemove,
@@ -23,6 +25,23 @@ export function ActiveTorrentRow({
   const [armed, setArmed] = useState(false);
   const armTimer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(armTimer.current), []);
+
+  // Going on means joining the other people who share it, so with debrid linked that is asked.
+  const blocked = neverWithoutDebrid();
+  const resume = async () => {
+    if (!directAllowedFor(item.infoHash)) {
+      const yes = await confirmAction({
+        title: t("Download without debrid"),
+        message: t(
+          "Playing without debrid lets other people sharing this file see your IP address.",
+        ),
+        confirmLabel: t("Resume"),
+      });
+      if (!yes) return;
+      agreeToDownload(item.infoHash);
+    }
+    onRun(torrentEngineResume(item.infoHash));
+  };
 
   return (
     <li className="flex items-center gap-4 rounded-2xl border border-edge-soft bg-elevated/40 p-3">
@@ -53,7 +72,11 @@ export function ActiveTorrentRow({
       <div className="flex shrink-0 items-center gap-1">
         {!done &&
           (item.paused ? (
-            <IconBtn label={t("Resume")} onClick={() => onRun(torrentEngineResume(item.infoHash))}>
+            <IconBtn
+              label={blocked ? t("Never play without debrid") : t("Resume")}
+              disabled={blocked}
+              onClick={() => void resume()}
+            >
               <Play size={16} fill="currentColor" strokeWidth={0} />
             </IconBtn>
           ) : (
@@ -93,10 +116,12 @@ export function ActiveTorrentRow({
 
 function IconBtn({
   label,
+  disabled = false,
   onClick,
   children,
 }: {
   label: string;
+  disabled?: boolean;
   onClick: () => void;
   children: ReactNode;
 }) {
@@ -104,9 +129,10 @@ function IconBtn({
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
       aria-label={label}
       title={label}
-      className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-subtle transition duration-150 hover:bg-ink/10 hover:text-ink active:scale-90"
+      className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-subtle transition duration-150 hover:bg-ink/10 hover:text-ink active:scale-90 disabled:pointer-events-none disabled:opacity-40"
     >
       {children}
     </button>

@@ -1,0 +1,158 @@
+/*
+ * One look for the parts that show up everywhere: the side menu, every other menu, pop-up windows,
+ * search boxes and tabs. Pages draw these in many ways, so the shared shape is set here. Studio
+ * only; Pier classic, Big Picture and the phone page never match.
+ */
+
+:root[data-theme-layout="studio"] {
+  --kit-radius: 12px;
+  --kit-row-radius: 8px;
+  --kit-line: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  --kit-shadow: 0 16px 40px -16px rgb(0 0 0 / 60%), 0 2px 8px -4px rgb(0 0 0 / 35%);
+}
+
+/* ── Side menu ── */
+:root[data-theme-layout="studio"] [data-studio-menu-panel] .studio-rail-item {
+  font-weight: 450;
+  color: color-mix(in srgb, var(--color-ink) 72%, transparent);
+}
+:root[data-theme-layout="studio"] [data-studio-menu-panel] .studio-rail-item > span {
+  font-size: 15px;
+}
+:root[data-theme-layout="studio"] [data-studio-menu-panel] .studio-rail-item:hover,
+:root[data-theme-layout="studio"] [data-studio-menu-panel] .studio-rail-item:focus-visible,
+:root[data-theme-layout="studio"] [data-studio-menu-panel] .studio-rail-item[data-active] {
+  color: var(--color-ink);
+}
+:root[data-theme-layout="studio"] [data-studio-menu-panel] .studio-rail-item[data-active] {
+  font-weight: 550;
+}
+:root[data-theme-layout="studio"] [data-studio-menu-panel] .studio-rail-item svg {
+  stroke-width: 1.6;
+}
+/* A soft fill marks the page on screen. No outline. */
+:root[data-theme-layout="studio"] [data-studio-menu-panel] .studio-rail-mark {
+  border-radius: var(--kit-row-radius);
+  background: color-mix(in srgb, var(--color-ink) 9%, transparent);
+  box-shadow: none;
+}
+:root[data-theme-layout="studio"] [data-studio-menu-panel="classic"] [data-harbor-search] {
+  margin-bottom: 6px;
+}
+
+/* ── Menus ── */
+:root[data-theme-layout="studio"]
+  [role="menu"][class*="shadow"]:not([data-studio-menu-panel]):not([data-bp-root] *) {
+  border-radius: var(--kit-radius);
+  border-color: var(--kit-line);
+  box-shadow: var(--kit-shadow);
+}
+:root[data-theme-layout="studio"] .context-menu-position {
+  --context-menu-radius: var(--kit-radius);
+}
+:root[data-theme-layout="studio"] .context-menu-motion {
+  animation-duration: 140ms;
+}
+:root[data-theme-layout="studio"] .context-menu-surface {
+  border-color: var(--kit-line);
+  background: var(--color-elevated);
+  box-shadow: var(--kit-shadow);
+}
+:root[data-theme-layout="studio"] .context-menu-item {
+  min-height: 34px;
+  padding-block: 7px;
+  border-radius: var(--kit-row-radius);
+  font-size: 14px;
+}
+:root[data-theme-layout="studio"] .context-menu-section-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+:root[data-theme-layout="studio"] .context-menu-shortcut {
+  font-size: 12.5px;
+}
+:root[data-theme-layout="studio"]
+  [role="menu"]:not([data-studio-menu-panel])
+  > :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):not(
+    .context-menu-item
+  ):not([data-bp-root] *) {
+  border-radius: var(--kit-row-radius);
+}
+:root[data-theme-layout="studio"] [role="menu"] .uppercase[class*="tracking-"] {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+/* ── Pop-up windows ── */
+:root[data-theme-layout="studio"]:not([data-player-chrome-mounted])
+  [role="dialog"]
+  :is(h1, h2):not([data-bp-root] *):not([data-studio-hero] *) {
+  font-family: var(--studio-font-title, var(--font-display));
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+:root[data-theme-layout="studio"]
+  [role="dialog"]
+  :is(.rounded-2xl, .rounded-3xl)[class*="shadow"]:not([data-bp-root] *),
+:root[data-theme-layout="studio"]
+  [role="dialog"]:is(.rounded-md, .rounded-xl, .rounded-2xl, .rounded-3xl)[class*="shadow"]:not(
+    [data-bp-root] *
+  ) {
+  border-radius: 14px;
+  border-color: var(--kit-line);
+}
+:root[data-theme-layout="studio"] [role="dialog"] .uppercase[class*="tracking-"] {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+/* ── Tabs ── */
+:root[data-theme-layout="studio"] .harbor-layer-active main [role="tab"] {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-layout="studio"] .context-menu-motion {
+    animation: none;
+  }
+}
+
+/* ── Search boxes ── One height, one shape, one fill, wherever they are drawn. */
+:root[data-theme-layout="studio"] [data-search-box] {
+  height: 40px;
+  padding-block: 0;
+  border-color: transparent;
+  border-radius: 999px;
+  background: var(--color-elevated);
+  box-shadow: none;
+  transition: background-color 140ms ease;
+}
+:root[data-theme-layout="studio"] [data-search-box]:is(:hover, :focus, :focus-within) {
+  background: var(--color-raised);
+}
+:root[data-theme-layout="studio"] [data-search-box]:is(:focus-visible, :focus-within) {
+  outline: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 28%, transparent);
+}
+:root[data-theme-layout="studio"] [data-search-box] input {
+  outline: none;
+  box-shadow: none;
+}
+
+/* The orange logo under the right-click menu is the only bright thing in it. */
+:root[data-theme-layout="studio"] .context-menu-brand-footer {
+  display: none;
+}
+
+:root[data-theme-layout="studio"] [data-media-start] .media-start-primary {
+  border-radius: 999px;
+}
+
+:root[data-theme-layout="studio"] [data-hero-action] {
+  border-radius: 999px;
+}

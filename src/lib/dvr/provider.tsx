@@ -1,7 +1,9 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { isAndroidTv } from "@/lib/platform";
 import { keepRecording } from "./finished";
+import { publishPlans } from "./planned";
 import {
   onServerRecordings,
   readServerRecordings,
@@ -11,7 +13,7 @@ import {
   stopOnServer,
   unplanOnServer,
 } from "./server";
-import type { DvrSession, DvrStartArgs, PlannedRecording } from "./types";
+import type { DvrPlan, DvrSession, DvrStartArgs, PlannedRecording } from "./types";
 
 const IS_TAURI = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -25,10 +27,21 @@ type DvrContextValue = {
   dismiss: (id: string) => void;
   /** What Pier Server starts by itself later. Always empty in the app. */
   planned: PlannedRecording[];
+  /** Shows still to be recorded on a TV, soonest first. Always empty on desktop. */
+  plans: DvrPlan[];
+  plan: (plan: DvrPlan) => Promise<void>;
   unplan: (id: string) => Promise<void>;
 };
 
 const DvrContext = createContext<DvrContextValue | null>(null);
+
+/** What ended while the page was not there goes into its list, and is then forgotten by Rust. */
+async function collectEnded(): Promise<void> {
+  const ended = await invoke<DvrSession[]>("dvr_ended", { seen: [] });
+  if (ended.length === 0) return;
+  for (const session of ended) keepRecording(session);
+  await invoke("dvr_ended", { seen: ended.map((session) => session.id) });
+}
 
 export function DvrProvider({ children }: { children: ReactNode }) {
   const [sessions, setSessions] = useState<DvrSession[]>([]);
@@ -63,6 +76,28 @@ export function DvrProvider({ children }: { children: ReactNode }) {
     });
   }, [readServer]);
 
+  const [plans, setPlans] = useState<DvrPlan[]>([]);
+  useEffect(() => publishPlans(plans), [plans]);
+
+  // A TV records in Rust, which goes on while the page sleeps or is gone.
+  useEffect(() => {
+    if (!IS_TAURI || !isAndroidTv()) return;
+    let stopped = false;
+    let unlisten: UnlistenFn | null = null;
+    void listen<DvrPlan[]>("dvr://plans", (e) => setPlans(e.payload)).then((u) => {
+      if (stopped) u();
+      else unlisten = u;
+    });
+    void invoke<DvrPlan[]>("dvr_plans")
+      .then((list) => !stopped && setPlans(list))
+      .catch(() => {});
+    void collectEnded().catch(() => {});
+    return () => {
+      stopped = true;
+      unlisten?.();
+    };
+  }, []);
+
   useEffect(() => {
     if (!IS_TAURI) return;
     let cancelled = false;
@@ -93,6 +128,7 @@ export function DvrProvider({ children }: { children: ReactNode }) {
     listen<DvrSession>("dvr://done", (e) => {
       setSessions((prev) => prev.filter((s) => s.id !== e.payload.id));
       keepRecording(e.payload);
+      if (isAndroidTv()) void collectEnded().catch(() => {});
       setTerminal((prev) => [...prev.filter((s) => s.id !== e.payload.id), e.payload]);
     })
       .then((u) => unlisteners.push(u))
@@ -100,6 +136,7 @@ export function DvrProvider({ children }: { children: ReactNode }) {
     listen<DvrSession>("dvr://error", (e) => {
       setSessions((prev) => prev.filter((s) => s.id !== e.payload.id));
       keepRecording(e.payload);
+      if (isAndroidTv()) void collectEnded().catch(() => {});
       setTerminal((prev) => [...prev.filter((s) => s.id !== e.payload.id), e.payload]);
     })
       .then((u) => unlisteners.push(u))
@@ -134,6 +171,8 @@ export function DvrProvider({ children }: { children: ReactNode }) {
 
   const unplan = useCallback(
     async (id: string) => {
+      // PARITY-DRIFT: the Google TV app plans recordings in Rust; Pier Server keeps its own plans.
+      if (isAndroidTv()) return invoke<void>("dvr_plan_remove", { id });
       await unplanOnServer(id);
       await readServer();
     },
@@ -143,6 +182,8 @@ export function DvrProvider({ children }: { children: ReactNode }) {
   const defaultDir = useCallback(async () => {
     return invoke<string>("dvr_default_dir");
   }, []);
+
+  const plan = useCallback((next: DvrPlan) => invoke<void>("dvr_plan_add", { plan: next }), []);
 
   const dismiss = useCallback((id: string) => {
     setTerminal((prev) => prev.filter((s) => s.id !== id));
@@ -161,6 +202,8 @@ export function DvrProvider({ children }: { children: ReactNode }) {
         defaultDir,
         dismiss,
         planned,
+        plans,
+        plan,
         unplan,
       }}
     >

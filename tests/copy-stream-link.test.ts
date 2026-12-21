@@ -31,6 +31,7 @@ const torrent = load("src/lib/torrent/stremio-stream.ts", {
   // Stream URL resolution does not need settings; the other P2P tests verify
   // that active-profile settings control torrent availability.
   "@/lib/settings/profile-store": { readActiveSettingsRaw: () => null },
+  "@/lib/torrent/direct-gate": {},
 });
 
 function fixture(

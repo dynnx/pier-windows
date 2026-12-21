@@ -63,14 +63,11 @@ export function StremioStep() {
   if (user) {
     return (
       <div className="flex flex-col gap-6">
-        <span className="text-[12.5px] font-medium uppercase tracking-[0.16em] text-ink-subtle">
-          {t("Step 2 · Stremio")}
-        </span>
         <div className="flex flex-col gap-3">
-          <h1 className="font-display text-[36px] font-medium leading-[1.08] tracking-tight text-ink">
+          <h1 className="font-display text-[28px] font-medium leading-tight tracking-tight text-ink">
             {t("You're in")}
           </h1>
-          <p className="text-[15px] leading-relaxed text-ink-muted">
+          <p className="text-[14px] leading-relaxed text-ink-muted">
             {t("Library and addons will sync in once you're past setup.")}
           </p>
         </div>
@@ -165,14 +162,11 @@ export function StremioStep() {
 
   return (
     <div key="intro" className={`flex flex-col gap-6 ${animClass}`}>
-      <span className="text-[12.5px] font-medium uppercase tracking-[0.16em] text-ink-subtle">
-        {t("Step 2 · Stremio")}
-      </span>
       <div className="flex flex-col gap-3">
-        <h1 className="font-display text-[36px] font-medium leading-[1.08] tracking-tight text-ink">
+        <h1 className="font-display text-[28px] font-medium leading-tight tracking-tight text-ink">
           {t("Bring in your library")}
         </h1>
-        <p className="text-[15px] leading-relaxed text-ink-muted">
+        <p className="text-[14px] leading-relaxed text-ink-muted">
           {t(
             "Sign in to mirror your Continue Watching, watchlist, and any addons you've already curated. Optional; Pier works fully signed-out.",
           )}

@@ -1,24 +1,17 @@
 import { addonBaseUrl } from "@/lib/addon-url";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, LayoutGrid, List } from "lucide-react";
+import { EmptyState } from "@/components/studio";
 import { useAuth } from "@/lib/auth";
 import { useSettings } from "@/lib/settings";
 import { useScrollMemory, useView } from "@/lib/view";
 import { layoutHasGlobalBack } from "@/lib/theme";
 import type { Meta } from "@/lib/cinemeta";
-import { tmdbDiscover, tmdbCollection } from "@/lib/providers/tmdb";
-import { fetchTraktList } from "@/lib/trakt/lists";
-import { hydrateTraktItems } from "@/lib/trakt/hydrate";
+import { nativeFetcher } from "@/lib/custom-source-fetch";
 import { BackToTop } from "@/components/back-to-top";
 import { PickCard } from "@/components/pick-card";
 import { Row, usePosterRow, TV_CARD_MIN } from "@/components/row";
-import {
-  folderLayout,
-  tmdbSourceParams,
-  updateSourceFolder,
-  type NativeSource,
-  type SourceFolder,
-} from "@/lib/custom-sources";
+import { folderLayout, updateSourceFolder, type SourceFolder } from "@/lib/custom-sources";
 import { gatherCatalogAddons, createAddonCatalogFetcher } from "@/lib/addons";
 import { useT } from "@/lib/i18n";
 import "./harbor-extras/studio-extras.css";
@@ -30,35 +23,6 @@ type HubSource = {
   title: string;
   fetcher: (page: number, loaded?: number) => Promise<Meta[]>;
 };
-
-function nativeFetcher(source: NativeSource, tmdbKey: string | undefined) {
-  if (source.provider === "tmdb") {
-    return async (page: number): Promise<Meta[]> => {
-      if (!tmdbKey) return [];
-      if (source.tmdbSourceType === "COLLECTION" && source.tmdbId) {
-        if (page > 1) return [];
-        const collection = await tmdbCollection(tmdbKey, Number(source.tmdbId));
-        return collection?.parts || [];
-      }
-      if (source.tmdbSourceType === "DISCOVER" || source.tmdbSourceType === "COMPANY") {
-        return tmdbDiscover(
-          tmdbKey,
-          source.mediaType.toLowerCase() as "movie" | "tv",
-          tmdbSourceParams(source, page),
-        );
-      }
-      return [];
-    };
-  }
-  if (source.provider === "trakt" && source.traktListId) {
-    return async (page: number): Promise<Meta[]> => {
-      if (!tmdbKey) return [];
-      const items = await fetchTraktList(source.traktListId!, page, 20);
-      return hydrateTraktItems(items, tmdbKey);
-    };
-  }
-  return null;
-}
 
 function FolderHubGridTab({ fetcher }: { fetcher: HubSource["fetcher"] }) {
   const { settings } = useSettings();
@@ -118,9 +82,7 @@ function FolderHubGridTab({ fetcher }: { fetcher: HubSource["fetcher"] }) {
         ))}
       </div>
       {!done && <div ref={sentinelRef} className="h-24 w-full" />}
-      {done && metas.length === 0 && (
-        <p className="py-20 text-center text-[14px] text-ink-subtle">{t("Nothing here yet!")}</p>
-      )}
+      {done && metas.length === 0 && <EmptyState title={t("Nothing here yet")} />}
     </>
   );
 }
@@ -337,7 +299,7 @@ export function FolderHubView({
         </div>
       )}
 
-      <div className="relative z-10 flex w-full flex-col gap-10 px-10 pb-24 pt-24 md:px-12">
+      <div className="relative z-10 flex w-full flex-col gap-10 px-10 pb-24 pt-24 md:px-[var(--page-x,3rem)]">
         <div className="flex items-center gap-4">
           {!layoutHasGlobalBack() && (
             <button
@@ -375,7 +337,7 @@ export function FolderHubView({
         </div>
 
         {sources.length === 0 ? (
-          <p className="py-20 text-center text-[14px] text-ink-subtle">{t("Nothing here yet!")}</p>
+          <EmptyState title={t("Nothing here yet")} />
         ) : layout === "GRID" ? (
           <div className="flex flex-col gap-6">
             {sources.length > 1 && (

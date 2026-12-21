@@ -9,6 +9,7 @@ import {
   pickAutomaticSubtitle,
   subsOffFor,
   trackPreferences,
+  wantsForcedOnly,
 } from "@/lib/player/track-preferences";
 import type { Settings } from "@/lib/settings";
 import { langScore } from "@/lib/subtitles/language";
@@ -95,10 +96,7 @@ export function useLocalSubtitleAutoload(params: {
       const prefs = readPlayerPrefs(src.meta.id);
       const { subLangs, allow } = trackPreferences(src, currentSettings, prefs);
       const audio = snapRef.current.audioTracks.find((track) => track.selected);
-      const forcedOnly =
-        currentSettings.forcedSubsWhenNativeAudio &&
-        audio != null &&
-        langScore(audio.lang ?? "", subLangs) >= 0;
+      const forcedOnly = wantsForcedOnly(audio, subLangs, currentSettings);
       const matches = findMatchingSubtitles(files, media, subLangs, folder, {
         includeOtherLanguages: true,
       }).map((match) => ({

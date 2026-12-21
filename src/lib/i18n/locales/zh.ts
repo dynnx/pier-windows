@@ -87,6 +87,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./zh/ebook-sources";
 import settingsRefinements from "./zh/settings-refinements";
+import bpSettingsLook from "./zh/bp-settings-look";
 import coverage from "./zh/coverage";
 import subtitles from "./zh/subtitles";
 import sweepA from "./zh/sweep-a";
@@ -301,6 +302,7 @@ const zh: Record<string, string> = {
   ...books,
   ...system,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -442,6 +444,10 @@ const zh: Record<string, string> = {
   ...ownServers,
   ...videoSites,
   ...readerPlugins,
+  ...googleTvLink,
+  ...googleTvOffline,
+  ...homeOnTv,
+  ...googleTvBooks,
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
@@ -473,6 +479,17 @@ const zh: Record<string, string> = {
   ...worksWith,
   ...community,
   ...youtubePlayer,
+  ...debridStop,
+  ...firstRun,
+  ...downloadsHub,
+  ...downloadSettings,
+  ...web,
+  ...jumpSwipe,
+  ...livingColor,
+  ...sportsFront,
+  ...sublingAccount,
+  ...supportPier,
+  ...homeGetStarted,
 };
 
 export default zh;
@@ -484,6 +501,10 @@ import ownServers from "./zh/own-servers";
 import videoSites from "./zh/video-sites";
 import readerPlugins from "./zh/reader-plugins";
 import menuPosition from "./zh/menu-position";
+import googleTvLink from "./zh/google-tv-link";
+import googleTvOffline from "./zh/google-tv-offline";
+import homeOnTv from "./zh/home-on-tv";
+import googleTvBooks from "./zh/google-tv-books";
 import studioShell from "./zh/studio-shell";
 import studioMenu from "./zh/studio-menu";
 import studioHome from "./zh/studio-home";
@@ -510,7 +531,17 @@ import googleTvStudio from "./zh/google-tv-studio";
 import googleTvAddons from "./zh/google-tv-addons";
 import togetherSimple from "./zh/together-simple";
 import mangaImport from "./zh/manga-import";
-import bpSettingsLook from "./zh/bp-settings-look";
 import worksWith from "./zh/works-with";
 import community from "./zh/community";
 import youtubePlayer from "./zh/youtube-player";
+import debridStop from "./zh/debrid-stop";
+import firstRun from "./zh/first-run";
+import downloadsHub from "./zh/downloads-hub";
+import downloadSettings from "./zh/download-settings";
+import web from "./zh/web";
+import livingColor from "./zh/living-color";
+import jumpSwipe from "./zh/jump-swipe";
+import sportsFront from "./zh/sports-front";
+import sublingAccount from "./zh/subling-account";
+import supportPier from "./zh/support-pier";
+import homeGetStarted from "./zh/home-get-started";

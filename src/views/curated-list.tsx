@@ -41,7 +41,9 @@ export function CuratedListView({ listId }: { listId: string }) {
       <ListHeader list={list} />
       <div
         className={`relative mx-auto flex w-full flex-col gap-10 pb-32 pt-14 ${
-          list.prose ? "max-w-[1180px] px-12" : "max-w-none px-8 sm:px-10 xl:px-12"
+          list.prose
+            ? "max-w-[1180px] px-[var(--page-x,3rem)]"
+            : "max-w-none px-8 sm:px-10 xl:px-[var(--page-x,3rem)]"
         }`}
       >
         {list.prose ? (

@@ -13,7 +13,11 @@
   const site = SL.sites && SL.sites.SITES && SL.sites.SITES.find((s) => s.id === "mpv");
   if (site) site.bottom = ["#harbor-bottom"];
 
+  // A finger is wider than a mouse: the line and its handle take touches a little way around them.
   const SHEET =
+    ".sl-subs{touch-action:none}" +
+    "@media (pointer:coarse){.sl-subs:not(.empty)::before{content:'';position:absolute;inset:-12px -16px;z-index:-1}" +
+    ".sl-grip::after{content:'';position:absolute;inset:-10px -6px -10px -12px}}" +
     ".sl-top{top:calc(10px + var(--harbor-top,0px)) !important;transition:top .2s ease-out}" +
     ".sl-corner{top:calc(10px + var(--harbor-top,0px)) !important}";
   let styled = null;

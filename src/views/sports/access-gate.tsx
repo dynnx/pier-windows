@@ -90,7 +90,7 @@ function SportsConsentPrompt() {
           if (checked) acceptSportsConsent();
         }}
       >
-        <h1 id="sports-access-title" ref={heading} tabIndex={-1}>
+        <h1 id="sports-access-title" data-studio-heading="page" ref={heading} tabIndex={-1}>
           {t("Before you open Sports")}
         </h1>
         <p className="sports-access-intro">{t(SPORTS_USAGE_SUMMARY)}</p>

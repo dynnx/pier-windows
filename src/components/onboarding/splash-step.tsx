@@ -44,7 +44,7 @@ export function SplashStep({ onAdvance }: { onAdvance: () => void }) {
 
   return (
     <div
-      className={`relative h-[528px] w-full overflow-hidden bg-canvas ${out ? "animate-splash-out" : ""}`}
+      className={`relative h-[630px] min-h-0 w-full shrink overflow-hidden bg-canvas ${out ? "animate-splash-out" : ""}`}
     >
       <div className="absolute inset-0 flex gap-2 px-2">
         {[0, 1, 2, 3, 4].map((col) => (

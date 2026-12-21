@@ -14,6 +14,7 @@ import {
   type OwnServerAuth,
   type OwnServerKind,
 } from "@/lib/own-servers/store";
+import { isAndroidTv } from "@/lib/platform";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
 import { BpsButton, BpsButtonRow, BpsSegmentedPills, useBpStudio } from "../studio";
@@ -120,7 +121,10 @@ export function BpServerForm({
       note={
         kind === "audiobookshelf"
           ? t("Your password is only used to sign in. Pier does not keep it.")
-          : t("Pick a box, then type.")
+          : // PARITY-DRIFT: each app explains typing in its own words (remote on the TV)
+            isAndroidTv()
+            ? t("Pick a box, press OK, then type with the remote or your phone.")
+            : t("Pick a box, then type.")
       }
       status={status}
       returnKey={returnKey}

@@ -24,6 +24,10 @@ const googleTvAddons: Record<string, string> = {
     "Pick a box, then type.",
   "Links made for Pier, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not.":
     "Links made for Pier, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not.",
+  "Pick a box, press OK, then type with the remote or your phone.":
+    "Press OK on a box to type with the remote or your phone.",
+  "Links made for Pier, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not work on the TV.":
+    "Links made for Pier, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not work on the TV.",
   "Add from this address?":
     "Add from this address?",
   "{addresses}\n\nPier did not make it and has not checked it. Only go on if you trust the people behind it.":
@@ -38,6 +42,10 @@ const googleTvAddons: Record<string, string> = {
     "Settings this plugin asked for. They stay on this device.",
   "This can't be opened here.":
     "This can't be opened here.",
+  "Settings this plugin asked for. They stay on this TV.":
+    "Settings this plugin asked for. They stay on this TV.",
+  "This can't be opened on a TV.":
+    "This can't be opened on a TV.",
   "Found {count} sites in that list.":
     "Found {count} sites in that list.",
   "Manage video sites":

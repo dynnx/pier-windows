@@ -88,7 +88,7 @@ function BpCharacterCell({
           {character.name}
         </span>
         {sub && (
-          <span className="truncate text-[clamp(13px,1.75vh,19px)] leading-[1.35] tabular-nums text-ink-muted">
+          <span className="truncate text-[clamp(12.5px,1.75vh,19px)] leading-[1.35] tabular-nums text-ink-muted">
             {sub}
           </span>
         )}

@@ -10,6 +10,7 @@ import {
   withMenuPosition,
 } from "../src/lib/theme.ts";
 import { parseStoredSettings, sanitizeTheme } from "../src/lib/settings/load.ts";
+import { pinGoogleTv } from "./helpers/google-tv-platform.ts";
 
 test("the default theme is Studio, and its rail still counts as a left menu", () => {
   assert.equal(activeLayout(DEFAULT_THEME), "studio");
@@ -107,4 +108,12 @@ test("a theme the owner made keeps the layout or code it was built around", () =
 test("live TV stays in Continue Watching until it is switched off", () => {
   assert.equal(parseStoredSettings("{}").settings.cwLiveTv, true);
   assert.equal(parseStoredSettings('{"cwLiveTv":false}').settings.cwLiveTv, false);
+});
+
+// Last in the file: from here on this file runs as the Google TV app, which has no Studio layout.
+test("the default theme keeps the left sidebar", () => {
+  pinGoogleTv();
+  assert.equal(activeLayout(DEFAULT_THEME), "sidebar");
+  assert.equal(menuPositionOf(activeLayout(DEFAULT_THEME)), "left");
+  assert.equal(activeLayout({ ...DEFAULT_THEME, menuPosition: "top" }), "topdock");
 });

@@ -1,3 +1,4 @@
+import { ArtworkButton } from "@/components/artwork-button";
 import {
   useEffect,
   useLayoutEffect,
@@ -145,7 +146,7 @@ export function StudioTitleHero({
     >
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-0 overflow-hidden ${
+        className={`studio-title-art pointer-events-none absolute inset-x-0 top-0 overflow-hidden ${
           page ? "h-[620px]" : "h-[520px]"
         }`}
       >
@@ -158,7 +159,8 @@ export function StudioTitleHero({
             className="studio-title-backdrop studio-anim-fade-in h-full w-full object-cover opacity-75"
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-r from-[color-mix(in_srgb,var(--color-canvas)_70%,transparent)] via-transparent to-transparent rtl:bg-gradient-to-l" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[color-mix(in_srgb,var(--color-canvas)_70%,transparent)] via-[color-mix(in_srgb,var(--color-canvas)_34%,transparent)] to-transparent rtl:bg-gradient-to-l" />
+        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[color-mix(in_srgb,var(--color-canvas)_88%,transparent)] to-transparent" />
       </div>
       <div
         data-tauri-drag-region={page ? true : undefined}
@@ -166,14 +168,16 @@ export function StudioTitleHero({
       >
         <div className={`w-[208px] shrink-0 self-start max-md:hidden ${page ? "pt-[60px]" : ""}`}>
           {poster ? (
-            <img
-              src={poster}
-              alt=""
-              draggable={false}
-              decoding="async"
-              data-studio-title-poster=""
-              className="aspect-[2/3] w-full rounded-[var(--studio-radius-md)] object-cover shadow-[0_18px_40px_-18px_rgba(0,0,0,0.85)] ring-1 ring-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
-            />
+            <ArtworkButton src={poster} title={title}>
+              <img
+                src={poster}
+                alt=""
+                draggable={false}
+                decoding="async"
+                data-studio-title-poster=""
+                className="aspect-[2/3] w-full rounded-[var(--studio-radius-md)] object-cover shadow-[0_18px_40px_-18px_rgba(0,0,0,0.85)] ring-1 ring-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]"
+              />
+            </ArtworkButton>
           ) : (
             <div className="aspect-[2/3] w-full rounded-[var(--studio-radius-md)] bg-elevated" />
           )}

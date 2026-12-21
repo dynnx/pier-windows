@@ -1,3 +1,4 @@
+import { ArtworkButton } from "@/components/artwork-button";
 import { NavGlyph } from "@/components/icons/nav-glyph";
 import { UiIcon } from "@/components/ui-icon";
 import { PopIcon } from "@/components/pop-icon";
@@ -132,7 +133,7 @@ function BackButton({ onBack }: { onBack: () => void }) {
 function MangaDetailSkeleton({ onBack }: { onBack: () => void }) {
   return (
     <div className="flex flex-col gap-10 pb-4">
-      <div className="relative -mx-12 -mt-24 min-h-[360px] overflow-hidden">
+      <div className="relative -mx-[var(--page-x,3rem)] -mt-24 min-h-[360px] overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-elevated/45 via-surface/30 to-canvas" />
           <div aria-hidden className={`absolute inset-0 ${GRADIENT_SIDE}`} />
@@ -142,7 +143,7 @@ function MangaDetailSkeleton({ onBack }: { onBack: () => void }) {
             style={{ background: GRADIENT_BOTTOM }}
           />
         </div>
-        <div className="relative z-10 px-12 pt-24 pb-8">
+        <div className="relative z-10 px-[var(--page-x,3rem)] pt-24 pb-8">
           <BackButton onBack={onBack} />
           <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end">
             <div className="aspect-[2/3] w-52 shrink-0 animate-pulse rounded-2xl bg-raised" />
@@ -701,7 +702,10 @@ export function MangaDetail({
 
   return (
     <div className="flex flex-col gap-10 pb-4">
-      <div ref={context.ref} className="relative -mx-12 -mt-24 min-h-[360px] overflow-hidden">
+      <div
+        ref={context.ref}
+        className="relative -mx-[var(--page-x,3rem)] -mt-24 min-h-[360px] overflow-hidden"
+      >
         <div className="absolute inset-0 z-0">
           {bannerSrc && (
             <CoverImg
@@ -728,15 +732,17 @@ export function MangaDetail({
           {!comic && <CollectionBadges title={detail?.title} size={84} />}
         </div>
 
-        <div className="relative z-10 px-12 pt-24 pb-8">
+        <div className="relative z-10 px-[var(--page-x,3rem)] pt-24 pb-8">
           <BackButton onBack={onBack} />
           <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end">
             <div className="w-52 shrink-0">
-              <Poster
-                src={detail?.cover}
-                seed={mangaId}
-                className="rounded-2xl shadow-xl ring-1 ring-edge"
-              />
+              <ArtworkButton src={detail?.cover} title={detail?.title ?? ""}>
+                <Poster
+                  src={detail?.cover}
+                  seed={mangaId}
+                  className="rounded-2xl shadow-xl ring-1 ring-edge"
+                />
+              </ArtworkButton>
             </div>
             <div className="flex flex-1 flex-col gap-4">
               <div className="flex flex-col gap-1.5">

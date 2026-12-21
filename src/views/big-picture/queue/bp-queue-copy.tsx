@@ -95,7 +95,7 @@ export function BpQueueCopy({
           className={`flex flex-wrap items-center gap-x-[clamp(7px,0.8vw,14px)] gap-y-1 tabular-nums text-ink-muted ${
             studio
               ? "text-[clamp(14px,2vh,22px)] font-medium"
-              : "text-[clamp(13px,1.7vh,20px)] font-semibold"
+              : "text-[clamp(12px,1.7vh,20px)] font-semibold"
           }`}
         >
           {facts.map((fact, i) => (

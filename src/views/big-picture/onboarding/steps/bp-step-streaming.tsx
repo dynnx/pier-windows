@@ -52,7 +52,7 @@ export function BpStepStreaming() {
                 >
                   <ServiceLogo service={svc} height={28} />
                   {!enabled && (
-                    <span className="absolute bottom-[6px] end-[8px] rounded-full bg-[var(--bp-void)] px-[clamp(6px,0.55vw,11px)] py-[2px] text-[clamp(9.5px,1.2vh,14px)] font-bold uppercase tracking-[0.12em] text-ink-subtle [[data-bp-studio]_&]:static [[data-bp-studio]_&]:bg-transparent [[data-bp-studio]_&]:py-0 [[data-bp-studio]_&]:text-[clamp(13px,1.5vh,17px)] [[data-bp-studio]_&]:leading-tight [[data-bp-studio]_&]:font-medium [[data-bp-studio]_&]:normal-case [[data-bp-studio]_&]:tracking-normal">
+                    <span className="absolute bottom-[6px] end-[8px] rounded-full bg-[var(--bp-void)] px-[clamp(6px,0.55vw,11px)] py-[2px] text-[clamp(9.5px,1.2vh,14px)] font-bold uppercase tracking-[0.12em] text-ink-subtle [[data-bp-studio]_&]:static [[data-bp-studio]_&]:bg-transparent [[data-bp-studio]_&]:py-0 [[data-bp-studio]_&]:text-[clamp(12px,1.5vh,17px)] [[data-bp-studio]_&]:leading-tight [[data-bp-studio]_&]:font-medium [[data-bp-studio]_&]:normal-case [[data-bp-studio]_&]:tracking-normal">
                       {t("Off")}
                     </span>
                   )}

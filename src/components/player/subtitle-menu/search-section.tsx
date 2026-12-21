@@ -20,6 +20,7 @@ import {
   type TitleCandidate,
 } from "@/lib/subtitles/title-search";
 import { useSettings } from "@/lib/settings";
+import { useSublingLanguages, withSublingLanguages } from "@/lib/subling/languages";
 import { useT } from "@/lib/i18n";
 import { useSubtitleContext } from "./subtitle-context-store";
 import type { SubtitleMenuProps } from "./types";
@@ -94,6 +95,11 @@ export function SearchSection(
     onClearFocus,
   } = props;
   const { settings } = useSettings();
+  const subling = useSublingLanguages();
+  const wantedLangs = useMemo(
+    () => withSublingLanguages(settings.preferredSubLangs ?? [], settings),
+    [settings.preferredSubLangs, settings.sublingInPlayer, subling],
+  );
   const { authKey } = useAuth();
   const playbackContext = useSubtitleContext();
 
@@ -158,7 +164,7 @@ export function SearchSection(
     const subdl = enabled.subdl === true && Boolean(settings.subdlApiKey.trim());
     const subsource = enabled.subsource === true && Boolean(settings.subsourceApiKey.trim());
     return {
-      languages: settings.preferredSubLangs ?? [],
+      languages: wantedLangs,
       providers: {
         wyzie,
         addons: enabled.addons ?? true,
@@ -246,7 +252,7 @@ export function SearchSection(
         type: tgt.type,
         season: tgt.season ?? undefined,
         episode: tgt.episode ?? undefined,
-        langs: settings.preferredSubLangs ?? [],
+        langs: wantedLangs,
         candidateIds: playing?.candidateIds,
         stremioId: playing?.stremioId ?? undefined,
         filename: playing?.filename ?? undefined,
@@ -260,7 +266,7 @@ export function SearchSection(
         },
         wyzieApiKey: settings.wyzieApiKey || null,
         addons: addons ?? [],
-        preferredLangs: settings.preferredSubLangs ?? [],
+        preferredLangs: wantedLangs,
         extra: {
           userAgent: "Harbor",
           netAllowed: true,
@@ -441,12 +447,11 @@ export function SearchSection(
     // "Make Hindi") instead of a language code. Those groups are exactly what the addon
     // exists for, so keep them near the user's preferred languages instead of leaving
     // them dead last behind every other language. Order: preferred, generated, rest.
-    const preferred = settings.preferredSubLangs ?? [];
     const tier = (lang: string) =>
-      langScore(lang, preferred) > 0 ? 0 : isKnownLanguage(lang) ? 2 : 1;
+      langScore(lang, wantedLangs) > 0 ? 0 : isKnownLanguage(lang) ? 2 : 1;
     out.sort((a, b) => tier(a.lang) - tier(b.lang));
     return out;
-  }, [filtered, sortBySource, settings.preferredSubLangs]);
+  }, [filtered, sortBySource, wantedLangs]);
 
   // A generated translation group picked from the sidebar narrows the list to that group.
   const visibleGroups = useMemo(

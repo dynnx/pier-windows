@@ -1,4 +1,7 @@
 import type { InstalledAddon } from "@/lib/addon-store";
+import { isAndroidTv } from "@/lib/platform";
+import type { SourceRow } from "@/lib/custom-sources";
+import { MIX_BANNER, PICKS_BANNER, readTiles, type HomeTile } from "@/lib/home-tiles";
 import type { Settings } from "@/lib/settings/types";
 import { canonical, type Json, type SyncLine } from "@/lib/tv-link/sync";
 
@@ -23,6 +26,14 @@ const TOP = "top|";
 const SHOWN = "shown|";
 /** One of the user's own lists as a row: the web keeps those apart, the keys have them in `shown`. */
 const LIST = "list-";
+// What the banner shows, the rows the viewer added and their own Home made of tiles. The phones
+// keep these under lines of their own, so they stand beside the layout above, not in it.
+const BANNER = "key|home|banner";
+const FEED = "key|home|feed";
+const SOURCE = "key|home|source|";
+const TILES = "key|home|tiles";
+const TILES_ON = "key|home|tilesOn";
+const FEEDS = ["trending", "trakt", "simkl", "classic"];
 
 /** Rows by their shared names. The lists other than `order` are sets, kept sorted. */
 export type SharedHome = {
@@ -284,6 +295,84 @@ export function homeNames(addons: readonly InstalledAddon[]) {
 }
 
 type Rows = Settings["homeRows"];
+type Naming = (id: string) => string;
+
+/** The same tiles with the rows they show named the other way. An unknown name stays as it is. */
+function namedTiles(tiles: unknown, name: Naming): HomeTile[] {
+  return readTiles(tiles).map((tile) => {
+    if (!tile.source || tile.kind === "page") return tile;
+    if (tile.kind === "banner" && (tile.source === MIX_BANNER || tile.source === PICKS_BANNER))
+      return tile;
+    return { ...tile, source: name(tile.source) };
+  });
+}
+
+const sourcesOf = (rows: Rows): SourceRow[] =>
+  (Array.isArray(rows.customSources) ? rows.customSources : []).filter(
+    (row) => !!row && typeof row.id === "string",
+  );
+
+/** A row somebody added, kept with every field it came with. */
+const isSource = (value: Json | undefined, id: string): boolean =>
+  !!value &&
+  typeof value === "object" &&
+  !Array.isArray(value) &&
+  value.id === id &&
+  typeof value.title === "string" &&
+  Array.isArray(value.folders);
+
+/** The banner, the added rows and the tiles, as they are shared. */
+function extraItems(settings: Settings, share: Naming): Record<string, Json> {
+  const rows = settings.homeRows;
+  const out: Record<string, Json> = {};
+  if (sendable(rows.heroSource) && sendable(share(rows.heroSource)))
+    out[BANNER] = share(rows.heroSource);
+  if (settings.heroFeed !== FEEDS[0] && FEEDS.includes(settings.heroFeed))
+    out[FEED] = settings.heroFeed;
+  for (const source of sourcesOf(rows))
+    // Through text, so a field without a value is simply not there, as on the other side.
+    if (sendable(source.id)) out[SOURCE + source.id] = JSON.parse(JSON.stringify(source)) as Json;
+  const tiles = namedTiles(rows.tiles, share);
+  if (tiles.length > 0) out[TILES] = tiles as unknown as Json;
+  if (typeof rows.tilesOn === "boolean") out[TILES_ON] = rows.tilesOn;
+  return out;
+}
+
+/** What changed elsewhere in those, as a change to this device's settings. */
+function extraChange(
+  changes: Record<string, Json>,
+  settings: Settings,
+  own: Naming,
+): { rows: Partial<Rows>; feed?: Settings["heroFeed"] } {
+  const held = settings.homeRows;
+  const rows: Partial<Rows> = {};
+  let feed: Settings["heroFeed"] | undefined;
+  let sources = sourcesOf(held);
+  for (const [key, value] of Object.entries(changes)) {
+    if (key === BANNER) {
+      if (value === null || sendable(value))
+        rows.heroSource = value === null ? null : own(value as string);
+    } else if (key === FEED) {
+      const next = value === null ? FEEDS[0] : value;
+      if (typeof next === "string" && FEEDS.includes(next)) feed = next as Settings["heroFeed"];
+    } else if (key === TILES) {
+      if (value === null || Array.isArray(value)) rows.tiles = namedTiles(value ?? [], own);
+    } else if (key === TILES_ON) {
+      if (value === null || typeof value === "boolean") rows.tilesOn = value === true;
+    } else if (key.startsWith(SOURCE)) {
+      const id = key.slice(SOURCE.length);
+      if (value === null) sources = sources.filter((row) => row.id !== id);
+      else if (isSource(value, id)) {
+        const row = value as unknown as SourceRow;
+        sources = sources.some((r) => r.id === id)
+          ? sources.map((r) => (r.id === id ? row : r))
+          : [...sources, row];
+      }
+      rows.customSources = sources;
+    }
+  }
+  return { rows, feed };
+}
 
 export type HomeHost = {
   settings: () => Settings;
@@ -293,10 +382,26 @@ export type HomeHost = {
   saveCarry: (carry: HomeCarry) => void;
 };
 
+// Somebody's own lists on Home. The web keeps their ids in `listRows`; they are shared as rows
+// that are switched on, the way the phones have them.
+const LIST_ROW = "list-";
+
+const withLists = (rows: Rows): string[] => [
+  ...(rows.shown ?? []).filter((id) => !id.startsWith(LIST_ROW)),
+  ...(rows.listRows ?? []).map((id) => LIST_ROW + id),
+];
+
+/** The same list in the order it is kept here, with what is new at the end. */
+function listsFrom(shown: readonly string[], held: readonly string[]): string[] {
+  const now = shown.filter((id) => id.startsWith(LIST_ROW)).map((id) => id.slice(LIST_ROW.length));
+  return [...held.filter((id) => now.includes(id)), ...now.filter((id) => !held.includes(id))];
+}
+
 /** The web's Home as it is shared. */
 function webHome(
   host: HomeHost,
-): { home: SharedHome; carry: HomeCarry; back: Map<string, string> } | null {
+  tvApp: boolean,
+): { home: SharedHome; carry: HomeCarry; back: Map<string, string>; share: Naming } | null {
   const addons = host.addons();
   if (!addons) return null;
   const rows: Rows = host.settings().homeRows;
@@ -308,9 +413,13 @@ function webHome(
     names: rows.renamed ?? {},
     ranked: rows.numerals ?? [],
     plain: carry.plain,
-    shown: [...(rows.shown ?? []), ...(rows.listRows ?? []).map((id) => LIST + id)],
+    // PARITY-DRIFT: the Google TV app drops list rows already in `shown`; Mac/Windows add them as they are.
+    shown: tvApp
+      ? withLists(rows)
+      : [...(rows.shown ?? []), ...(rows.listRows ?? []).map((id) => LIST + id)],
   };
-  return { home: shareHome(local, (id) => out.get(id) ?? id), carry, back };
+  const share = (id: string): string => out.get(id) ?? id;
+  return { home: shareHome(local, share), carry, back, share };
 }
 
 const sameList = (a: readonly string[], b: readonly string[]): boolean =>
@@ -356,45 +465,81 @@ function placeWaiting(host: HomeHost, back: Map<string, string>): void {
   });
 }
 
-/** `key|home|` for the web apps: the rows. `homeLines` in home-extra.ts adds the other parts. */
-export function homeLine(host: HomeHost): SyncLine {
+/**
+ * `key|home|` for the web apps: the rows. On Mac/Windows `homeLines` in home-extra.ts adds the
+ * other parts. The Google TV app carries the banner, added rows and tiles in this line itself; Mac/Windows
+ * leave them to `homeLines` in home-extra.ts. Pass `tvApp` to choose; it follows the platform.
+ */
+export function homeLine(
+  host: HomeHost,
+  { tvApp = isAndroidTv() }: { tvApp?: boolean } = {},
+): SyncLine {
   let back = new Map<string, string>();
   return {
     key: HOME_FAMILY,
+    // PARITY-DRIFT: two implementations of the banner, added rows and tiles (here on the TV, home-extra.ts on Mac/Windows).
+    // What an older version took in without a place for it is placed once there is one.
+    ...(tvApp ? { retry: true } : {}),
     read: () => {
-      const held = webHome(host);
+      const held = webHome(host, tvApp);
       if (!held) return null;
       back = held.back;
-      placeWaiting(host, back);
+      if (!tvApp) placeWaiting(host, back);
       // Rows taken out of the order are still rows this device has heard of.
       const known = knownOf(held.home.order, held.carry.known);
       keep(host, held.carry, known, held.carry.plain);
-      return homeItems(held.home, known);
+      if (!tvApp) return homeItems(held.home, known);
+      return { ...homeItems(held.home, known), ...extraItems(host.settings(), held.share) };
     },
     write: (changes) => {
-      const held = webHome(host);
+      const held = webHome(host, tvApp);
       if (!held) return;
       back = held.back;
       const next = takeItems(changes, held.home, knownOf(held.home.order, held.carry.known));
       keep(host, held.carry, next.known, next.home.plain);
-      const local = localHome(next.home, (id) => held.back.get(id) ?? id);
-      const rows = host.settings().homeRows;
-      const lists = local.shown
-        .filter((id) => id.startsWith(LIST) && id.length > LIST.length)
-        .map((id) => id.slice(LIST.length));
-      const heldLists = rows.listRows ?? [];
+      const own = (id: string): string => held.back.get(id) ?? id;
+      const local = localHome(next.home, own);
+      const settings = host.settings();
+      const rows = settings.homeRows;
+      if (!tvApp) {
+        const lists = local.shown
+          .filter((id) => id.startsWith(LIST) && id.length > LIST.length)
+          .map((id) => id.slice(LIST.length));
+        const heldLists = rows.listRows ?? [];
+        const changed: Partial<Rows> = {
+          order: local.order,
+          hidden: local.hidden,
+          renamed: local.names,
+          numerals: local.ranked,
+          shown: local.shown.filter((id) => !id.startsWith(LIST)),
+          // The set says which lists are rows; the ones already here keep their places, and a list
+          // that can't travel stays.
+          listRows: unique([
+            ...heldLists.filter((id) => lists.includes(id) || !sendable(LIST + id)),
+            ...lists,
+          ]),
+        };
+        const before: Partial<Rows> = {
+          order: rows.order,
+          hidden: rows.hidden,
+          renamed: rows.renamed,
+          numerals: rows.numerals,
+          shown: rows.shown ?? [],
+          listRows: heldLists,
+        };
+        if (canonical(changed as unknown as Json) !== canonical(before as unknown as Json))
+          host.update({ homeRows: { ...rows, ...changed } });
+        return;
+      }
+      const extra = extraChange(changes, settings, own);
       const changed: Partial<Rows> = {
         order: local.order,
         hidden: local.hidden,
         renamed: local.names,
         numerals: local.ranked,
-        shown: local.shown.filter((id) => !id.startsWith(LIST)),
-        // The set says which lists are rows; the ones already here keep their places, and a list
-        // that can't travel stays.
-        listRows: unique([
-          ...heldLists.filter((id) => lists.includes(id) || !sendable(LIST + id)),
-          ...lists,
-        ]),
+        shown: local.shown.filter((id) => !id.startsWith(LIST_ROW)),
+        listRows: listsFrom(local.shown, rows.listRows ?? []),
+        ...extra.rows,
       };
       const before: Partial<Rows> = {
         order: rows.order,
@@ -402,10 +547,17 @@ export function homeLine(host: HomeHost): SyncLine {
         renamed: rows.renamed,
         numerals: rows.numerals,
         shown: rows.shown ?? [],
-        listRows: heldLists,
+        listRows: rows.listRows ?? [],
       };
+      if ("heroSource" in extra.rows) before.heroSource = rows.heroSource ?? null;
+      if ("customSources" in extra.rows) before.customSources = rows.customSources;
+      if ("tiles" in extra.rows) before.tiles = readTiles(rows.tiles);
+      if ("tilesOn" in extra.rows) before.tilesOn = rows.tilesOn === true;
+      const patch: Partial<Settings> = {};
       if (canonical(changed as unknown as Json) !== canonical(before as unknown as Json))
-        host.update({ homeRows: { ...rows, ...changed } });
+        patch.homeRows = { ...rows, ...changed };
+      if (extra.feed && extra.feed !== settings.heroFeed) patch.heroFeed = extra.feed;
+      if (Object.keys(patch).length > 0) host.update(patch);
     },
     // An addon row whose addon isn't installed here can't be read back, which says nothing.
     away: (key) => {

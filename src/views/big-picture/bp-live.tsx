@@ -1,15 +1,17 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useChannelStatsVersion } from "@/lib/iptv/channel-stats";
 import { useFavorites } from "@/lib/iptv/favorites";
 import { useGroupPrefs } from "@/lib/iptv/group-order";
 import { usePinnedOrder } from "@/lib/iptv/pins";
-import type { IptvChannel } from "@/lib/iptv/types";
+import type { EpgProgram, IptvChannel } from "@/lib/iptv/types";
+import { isAndroidTv } from "@/lib/platform";
 import { useSettings } from "@/lib/settings";
-import { Star, TriangleAlert, Tv } from "lucide-react";
+import { } from "lucide-react";
 import { SFX } from "@/lib/sfx";
 import { useBpNoTitle } from "./bp-focus-meta";
 import { BpGrid, BpGridScroller } from "./bp-grid";
 import { BpGuide } from "./bp-guide";
+import { BpGuideRecord, type LaterShow } from "./bp-guide-record";
 import { bpGuideOrder } from "./bp-guide-order";
 import { useBpT } from "./bp-i18n";
 import { BP_CHIP_EDGE_MASK } from "./bp-library-chips";
@@ -50,6 +52,18 @@ export function BpLive() {
   const t = useBpT();
   const studio = useBpStudio();
   const live = useBpLive();
+  const [later, setLater] = useState<LaterShow | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const { play } = live;
+  // A show that hasn't started can be recorded; one that is on just plays.
+  const onPlay = useCallback(
+    (channel: IptvChannel, program: EpgProgram | null) => {
+      if (isAndroidTv() && program && channel.url && program.startMs > Date.now())
+        setLater({ channel, program });
+      else play(channel, program);
+    },
+    [play],
+  );
   const favorites = useFavorites();
   const pinnedOrder = usePinnedOrder();
   const groupPrefs = useGroupPrefs(live.activeId);
@@ -173,6 +187,14 @@ export function BpLive() {
 
   return (
     <div className="flex h-full flex-col">
+      {later && (
+        <BpGuideRecord
+          show={later}
+          onWatch={() => live.play(later.channel)}
+          onProblem={setProblem}
+          onClose={() => setLater(null)}
+        />
+      )}
       {!showSetup && activeSource && (
         // The mask stays on this tall container, never on the filter row: it is
         // a horizontal fade and clips nothing vertically, so the segment ring
@@ -201,6 +223,11 @@ export function BpLive() {
               {filters}
             </>
           )}
+          {problem && (
+            <p role="status" className="text-[clamp(14.5px,2vh,22px)] font-medium text-ink">
+              {problem}
+            </p>
+          )}
         </div>
       )}
 
@@ -225,7 +252,7 @@ export function BpLive() {
           nowMs={live.nowMs}
           sourceId={live.activeId}
           resetKey={`${live.activeId}:${catKey}`}
-          onPlay={live.play}
+          onPlay={onPlay}
         />
       )}
 
@@ -252,7 +279,6 @@ export function BpLive() {
               title={emptyCopy.title}
               body={emptyCopy.body}
               action={emptyCopy.action}
-              kind={emptyCopy.kind}
               onAction={() => {
                 if (emptyCopy.kind === "retry") live.refresh();
                 else if (emptyCopy.kind === "all") setKey(ALL_KEY);
@@ -308,7 +334,6 @@ function bpLiveEmptyCopy(args: {
   };
 }
 
-const EMPTY_ICON = { retry: TriangleAlert, all: Star, add: Tv };
 
 function todayLabel(): string {
   return new Intl.DateTimeFormat(undefined, {
@@ -342,21 +367,17 @@ function BpLiveEmpty({
   title,
   body,
   action,
-  kind,
   onAction,
 }: {
   title: string;
   body: string;
   action: string;
-  kind: "retry" | "all" | "add";
   onAction: () => void;
 }) {
   const studio = useBpStudio();
   if (studio) {
-    const Icon = EMPTY_ICON[kind];
     return (
       <BpsEmptyState
-        icon={<Icon size={28} strokeWidth={1.8} />}
         title={title}
         description={body}
         action={

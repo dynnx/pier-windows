@@ -43,6 +43,8 @@ import { listServers, subscribeServers } from "./manga-sources-panel/suwayomi/se
 import { sourceMatchesServer } from "@/lib/manga/sources/suwayomi/server-link";
 import { shownAddress } from "@/lib/own-servers/store";
 import { useT } from "@/lib/i18n";
+import { isPierWeb } from "@/lib/web/flag";
+import { copyMangaFolderIntoBrowser, isBrowserPath } from "@/lib/web/local-files";
 
 const KIND_LABEL: Record<string, string> = {
   local: "Folder",
@@ -144,7 +146,9 @@ function CustomRow({
                   ? t("Version {version} is out.", { version: extension.update.version })
                   : plugin
                     ? t("Version {version}", { version: plugin.version })
-                    : shownAddress(source.baseUrl)}
+                    : isBrowserPath(source.baseUrl)
+                      ? t("Kept in this browser")
+                      : shownAddress(source.baseUrl)}
             </span>
           </span>
           {extension.update && (
@@ -216,6 +220,13 @@ function ByosOption({
   const [error, setError] = useState<string | null>(null);
 
   const pickFolder = async () => {
+    if (isPierWeb()) {
+      // A browser copies the folder into its own storage, since a page can't keep a folder open.
+      const root = await copyMangaFolderIntoBrowser().catch(() => null);
+      if (root && !addMangaSource(t("Manga files"), root, "local"))
+        setError(t("Could not add that folder"));
+      return;
+    }
     try {
       const { open: openDialog } = await import("@tauri-apps/plugin-dialog");
       const dir = await openDialog({

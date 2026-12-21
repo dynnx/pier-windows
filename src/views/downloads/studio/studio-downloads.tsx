@@ -9,7 +9,7 @@ import { useSessionState } from "@/lib/session-state";
 import { useScrollMemory } from "@/lib/view";
 import { StreamingNowButton } from "../streaming-now";
 import { ApprovalsTab } from "./approvals-tab";
-import { DownloadSettingsDialog } from "./download-settings-dialog";
+import { CloudTab } from "./cloud-tab";
 import { ProfileDialog } from "./profile-dialog";
 import { ProfilesTab } from "./profiles-tab";
 import { ReplacementsTab } from "./replacements-tab";
@@ -17,17 +17,18 @@ import { AddTitlesDialog } from "./add-titles-dialog";
 import { RuleEditor } from "./rule-editor";
 import { RulesTab } from "./rules-tab";
 import { SearchReleasesDialog } from "./search-releases-dialog";
+import { SettingsTab } from "./settings-tab";
 import { TransferDetail } from "./transfer-detail";
 import { TransfersTab } from "./transfers-tab";
 
-type Tab = "transfers" | "rules" | "approval" | "replacements" | "profiles";
+type Tab = "transfers" | "cloud" | "rules" | "approval" | "replacements" | "profiles" | "settings";
 
 type Page =
   | { kind: "list" }
   | { kind: "transfer"; id: string }
   | { kind: "rule"; id: string | null };
 
-type Overlay = "settings" | "search" | "add-titles" | "new-profile" | null;
+type Overlay = "search" | "add-titles" | "new-profile" | null;
 
 /** Downloads in the Studio look: transfers plus automatic download rules, approvals,
  * replacements and profiles. The classic page stays in `downloads.tsx`. */
@@ -47,10 +48,12 @@ export function StudioDownloads({ active }: { active: boolean }) {
 
   const tabs: TabItem<Tab>[] = [
     { id: "transfers", label: t("Transfers") },
+    { id: "cloud", label: t("Debrid cloud") },
     { id: "rules", label: t("Rules"), count: rules.length || undefined },
     { id: "approval", label: t("Waiting for approval"), count: waiting || undefined },
     { id: "replacements", label: t("Replacements") },
     { id: "profiles", label: t("Profiles") },
+    { id: "settings", label: t("Settings") },
   ];
 
   const actions =
@@ -60,7 +63,7 @@ export function StudioDownloads({ active }: { active: boolean }) {
         <Button
           variant="secondary"
           icon={<Settings2 size={15} aria-hidden />}
-          onClick={() => setOverlay("settings")}
+          onClick={() => setTab("settings")}
         >
           {t("Download settings")}
         </Button>
@@ -113,11 +116,9 @@ export function StudioDownloads({ active }: { active: boolean }) {
           </PageHeader>
           <div key={tab} className="studio-anim-fade-in px-[var(--studio-page-x)] pt-6">
             {tab === "transfers" && (
-              <TransfersTab
-                onOpen={(id) => setPage({ kind: "transfer", id })}
-                onSearch={() => setOverlay("search")}
-              />
+              <TransfersTab active={active} onOpen={(id) => setPage({ kind: "transfer", id })} />
             )}
+            {tab === "cloud" && <CloudTab />}
             {tab === "rules" && (
               <RulesTab
                 onEdit={(id) => setPage({ kind: "rule", id })}
@@ -127,10 +128,10 @@ export function StudioDownloads({ active }: { active: boolean }) {
             {tab === "approval" && <ApprovalsTab />}
             {tab === "replacements" && <ReplacementsTab />}
             {tab === "profiles" && <ProfilesTab onNew={() => setOverlay("new-profile")} />}
+            {tab === "settings" && <SettingsTab />}
           </div>
         </div>
       )}
-      {overlay === "settings" && <DownloadSettingsDialog onClose={() => setOverlay(null)} />}
       {overlay === "search" && <SearchReleasesDialog onClose={() => setOverlay(null)} />}
       {overlay === "add-titles" && <AddTitlesDialog onClose={() => setOverlay(null)} />}
       {overlay === "new-profile" && (

@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "Debrid no está disponible",
+  "Your video is paused and your place is saved.": "Tu vídeo está en pausa y hemos guardado por dónde ibas.",
+  "Your debrid service isn't answering right now.": "Tu servicio debrid no responde en este momento.",
+  "Check your internet connection.": "Comprueba tu conexión a internet.",
+  "Debrid doesn't have this one": "Debrid no tiene este",
+  "Pick another source, or play it without debrid.": "Elige otra fuente o reprodúcelo sin debrid.",
+  "Pick another source.": "Elige otra fuente.",
+  "Check your debrid sign-in": "Revisa tu acceso a debrid",
+  "Debrid couldn't open this one": "Debrid no pudo abrir este",
+  "No debrid service linked": "Ningún servicio debrid vinculado",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "«No reproducir nunca sin debrid» está activado. Vincula un servicio debrid en Ajustes o desactívalo para reproducir torrents sin uno.",
+  "Debrid is back": "Debrid ha vuelto",
+  "You're back online": "Vuelves a tener conexión",
+  "Your place is saved.": "Hemos guardado por dónde ibas.",
+  "You can play it now.": "Ya puedes reproducirlo.",
+  "Trying again…": "Intentando de nuevo…",
+  "Play without debrid": "Reproducir sin debrid",
+  "Download without debrid": "Descargar sin debrid",
+  "Playing without debrid lets other people sharing this file see your IP address.": "Sin debrid, otras personas que comparten este archivo pueden ver tu dirección IP.",
+  "Never play without debrid": "No reproducir nunca sin debrid",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "Los torrents solo se reproducen a través de tu servicio debrid, así nadie que comparta el archivo ve tu dirección IP.",
+  "The key was rejected. Check that it was copied in full.": "La clave fue rechazada. Comprueba que se copió completa.",
+  "This account has no active premium subscription.": "Esta cuenta no tiene una suscripción premium activa.",
+  "This account has used up its traffic for now.": "Esta cuenta ha agotado su tráfico por ahora.",
+  "The service is rate limiting requests. Try again in a moment.": "El servicio está limitando las solicitudes. Inténtalo de nuevo en un momento.",
+  "The service couldn't produce a download link for this file.": "El servicio no pudo crear un enlace de descarga para este archivo.",
+  "It sent an answer Pier couldn't read.": "Envió una respuesta que Pier no pudo leer.",
+};
+
+export default debridStop;

@@ -12,6 +12,7 @@ import { SettingRow } from "../kit";
 import { Signature } from "../signature";
 import { isTauri } from "../player-panel/internals";
 import { JoinDiscordCard } from "@/views/account/join-discord-card";
+import { SupportPierCard } from "@/views/account/support-pier-card";
 
 export function AboutTab() {
   const t = useT();
@@ -27,6 +28,7 @@ export function AboutTab() {
       <Section title={t("About")} subtitle={t("Build identity. Useful when filing a bug report.")}>
         <AboutRow />
         <JoinDiscordCard />
+        <SupportPierCard />
         <ExperimentalChangelog />
       </Section>
 

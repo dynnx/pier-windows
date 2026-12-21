@@ -9,6 +9,7 @@ import { resolveStream } from "@/lib/streams/resolve";
 import { buildStreamIdsWithIdentity } from "@/lib/streams/anime-identity";
 import { withListedVideoId } from "@/lib/streams/stream-ids";
 import type { Resolution, ScoredStream } from "@/lib/streams/types";
+import { mayGoDirect } from "@/lib/torrent/stremio-stream";
 import type { PlayEpisode } from "@/lib/view";
 import { readSettings } from "./context";
 import { evaluateRelease, type DownloadProfile } from "./profiles";
@@ -187,7 +188,7 @@ export async function resolveBestDownload(
     if (r.ok && r.data.url && r.via !== "youtube") return pickOf(pick, r.data.url, r.data.headers);
   }
 
-  if (!opts.allowP2p) return null;
+  if (!opts.allowP2p || !mayGoDirect(opts.debrids)) return null;
 
   const p2p = candidates
     .filter((s) => Boolean(s.infoHash) && !isCached(s, opts.debrids))

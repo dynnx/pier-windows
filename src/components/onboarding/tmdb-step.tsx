@@ -37,16 +37,13 @@ export function TmdbStep() {
 
   return (
     <div className="flex flex-col gap-6">
-      <span className="text-[12.5px] font-medium uppercase tracking-[0.16em] text-ink-subtle">
-        {t("Step 1 · Metadata")}
-      </span>
       <div className="flex flex-col gap-3">
-        <h1 className="flex flex-wrap items-center font-display text-[36px] font-medium leading-[1.08] tracking-tight text-ink">
+        <h1 className="flex flex-wrap items-center font-display text-[28px] font-medium leading-tight tracking-tight text-ink">
           {t("Connect")}
           <img src={tmdbLogo} alt="" className="ms-4 me-1.5 h-8 w-8 rounded-md" />
           TMDB
         </h1>
-        <p className="text-[15px] leading-relaxed text-ink-muted">
+        <p className="text-[14px] leading-relaxed text-ink-muted">
           {t(
             "Free, two-minute signup. Unlocks Trending, In Theaters Now, Top Rated, and per-streaming catalogs (Netflix, Disney+, Hulu, …). Your key stays on this machine.",
           )}

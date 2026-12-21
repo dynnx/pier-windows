@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { staggerStyle } from "@/components/studio";
+import { useLayoutEffect, useMemo, useRef } from "react";
+import { prefersReducedMotion, STUDIO_EASE, staggerStyle } from "@/components/studio";
 import { useT } from "@/lib/i18n";
 import { useViewActions } from "@/lib/view";
 import { useRunner } from "./assistant-context";
@@ -20,9 +20,13 @@ function Footnote({ running }: { running: boolean }) {
   );
 }
 
-function Suggestions({ compact }: { compact: boolean }) {
+function Suggestions({ compact, onSend }: { compact: boolean; onSend: () => void }) {
   const t = useT();
-  const { send } = useRunner();
+  const runner = useRunner();
+  const send = (text: string) => {
+    onSend();
+    runner.send(text);
+  };
   const items = [
     {
       label: t("Find something new"),
@@ -82,6 +86,31 @@ export function AssistantBody({ variant }: { variant: "panel" | "page" }) {
   const compact = variant === "panel";
   const busy = chat ? running.has(chat.id) : false;
   const { model } = runner;
+  const empty = !chat || chat.messages.length === 0;
+
+  // The first message sends the composer from the middle of the empty page down to its place
+  // under the chat. Its spot is taken at the moment of sending, so switching chats never glides.
+  const composerBox = useRef<HTMLDivElement>(null);
+  const glideFrom = useRef<{ rect: DOMRect; at: number } | null>(null);
+  const markGlide = () => {
+    const rect = composerBox.current?.getBoundingClientRect();
+    glideFrom.current = rect ? { rect, at: performance.now() } : null;
+  };
+  useLayoutEffect(() => {
+    const from = glideFrom.current;
+    const el = composerBox.current;
+    if (empty || !from || !el) return;
+    glideFrom.current = null;
+    if (performance.now() - from.at > 1500 || prefersReducedMotion()) return;
+    const to = el.getBoundingClientRect();
+    const dx = from.rect.left + from.rect.width / 2 - (to.left + to.width / 2);
+    const dy = from.rect.top - to.top;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], {
+      duration: 420,
+      easing: STUDIO_EASE.out,
+    });
+  }, [empty]);
 
   const actions: ThreadActions = useMemo(
     () => ({
@@ -102,7 +131,10 @@ export function AssistantBody({ variant }: { variant: "panel" | "page" }) {
     <Composer
       model={model}
       running={busy}
-      onSend={runner.send}
+      onSend={(text) => {
+        if (empty) markGlide();
+        runner.send(text);
+      }}
       onStop={() => chat && stopRun(chat.id)}
       onNewChat={startNewChat}
       onOpenAiSettings={() => runner.openPage("settings-ai")}
@@ -118,7 +150,7 @@ export function AssistantBody({ variant }: { variant: "panel" | "page" }) {
     );
   }
 
-  if (!chat || chat.messages.length === 0) {
+  if (empty) {
     return (
       <div
         className={`flex min-h-0 flex-1 flex-col ${compact ? "px-4 pb-4" : "items-center justify-center px-8 pb-16"}`}
@@ -150,8 +182,8 @@ export function AssistantBody({ variant }: { variant: "panel" | "page" }) {
           </div>
           {compact ? (
             <>
-              <Suggestions compact />
-              <div>
+              <Suggestions compact onSend={markGlide} />
+              <div ref={composerBox}>
                 {composer}
                 <Footnote running={false} />
               </div>
@@ -159,9 +191,9 @@ export function AssistantBody({ variant }: { variant: "panel" | "page" }) {
           ) : (
             <>
               <div className="studio-anim-fade-up w-full" style={staggerStyle(2)}>
-                {composer}
+                <div ref={composerBox}>{composer}</div>
               </div>
-              <Suggestions compact={false} />
+              <Suggestions compact={false} onSend={markGlide} />
               <Footnote running={false} />
             </>
           )}
@@ -189,7 +221,7 @@ export function AssistantBody({ variant }: { variant: "panel" | "page" }) {
       <div
         className={`mx-auto w-full shrink-0 ${compact ? "px-4 pb-3" : "max-w-[760px] px-8 pb-5"}`}
       >
-        {composer}
+        <div ref={composerBox}>{composer}</div>
         <Footnote running={busy} />
       </div>
     </div>

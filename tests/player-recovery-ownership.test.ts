@@ -80,6 +80,7 @@ function recoveryHarness() {
     isLocalUrl: () => false,
     harborServer: () => null,
     cannotDecode,
+    tvCastLive: () => false,
     isTruncatedEnd: () => false,
     clearOnePickerCache: (...args: any[]) => cleared.push(args),
     isPlaybackActorCurrent: () => actorCurrent,

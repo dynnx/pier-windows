@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "Debrid 已离线",
+  "Your video is paused and your place is saved.": "视频已暂停，播放位置已保存。",
+  "Your debrid service isn't answering right now.": "你的 debrid 服务目前没有响应。",
+  "Check your internet connection.": "请检查网络连接。",
+  "Debrid doesn't have this one": "Debrid 没有这个资源",
+  "Pick another source, or play it without debrid.": "选择其他来源，或不通过 debrid 播放。",
+  "Pick another source.": "请选择其他来源。",
+  "Check your debrid sign-in": "请检查 debrid 登录",
+  "Debrid couldn't open this one": "Debrid 无法打开这个资源",
+  "No debrid service linked": "未关联 debrid 服务",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "“绝不在没有 debrid 时播放”已开启。请在设置中关联 debrid 服务，或关闭此项以便不通过 debrid 播放种子。",
+  "Debrid is back": "Debrid 已恢复",
+  "You're back online": "你已重新联网",
+  "Your place is saved.": "播放位置已保存。",
+  "You can play it now.": "现在可以播放了。",
+  "Trying again…": "正在重试…",
+  "Play without debrid": "不通过 debrid 播放",
+  "Download without debrid": "不通过 debrid 下载",
+  "Playing without debrid lets other people sharing this file see your IP address.": "不通过 debrid 播放时，分享此文件的其他人可以看到你的 IP 地址。",
+  "Never play without debrid": "绝不在没有 debrid 时播放",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "种子只通过你的 debrid 服务播放，因此分享该文件的人都看不到你的 IP 地址。",
+  "The key was rejected. Check that it was copied in full.": "密钥被拒绝。请检查是否完整复制。",
+  "This account has no active premium subscription.": "此账户没有有效的高级订阅。",
+  "This account has used up its traffic for now.": "此账户的流量暂时已用完。",
+  "The service is rate limiting requests. Try again in a moment.": "服务正在限制请求。请稍后再试。",
+  "The service couldn't produce a download link for this file.": "服务无法为此文件生成下载链接。",
+  "It sent an answer Pier couldn't read.": "服务返回了 Pier 无法读取的内容。",
+};
+
+export default debridStop;

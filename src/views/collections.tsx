@@ -139,7 +139,7 @@ export function CollectionsView() {
     <main ref={scrollRef} className="absolute inset-0 z-30 overflow-y-auto bg-canvas">
       <div
         className={`mx-auto flex w-full max-w-[1700px] flex-col pb-24 ${
-          studio ? "px-[var(--studio-page-x)]" : "px-12"
+          studio ? "px-[var(--studio-page-x)]" : "px-[var(--page-x,3rem)]"
         }`}
       >
         <div
@@ -224,6 +224,7 @@ export function CollectionsView() {
                 className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-ink-subtle"
               />
               <input
+                data-search-box=""
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}

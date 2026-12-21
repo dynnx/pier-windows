@@ -2,6 +2,7 @@ import { magnetFromHash } from "@/lib/debrid/types";
 import { harborServer } from "@/lib/server/info";
 import type { AddResult } from "@/lib/torrent/local-engine";
 import { scheduleAbandonedTorrentRemoval, torrentEngineAdd } from "@/lib/torrent/local-engine";
+import { directAllowedFor } from "@/lib/torrent/direct-gate";
 import {
   directStreamAvailable,
   directTorrentAgreed,
@@ -128,6 +129,7 @@ export function prewarmP2pStream(
   const key = keyOf(stream);
   if (!key || !directStreamAvailable(stream)) return null;
   if (!options?.agreed && !directTorrentAgreed()) return null;
+  if (!directAllowedFor(key)) return null;
   // A plain URL source is resolved directly; only a hosted torrent-server URL
   // still ends up on the local engine.
   if (stream.url && !isHostedTorrentServerUrl(stream.url)) return null;

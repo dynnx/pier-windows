@@ -62,7 +62,7 @@ export function BpTogetherRoom() {
     >
       <div className="flex flex-col">
         <div className="flex items-center gap-[clamp(12px,1.2vw,24px)]">
-          <span className="bp-eyebrow text-[clamp(13px,1.6vh,18px)] font-bold uppercase tracking-[0.18em] text-ink-subtle">
+          <span className="bp-eyebrow text-[clamp(12px,1.6vh,18px)] font-bold uppercase tracking-[0.18em] text-ink-subtle">
             {t("Room code")}
           </span>
           <ConnectionBadge state={state} />
@@ -131,7 +131,7 @@ export function BpTogetherRoom() {
             className="aspect-[2/3] w-[clamp(74px,10.5vh,128px)] rounded-[var(--bp-r-xs)]"
           />
           <div className="flex min-w-0 flex-1 flex-col gap-[clamp(3px,0.5vh,8px)]">
-            <span className="bp-eyebrow text-[clamp(13px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle">
+            <span className="bp-eyebrow text-[clamp(11px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle">
               {incomingInvite || snapshot.syncState?.playing ? t("Now watching") : t("Paused on")}
             </span>
             <span className="line-clamp-1 text-[clamp(19px,2.8vh,32px)] font-semibold text-ink">
@@ -237,7 +237,7 @@ function ConnectionBadge({ state }: { state: string }) {
   return (
     <span
       role="status"
-      className="flex items-center gap-[8px] text-[clamp(13px,1.6vh,18px)] font-semibold text-ink-muted"
+      className="flex items-center gap-[8px] text-[clamp(12px,1.6vh,18px)] font-semibold text-ink-muted"
     >
       <span aria-hidden className={`h-[10px] w-[10px] rounded-full ${dot}`} />
       {state === "joined"
@@ -288,7 +288,7 @@ function PersonTile({ person }: { person: Participant }) {
       </span>
       <span className="flex min-w-0 flex-col gap-[2px]">
         <span className="truncate text-[clamp(15px,2.1vh,24px)] font-semibold">{person.name}</span>
-        <span className="truncate text-[clamp(13px,1.6vh,18px)] text-ink-subtle group-data-[bp-focus=true]:text-ink">
+        <span className="truncate text-[clamp(12px,1.6vh,18px)] text-ink-subtle group-data-[bp-focus=true]:text-ink">
           {[...role, doing].filter(Boolean).join(" · ") || t("In the room")}
         </span>
       </span>

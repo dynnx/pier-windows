@@ -9,6 +9,8 @@ import type {
 } from "@/lib/addon-formats/grayjay";
 import { Play } from "lucide-react";
 import { useUiLanguage } from "@/lib/i18n";
+import { isAndroidTv } from "@/lib/platform";
+import { playsUhd } from "@/lib/player/exo-video";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { sitePlayerSrc } from "@/lib/video-sites/play";
 import { askSite } from "@/lib/video-sites/runtime";
@@ -46,6 +48,17 @@ type PageProps = {
   onOpen: (page: SitePageRef) => void;
   onBack: () => void;
 };
+
+type Choice = ReturnType<typeof siteChoices>[number];
+
+/** This TV may have no way to draw 4K, so it is only offered when it can or nothing else is there. */
+function tvChoices(details: SiteDetails): Choice[] {
+  const all = siteChoices(details);
+  // PARITY-DRIFT: only the Google TV app holds back 4K; the Mac offers every stream
+  if (!isAndroidTv() || playsUhd()) return all;
+  const fit = all.filter((choice) => (choice.stream.height ?? 0) <= 1080);
+  return fit.length ? fit : all;
+}
 
 export function BpSiteSearchPage({
   site,
@@ -296,7 +309,7 @@ export function BpSiteVideoPage({
     };
   }, [load, attempt]);
 
-  const choices = details ? siteChoices(details) : [];
+  const choices = details ? tvChoices(details) : [];
   const chosen = choices.find((choice) => choice.label === quality) ?? choices[0];
 
   const play = async () => {
@@ -311,7 +324,7 @@ export function BpSiteVideoPage({
     setError(null);
     try {
       const now = Date.now() - loadedAt.current > FRESH_MS ? await load(control.signal) : details;
-      const fresh = siteChoices(now);
+      const fresh = tvChoices(now);
       const choice = fresh.find((c) => c.label === quality) ?? fresh[0];
       if (choice) {
         const src = await sitePlayerSrc(

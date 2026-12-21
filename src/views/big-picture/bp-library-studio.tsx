@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef } from "react";
-import { Bookmark, Clock, FolderOpen, List, SearchX, Server, Star, WifiOff } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import { useSettings } from "@/lib/settings";
 import { BpGrid } from "./bp-grid";
@@ -93,7 +92,7 @@ export function BpLibraryStudioPoster({
     <div className="flex min-w-0 flex-col [&>button+span]:hidden [&>div]:!w-full [&_[data-bp-tile-caption]]:!text-ink">
       <BpTile meta={meta} shape="poster" fluid caption onSelect={onSelect} autofocus={autofocus} />
       {line && !settings.hidePosterTitles && (
-        <span className="block truncate text-start text-[clamp(13px,1.75vh,19px)] leading-[1.35] text-ink-muted">
+        <span className="block truncate text-start text-[clamp(12.5px,1.75vh,19px)] leading-[1.35] text-ink-muted">
           {line}
         </span>
       )}
@@ -120,14 +119,6 @@ export function BpLibraryStudioSkeleton({ wide }: { wide: boolean }) {
     </div>
   );
 }
-
-const ICONS: Partial<Record<BpLibTab, typeof Bookmark>> = {
-  history: Clock,
-  local: FolderOpen,
-  "media-servers": Server,
-  lists: List,
-  favorites: Star,
-};
 
 export function BpLibraryStudioEmpty({
   tab,
@@ -157,7 +148,6 @@ export function BpLibraryStudioEmpty({
   if (status === "error")
     return (
       <BpsEmptyState
-        icon={<WifiOff size={28} strokeWidth={1.75} />}
         title={
           service ? t("Couldn't reach {name}", { name: service }) : t("Couldn't load your library")
         }
@@ -169,13 +159,11 @@ export function BpLibraryStudioEmpty({
   if (filtered)
     return (
       <BpsEmptyState
-        icon={<SearchX size={28} strokeWidth={1.75} />}
         title={t("No matches for these filters.")}
         action={<BpsButton onSelect={onClearFilters}>{t("Clear filters")}</BpsButton>}
       />
     );
 
-  const Icon = ICONS[tab] ?? Bookmark;
   const settings = <BpsButton onSelect={onSettings}>{t("Open Settings")}</BpsButton>;
   let title = t("Nothing here yet");
   let description: string | undefined;
@@ -214,7 +202,6 @@ export function BpLibraryStudioEmpty({
 
   return (
     <BpsEmptyState
-      icon={<Icon size={28} strokeWidth={1.75} />}
       title={title}
       description={description}
       action={action}

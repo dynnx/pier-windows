@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { isAndroidTv } from "@/lib/platform";
 import { BpConfirm } from "../bp-confirm";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
@@ -79,7 +80,12 @@ export function BpSettingsForm({
   return (
     <BpRoom
       title={title}
-      note={t("Settings this plugin asked for. They stay on this device.")}
+      note={
+        // PARITY-DRIFT: "this TV" on the Google TV app, "this device" elsewhere
+        isAndroidTv()
+          ? t("Settings this plugin asked for. They stay on this TV.")
+          : t("Settings this plugin asked for. They stay on this device.")
+      }
       status={fields || studio ? error : t("Loading…")}
       returnKey={returnKey}
       onBack={onBack}

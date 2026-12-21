@@ -68,6 +68,7 @@ export function cloudLine(
   if (state.trouble === "busy") return t("GitHub asks for a break. Pier tries again by itself.");
   if (state.trouble === "failed")
     return t("The last sync didn't work. Pier tries again by itself.");
+  if (state.paused) return t("Pier sync is off on this device.");
   if (isNuvioProviderActive())
     return t("Only profiles are synced while Nuvio is your account provider.");
   if (state.working && !state.syncedAt) return t("Syncing…");

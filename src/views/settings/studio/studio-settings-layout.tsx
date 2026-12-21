@@ -1,5 +1,5 @@
 import type { ReactNode, RefObject } from "react";
-import { UnderlineTabs } from "@/components/studio";
+import { PageHeader, UnderlineTabs } from "@/components/studio";
 import { useT } from "@/lib/i18n";
 import { harborServer } from "@/lib/server/info";
 import { useSettings } from "@/lib/settings";
@@ -116,11 +116,15 @@ export function StudioSettingsLayout({
           className="hset-main"
           data-hset-wide={wide ? "" : undefined}
         >
-          <header className="sset-head">
-            <div className="sset-head-row">
-              <h1 ref={titleRef} tabIndex={-1} className="sset-title">
-                {t(studioSectionLabel(active, meta))}
-              </h1>
+          <PageHeader
+            inset={false}
+            className="sset-head"
+            titleRef={titleRef}
+            focusableTitle
+            titleClassName="sset-title"
+            title={t(studioSectionLabel(active, meta))}
+            subtitle={t(meta[active].sub)}
+            actions={
               <button
                 ref={browseRef}
                 type="button"
@@ -131,11 +135,10 @@ export function StudioSettingsLayout({
               >
                 {browseOpen ? t("Close pages") : t("Browse pages")}
               </button>
-            </div>
-            <p className="sset-sub">{t(meta[active].sub)}</p>
+            }
+          >
             {!chromeHidden && subReg && tabs.length > 1 && (
               <UnderlineTabs
-                className="sset-tabs"
                 label={t(studioSectionLabel(active, meta))}
                 value={subReg.value}
                 onChange={subReg.onChange}
@@ -146,7 +149,7 @@ export function StudioSettingsLayout({
                 }))}
               />
             )}
-          </header>
+          </PageHeader>
           <div className="hset-content">{children}</div>
           {footer}
         </main>

@@ -210,7 +210,7 @@ export function BpGuidePortal({
           dir="auto"
           className={`line-clamp-1 font-medium tabular-nums ${
             studio
-              ? "text-[clamp(13px,1.6vh,17px)] text-ink-muted"
+              ? "text-[clamp(12.5px,1.6vh,17px)] text-ink-muted"
               : "text-[clamp(10px,1.35vh,14.5px)] text-ink-subtle"
           }`}
         >
@@ -224,8 +224,8 @@ export function BpGuidePortal({
             dir="auto"
             className={`leading-[1.45] ${
               studio
-                ? "line-clamp-1 text-[clamp(13px,1.6vh,17px)] text-ink-muted"
-                : "line-clamp-2 text-[clamp(13px,1.4vh,15px)] text-ink-subtle"
+                ? "line-clamp-1 text-[clamp(12.5px,1.6vh,17px)] text-ink-muted"
+                : "line-clamp-2 text-[clamp(11px,1.4vh,15px)] text-ink-subtle"
             }`}
           >
             {program.description}

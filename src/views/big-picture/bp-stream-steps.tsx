@@ -142,7 +142,7 @@ export function BpAutoStep({
           </h2>
         )}
         {episode && (
-          <p className="text-[clamp(13px,1.7vh,19px)] font-bold uppercase tracking-[0.28em] text-ink-subtle">
+          <p className="text-[clamp(12.5px,1.7vh,19px)] font-bold uppercase tracking-[0.28em] text-ink-subtle">
             {episodeLine(episode)}
           </p>
         )}

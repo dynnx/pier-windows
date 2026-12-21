@@ -192,9 +192,20 @@ function StudioReleaseRow({
     item.poster ?? undefined,
     item.type === "tv" ? "series" : "movie",
   );
-  const { title, detail } = splitCalendarName(item.name);
-  const kind = item.isAnime ? t("Anime") : item.type === "movie" ? t("Movie") : t("TV");
-  const meta = [detail, !hideTypeTag && !detail ? kind : null].filter(Boolean).join(" · ");
+  const { title, detail } = item.kind
+    ? { title: item.name, detail: item.detail ?? "" }
+    : splitCalendarName(item.name);
+  const kind =
+    item.kind === "game"
+      ? t("Game")
+      : item.isAnime
+        ? t("Anime")
+        : item.type === "movie"
+          ? t("Movie")
+          : t("TV");
+  const meta = [item.kind === "game" || (!hideTypeTag && !detail) ? kind : null, detail]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <button
       type="button"
@@ -220,7 +231,7 @@ function StudioReleaseRow({
       <div className="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
         <span className="line-clamp-2 text-[13px] font-medium leading-[1.3] text-ink">{title}</span>
         {meta && (
-          <span className="line-clamp-2 text-[12.5px] leading-[1.35] text-ink-muted">{meta}</span>
+          <span className="line-clamp-3 text-[12.5px] leading-[1.35] text-ink-muted">{meta}</span>
         )}
         {!wide && item.releaseTime && (
           <span className="text-[12px] leading-4 text-ink-subtle tabular-nums">
@@ -265,7 +276,7 @@ export function StudioWeekColumns({
     <div
       key={week[0]?.iso}
       data-tv-nav-zone=""
-      className="studio-stagger grid min-w-[980px] grid-cols-7 gap-2.5"
+      className="studio-stagger grid min-w-[900px] grid-cols-7 divide-x divide-edge-soft"
     >
       {week.map((cell, i) => {
         const items = grouped.get(cell.iso) ?? [];
@@ -275,7 +286,7 @@ export function StudioWeekColumns({
             key={cell.iso}
             style={staggerStyle(i)}
             aria-label={formatDateLong(cell.iso)}
-            className={`flex min-h-[420px] min-w-0 flex-col rounded-[var(--studio-radius-lg)] bg-surface px-2 pb-3 pt-3 ${
+            className={`flex min-h-[420px] min-w-0 flex-col px-2 pb-3 pt-1 first:ps-0 last:pe-0 ${
               cell.inMonth ? "" : "opacity-45"
             }`}
           >
@@ -436,7 +447,7 @@ export function StudioAgenda({
             </h2>
             <div
               data-tv-nav-zone=""
-              className="flex flex-col divide-y divide-edge-soft overflow-hidden rounded-[var(--studio-radius-lg)] bg-surface"
+              className="flex flex-col divide-y divide-edge-soft border-t border-edge-soft"
             >
               {items.map((item) => (
                 <StudioReleaseRow
@@ -459,11 +470,11 @@ export function StudioAgenda({
 export function StudioWeekSkeleton() {
   const rows = [5, 3, 6, 4, 5, 2, 4];
   return (
-    <div aria-hidden className="grid min-w-[980px] grid-cols-7 gap-2.5">
+    <div aria-hidden className="grid min-w-[900px] grid-cols-7 divide-x divide-edge-soft">
       {rows.map((n, i) => (
         <div
           key={i}
-          className="flex min-h-[420px] flex-col gap-4 rounded-[var(--studio-radius-lg)] bg-surface p-3.5"
+          className="flex min-h-[420px] flex-col gap-4 px-3.5 pb-3 pt-1 first:ps-0 last:pe-0"
         >
           <div className="flex justify-between">
             <Skeleton className="h-3 w-12" rounded="sm" />

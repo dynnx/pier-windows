@@ -92,7 +92,7 @@ export function BpLiveFilters({
                 </span>
                 {showCount && (
                   <span
-                    className={`text-[clamp(13px,1.45vh,16px)] tabular-nums ${studio ? "font-medium opacity-70" : "font-bold opacity-55"}`}
+                    className={`text-[clamp(11px,1.45vh,16px)] tabular-nums ${studio ? "font-medium opacity-70" : "font-bold opacity-55"}`}
                   >
                     {item.count.toLocaleString()}
                   </span>

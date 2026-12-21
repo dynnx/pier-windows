@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "Debrid가 오프라인입니다",
+  "Your video is paused and your place is saved.": "동영상을 일시정지하고 보던 위치를 저장했습니다.",
+  "Your debrid service isn't answering right now.": "debrid 서비스가 지금 응답하지 않습니다.",
+  "Check your internet connection.": "인터넷 연결을 확인하세요.",
+  "Debrid doesn't have this one": "Debrid에 이 항목이 없습니다",
+  "Pick another source, or play it without debrid.": "다른 소스를 고르거나 debrid 없이 재생하세요.",
+  "Pick another source.": "다른 소스를 고르세요.",
+  "Check your debrid sign-in": "debrid 로그인을 확인하세요",
+  "Debrid couldn't open this one": "Debrid가 이 항목을 열지 못했습니다",
+  "No debrid service linked": "연결된 debrid 서비스가 없습니다",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "‘debrid 없이는 재생하지 않기’가 켜져 있습니다. 설정에서 debrid 서비스를 연결하거나, 이 설정을 끄면 서비스 없이 토렌트를 재생할 수 있습니다.",
+  "Debrid is back": "Debrid가 다시 작동합니다",
+  "You're back online": "다시 온라인 상태입니다",
+  "Your place is saved.": "보던 위치가 저장되어 있습니다.",
+  "You can play it now.": "이제 재생할 수 있습니다.",
+  "Trying again…": "다시 시도하는 중…",
+  "Play without debrid": "debrid 없이 재생",
+  "Download without debrid": "debrid 없이 다운로드",
+  "Playing without debrid lets other people sharing this file see your IP address.": "debrid 없이 재생하면 이 파일을 공유하는 다른 사람이 내 IP 주소를 볼 수 있습니다.",
+  "Never play without debrid": "debrid 없이는 재생하지 않기",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "토렌트는 debrid 서비스를 통해서만 재생되므로 파일을 공유하는 누구도 내 IP 주소를 볼 수 없습니다.",
+  "The key was rejected. Check that it was copied in full.": "키가 거부되었습니다. 전체가 복사되었는지 확인하세요.",
+  "This account has no active premium subscription.": "이 계정에는 활성화된 프리미엄 구독이 없습니다.",
+  "This account has used up its traffic for now.": "이 계정의 트래픽을 현재 모두 사용했습니다.",
+  "The service is rate limiting requests. Try again in a moment.": "서비스가 요청을 제한하고 있습니다. 잠시 후 다시 시도하세요.",
+  "The service couldn't produce a download link for this file.": "서비스가 이 파일의 다운로드 링크를 만들지 못했습니다.",
+  "It sent an answer Pier couldn't read.": "Pier가 읽을 수 없는 응답을 보냈습니다.",
+};
+
+export default debridStop;

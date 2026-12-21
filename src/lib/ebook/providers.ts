@@ -51,6 +51,7 @@ import {
   unglueSearch,
   type OpenBook,
 } from "./open-catalogs";
+import { isAndroid, isAndroidTv } from "@/lib/platform";
 import { safeFetchBytes } from "@/lib/safe-fetch";
 import { bookFetch } from "./book-fetch";
 import {
@@ -129,7 +130,8 @@ const details = new Map<string, Promise<EBook | null>>();
 const localBooks = createAsyncIndexCache<string, Map<string, { title: string; paths: string[] }>>();
 subscribeEBookSources(() => localBooks.invalidate());
 const localEpubs = new Map<string, Promise<EpubBook>>();
-const LOCAL_EPUB_CACHE_LIMIT = 6;
+// A TV has little memory, so there only the open book is held.
+const LOCAL_EPUB_CACHE_LIMIT = isAndroid() ? 1 : 6;
 const chapterContentPending = new Map<string, Promise<EBookChapterContent>>();
 let extensionsReady: Promise<void> | null = null;
 
@@ -510,9 +512,11 @@ function gutendexProvider(source: EBookSource, background = false): Provider {
     cover: book.cover,
   });
   const resolve = async (id: string) => {
+    const held = gutendexEpubs.get(id);
+    if (held) return { epub: await held };
     const book = await gutendexDetail(id, background);
     if (!book?.epubUrl) throw new Error("This book has no EPUB edition.");
-    return { book, epub: await gutendexPackage(id, book.epubUrl) };
+    return { epub: await gutendexPackage(id, book.epubUrl) };
   };
   provider.popular = async (offset) => (await gutendexPopular(offset, background)).map(summary);
   provider.search = async (query, offset, _tagId, signal) =>
@@ -543,6 +547,9 @@ function gutendexProvider(source: EBookSource, background = false): Provider {
   return provider;
 }
 
+/** Kept here because the providers are made again for every call. */
+const openCatalogEpubs = new Map<string, Promise<EpubBook>>();
+
 /** Internet Archive, Open Library and Unglue.it: open catalogues whose books are read from a downloaded EPUB. */
 function openCatalogProvider(source: EBookSource): Provider {
   const provider = { id: source.id, name: source.name } as Provider;
@@ -559,20 +566,21 @@ function openCatalogProvider(source: EBookSource): Provider {
     genres: book.subjects,
     cover: book.cover,
   });
-  const epubs = new Map<string, Promise<EpubBook>>();
+  const epubs = openCatalogEpubs;
   const pageSize =
     kind === "unglue" ? UNGLUE_PAGE : kind === "openlibrary" ? OL_PAGE : ARCHIVE_PAGE;
   void pageSize;
   const load = (id: string) => {
-    let pending = epubs.get(id);
+    const key = `${provider.id}\n${id}`;
+    let pending = epubs.get(key);
     if (!pending) {
       pending = (async () => {
         if (kind === "unglue") return parseEpub(await unglueEpub(id));
         return parseEpub((await archiveEpub(id.split(","))).buffer);
       })();
-      epubs.set(id, pending);
+      epubs.set(key, pending);
       void pending.catch(() => {
-        if (epubs.get(id) === pending) epubs.delete(id);
+        if (epubs.get(key) === pending) epubs.delete(key);
       });
       if (epubs.size > LOCAL_EPUB_CACHE_LIMIT) {
         const oldest = epubs.keys().next().value;
@@ -1041,7 +1049,11 @@ function pluginProvider(plugin: InstalledPlugin, background = false): Provider {
             httpPolicy: { ...LNREADER_HTTP_POLICY, background },
           }
         : // "background" here means: never open a window to get past a site's check.
-          { source: () => harborEbookSource(plugin), httpPolicy: { background: true } },
+          // PARITY-DRIFT: Mac/Windows never open one for book extensions; the Google TV app follows the call.
+          {
+            source: () => harborEbookSource(plugin),
+            httpPolicy: { background: isAndroidTv() ? background : true },
+          },
     );
     workers.set(workerKey, worker);
   }

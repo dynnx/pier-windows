@@ -24,12 +24,11 @@ import { useProfiles } from "@/lib/profiles";
 import { loadNuvioState } from "@/lib/nuvio/nuvio-client";
 
 import { SecondaryPrivilegesCard } from "./account/secondary-privileges-card";
-import { SettingsModal, ModalButton } from "./kit";
 import { ShieldAlert } from "lucide-react";
 import { getSecondaryPrivileges } from "@/lib/profiles/privileges";
 import { isStremioActivePrimary, activeProfileIsPrimary } from "@/lib/active-profile-id";
 
-type Tab = "provider" | "you" | "profiles" | "harbor" | "stremio" | "nuvio";
+type Tab = "profile" | "sync";
 
 export function AccountStub() {
   const t = useT();
@@ -39,16 +38,13 @@ export function AccountStub() {
   const [nuvioState, setNuvioState] = useState(() => loadNuvioState());
   const [forceTick, setForceTick] = useState(0);
   void forceTick;
-  const [restrictedModal, setRestrictedModal] = useState<{
-    title: string;
-    description: string;
-  } | null>(null);
+  const [tab, setTab] = useState<Tab>("profile");
 
   useEffect(() => {
     const onSync = () => setNuvioState(loadNuvioState());
     const onProfileSync = () => setForceTick((t) => t + 1);
     const onProviderChanged = () => {
-      setTab("provider");
+      setTab("sync");
       setForceTick((t) => t + 1);
     };
     window.addEventListener("harbor:account-provider-changed", onProviderChanged);
@@ -76,152 +72,61 @@ export function AccountStub() {
     (isNuvio
       ? Number(nuvioState.activeProfileIndex ?? 1) === 1
       : isStremioActivePrimary(activeProfile, profiles));
+  // A secondary profile sees only the account parts the primary profile allowed.
+  const privs = isPrimary
+    ? { canViewHarborAccount: true, canViewAccountProvider: true, canViewProviderAccount: true }
+    : getSecondaryPrivileges(settings, isNuvio);
+  const restricted =
+    !privs.canViewHarborAccount || !privs.canViewAccountProvider || !privs.canViewProviderAccount;
+
   const tabs = [
-    { id: "you" as const, label: t("Your profile") },
-    { id: "profiles" as const, label: t("Profiles") },
-    { id: "harbor" as const, label: t("Pier account") },
-    { id: "provider" as const, label: t("Account provider") },
-    ...(isNuvio
-      ? [{ id: "nuvio" as const, label: t("Nuvio") }]
-      : [{ id: "stremio" as const, label: t("Stremio") }]),
+    { id: "profile" as const, label: t("Profile") },
+    { id: "sync" as const, label: t("Sync & accounts") },
   ];
-
-  const [tab, setTab] = useState<Tab>("you");
-
-  useEffect(() => {
-    const liveIsPrimary =
-      activeProfileIsPrimary() ||
-      (isNuvio
-        ? Number(loadNuvioState().activeProfileIndex ?? 1) === 1
-        : isStremioActivePrimary(activeProfile, profiles));
-    if (liveIsPrimary) return;
-    const currentPrivs = getSecondaryPrivileges(settings, isNuvio);
-    if (tab === "provider" && !currentPrivs.canViewAccountProvider) setTab("you");
-    if (tab === "harbor" && !currentPrivs.canViewHarborAccount) setTab("you");
-    if ((tab === "stremio" || tab === "nuvio") && !currentPrivs.canViewProviderAccount)
-      setTab("you");
-  }, [tab, isPrimary, isNuvio, forceTick]);
-
-  const handleTabSelect = (next: Tab) => {
-    const liveIsPrimary =
-      activeProfileIsPrimary() ||
-      (isNuvio
-        ? Number(loadNuvioState().activeProfileIndex ?? 1) === 1
-        : isStremioActivePrimary(activeProfile, profiles));
-
-    if (liveIsPrimary) {
-      setTab(next);
-      return;
-    }
-
-    if (next === "you" || next === "profiles") {
-      setTab(next);
-      return;
-    }
-
-    const currentPrivs = getSecondaryPrivileges(settings, isNuvio);
-
-    if (next === "provider") {
-      if (currentPrivs?.canViewAccountProvider) {
-        setTab(next);
-        return;
-      }
-      setRestrictedModal({
-        title: t("Accessible for primary profile"),
-        description: t(
-          "Account provider settings allow switching between Stremio and Nuvio. This action is restricted to the primary profile.",
-        ),
-      });
-      return;
-    }
-
-    if (next === "harbor") {
-      if (currentPrivs?.canViewHarborAccount) {
-        setTab(next);
-        return;
-      }
-      setRestrictedModal({
-        title: t("Accessible for primary profile"),
-        description: t("Pier account settings are restricted to the primary profile."),
-      });
-      return;
-    }
-
-    if (next === "stremio" || next === "nuvio") {
-      if (currentPrivs?.canViewProviderAccount) {
-        setTab(next);
-        return;
-      }
-      setRestrictedModal({
-        title: t("Accessible for primary profile"),
-        description: isNuvio
-          ? t(
-              "Nuvio account credentials, profile slot mapping, and cloud addons are restricted to the primary profile.",
-            )
-          : t(
-              "Stremio account credentials, install links, and synced addons are restricted to the primary profile.",
-            ),
-      });
-      return;
-    }
-
-    setTab(next);
-  };
-
-  useSubTabs(tabs, tab, (id) => handleTabSelect(id as Tab));
+  useSubTabs(tabs, tab, (id) => setTab(id === "sync" ? "sync" : "profile"));
 
   return (
-    <>
-      <div key={tab} className="harbor-cascade flex flex-col gap-10">
-        {tab === "provider" && <AccountProviderPanel />}
-        {tab === "you" && <IdentityTab />}
-        {tab === "profiles" && <ProfilesTab />}
-        {tab === "harbor" && (
-          <>
-            <Section title={t("Your Pier account")}>
-              <GitHubAccount />
-            </Section>
-            <HarborAccountPanel />
-          </>
-        )}
-        {tab === "stremio" && <StremioTab />}
-        {tab === "nuvio" && <NuvioTab />}
-      </div>
-
-      {restrictedModal && (
-        <SettingsModal
-          open={true}
-          onClose={() => setRestrictedModal(null)}
-          title={restrictedModal.title}
-          sub={restrictedModal.description}
-          actions={
-            <div className="flex items-center gap-2">
-              <ModalButton
-                ghost
-                onClick={() => {
-                  setRestrictedModal(null);
-                  openPicker({ kind: "list" });
-                }}
+    <div key={tab} className="harbor-cascade flex flex-col gap-10">
+      {tab === "profile" && (
+        <>
+          <IdentityTab />
+          <ProfilesTab />
+        </>
+      )}
+      {tab === "sync" && (
+        <>
+          {privs.canViewProviderAccount && (isNuvio ? <NuvioTab /> : <StremioTab />)}
+          {privs.canViewHarborAccount && (
+            <>
+              <Section title={t("Your Pier account")}>
+                <GitHubAccount />
+              </Section>
+              <HarborAccountPanel />
+            </>
+          )}
+          {privs.canViewAccountProvider && <AccountProviderPanel />}
+          {restricted && (
+            <div className="flex items-center gap-4 rounded-2xl border border-edge-soft bg-elevated/60 px-5 py-4">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
+                <ShieldAlert size={20} strokeWidth={2.2} />
+              </span>
+              <p className="min-w-0 flex-1 text-[13.5px] leading-relaxed text-ink-muted">
+                {t(
+                  "Some account settings are only on the primary profile. The primary profile can allow them in Profiles > Privileges for secondary profiles.",
+                )}
+              </p>
+              <button
+                type="button"
+                onClick={() => openPicker({ kind: "list" })}
+                className="h-9 shrink-0 rounded-full bg-white/[0.08] px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-white/[0.12]"
               >
                 {t("Switch profile")}
-              </ModalButton>
-              <ModalButton onClick={() => setRestrictedModal(null)}>{t("OK")}</ModalButton>
+              </button>
             </div>
-          }
-        >
-          <div className="flex flex-col items-center gap-3 py-4 text-center">
-            <span className="grid h-14 w-14 place-items-center rounded-full bg-accent/15 text-accent ring-1 ring-accent/30">
-              <ShieldAlert size={28} strokeWidth={2.2} />
-            </span>
-            <p className="max-w-[42ch] text-[14.5px] leading-relaxed text-ink-muted">
-              {t(
-                "To access administrative account settings, switch to the primary profile or have the primary profile enable permissions in Settings > Profiles > Privileges for secondary profiles.",
-              )}
-            </p>
-          </div>
-        </SettingsModal>
+          )}
+        </>
       )}
-    </>
+    </div>
   );
 }
 

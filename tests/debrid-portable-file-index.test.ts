@@ -396,6 +396,11 @@ function resolveModule() {
       invalidatePreparedDebridLink: () => {},
     },
     "@/lib/torrent/local-engine": {},
+    "@/lib/torrent/direct-gate": {
+      DEBRID_ONLY: "debrid-only",
+      needsDirectYes: () => false,
+      directAllowedFor: () => true,
+    },
     "@/lib/torrent/stremio-stream": {
       ...stremioStream,
       directTorrentEnabled: () => false,

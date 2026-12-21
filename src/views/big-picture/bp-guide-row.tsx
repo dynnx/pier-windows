@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Star, Tv } from "lucide-react";
+import { planId } from "@/lib/dvr/tv-plan";
 import { useFavorites } from "@/lib/iptv/favorites";
 import type { EpgProgram, IptvChannel } from "@/lib/iptv/types";
 import { channelNumber } from "@/views/live/live-home/now-format";
@@ -59,7 +60,7 @@ function BpGuideChannelCell({
       className="flex h-full items-center gap-[clamp(6px,0.5vw,11px)] overflow-hidden ps-[calc(var(--bp-safe-x,0px)_+_clamp(9px,0.8vw,17px))] pe-[clamp(6px,0.5vw,10px)]"
     >
       {!studio && (
-        <span className="shrink-0 text-[clamp(13px,1.45vh,17px)] font-bold tabular-nums text-ink-subtle">
+        <span className="shrink-0 text-[clamp(12.5px,1.45vh,17px)] font-bold tabular-nums text-ink-subtle">
           {chno}
         </span>
       )}
@@ -113,14 +114,14 @@ function BpGuideChannelCell({
           )}
         </span>
         {studio ? (
-          <span className="truncate text-[clamp(13px,1.5vh,17px)] tabular-nums text-ink-subtle">
+          <span className="truncate text-[clamp(12.5px,1.5vh,17px)] tabular-nums text-ink-subtle">
             {group ? `${chno} · ${group}` : chno}
           </span>
         ) : (
           group && (
             <span
               dir="auto"
-              className="truncate text-[clamp(13px,1.4vh,16px)] font-medium text-ink-subtle"
+              className="truncate text-[clamp(12.5px,1.4vh,16px)] font-medium text-ink-subtle"
             >
               {group}
             </span>
@@ -232,6 +233,7 @@ export function BpGuideRow({
               focused={held === cell.startMs}
               title={cell.program?.title ?? ""}
               channelName={label.name}
+              plan={cell.program ? planId(row.channel.id, cell.program.startMs) : undefined}
               onPlay={() => onPlay(row.channel, cell.program)}
             />
           ))}

@@ -65,7 +65,7 @@ export function BpKids({ onSelect }: { onSelect: (meta: Meta) => void }) {
               />
             ))}
           {!studio && (
-            <span className="shrink-0 self-center ps-2 text-[clamp(13px,1.6vh,18px)] text-ink-subtle">
+            <span className="shrink-0 self-center ps-2 text-[clamp(12px,1.6vh,18px)] text-ink-subtle">
               {note}
             </span>
           )}

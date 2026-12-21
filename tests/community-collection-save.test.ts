@@ -101,6 +101,7 @@ function loadHub() {
     "react/jsx-runtime": jsxRuntime,
     "lucide-react": icons,
     "@/components/ui-icon": { UiIcon: empty },
+    "@/chrome/studio/use-studio": { useIsStudio: () => false },
     "@/lib/i18n": { useT: () => (text: string) => text },
     "@/lib/view": {
       useScrollMemory: empty,

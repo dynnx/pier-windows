@@ -19,6 +19,8 @@ target
 *.tsbuildinfo
 /vite.config.js
 /vite.config.d.ts
+/vite.web.js
+/vite.web.d.ts
 
 logs
 *.log
@@ -150,3 +152,6 @@ src-tauri/resources/music-module/
 
 # Release files from scripts/release-windows.sh
 /build-windows/
+
+# Local Mac builds (scripts/mac-build.sh)
+/build-mac/

@@ -14,10 +14,7 @@ import { getGroupLabel, getLeagueLabel, type SportsGame } from "@/lib/sports/esp
 
 import type { FavouriteTeam } from "@/lib/sports/favourites";
 
-import {
-  hotEventCalendarParts,
-  type HotEvent,
-} from "@/lib/sports/hot-events";
+import { hotEventCalendarParts, type HotEvent } from "@/lib/sports/hot-events";
 
 import { dayStamp, HUB_GROUPS, hubLeague } from "@/lib/sports/hub-data";
 
@@ -163,7 +160,10 @@ function HotTeamTitle({ game }: { game: SportsGame }) {
   return (
     game.context?.name || (
       <>
-        <TeamProfileLink team={teamIdentity(game, "away")}>{game.away.name}</TeamProfileLink> ·{" "}
+        <TeamProfileLink team={teamIdentity(game, "away")}>
+          {game.away.name}
+          <span aria-hidden="true">{"\u00a0·"}</span>
+        </TeamProfileLink>{" "}
         <TeamProfileLink team={teamIdentity(game, "home")}>{game.home.name}</TeamProfileLink>
       </>
     )

@@ -75,11 +75,11 @@ export function NotSignedInState({ onSignIn }: { onSignIn: () => void }) {
   const t = useT();
   return (
     <EmptyShell
-      heading={t("Sign in to see your library calendar")}
+      heading={t("Connect Stremio to see your library calendar")}
       body={t(
-        "My Library shows upcoming episodes from the shows you've saved on Stremio. Sign in to wire it up.",
+        "This view lists new episodes of the shows saved in a Stremio library. Coming up works without one.",
       )}
-      action={<ActionButton onClick={onSignIn}>{t("Sign in")}</ActionButton>}
+      action={<ActionButton onClick={onSignIn}>{t("Connect Stremio")}</ActionButton>}
     />
   );
 }
@@ -89,63 +89,98 @@ export function EmptyState({
   filter,
   watchlistOnly,
   animeDub,
+  onSignIn,
+  onBrowse,
 }: {
   source: Source;
   filter: CalendarFilter;
   watchlistOnly: boolean;
   animeDub: boolean;
+  onSignIn?: () => void;
+  onBrowse?: () => void;
 }) {
   const t = useT();
+  // Nothing connected yet: say what fills this page and offer a way to find shows, with
+  // connecting an account as the second, quieter choice.
+  if (source === "coming-up" && onSignIn)
+    return (
+      <EmptyShell
+        heading={t("Nothing coming up yet")}
+        body={t(
+          "Follow shows on Stremio, Trakt or Simkl and their new episodes show up here, day by day.",
+        )}
+        action={
+          <span className="flex items-center gap-2">
+            {onBrowse && <ActionButton onClick={onBrowse}>{t("Browse")}</ActionButton>}
+            <Button variant="ghost" size="sm" onClick={onSignIn}>
+              {t("Connect Stremio")}
+            </Button>
+          </span>
+        }
+      />
+    );
   const heading =
-    source === "library"
-      ? t("Nothing from your library this month")
-      : source === "trakt"
-        ? t("Nothing on Trakt this month")
-        : source === "anticipated"
-          ? t("Nothing anticipated this month")
-          : source === "simkl"
-            ? t("Nothing on Simkl this month")
-            : source === "simkl-anticipated"
-              ? t("No Simkl premieres this month")
-              : source === "anime"
-                ? t(animeDub ? "No dubbed episodes this month" : "Nothing airing this month")
-                : t("Nothing this month");
+    source === "coming-up"
+      ? t("Nothing coming up this month")
+      : source === "library"
+        ? t("Nothing from your library this month")
+        : source === "trakt"
+          ? t("Nothing on Trakt this month")
+          : source === "anticipated"
+            ? t("Nothing anticipated this month")
+            : source === "simkl"
+              ? t("Nothing on Simkl this month")
+              : source === "simkl-anticipated"
+                ? t("No Simkl premieres this month")
+                : source === "anime"
+                  ? t(animeDub ? "No dubbed episodes this month" : "Nothing airing this month")
+                  : t("Nothing this month");
   const filterKind = filter === "movie" ? t("movies") : filter === "tv" ? t("TV") : t("anime");
   const body =
-    source === "library"
-      ? t(
-          "Your saved shows have no episodes scheduled for this month. Switch to All upcoming to browse the full release calendar.",
-        )
-      : source === "trakt"
+    source === "coming-up"
+      ? t("Save a show, a game or a manga and its dates show up here.")
+      : source === "library"
         ? t(
-            "Trakt has no upcoming releases for your watchlist this month. Past months and dates more than six months out aren't covered by Trakt's calendar feed.",
+            "Your saved shows have no episodes scheduled for this month. Switch to All upcoming to browse the full release calendar.",
           )
-        : source === "anticipated"
+        : source === "trakt"
           ? t(
-              "None of Trakt's most-anticipated upcoming releases land in this month. Try a different month.",
+              "Trakt has no upcoming releases for your watchlist this month. Past months and dates more than six months out aren't covered by Trakt's calendar feed.",
             )
-          : source === "simkl"
+          : source === "anticipated"
             ? t(
-                "Your Simkl plan-to-watch list has no episodes airing this month. Switch to All upcoming to browse everything.",
+                "None of Trakt's most-anticipated upcoming releases land in this month. Try a different month.",
               )
-            : source === "simkl-anticipated"
-              ? t("Simkl lists no new shows or anime premiering this month. Try a different month.")
-              : source === "anime"
+            : source === "simkl"
+              ? t(
+                  "Your Simkl plan-to-watch list has no episodes airing this month. Switch to All upcoming to browse everything.",
+                )
+              : source === "simkl-anticipated"
                 ? t(
-                    animeDub
-                      ? "The dub schedule has no episodes releasing this month. Try a different month."
-                      : "AniList has no anime episodes scheduled to air this month. Try a different month.",
+                    "Simkl lists no new shows or anime premiering this month. Try a different month.",
                   )
-                : watchlistOnly
+                : source === "anime"
                   ? t(
-                      "Nothing from your library lands this month. Toggle Watchlist off to see all releases.",
+                      animeDub
+                        ? "The dub schedule has no episodes releasing this month. Try a different month."
+                        : "AniList has no anime episodes scheduled to air this month. Try a different month.",
                     )
-                  : filter === "all"
-                    ? t("TMDB has no notable releases for this month and region.")
-                    : t("No {kind} releases this month. Try a different filter.", {
-                        kind: filterKind,
-                      });
-  return <EmptyShell heading={heading} body={body} />;
+                  : watchlistOnly
+                    ? t(
+                        "Nothing from your library lands this month. Toggle Watchlist off to see all releases.",
+                      )
+                    : filter === "all"
+                      ? t("TMDB has no notable releases for this month and region.")
+                      : t("No {kind} releases this month. Try a different filter.", {
+                          kind: filterKind,
+                        });
+  return (
+    <EmptyShell
+      heading={heading}
+      body={body}
+      action={onSignIn && <ActionButton onClick={onSignIn}>{t("Sign in")}</ActionButton>}
+    />
+  );
 }
 
 export function ErrorState({ message }: { message: string }) {

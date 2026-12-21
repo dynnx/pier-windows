@@ -16,6 +16,7 @@ import { getCustomThemes } from "./custom-themes";
 import { t } from "./i18n";
 import { MIDNIGHT_PRESET } from "@/themes/midnight/midnight-preset";
 import { STUDIO_PRESET } from "@/themes/studio/studio-preset";
+import { isAndroidTv } from "@/lib/platform";
 import { STUDIO_VARIANTS } from "@/themes/studio-variants/studio-variants";
 
 function escapeGeneratedHtml(value: string): string {
@@ -28,6 +29,7 @@ function escapeGeneratedHtml(value: string): string {
 
 export type ThemePresetId =
   | "studio"
+  | "studio-grey"
   | "cool-grey"
   | "nord"
   | "stremio"
@@ -139,8 +141,79 @@ export type FontPair = {
   sans: string;
 };
 
-export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
-  studio: STUDIO_PRESET,
+/** Harbor's original look. Every other theme uses the Studio layout in its own colours. */
+export const CLASSIC_THEME_ID = "cool-grey";
+
+/** Studio in either of its own colours. */
+export const isStudioTheme = (id: string): boolean => id === "studio" || id === "studio-grey";
+
+/** The default look brings its own typeface; a typeface the person picked is kept. */
+export function fontPairForTheme(next: string, held: FontPairId): FontPairId {
+  if (next === CLASSIC_THEME_ID && held === "inter") return "sentient-switzer";
+  if (isStudioTheme(next) && held === "sentient-switzer") return "inter";
+  return held;
+}
+
+/** Studio as the Google TV app has it: the same colours, drawn on the TV's own layout. */
+const TV_STUDIO_PRESET: ThemePreset = {
+  id: "studio",
+  get name() {
+    return t("Studio");
+  },
+  get blurb() {
+    return t("Near black and quiet. Pier's default look.");
+  },
+  swatch: ["#16171a", "#26282d", "#f5f6f8"],
+  tokens: {
+    "--color-canvas": "#16171a",
+    "--color-surface": "#1d1f23",
+    "--color-elevated": "#26282d",
+    "--color-raised": "#313339",
+    "--color-ink": "#f5f6f8",
+    "--color-ink-muted": "#abafb9",
+    "--color-ink-subtle": "#9094a0",
+    "--color-edge": "rgba(255, 255, 255, 0.1)",
+    "--color-edge-soft": "rgba(255, 255, 255, 0.06)",
+    "--color-accent": "#ffffff",
+    "--color-accent-soft": "rgba(255, 255, 255, 0.14)",
+    "--color-danger": "#e5484d",
+  },
+  cardStyle: "flat",
+  buttonStyle: "flat",
+};
+
+const ALL_THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
+  // PARITY-DRIFT: on the Google TV app Studio is colours only (no Studio layout); Mac/Windows draw Studio's own layout.
+  // Read on use, not at import: the platform is not known (and must not be cached) while modules load.
+  get studio() {
+    return isAndroidTv() ? TV_STUDIO_PRESET : STUDIO_PRESET;
+  },
+  "studio-grey": {
+    id: "studio-grey",
+    get name() {
+      return t("Studio grey");
+    },
+    get blurb() {
+      return t("The softer grey Studio had at first.");
+    },
+    swatch: ["#1a1a1a", "#2b2b2b", "#f2f2f2"],
+    tokens: {
+      "--color-canvas": "#1a1a1a",
+      "--color-surface": "#212121",
+      "--color-elevated": "#2b2b2b",
+      "--color-raised": "#353535",
+      "--color-ink": "#f2f2f2",
+      "--color-ink-muted": "#b0b0b0",
+      "--color-ink-subtle": "#838383",
+      "--color-edge": "rgba(255, 255, 255, 0.1)",
+      "--color-edge-soft": "rgba(255, 255, 255, 0.06)",
+      "--color-accent": "#f2f2f2",
+      "--color-accent-soft": "rgba(255, 255, 255, 0.12)",
+      "--color-danger": "#e5484d",
+    },
+    cardStyle: "flat",
+    buttonStyle: "flat",
+  },
   "cool-grey": {
     id: "cool-grey",
     name: "Pier classic",
@@ -337,6 +410,18 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
     fontPair: "general-sans",
   },
 };
+
+// PARITY-DRIFT: only the Google TV app has Studio grey; Mac/Windows pass it on in sync but land on Studio.
+// Hidden on use rather than deleted at import, so nothing asks for the platform while modules load.
+const hiddenPreset = (key: PropertyKey): boolean => key === "studio-grey" && !isAndroidTv();
+export const THEME_PRESETS = new Proxy(ALL_THEME_PRESETS, {
+  get: (target, key, receiver) =>
+    hiddenPreset(key) ? undefined : Reflect.get(target, key, receiver),
+  has: (target, key) => !hiddenPreset(key) && Reflect.has(target, key),
+  ownKeys: (target) => Reflect.ownKeys(target).filter((key) => !hiddenPreset(key)),
+  getOwnPropertyDescriptor: (target, key) =>
+    hiddenPreset(key) ? undefined : Reflect.getOwnPropertyDescriptor(target, key),
+}) as Record<ThemePresetId, ThemePreset>;
 
 const elegantFinCss = `@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
 
@@ -2078,9 +2163,6 @@ export function menuPositionOf(layout: ThemeLayout): MenuPosition {
   return TOP_MENU_LAYOUTS.has(layout) ? "top" : "left";
 }
 
-/** Harbor as it was before Studio: the one built-in theme that always keeps its own layout. */
-export const CLASSIC_THEME_ID = "cool-grey";
-
 function hasThemeCode(preset: ThemePreset): boolean {
   return !!(preset.css?.trim() || preset.html?.trim() || preset.js?.trim());
 }
@@ -2122,11 +2204,15 @@ export function drawnPreset(preset: ThemePreset, ownLayouts: boolean | undefined
 /** The active theme as it is drawn. Null for custom colours, which have nothing but colours. */
 export function activePreset(theme: ThemeSettings): ThemePreset | null {
   const preset = theme.preset !== "custom" ? getThemeById(theme.preset) : null;
+  // PARITY-DRIFT: the Google TV app draws every theme as it is; Mac/Windows recolour Studio instead.
+  if (isAndroidTv()) return preset;
   return preset && drawnPreset(preset, theme.ownLayouts);
 }
 
 export function activeLayout(theme: ThemeSettings): ThemeLayout {
   const preset = activePreset(theme);
+  // PARITY-DRIFT: on the Google TV app the theme's own layout, moved by Left/Top; no Studio layout there.
+  if (isAndroidTv()) return withMenuPosition(preset?.layout ?? "sidebar", theme.menuPosition);
   const fallback = preset || theme.ownLayouts ? "sidebar" : "studio";
   const own = preset?.layout ?? fallback;
   if (own === "studio") {
@@ -2199,7 +2285,8 @@ export function isKnownPreset(id: string): boolean {
 export function getTrayThemes(): Array<{ id: string; name: string }> {
   const themes = [
     ...Object.values(THEME_PRESETS),
-    ...STUDIO_VARIANTS,
+    // PARITY-DRIFT: Studio's colour variants are Mac/Windows only; the Google TV app never listed them.
+    ...(isAndroidTv() ? [] : STUDIO_VARIANTS),
     ...FEATURED_CUSTOM_THEMES,
     ...BETA_THEMES,
     ...PARKED_THEMES,
@@ -2209,13 +2296,13 @@ export function getTrayThemes(): Array<{ id: string; name: string }> {
   return Array.from(new Map(themes.map(({ id, name }) => [id, { id, name }])).values());
 }
 
-const CYCLE_THEME_IDS: ThemePresetId[] = (Object.keys(THEME_PRESETS) as ThemePresetId[]).filter(
-  (id) => id !== "crunch",
-);
+const cycleThemeIds = (): ThemePresetId[] =>
+  (Object.keys(THEME_PRESETS) as ThemePresetId[]).filter((id) => id !== "crunch");
 
 export function nextColorTheme(current: string): ThemePresetId {
-  const i = CYCLE_THEME_IDS.indexOf(current as ThemePresetId);
-  return CYCLE_THEME_IDS[(i + 1) % CYCLE_THEME_IDS.length];
+  const ids = cycleThemeIds();
+  const i = ids.indexOf(current as ThemePresetId);
+  return ids[(i + 1) % ids.length];
 }
 
 export function resolveTokens(theme: ThemeSettings): Record<string, string> {
@@ -2226,7 +2313,8 @@ export function resolveTokens(theme: ThemeSettings): Record<string, string> {
     const found = getThemeById(theme.preset);
     if (found) return found.tokens;
   }
-  return THEME_PRESETS["cool-grey"].tokens;
+  // PARITY-DRIFT: with nothing to go on the Google TV app falls back to Studio's colours, Mac/Windows to Pier classic.
+  return isAndroidTv() ? THEME_PRESETS.studio.tokens : THEME_PRESETS[CLASSIC_THEME_ID].tokens;
 }
 
 export function isLightColor(value: string | undefined): boolean {
@@ -2261,7 +2349,31 @@ function setStudioTop(style: string | null | undefined): void {
 }
 
 /** `colors` stand in for the theme's own for a while; its layout, fonts and the rest stay. */
-export function applyTheme(theme: ThemeSettings, colors?: Record<string, string>): void {
+let kidLook = false;
+let lastApplied: [ThemeSettings, Record<string, string> | undefined] | null = null;
+
+// Studio is never for kids: their profile keeps the classic colours and font, and the saved theme stays as it is.
+export function setKidLook(on: boolean): void {
+  if (kidLook === on) return;
+  kidLook = on;
+  if (lastApplied) applyTheme(...lastApplied);
+}
+
+export function themeForLook(theme: ThemeSettings, kid: boolean): ThemeSettings {
+  // Nothing known by that name shows as Studio, so it counts as Studio here too.
+  const studio =
+    isStudioTheme(theme.preset) || (theme.preset !== "custom" && !isKnownPreset(theme.preset));
+  if (!kid || !studio) return theme;
+  return {
+    ...theme,
+    preset: CLASSIC_THEME_ID,
+    fontPair: fontPairForTheme(CLASSIC_THEME_ID, theme.fontPair),
+  };
+}
+
+export function applyTheme(saved: ThemeSettings, colors?: Record<string, string>): void {
+  lastApplied = [saved, colors];
+  const theme = themeForLook(saved, kidLook);
   const root = document.documentElement;
   const tokens = { ...resolveTokens(theme), ...colors };
   for (const [k, v] of Object.entries(tokens)) {
@@ -2282,9 +2394,12 @@ export function applyTheme(theme: ThemeSettings, colors?: Record<string, string>
     root.style.setProperty("--font-display", pair.display);
     root.style.setProperty("--font-sans", pair.sans);
   }
+  // A font someone picked themselves also sets the titles (see studio/polish.css).
+  root.toggleAttribute("data-own-font", Boolean(theme.customFontId));
   const layout = activeLayout(theme);
   const cardStyle: ThemeCardStyle = preset?.cardStyle ?? "flat";
   const buttonStyle: ThemeButtonStyle = preset?.buttonStyle ?? "flat";
+  root.dataset.themePreset = theme.preset;
   root.dataset.themeLayout = layout;
   setStudioTop(studioTopStyle(theme, layout));
   // Studio's variants share its layout; their extra rules key off the preset id.

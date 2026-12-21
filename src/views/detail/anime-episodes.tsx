@@ -1222,6 +1222,7 @@ export const AnimeEpisodes = memo(function AnimeEpisodes({
           key={`${meta.id}:${explorerType}`}
           data={explorer}
           background={meta.background}
+          overview={meta.description}
           activeKey={tvdbPanel.panel?.activeKey ?? franchiseActiveKey ?? explorerPicker.activeKey}
           onSelect={tvdbPanel.panel ? pickTvdbSeason : pickSeason}
         />

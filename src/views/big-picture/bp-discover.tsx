@@ -176,7 +176,7 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
   const named = (title: string, node: ReactNode, filled = true) =>
     studio && filled ? <BpDiscoverBand title={title}>{node}</BpDiscoverBand> : node;
 
-  entries.push({
+  const queue: BpDiscoverEntry = {
     key: "queue",
     eyebrow: t("Discover"),
     title: t("Discovery Queue"),
@@ -187,7 +187,8 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
         onTint={(colour) => setTint({ band: "queue", colour })}
       />
     ),
-  });
+  };
+  if (!studio) entries.push(queue);
 
   // Pushed unconditionally: BpAwardsBand renders nothing until its summaries
   // resolve, and BpRailRow's empty:hidden collapses the wrapper so the rail
@@ -280,6 +281,9 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
     });
   }
 
+  // A side door, so in Studio it comes after the shelves.
+  if (studio) entries.push(queue);
+
   const band = entries[Math.min(activeRow, entries.length - 1)] ?? entries[0];
 
   return (
@@ -306,7 +310,7 @@ export function BpDiscover({ onSelect }: { onSelect: (m: Meta) => void }) {
             <h1 className="font-display text-[clamp(24px,4.2vh,58px)] font-semibold leading-[1.03] tracking-[-0.02em] text-ink">
               {band?.title}
             </h1>
-            <p className="line-clamp-2 max-w-[min(52vw,860px)] text-[clamp(13px,1.75vh,21px)] text-ink-muted">
+            <p className="line-clamp-2 max-w-[min(52vw,860px)] text-[clamp(12.5px,1.75vh,21px)] text-ink-muted">
               {band?.blurb}
             </p>
           </div>

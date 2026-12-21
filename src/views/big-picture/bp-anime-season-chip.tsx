@@ -62,13 +62,13 @@ export function BpAnimeSeasonChip({
             {item.name}
           </span>
           {item.badge && (
-            <span className="shrink-0 rounded-full border border-current px-[8px] text-[clamp(13px,1.65vh,18px)] font-medium leading-[1.4] opacity-75">
+            <span className="shrink-0 rounded-full border border-current px-[8px] text-[clamp(12px,1.65vh,18px)] font-medium leading-[1.4] opacity-75">
               {item.badge}
             </span>
           )}
         </span>
         {meta && (
-          <span className="text-[clamp(13px,1.75vh,19px)] leading-[1.35] tabular-nums text-ink-muted">
+          <span className="text-[clamp(12.5px,1.75vh,19px)] leading-[1.35] tabular-nums text-ink-muted">
             {meta}
           </span>
         )}

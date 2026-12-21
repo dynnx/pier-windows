@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "Debrid ist offline",
+  "Your video is paused and your place is saved.": "Dein Video ist pausiert und deine Stelle ist gespeichert.",
+  "Your debrid service isn't answering right now.": "Dein Debrid-Dienst antwortet gerade nicht.",
+  "Check your internet connection.": "Prüfe deine Internetverbindung.",
+  "Debrid doesn't have this one": "Debrid hat das hier nicht",
+  "Pick another source, or play it without debrid.": "Wähle eine andere Quelle oder spiele es ohne Debrid ab.",
+  "Pick another source.": "Wähle eine andere Quelle.",
+  "Check your debrid sign-in": "Prüfe deine Debrid-Anmeldung",
+  "Debrid couldn't open this one": "Debrid konnte das nicht öffnen",
+  "No debrid service linked": "Kein Debrid-Dienst verknüpft",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "„Nie ohne Debrid abspielen“ ist an. Verknüpfe in den Einstellungen einen Debrid-Dienst oder schalte es aus, um Torrents ohne einen abzuspielen.",
+  "Debrid is back": "Debrid ist wieder da",
+  "You're back online": "Du bist wieder online",
+  "Your place is saved.": "Deine Stelle ist gespeichert.",
+  "You can play it now.": "Du kannst es jetzt abspielen.",
+  "Trying again…": "Neuer Versuch…",
+  "Play without debrid": "Ohne Debrid abspielen",
+  "Download without debrid": "Ohne Debrid herunterladen",
+  "Playing without debrid lets other people sharing this file see your IP address.": "Ohne Debrid können andere, die diese Datei teilen, deine IP-Adresse sehen.",
+  "Never play without debrid": "Nie ohne Debrid abspielen",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "Torrents laufen nur über deinen Debrid-Dienst, damit niemand, der die Datei teilt, deine IP-Adresse sieht.",
+  "The key was rejected. Check that it was copied in full.": "Der Schlüssel wurde abgelehnt. Prüfe, ob er vollständig kopiert wurde.",
+  "This account has no active premium subscription.": "Dieses Konto hat kein aktives Premium-Abo.",
+  "This account has used up its traffic for now.": "Dieses Konto hat sein Datenvolumen vorerst aufgebraucht.",
+  "The service is rate limiting requests. Try again in a moment.": "Der Dienst begrenzt gerade die Anfragen. Versuche es gleich noch einmal.",
+  "The service couldn't produce a download link for this file.": "Der Dienst konnte für diese Datei keinen Download-Link erstellen.",
+  "It sent an answer Pier couldn't read.": "Pier konnte die Antwort nicht lesen.",
+};
+
+export default debridStop;

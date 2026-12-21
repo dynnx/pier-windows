@@ -84,11 +84,12 @@ test("what debrid lacks goes nowhere without a yes", async () => {
   assert.deepEqual(engineCalls, []);
 });
 
-test("after a lasting yes the engine is tried, but only behind debrid", async () => {
-  fresh({ p2pAutoConsent: true });
-  await open(torrent(), [service("rd", false)]);
+test("a lasting yes from before doesn't go around debrid", async () => {
+  fresh({ p2pAutoConsent: true, rdKey: "good" });
+  const result = await open(torrent(), [service("rd", false)]);
   assert.deepEqual(asked, ["rd"]);
-  assert.ok(engineCalls.length > 0);
+  assert.equal(result.ok, false);
+  assert.deepEqual(engineCalls, []);
 });
 
 test("a download keeps to debrid, and nothing starts early without a yes", () => {
@@ -103,7 +104,7 @@ const read = (path: string) => readFileSync(new URL(`../src/${path}`, import.met
 const save = (settings: object) =>
   localStorage.setItem("harbor.settings", JSON.stringify(settings));
 
-test("with a debrid account a direct connection needs a lasting yes", () => {
+test("with a debrid account nothing goes direct by itself", () => {
   localStorage.clear();
   try {
     assert.equal(mayGoDirect([{ slug: "rd" }]), false);
@@ -113,10 +114,10 @@ test("with a debrid account a direct connection needs a lasting yes", () => {
   }
 });
 
-test("the saved yes and the torrents-only choice both count", () => {
+test("the saved yes and the torrents-only choice don't count with debrid", () => {
   for (const settings of [{ p2pAutoConsent: true }, { streamMode: "p2p" }]) {
-    fresh(settings);
-    assert.equal(mayGoDirect([{ slug: "rd" }]), true);
+    fresh({ ...settings, rdKey: "good" });
+    assert.equal(mayGoDirect([{ slug: "rd" }]), false);
   }
   fresh({ p2pAutoConsent: false, streamMode: "both" });
   assert.equal(mayGoDirect([{ slug: "rd" }]), false);

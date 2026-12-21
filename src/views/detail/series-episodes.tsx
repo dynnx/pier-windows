@@ -811,6 +811,7 @@ export function SeriesEpisodes({
           key={`${meta.id}:${source}:${settings.tvdbSeasonType}`}
           data={explorer}
           background={meta.background}
+          overview={meta.description}
           activeKey={picker.activeKey}
           onSelect={selectSeason}
         />

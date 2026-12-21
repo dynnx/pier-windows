@@ -24,7 +24,6 @@ import { useBpT } from "./bp-i18n";
 import { BpStreamChips, type BpSourceKind } from "./bp-stream-chips";
 import {
   BpAutoExhaustedDialog,
-  BpDebridDownDialog,
   BpNoSourcesDialog,
   BpP2pDialog,
 } from "./bp-stream-dialogs";
@@ -84,7 +83,7 @@ function BpStreamsBanner({ text, tone }: { text: string; tone: "error" | "info" 
   }
   return (
     <p
-      className={`mx-[var(--bp-gutter)] rounded-[var(--bp-r-sm)] border px-[clamp(15px,1.4vw,26px)] py-[clamp(10px,1.2vh,18px)] text-[clamp(13px,1.7vh,19px)] font-semibold ${
+      className={`mx-[var(--bp-gutter)] rounded-[var(--bp-r-sm)] border px-[clamp(15px,1.4vw,26px)] py-[clamp(10px,1.2vh,18px)] text-[clamp(12.5px,1.7vh,19px)] font-semibold ${
         tone === "error"
           ? "border-[var(--bp-edge-2)] bg-[var(--bp-panel)] text-ink"
           : "border-[var(--bp-edge)] bg-[var(--bp-panel)] text-ink-subtle"
@@ -165,7 +164,6 @@ function StudioNoSources({
   }
   return (
     <BpsEmptyState
-      icon={<PackageX size={26} strokeWidth={1.9} />}
       title={title}
       action={
         <BpsButtonRow>
@@ -650,7 +648,7 @@ export function BpStreams({
           className={`shrink-0 border-t border-[var(--bp-edge)] px-[var(--bp-gutter)] ${
             studio
               ? "py-[clamp(12px,1.8vh,22px)] text-[clamp(14px,2vh,22px)] text-ink-muted"
-              : "py-[clamp(11px,1.4vh,20px)] text-[clamp(13px,1.7vh,19px)] font-semibold text-ink-subtle"
+              : "py-[clamp(11px,1.4vh,20px)] text-[clamp(12.5px,1.7vh,19px)] font-semibold text-ink-subtle"
           }`}
         >
           {t("Pick a source to swap in place. Playback keeps running.")}
@@ -665,13 +663,10 @@ export function BpStreams({
           onCancel={play.cancelP2p}
         />
       )}
-      {play.debridDown && (
-        <BpDebridDownDialog onTryAgain={play.dismissDebridDown} onBack={onClose} />
-      )}
       {s.noSources && localFiles.length === 0 && homeServerCopies.length === 0 && (
         <BpNoSourcesDialog title={meta.name} onClose={onClose} />
       )}
-      {play.autoExhausted && !s.noSources && !play.debridDown && (
+      {play.autoExhausted && !s.noSources && (
         <BpAutoExhaustedDialog
           title={meta.name}
           episode={episode}

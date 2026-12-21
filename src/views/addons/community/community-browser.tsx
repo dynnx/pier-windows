@@ -1,4 +1,4 @@
-import { Loader2, Search } from "lucide-react";
+import { Loader2, Search, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AddonLogo } from "@/components/addon-logo";
 import { Dropdown } from "@/components/dropdown";
@@ -11,7 +11,14 @@ import {
 import { useT } from "@/lib/i18n";
 import { harborServer } from "@/lib/server/info";
 import { OfferModal } from "@/views/video-sites/settings-tab";
-import { communityAbout, communityErrorText, communityKindLabel, communityNote } from "./words";
+import { BrowseCard, CARD_GRID, SectionTitle } from "../studio/browse-card";
+import {
+  communityAbout,
+  communityErrorText,
+  communityKindLabel,
+  communityNote,
+  siteName,
+} from "./words";
 
 const FIRST = 8;
 const STEP = 60;
@@ -34,6 +41,8 @@ type Props = {
   /** The page's own search. Without one the list has its own field. */
   search?: string;
   className?: string;
+  /** Cards in a grid, as Studio's Browse shows them. */
+  grid?: boolean;
 };
 
 /** Add-ons for other apps, from the lists their communities keep. Nothing is added until a click. */
@@ -41,7 +50,7 @@ export function CommunityBrowser(props: Props) {
   return canAdd() ? <Browser {...props} /> : null;
 }
 
-function Browser({ place, kinds, start, search, className = "" }: Props) {
+function Browser({ place, kinds, start, search, className = "", grid = false }: Props) {
   const t = useT();
   const [own, setOwn] = useState("");
   const [kind, setKind] = useState<CommunityKind | "">(start ?? "");
@@ -55,16 +64,28 @@ function Browser({ place, kinds, start, search, className = "" }: Props) {
     text,
     errorText: communityErrorText,
   });
-  const [limit, setLimit] = useState(FIRST);
+  const first = grid ? FIRST * 2 : FIRST;
+  const [limit, setLimit] = useState(first);
   const asked = `${text.trim()}|${kind}|${list.language}|${kinds?.join(",") ?? ""}`;
-  useEffect(() => setLimit(FIRST), [asked]);
+  useEffect(() => setLimit(first), [asked, first]);
 
   return (
     <section className={`flex flex-col gap-1 ${className}`}>
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="me-auto text-[20px] font-semibold leading-7 text-ink">
-          {t("Community add-ons")}
-        </h2>
+        {grid ? (
+          <span className="me-auto">
+            <SectionTitle
+              icon={<Users />}
+              title={t("Community add-ons")}
+              count={list.rows.length || undefined}
+              subtitle={t("Made by other people, not by Pier.")}
+            />
+          </span>
+        ) : (
+          <h2 className="me-auto text-[20px] font-semibold leading-7 text-ink">
+            {t("Community add-ons")}
+          </h2>
+        )}
         {picksKind && (
           <Dropdown
             size="sm"
@@ -93,11 +114,16 @@ function Browser({ place, kinds, start, search, className = "" }: Props) {
           />
         )}
       </div>
-      <p className="text-[14px] leading-5 text-ink-subtle">
-        {t("Made by other people, not by Pier.")}
-      </p>
+      {!grid && (
+        <p className="text-[14px] leading-5 text-ink-subtle">
+          {t("Made by other people, not by Pier.")}
+        </p>
+      )}
       {search === undefined && (
-        <label className="mt-3 flex h-11 items-center gap-2.5 rounded-full bg-raised px-4 text-ink-subtle focus-within:ring-2 focus-within:ring-ink/40">
+        <label
+          data-search-box=""
+          className="mt-3 flex h-11 items-center gap-2.5 rounded-full bg-raised px-4 text-ink-subtle focus-within:ring-2 focus-within:ring-ink/40"
+        >
           <Search size={16} aria-hidden />
           <input
             type="search"
@@ -112,7 +138,23 @@ function Browser({ place, kinds, start, search, className = "" }: Props) {
         </label>
       )}
 
-      {list.rows.length > 0 && (
+      {list.rows.length > 0 && grid && (
+        <ul className={`mt-5 ${CARD_GRID}`}>
+          {list.rows.slice(0, limit).map((addon) => (
+            <CommunityCard
+              key={addon.id}
+              addon={addon}
+              languageName={list.languageName}
+              added={list.isAdded(addon)}
+              working={list.busy === addon.id}
+              blocked={list.busy !== null}
+              error={list.errors[addon.id]}
+              onAdd={() => void list.add(addon)}
+            />
+          ))}
+        </ul>
+      )}
+      {list.rows.length > 0 && !grid && (
         <ul className="mt-1 divide-y divide-edge-soft">
           {list.rows.slice(0, limit).map((addon) => (
             <Row
@@ -156,11 +198,7 @@ function Browser({ place, kinds, start, search, className = "" }: Props) {
           </button>
         )}
         {list.elsewhere > 0 && list.rows.length <= limit && (
-          <button
-            type="button"
-            className={BUTTON}
-            onClick={() => list.setLanguage(ALL_LANGUAGES)}
-          >
+          <button type="button" className={BUTTON} onClick={() => list.setLanguage(ALL_LANGUAGES)}>
             {t("{count} more in other languages", { count: list.elsewhere })}
           </button>
         )}
@@ -232,5 +270,55 @@ function Row({
         </button>
       )}
     </li>
+  );
+}
+
+function CommunityCard({
+  addon,
+  languageName,
+  added,
+  working,
+  blocked,
+  error,
+  onAdd,
+}: {
+  addon: CommunityAddon;
+  languageName: (code: string) => string;
+  added: boolean;
+  working: boolean;
+  blocked: boolean;
+  error?: string;
+  onAdd: () => void;
+}) {
+  const t = useT();
+  const spoken = addon.languages.filter((code) => code !== "multi");
+  const language =
+    spoken.length > 3
+      ? t("Many languages")
+      : spoken.length
+        ? spoken.map(languageName).join(", ")
+        : addon.languages.length
+          ? t("All languages")
+          : undefined;
+  return (
+    <BrowseCard
+      icon={
+        <AddonLogo addonId="community" addonName={addon.name} manifestLogo={addon.icon} size="xl" />
+      }
+      glow={addon.icon}
+      name={addon.name}
+      by={addon.site ? siteName(addon.site) : addon.author}
+      badge={addon.adult ? "18+" : undefined}
+      about={addon.summary}
+      language={language}
+      chips={addon.plugin === "site" ? [] : addon.kinds.map((kind) => communityKindLabel(t, kind))}
+      family={addon.family}
+      added={added}
+      working={working}
+      blocked={blocked}
+      error={error}
+      addLabel={t("Add {name}", { name: addon.name })}
+      onAdd={onAdd}
+    />
   );
 }

@@ -23,7 +23,7 @@ export function BpsBadge({
 }) {
   return (
     <span
-      className={`inline-flex h-[clamp(20px,3vh,32px)] shrink-0 items-center gap-[4px] rounded-full px-[clamp(8px,0.7vw,14px)] text-[clamp(13px,1.65vh,18px)] font-medium leading-none tabular-nums ${BADGE[tone]} ${className}`}
+      className={`inline-flex h-[clamp(20px,3vh,32px)] shrink-0 items-center gap-[4px] rounded-full px-[clamp(8px,0.7vw,14px)] text-[clamp(12px,1.65vh,18px)] font-medium leading-none tabular-nums ${BADGE[tone]} ${className}`}
     >
       {icon}
       {children}

@@ -1,0 +1,99 @@
+/*
+ * One line of scores above the page. It starts below the strip that moves the window, so neither
+ * that nor the window buttons are covered, and the page starts right under it.
+ */
+.score-strip {
+  position: relative;
+  z-index: 31;
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 34px;
+  margin-top: 80px;
+  /* Pages leave 104px for the menu bar: the strip sits inside that room instead of adding to it. */
+  margin-bottom: -64px;
+  padding-inline: 32px 16px;
+  border-bottom: 1px solid var(--color-edge-soft);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+:root[data-theme-layout="studio"] .score-strip {
+  margin-block: 52px 0;
+  background: none;
+  padding-inline: calc(var(--studio-page-x) - 10px) 12px;
+}
+:root[data-theme-layout="studio"] .score-strip ~ * {
+  --studio-page-top: 20px;
+}
+.score-strip ul {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+}
+.score-strip li {
+  flex: none;
+}
+.score-strip li + li {
+  border-inline-start: 1px solid var(--color-edge-soft);
+}
+.score-strip li > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 26px;
+  padding-inline: 14px;
+  font-size: 12.5px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.score-strip li:first-child > button {
+  padding-inline-start: 10px;
+}
+.score-strip li > button:hover {
+  background: var(--color-surface);
+}
+.score-strip button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+.score-strip li span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.score-strip img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.score-strip b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.score-strip small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.score-strip small[data-live] {
+  color: var(--color-danger);
+}
+.score-strip-off {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-inline-start: 8px;
+  color: var(--color-ink-subtle);
+}
+.score-strip-off:hover {
+  color: var(--color-ink);
+}
+[dir="rtl"] .score-strip ul {
+  mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent);
+}

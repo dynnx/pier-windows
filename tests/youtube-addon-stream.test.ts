@@ -13,7 +13,10 @@ function resolver(invoke: (...args: any[]) => Promise<unknown>) {
     if (name === "./stream-subtitles") return { streamSubtitles: () => [] };
     if (name === "@/lib/platform") return { isAndroid: () => false, isWeb: () => false };
     if (name === "@/lib/player/youtube-frame") return { youtubeFrameWorks: () => false, youtubeFrameId: () => null };
-    if (name === "@/lib/torrent/stremio-stream") return { mayGoDirect: () => true };
+    if (name === "@/lib/torrent/stremio-stream")
+      return { mayGoDirect: () => true, torrentHashInUrl: () => null };
+    if (name === "@/lib/torrent/direct-gate")
+      return { needsDirectYes: () => false, directAllowedFor: () => true };
     return {};
   }, api);
   return api.resolveStream;

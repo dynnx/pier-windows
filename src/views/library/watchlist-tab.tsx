@@ -504,7 +504,6 @@ export function WatchlistTab({
       parts.push(
         traktStatus === "loading" ? tr("Syncing Trakt…") : tr("{n} on Trakt", { n: trakt.length }),
       );
-    else parts.push(tr("Connect Trakt in Settings to sync"));
     if (isNuvio && rawCount > 0) {
       parts.push(tr("{n} in your Nuvio library", { n: rawCount }));
     } else if (authKey && rawCount > 0) {

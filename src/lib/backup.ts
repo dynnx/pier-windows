@@ -232,6 +232,32 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
   },
 ];
 
+/** What a backup on someone's phone holds: the file travels over Wi-Fi as it is, so no keys. */
+const PHONE_SECTIONS: BackupSectionKey[] = [
+  "theme",
+  "homeLayout",
+  "settings",
+  "profiles",
+  "watchlist",
+  "watchProgress",
+  "playerLayouts",
+  "feedDiscover",
+  "iptv",
+  "manga",
+  "other",
+];
+const KEEPS_A_KEY = /token|session|credential|password|passphrase|secret|webhook|vault|identity|cache/i;
+
+export async function buildPhoneBackup(): Promise<Backup> {
+  const backup = await buildBackup(PHONE_SECTIONS);
+  for (const key of Object.keys(backup.data))
+    if (isSecretKey(key) || isSettingsSecretsKey(key) || KEEPS_A_KEY.test(key))
+      delete backup.data[key];
+  // The copy of the account's own records holds the add-ons, and so their keys.
+  delete backup.sync;
+  return backup;
+}
+
 export const ALL_SECTION_KEYS: readonly BackupSectionKey[] = BACKUP_SECTIONS.map((s) => s.key);
 
 export function isSectionKey(value: unknown): value is BackupSectionKey {

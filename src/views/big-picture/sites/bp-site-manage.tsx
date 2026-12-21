@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import type { GrayjayEntry } from "@/lib/addon-formats/grayjay/config";
+import { isAndroidTv } from "@/lib/platform";
 import { useSettings } from "@/lib/settings";
 import { readLink, siteFromOffer, type SiteOffer } from "@/lib/video-sites/install";
 import { nativeSiteFetch } from "@/lib/video-sites/native-fetch";
-import { checkSiteVersions, useInstalledSites } from "@/lib/video-sites/sites";
+import { checkSiteVersions, useInstalledSites, useVideoSites } from "@/lib/video-sites/sites";
 import { loadSites, removeSite, saveSite, setSiteOn, type InstalledSite } from "@/lib/video-sites/store";
+import { dropWaitingSite, useWaitingSites } from "@/lib/video-sites/waiting";
 import { installErrorText } from "@/views/video-sites/copy";
 import { BpAddonActions } from "../addons/bp-addon-dialogs";
 import { BpCommunityRoom } from "../addons/bp-community";
@@ -38,7 +40,11 @@ export function BpSiteManage({
 }) {
   const t = useBpT();
   const { settings } = useSettings();
-  const sites = useInstalledSites();
+  const installed = useInstalledSites();
+  const shown = useVideoSites();
+  // PARITY-DRIFT: the Mac lists sites that are turned off (and can turn them on/off), the Google TV app hides them
+  const sites = isAndroidTv() ? shown : installed;
+  const waiting = useWaitingSites();
   const work = useBpWork((error) => installErrorText(t, error));
   const { busy, run } = work;
   const [link, setLink] = useState("");
@@ -57,6 +63,7 @@ export function BpSiteManage({
   const accept = async (accepted: SiteOffer): Promise<string> => {
     const site = siteFromOffer(accepted, Date.now());
     await saveSite(site);
+    dropWaitingSite(accepted.configUrl);
     if (!accepted.replaces) onAdded(site.id);
     return accepted.replaces
       ? t("{name} is up to date.", { name: site.config.name })
@@ -122,6 +129,20 @@ export function BpSiteManage({
             <BpPhoneChip />
           </BpChipRow>
         </div>
+        {waiting.length > 0 && <h2 className={HEADING}>{t("Sent from your phone")}</h2>}
+        {waiting.map(({ address, name }) => (
+          <BpAddonRow
+            index={rows++}
+            key={address}
+            restoreKey={`site-sent:${address}`}
+            id={address}
+            name={name}
+            logo={null}
+            note={address}
+            action={busy === address ? t("Working…") : t("Look")}
+            onPress={() => look(address, `site-sent:${address}`)}
+          />
+        ))}
         <BpActionRow
           index={rows++}
           restoreKey="site-community"
@@ -190,7 +211,11 @@ export function BpSiteManage({
         <BpOfferPage
           offer={offer.offer}
           returnKey={offer.returnKey}
-          onBack={() => setOffer(null)}
+          onBack={() => {
+            // Said no to: it can be sent again.
+            dropWaitingSite(offer.offer.configUrl);
+            setOffer(null);
+          }}
           onAccept={() => {
             const accepted = offer.offer;
             setOffer(null);
@@ -221,11 +246,15 @@ export function BpSiteManage({
                     },
                   ]
                 : []),
-              {
-                key: "power",
-                label: actingOn.off ? t("Turn on") : t("Turn off"),
-                run: () => void setSiteOn(actingOn.id, !!actingOn.off),
-              },
+              ...(isAndroidTv()
+                ? []
+                : [
+                    {
+                      key: "power",
+                      label: actingOn.off ? t("Turn on") : t("Turn off"),
+                      run: () => void setSiteOn(actingOn.id, !!actingOn.off),
+                    },
+                  ]),
               { key: "remove", label: t("Remove"), run: () => setRemoving(actingOn) },
             ]}
             onClose={() => setActing(null)}

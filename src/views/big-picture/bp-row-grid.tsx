@@ -15,7 +15,13 @@ import { bpFocusables, markBpInteracted, setBpFocus } from "./use-bp-focus";
  * deriving this from row.key would silently miss the section on the way back
  * and drop the ring onto the page's autofocus seed.
  */
-export type BpRowGridTarget = { row: HomeRow; title: string; rowKey: string };
+export type BpRowGridTarget = {
+  row: HomeRow;
+  title: string;
+  rowKey: string;
+  /** The restore key of the card it was opened from, when that was not the row's see-all. */
+  cell?: string;
+};
 
 const NEAR_END_PX = 700;
 
@@ -32,9 +38,11 @@ export function useBpRowGrid(): {
 } {
   const [target, setTarget] = useState<BpRowGridTarget | null>(null);
   const fromRef = useRef("");
+  const cellRef = useRef("");
 
   const open = useCallback((next: BpRowGridTarget) => {
     fromRef.current = next.rowKey;
+    cellRef.current = next.cell ?? "";
     setTarget(next);
   }, []);
 
@@ -66,7 +74,8 @@ export function useBpRowGrid(): {
       // skipped content reports a zero rect and refuses focus().
       const revert = revealBpRows(root);
       const cells = bpFocusables(section);
-      setBpFocus(cells[cells.length - 1] ?? null, { silent: true });
+      const from = cells.find((cell) => cell.dataset.bpRestoreKey === cellRef.current);
+      setBpFocus(from ?? cells[cells.length - 1] ?? null, { silent: true });
       revert();
     });
     return () => window.cancelAnimationFrame(frame);
@@ -106,6 +115,7 @@ export function BpRowGrid({
   const pageRef = useRef(row.page ?? 1);
   const busyRef = useRef(false);
   const doneRef = useRef(!row.fetcher || !row.hasMore);
+  const [settled, setSettled] = useState(row.metas.length > 0 || doneRef.current);
 
   const more = useCallback(async () => {
     const fetcher = row.fetcher;
@@ -128,8 +138,15 @@ export function BpRowGrid({
       doneRef.current = true;
     } finally {
       busyRef.current = false;
+      setSettled(true);
     }
   }, [row.fetcher]);
+
+  // A folder of somebody's own source opens before any of its titles is here.
+  const empty = metas.length === 0;
+  useEffect(() => {
+    if (empty) void more();
+  }, [empty, more]);
 
   useEffect(() => {
     const scroller = boxRef.current?.querySelector<HTMLElement>("[data-bp-scroll-y]");
@@ -151,7 +168,7 @@ export function BpRowGrid({
       if (first) setBpFocus(first, { silent: true });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, []);
+  }, [empty]);
 
   return (
     <div
@@ -159,9 +176,11 @@ export function BpRowGrid({
       className="absolute inset-0 flex flex-col bg-[var(--bp-void)] pb-[var(--bp-safe-y,0px)] pt-[var(--bp-page-top)]"
     >
       <div className="flex shrink-0 flex-col gap-[clamp(2px,0.4vh,6px)] px-[var(--bp-gutter)]">
-        <span className="bp-eyebrow text-[clamp(9.5px,1.25vh,14px)] font-bold uppercase tracking-[0.2em] text-ink-subtle">
-          {row.type === "series" ? t("Shows") : t("Movies")}
-        </span>
+        {!row.sourceRow && (
+          <span className="bp-eyebrow text-[clamp(9.5px,1.25vh,14px)] font-bold uppercase tracking-[0.2em] text-ink-subtle">
+            {row.type === "series" ? t("Shows") : t("Movies")}
+          </span>
+        )}
         <h1 className="bp-page-title font-display text-[clamp(22px,3.6vh,50px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
           {title}
         </h1>
@@ -173,6 +192,11 @@ export function BpRowGrid({
               <BpTile key={`${m.id}-${i}`} meta={m} onSelect={onSelect} autofocus={i === 0} fluid />
             ))}
           </BpGrid>
+          {empty && settled && (
+            <p className="py-[clamp(40px,10vh,120px)] text-center text-[clamp(15px,2.1vh,24px)] text-ink-muted">
+              {t("Nothing found")}
+            </p>
+          )}
         </BpGridScroller>
       </div>
     </div>

@@ -11,6 +11,7 @@ import {
 import type { Ref } from "react";
 import { NavGlyph } from "@/components/icons/nav-glyph";
 import { useT } from "@/lib/i18n";
+import { isPierWeb } from "@/lib/web/flag";
 import "./media-start-page.css";
 
 type MediaStartKind = "ebook" | "manga" | "live" | "music";
@@ -74,6 +75,10 @@ export function MediaStartPage({
             { Icon: Server, title: t("Connect a source"), text: t("start.server") },
           ];
 
+  // In a browser, manga and books come only from folders: extensions and source servers need the app.
+  const shownRoutes =
+    isPierWeb() && (kind === "manga" || kind === "ebook") ? routes.slice(0, 1) : routes;
+
   return (
     <section
       className="media-start-page"
@@ -116,7 +121,7 @@ export function MediaStartPage({
         <div className="media-start-paths">
           <h2>{t("start.ways")}</h2>
           <ul>
-            {routes.map(({ Icon, title, text }) => (
+            {shownRoutes.map(({ Icon, title, text }) => (
               <li key={title}>
                 <span className="media-start-route-icon">
                   <Icon size={22} strokeWidth={1.6} aria-hidden="true" />

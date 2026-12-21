@@ -96,8 +96,8 @@ function StudioAwardDialog({ type, entries, onClose }: AwardProps) {
       width="720px"
       actions={<BpsButton onSelect={onClose}>{t("Close")}</BpsButton>}
     >
-      <BpAwardLines label={t("{n} wins", { n: wins.length })} entries={wins} />
-      <BpAwardLines label={t("{n} nominations", { n: noms.length })} entries={noms} />
+      <BpAwardLines label={t(wins.length === 1 ? "{n} win" : "{n} wins", { n: wins.length })} entries={wins} />
+      <BpAwardLines label={t(noms.length === 1 ? "{n} nomination" : "{n} nominations", { n: noms.length })} entries={noms} />
     </BpsDialog>
   );
 }
@@ -152,8 +152,8 @@ function ClassicAwardDialog({ type, entries, onClose }: AwardProps) {
           data-bp-scroll-y
           className="flex flex-col gap-[clamp(16px,2vh,28px)] overflow-y-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          <BpAwardLines label={t("{n} wins", { n: wins.length })} entries={wins} />
-          <BpAwardLines label={t("{n} nominations", { n: noms.length })} entries={noms} />
+          <BpAwardLines label={t(wins.length === 1 ? "{n} win" : "{n} wins", { n: wins.length })} entries={wins} />
+          <BpAwardLines label={t(noms.length === 1 ? "{n} nomination" : "{n} nominations", { n: noms.length })} entries={noms} />
         </div>
 
         <button

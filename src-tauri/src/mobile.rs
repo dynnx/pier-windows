@@ -15,9 +15,9 @@
 // thumbnails, transcode, DVR, subtitle extract, autosync or trailers.
 
 use crate::{
-    crash_report, diagnostics, download, ebook_tts, fonts, gamepad, http_fetch, local_lib,
-    media_server, power, proc_mem, settings_store, stream_proxy, streams, stremio_auth,
-    subtitle_credentials, temp_prune, torrent_engine, transcode, web_server,
+    backup_desk, crash_report, diagnostics, download, ebook_tts, fonts, gamepad, http_fetch, local_lib,
+    media_server, power, proc_mem, settings_store, stream_proxy, streams, stremio_auth, subling,
+    subtitle_credentials, tape, temp_prune, torrent_engine, transcode, web_server,
 };
 
 // Desktop answers this from dlna.rs, but that module is #[cfg(desktop)] because
@@ -69,11 +69,13 @@ pub fn run() {
         .plugin(tauri_plugin_deep_link::init())
         .manage(proxy_state)
         .manage(download::DownloadState::new())
+        .manage(tape::TapeState::default())
         .setup(|app| {
             if let Err(error) = crash_report::initialize(app.handle()) {
                 eprintln!("[harbor::crash-report] initialization failed: {error}");
             }
             torrent_engine::ensure_started_on_setup(app.handle());
+            tape::start(app.handle());
             gamepad::spawn(app.handle().clone());
             Ok(())
         })
@@ -96,6 +98,11 @@ pub fn run() {
             media_server::media_server_request,
             http_fetch::harbor_fetch,
             http_fetch::harbor_upload,
+            subling::subling_storage_load,
+            subling::subling_storage_save,
+            subling::subling_fetch,
+            subling::subling_fetch_abort,
+            subling::subling_detect_language,
             subtitle_credentials::subtitle_credential_bind,
             subtitle_credentials::subtitle_credentials_clear,
             stream_proxy::proxy_register,
@@ -115,6 +122,8 @@ pub fn run() {
             torrent_engine::torrent_engine_restart,
             torrent_engine::torrent_engine_hard_reset,
             torrent_engine::torrent_engine_set_options,
+            backup_desk::backup_desk_open,
+            backup_desk::backup_desk_close,
             web_server::web_serve_start,
             web_server::web_serve_stop,
             web_server::web_serve_status,
@@ -130,6 +139,20 @@ pub fn run() {
             local_lib::harbor_scan_folder,
             download::download_start,
             download::download_cancel,
+            crate::saved_subtitles::subtitles_keep,
+            crate::saved_subtitles::subtitles_beside,
+            crate::saved_subtitles::subtitles_forget,
+            tape::download_hold,
+            tape::storage_room,
+            tape::dvr_start,
+            tape::dvr_stop,
+            tape::dvr_list,
+            tape::dvr_ended,
+            tape::dvr_default_dir,
+            tape::dvr_trash,
+            tape::dvr_plans,
+            tape::dvr_plan_add,
+            tape::dvr_plan_remove,
             crate::download_files::download_file_info,
             crate::download_files::download_delete_file,
             crate::download_files::download_remove_empty_folder,

@@ -62,7 +62,7 @@ export function AnimeAwardView({ sourceId }: { sourceId: AwardSourceId }) {
     <main ref={scrollRef} className="relative h-full overflow-y-auto bg-canvas">
       <Banner data={data} tint={tint} totalWins={totalWins} />
 
-      <div className="relative mx-auto flex max-w-[1100px] flex-col gap-10 px-12 pb-32 pt-12">
+      <div className="relative mx-auto flex max-w-[1100px] flex-col gap-10 px-[var(--page-x,3rem)] pb-32 pt-12">
         {data.categories.length === 0 ? (
           <p className="rounded-2xl border border-edge-soft bg-elevated/30 p-6 text-[14px] leading-relaxed text-ink-muted">
             {t("No data shipped for this award yet.")}
@@ -136,7 +136,7 @@ function Banner({
           background: `radial-gradient(ellipse 80% 60% at 20% 0%, ${tint}22 0%, transparent 60%), radial-gradient(ellipse 70% 50% at 80% 100%, ${tint}14 0%, transparent 65%), var(--color-canvas)`,
         }}
       />
-      <div className="relative mx-auto flex max-w-[1100px] flex-col gap-6 px-12 pb-12 pt-32 lg:flex-row lg:items-end lg:justify-between studio-xt-top">
+      <div className="relative mx-auto flex max-w-[1100px] flex-col gap-6 px-[var(--page-x,3rem)] pb-12 pt-32 lg:flex-row lg:items-end lg:justify-between studio-xt-top">
         <div className="flex max-w-[640px] flex-col gap-3">
           <span
             className="flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.22em]"
@@ -195,7 +195,10 @@ function FilterBar({
   const t = useT();
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-edge-soft bg-elevated/15 p-3">
-      <div className="flex flex-1 items-center gap-2 rounded-xl bg-canvas/40 px-3.5 py-2.5">
+      <div
+        data-search-box=""
+        className="flex flex-1 items-center gap-2 rounded-xl bg-canvas/40 px-3.5 py-2.5"
+      >
         <Search size={15} strokeWidth={2.2} className="text-ink-subtle" />
         <input
           type="text"

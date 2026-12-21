@@ -46,6 +46,7 @@ import {
   rememberProfilePin,
   hashProfilePassword,
 } from "@/lib/profile-password";
+import { isAndroidTv } from "@/lib/platform";
 import { useProfiles, type Profile } from "@/lib/profiles";
 import { readRemotePlayback } from "@/lib/remote/session";
 import { saveResumeMs } from "@/lib/resume";
@@ -69,7 +70,7 @@ import { playlistKeys, preparePlaylistKeys } from "@/lib/tv-link/playlist-key";
 import { isNuvioProviderActive } from "@/lib/active-profile-id";
 import { settingsLine } from "@/lib/cloud/settings-lines";
 import { homeLines } from "@/lib/cloud/home-extra";
-import { readHomeCarry, saveHomeCarry } from "@/lib/cloud/home-layout";
+import { homeLine, readHomeCarry, saveHomeCarry, type HomeHost } from "@/lib/cloud/home-layout";
 import { look, readBook, syncAnswer, type Json, type SyncBook } from "@/lib/tv-link/sync";
 import { syncLines, type SyncStores } from "@/lib/tv-link/sync-lines";
 import { extensionLine } from "@/lib/tv-link/extension-lines";
@@ -294,13 +295,15 @@ function createLinkSync(live: Live) {
   const addons = createAddonPlacer(live, () => changed());
   const extensions = createExtensionStore(live.pid, () => changed());
   // How Home is arranged, the same on every Harbor; addon rows ride along, so it travels sealed.
-  const homeRows = homeLines({
+  const homeHost: HomeHost = {
     settings: live.settings,
     update: live.update,
     addons: () => (isNuvioProviderActive() ? null : loadInstalled()),
     carry: () => readHomeCarry(live.pid()),
     saveCarry: (carry) => saveHomeCarry(live.pid(), carry),
-  });
+  };
+  // PARITY-DRIFT: the Mac sends Home as several lines (homeLines), the Google TV app as one (homeLine)
+  const homeRows = isAndroidTv() ? [homeLine(homeHost)] : homeLines(homeHost);
   const sealedLines = vaultLines({
     addons: addons.read,
     placeAddons: addons.place,

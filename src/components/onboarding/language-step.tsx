@@ -54,7 +54,7 @@ export function LanguageStep() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2.5">
         <Greeting index={settled ? activeIdx : drift} fade={!reduce} />
-        <h1 className="font-display text-[26px] font-medium leading-tight tracking-tight text-ink">
+        <h1 className="font-display text-[28px] font-medium leading-tight tracking-tight text-ink">
           {t("Pick your language")}
         </h1>
         <p className="text-[14px] leading-relaxed text-ink-muted">
@@ -67,7 +67,7 @@ export function LanguageStep() {
       <div
         role="radiogroup"
         aria-label={t("Display language")}
-        className="grid max-h-[min(48vh,430px)] grid-cols-2 gap-2.5 overflow-y-auto pe-1"
+        className="grid grid-cols-2 gap-2 sm:grid-cols-3"
       >
         {LANGUAGES.map((lang, i) => {
           const selected = settings.uiLanguage === lang.code;
@@ -83,7 +83,7 @@ export function LanguageStep() {
               tabIndex={i === activeIdx ? 0 : -1}
               onClick={() => pick(lang.code)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`flex items-center gap-3.5 rounded-2xl border px-5 py-4 text-start transition-colors ${
+              className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-start transition-colors ${
                 selected
                   ? "border-ink bg-elevated"
                   : "border-edge-soft bg-canvas/40 hover:border-edge hover:bg-canvas/60"
@@ -96,15 +96,12 @@ export function LanguageStep() {
               >
                 {selected && <span className="h-2.5 w-2.5 rounded-full bg-ink" />}
               </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span
-                  lang={lang.code}
-                  dir={lang.rtl ? "rtl" : "ltr"}
-                  className={`text-[15px] font-semibold text-ink ${lang.rtl ? "font-arabic" : ""}`}
-                >
-                  {lang.nativeLabel}
-                </span>
-                <span className="text-[12.5px] leading-snug text-ink-muted">{t(lang.label)}</span>
+              <span
+                lang={lang.code}
+                title={t(lang.label)}
+                className={`min-w-0 flex-1 truncate text-[14px] font-medium text-ink ${lang.rtl ? "font-arabic" : ""}`}
+              >
+                {lang.nativeLabel}
               </span>
             </button>
           );

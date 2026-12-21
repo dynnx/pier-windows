@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef } from "react";
-import { Tv } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import { goBigPictureTab } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
@@ -160,7 +159,6 @@ function BpShowsMessage({
     return (
       <div className="flex h-full flex-col pt-[var(--bp-page-top)]">
         <BpsEmptyState
-          icon={<Tv size={26} strokeWidth={1.75} />}
           title={title}
           description={body}
           action={

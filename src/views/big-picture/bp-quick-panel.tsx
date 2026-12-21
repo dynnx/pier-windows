@@ -101,7 +101,7 @@ function BpQuickAction({
           {label}
         </span>
         {detail && (
-          <span className="truncate text-[clamp(13px,1.5vh,17px)] font-medium text-ink-subtle group-data-[bp-focus=true]/quick:text-[var(--color-canvas)]/70">
+          <span className="truncate text-[clamp(11px,1.5vh,17px)] font-medium text-ink-subtle group-data-[bp-focus=true]/quick:text-[var(--color-canvas)]/70">
             {detail}
           </span>
         )}
@@ -237,7 +237,7 @@ export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => vo
             className={
               studio
                 ? TITLE_STUDIO
-                : "text-[clamp(13px,1.4vh,16px)] font-bold uppercase tracking-[0.18em] text-ink-subtle"
+                : "text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.18em] text-ink-subtle"
             }
           >
             {t("Quick panel")}
@@ -315,15 +315,15 @@ export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => vo
           <h3
             className={
               studio
-                ? "text-[clamp(13px,1.75vh,19px)] font-medium text-ink-subtle [@media(max-height:620px)]:hidden"
-                : "text-[clamp(13px,1.4vh,16px)] font-bold uppercase tracking-[0.18em] text-ink-subtle"
+                ? "text-[clamp(12.5px,1.75vh,19px)] font-medium text-ink-subtle [@media(max-height:620px)]:hidden"
+                : "text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.18em] text-ink-subtle"
             }
           >
             {t("Controls")}
           </h3>
           {bindings.map((b) => (
             <div key={b.id} className="flex items-center justify-between gap-3">
-              <span className="text-[clamp(13px,1.65vh,19px)] font-medium text-ink-muted">
+              <span className="text-[clamp(12px,1.65vh,19px)] font-medium text-ink-muted">
                 {b.label}
               </span>
               {layout === "ps" && PS_BINDING[b.id] ? (
@@ -338,7 +338,7 @@ export function BpQuickPanel({ kid, onClose }: { kid: boolean; onClose: () => vo
                 <span
                   className={`shrink-0 text-ink ${
                     studio
-                      ? "rounded-[6px] bg-raised px-[10px] py-[4px] [@media(max-height:620px)]:px-[7px] [@media(max-height:620px)]:py-[1px] text-[clamp(13px,1.6vh,17px)] font-medium"
+                      ? "rounded-[6px] bg-raised px-[10px] py-[4px] [@media(max-height:620px)]:px-[7px] [@media(max-height:620px)]:py-[1px] text-[clamp(11.5px,1.6vh,17px)] font-medium"
                       : "rounded-full border border-[var(--bp-edge-2)] px-2.5 py-1 text-[clamp(10px,1.3vh,14.5px)] font-bold"
                   }`}
                 >

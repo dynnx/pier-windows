@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import { bpMenuLeft } from "./bp-menu-side";
+import { bpMenuLeft, bpMenuPanel } from "./bp-menu-side";
 import { SFX } from "@/lib/sfx";
 import {
   readBpPosition,
@@ -8,9 +8,11 @@ import {
   restoreKeyOf,
   rowKeyOf,
   scrollerOf,
+  type BpPosition,
 } from "./bp-restore";
 import { bpGuideHandledKey } from "./bp-guide-key";
 import { bpSameLine, isBpNavJumpKey } from "./bp-logic";
+import { bpPanelAcross } from "./bp-home-panels";
 import { bpPressOff, bpPressOn } from "./bp-press";
 import { bpSeeAllEnter, bpSeeAllExit, isBpRowSeeAll } from "./bp-row-see-all";
 import { bpOnboardHandledKey } from "./onboarding/bp-onboard-key";
@@ -99,11 +101,7 @@ function moveVertically(
   const fromChrome = chrome.some((m) => m.el === from);
   // The left-hand menu is a column: Up and Down walk it and never leave it.
   if (fromChrome && bpMenuLeft()) {
-    let order = rankMeasured(from, chrome, dir);
-    // Down off the last row starts at the first button of the Studio foot, the profile.
-    const strip = order[0]?.closest<HTMLElement>("[data-bp-rail-strip]");
-    if (strip && !strip.contains(from)) order = [...bpFocusables(strip), ...order];
-    return { el: focusFirstOf(order, { dir }), revert: NO_REVERT };
+    return { el: focusFirstOf(rankMeasured(from, chrome, dir), { dir }), revert: NO_REVERT };
   }
   if (fromChrome && dir === "up") return { el: null, revert: NO_REVERT };
 
@@ -154,6 +152,34 @@ function moveVertically(
   return { el, revert };
 }
 
+/** The card a page was left on, if it is on the page now. */
+function savedCell(root: HTMLElement, saved: BpPosition | null): HTMLElement | null {
+  if (!saved) return null;
+  const cell = `[data-bp-restore-key="${CSS.escape(saved.key)}"]`;
+  const inRow = saved.row
+    ? root.querySelector<HTMLElement>(`[data-bp-row-key="${CSS.escape(saved.row)}"] ${cell}`)
+    : null;
+  return inRow ?? root.querySelector<HTMLElement>(cell);
+}
+
+/** The row of Studio's panel the ring is on. */
+function panelRow(root: HTMLElement): HTMLElement | null {
+  if (!bpMenuPanel()) return null;
+  const el = currentBpFocus(root) ?? document.activeElement;
+  return el instanceof HTMLElement && bpInChrome(el) ? el : null;
+}
+
+/**
+ * Takes the ring out of Studio's panel without giving it to anything, so the panel
+ * slides away at once. The page takes the ring as soon as it has something to show.
+ */
+function dropPanelRing(root: HTMLElement | null): void {
+  const row = root && panelRow(root);
+  if (!row) return;
+  row.removeAttribute("data-bp-focus");
+  row.blur();
+}
+
 // Eleven steps a second on a hold. Fast enough to cross a long row without
 // waiting, slow enough that each step is a step the eye can follow.
 const REPEAT_MIN_MS = 90;
@@ -173,7 +199,12 @@ export function useBpFocusRoot(params: {
   onDir?: (dir: BpDir) => boolean;
   enabled: boolean;
   routeKey: string;
-}): { move: (dir: BpDir) => void; select: () => void; toMenu: () => boolean; closeMenu: () => boolean } {
+}): {
+  move: (dir: BpDir) => void;
+  select: () => void;
+  toMenu: () => boolean;
+  leaveMenu: (root: boolean) => boolean;
+} {
   const { rootRef, onBack, onOptions, onTab, onDir, enabled, routeKey } = params;
   const interactedRef = useRef(false);
   const repeatAtRef = useRef(0);
@@ -183,6 +214,8 @@ export function useBpFocusRoot(params: {
   // floats over the page, so a spatial Right from it would skip whatever sits
   // under the panel; Right goes back here instead, like tvOS.
   const pageFocusRef = useRef<HTMLElement | null>(null);
+  // The menu was opened by Back, and nothing was pressed in it since.
+  const menuByBackRef = useRef(false);
   const notePageFocus = useCallback((root: HTMLElement | null) => {
     const el = currentBpFocus(root);
     if (el && !bpInChrome(el)) pageFocusRef.current = el;
@@ -212,6 +245,9 @@ export function useBpFocusRoot(params: {
     ): HTMLElement | null => {
       const back = pageFocusRef.current;
       if (back?.isConnected && root.contains(back) && applyBpFocus(back, opts)) return back;
+      // The row under the menu may have been drawn again since.
+      const cell = bpMenuPanel() ? savedCell(root, readBpPosition(routeKeyRef.current)) : null;
+      if (cell && applyBpFocus(cell, opts)) return cell;
       const page = splitBpChrome(pool()).page.map((m) => m.el);
       const seed = root.querySelector<HTMLElement>("[data-bp-autofocus='true']");
       return focusFirstOf(seed ? [seed, ...page.filter((el) => el !== seed)] : page, opts);
@@ -225,6 +261,7 @@ export function useBpFocusRoot(params: {
       if (!root) return;
       interactedRef.current = true;
       markBpInteracted();
+      menuByBackRef.current = false;
 
       const across = dir === "left" || dir === "right";
       let opening: BpRevert = NO_REVERT;
@@ -277,25 +314,41 @@ export function useBpFocusRoot(params: {
       // measureFocusables over the whole track.
       const stepAcross = (from: HTMLElement, pool: () => Measured[]): HTMLElement | null => {
         if (bpMenuLeft() && bpInChrome(from)) {
-          // The small buttons at the foot of the Studio sidebar sit side by side.
-          const strip = from.closest<HTMLElement>("[data-bp-rail-strip]");
-          const beside = strip
-            ? focusFirstOf(rankMeasured(from, measureFocusables(strip), dir), { dir })
-            : null;
-          if (beside) return beside;
           return dir === navDir ? null : backToPage(root, pool, { dir });
         }
-        if (isBpRowSeeAll(from)) return bpSeeAllExit(from, dir, isRtl);
+        if (isBpRowSeeAll(from))
+          return bpSeeAllExit(from, dir, isRtl) ?? bpPanelAcross(from, dir, isRtl);
         // A page that is not rails (settings, details) would otherwise reach the
         // menu by spatial nearest and land on whichever entry sits level with the
         // ring. Entering the menu goes through toNav instead, so it lands on the
         // open page's entry and remembers where to come back to.
         let near = candidatesFor(from, pool(), dir);
         if (bpMenuLeft() && dir === navDir) near = near.filter((el) => !bpInChrome(el));
-        return focusFirstOf(near, { dir }) ?? bpSeeAllEnter(from, dir, isRtl) ?? toNav(from);
+        return (
+          focusFirstOf(near, { dir }) ??
+          bpSeeAllEnter(from, dir, isRtl) ??
+          bpPanelAcross(from, dir, isRtl) ??
+          toNav(from)
+        );
       };
 
       try {
+        // Studio's panel is a plain list: Up and Down walk it as it is written, and
+        // the way out is always the page's own spot.
+        const row = panelRow(root);
+        if (row) {
+          if (across && dir !== navDir) {
+            landed = backToPage(root, () => measureFocusables(root), { dir });
+            if (!landed) dropPanelRing(root);
+            return;
+          }
+          const rows = bpFocusables(row.closest<HTMLElement>("[data-bp-top-bar]"));
+          const next = across ? undefined : rows[rows.indexOf(row) + (dir === "down" ? 1 : -1)];
+          if (next && applyBpFocus(next, { dir })) landed = next;
+          else nudge(row, dir);
+          return;
+        }
+
         const ring = currentBpFocus(root);
         const live = ring !== null && isBpMeasurable(ring);
 
@@ -386,7 +439,13 @@ export function useBpFocusRoot(params: {
           // cell that accepted was the top bar, so a Down out of a detail hero
           // teleported into the nav the moment the ring left the pool.
           const { page } = splitBpChrome(pool);
-          const all = (page.length > 0 ? page : pool).map((m) => m.el);
+          const panel = bpMenuPanel();
+          // A page with nothing on it still has a way to the menu.
+          if (panel && page.length === 0 && dir === navDir) {
+            if (focusBpTopBar(root)) landed = currentBpFocus(root);
+            return;
+          }
+          const all = (page.length > 0 || panel ? page : pool).map((m) => m.el);
           const order = seed ? [seed, ...all.filter((el) => el !== seed)] : all;
           landed = focusFirstOf(order, { dir });
           return;
@@ -408,9 +467,18 @@ export function useBpFocusRoot(params: {
               railMissed = true;
             }
           }
+          // Studio's short bars (bp-bar.tsx) stand over the page, so Down goes back to
+          // the cell Up left, not to whatever is under the item.
+          const bar = root.querySelector("[data-bp-bar]") !== null;
+          const back = bar && dir === "down" && bpInChrome(from) ? pageFocusRef.current : null;
+          if (back?.isConnected && root.contains(back) && applyBpFocus(back, { dir })) {
+            landed = back;
+            return;
+          }
           const picked = moveVertically(from, root, pool, dir, railMissed && bpInSelfRail(from));
           deep = picked.revert;
           landed = picked.el;
+          if (bar && landed && bpInChrome(landed) && !bpInChrome(from)) pageFocusRef.current = from;
         } else {
           landed = stepAcross(from, () => pool);
         }
@@ -434,17 +502,7 @@ export function useBpFocusRoot(params: {
     [rootRef, remember, backToPage],
   );
 
-  // Out of the floating menu and back to the card the ring came from.
-  const closeMenu = useCallback((): boolean => {
-    const root = rootRef.current;
-    if (!root || !bpMenuLeft() || bpFocusScope(root) !== root) return false;
-    if (!bpInChrome(currentBpFocus(root))) return false;
-    markBpInteracted();
-    interactedRef.current = true;
-    return backToPage(root, () => measureFocusables(root), {}) !== null;
-  }, [rootRef, backToPage]);
-
-  // Opens the menu, remembering the page the way Left does.
+  // Back from a page to the menu, remembering the page the way Left does.
   const toMenu = useCallback((): boolean => {
     const root = rootRef.current;
     if (!root || bpFocusScope(root) !== root) return false;
@@ -452,8 +510,24 @@ export function useBpFocusRoot(params: {
     if (bpInChrome(currentBpFocus(root))) return false;
     interactedRef.current = true;
     notePageFocus(root);
+    menuByBackRef.current = true;
     return focusBpTopBar(root);
   }, [rootRef, notePageFocus]);
+
+  // Back in Studio's panel: to the spot on the page it was opened from. On the root
+  // page a Back that opened the menu is let through a second time, or Back could
+  // never leave Harbor.
+  const leaveMenu = useCallback(
+    (atRoot: boolean): boolean => {
+      const root = bpFocusScope(rootRef.current);
+      if (!root) return false;
+      markBpInteracted();
+      if (!panelRow(root) || (atRoot && menuByBackRef.current)) return false;
+      if (!backToPage(root, () => measureFocusables(root), { silent: true })) dropPanelRing(root);
+      return true;
+    },
+    [rootRef, backToPage],
+  );
 
   const select = useCallback(() => {
     // Scoped, never raw root: an open dialog must not let Enter reach the row
@@ -495,24 +569,21 @@ export function useBpFocusRoot(params: {
     interactedRef.current = false;
     resetBpAnchor();
     setBpRailRoute(routeKey);
+    dropPanelRing(rootRef.current);
 
     const saved = readBpPosition(routeKey);
     let restored = false;
+    // Keys pressed while a page was still empty must not leave it without a ring.
+    const ringless = (): boolean => bpMenuPanel() && !currentBpFocus(bpFocusScope(rootRef.current));
 
     const attempt = () => {
-      if (bpOverlayOpen() || bpInteractionSeq() !== seq) return;
+      if (bpOverlayOpen() || (bpInteractionSeq() !== seq && !ringless())) return;
       const root = bpFocusScope(rootRef.current);
       if (!root) return;
       const focused = currentBpFocus(root);
 
       if (!restored && saved) {
-        const cell = `[data-bp-restore-key="${CSS.escape(saved.key)}"]`;
-        const previous =
-          (saved.row
-            ? root.querySelector<HTMLElement>(
-                `[data-bp-row-key="${CSS.escape(saved.row)}"] ${cell}`,
-              )
-            : null) ?? root.querySelector<HTMLElement>(cell);
+        const previous = savedCell(root, saved);
         if (previous) {
           const scroller = scrollerOf(previous);
           if (scroller) scroller.scrollTop = saved.scrollTop;
@@ -549,7 +620,9 @@ export function useBpFocusRoot(params: {
         return;
       }
       const marked = root.querySelector<HTMLElement>("[data-bp-autofocus='true']");
-      const target = marked ?? (focused ? null : bpFocusables(root)[0]);
+      const target =
+        marked ??
+        (focused ? null : bpFocusables(root).find((el) => !bpMenuPanel() || !bpInChrome(el)));
       if (!target || target === focused) return;
       setBpFocus(target, { silent: true });
     };
@@ -557,7 +630,7 @@ export function useBpFocusRoot(params: {
     const tick = () => {
       raf = 0;
       attempt();
-      if (Date.now() > deadline) observer?.disconnect();
+      if (Date.now() > deadline && !ringless()) observer?.disconnect();
     };
 
     const schedule = () => {
@@ -672,6 +745,7 @@ export function useBpFocusRoot(params: {
         interactedRef.current = true;
         markBpInteracted();
         notePageFocus(bpFocusScope(rootRef.current));
+        menuByBackRef.current = false;
         focusBpTopBar(rootRef.current);
         return;
       }
@@ -727,5 +801,5 @@ export function useBpFocusRoot(params: {
     };
   }, [enabled, move, select, onBack, onOptions, onTab, onDir, rootRef, notePageFocus]);
 
-  return { move, select, toMenu, closeMenu };
+  return { move, select, toMenu, leaveMenu };
 }

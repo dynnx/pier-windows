@@ -16,6 +16,12 @@ const community: Record<string, string> = {
   "No comics source is on.": "Tidak ada sumber komik yang aktif.",
   "Manage sources": "Kelola sumber",
   "Adding…": "Menambahkan…",
+  "No add-ons match": "Tidak ada addon yang cocok",
+  "Reading the list…": "Membaca daftar…",
+  "Movies and TV": "Film dan TV",
+  "Stremio add-ons": "Addon Stremio",
+  "If you have a link to one, add it here.": "Jika Anda punya tautannya, tambahkan di sini.",
+  "Nothing else to add here": "Tidak ada lagi yang bisa ditambahkan di sini",
 };
 
 export default community;

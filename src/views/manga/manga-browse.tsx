@@ -476,6 +476,7 @@ export function MangaBrowse({
             className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-ink-subtle"
           />
           <input
+            data-search-box=""
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

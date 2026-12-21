@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { CloudOff, EyeOff } from "lucide-react";
 import { pushBigPicture } from "@/lib/big-picture";
 import type { Meta } from "@/lib/cinemeta";
 import { useSettings } from "@/lib/settings";
@@ -84,7 +83,6 @@ function BpAnimeBody({ onSelect, onRetry }: { onSelect: (m: Meta) => void; onRet
     return (
       <div className="flex h-full">
         <BpsEmptyState
-          icon={<EyeOff size={26} strokeWidth={1.75} />}
           title={title}
           description={body}
           action={
@@ -110,7 +108,6 @@ function BpAnimeBody({ onSelect, onRetry }: { onSelect: (m: Meta) => void; onRet
     return (
       <div className="flex h-full">
         <BpsEmptyState
-          icon={<CloudOff size={26} strokeWidth={1.75} />}
           title={title}
           description={body}
           action={

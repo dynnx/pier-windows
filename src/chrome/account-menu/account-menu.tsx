@@ -4,17 +4,24 @@ import { GitHubAccountDialog } from "@/views/account/github-account-dialog";
 import { HarborAccountDialog } from "@/views/account/harbor-account-dialog";
 import { ParentalPinModal } from "@/components/parental-pin-modal";
 import { useT } from "@/lib/i18n";
-import { useSettings } from "@/lib/settings";
-import { isNuvioProviderActive } from "@/lib/nuvio/nuvio-client";
 import { verifyProfilePassword } from "@/lib/profile-password";
 import { StatusDot, StatusPicker } from "@/chrome/sidebar/status-control";
 import { AccountMenuPanel } from "./account-menu-panel";
-import { ProfileAvatar, SubtitleText } from "./account-menu-parts";
+import { ProfileAvatar, SubtitleText, useAccountIdentity } from "./account-menu-parts";
 import { useAccountMenu } from "./use-account-menu";
-import { isPlaceholderName } from "@/lib/profiles";
 import { useDmUnreadBadgeCount } from "@/lib/social/dm-store";
+import type { Profile } from "@/lib/profiles";
 
 type TriggerKind = "row" | "pill" | "avatar";
+
+/** What the caller's own shorter menu can ask of this one, which owns the dialogs they need. */
+export type AccountActions = {
+  /** Switch straight to a profile; a kid profile asks for the parent's PIN first. */
+  switchTo: (profile: Profile) => void;
+  signIn: () => void;
+  /** Opens the status picker, when this profile has a status to set. */
+  setStatus: (() => void) | null;
+};
 
 export function AccountMenu({
   trigger = "pill",
@@ -46,10 +53,10 @@ export function AccountMenu({
     expanded: boolean;
     onToggle: (e: MouseEvent<HTMLElement>) => void;
     openRef: RefObject<() => void>;
+    actions?: RefObject<AccountActions | null>;
   };
 }) {
   const t = useT();
-  const { settings } = useSettings();
   const ctrl = useAccountMenu();
   const {
     ref,
@@ -73,28 +80,19 @@ export function AccountMenu({
     if (openRef) openRef.current = () => setMenuOpen(true);
   }, [openRef, setMenuOpen]);
 
-  const isNuvio =
-    settings.accountProvider === "nuvio" ||
-    (typeof isNuvioProviderActive === "function" ? isNuvioProviderActive() : false);
+  const { name, avatarUser, fallbackAvatar } = useAccountIdentity(user, activeProfile);
   const kid = !!activeProfile?.kid;
-  const harborAvatar = settings.harborAvatar?.startsWith("/kids/avatars/")
-    ? null
-    : settings.harborAvatar;
-  const isPlaceholder =
-    typeof isPlaceholderName === "function" ? isPlaceholderName(activeProfile?.name) : false;
   const dmUnreadCount = useDmUnreadBadgeCount();
-  const name = isNuvio
-    ? activeProfile?.name || t("profile.fallback")
-    : isPlaceholder
-      ? (user?.fullname ??
-        user?.email?.split("@")[0] ??
-        activeProfile?.name ??
-        t("profile.fallback"))
-      : (activeProfile?.name ??
-        user?.fullname ??
-        user?.email?.split("@")[0] ??
-        t("profile.fallback"));
   const showStatus = !!author && !kid;
+  const actions = menuBefore?.actions;
+  useEffect(() => {
+    if (!actions) return;
+    actions.current = {
+      switchTo: ctrl.requestSwitch,
+      signIn: ctrl.openHarborAuth,
+      setStatus: showStatus ? toggleStatus : null,
+    };
+  });
   const dmUnread = author ? dmUnreadCount : 0;
 
   const vpos = placement === "up" ? "bottom-full mb-1.5" : "top-full mt-2";
@@ -114,8 +112,8 @@ export function AccountMenu({
     <span className="relative inline-flex shrink-0">
       <ProfileAvatar
         profile={activeProfile}
-        user={isNuvio ? null : user}
-        fallbackAvatar={isNuvio ? null : harborAvatar}
+        user={avatarUser}
+        fallbackAvatar={fallbackAvatar}
         size={size}
       />
       {showStatus && (

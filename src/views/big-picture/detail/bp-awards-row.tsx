@@ -93,7 +93,7 @@ export function BpAwardsRow({
               className={`line-clamp-2 text-ink ${
                 studio
                   ? "text-[clamp(13.5px,1.95vh,21px)] font-medium leading-[1.3]"
-                  : "text-[clamp(13px,1.55vh,17.5px)] font-semibold leading-tight"
+                  : "text-[clamp(11.5px,1.55vh,17.5px)] font-semibold leading-tight"
               }`}
             >
               {AWARD_CATALOG[g.type]?.title ?? g.type}
@@ -101,13 +101,13 @@ export function BpAwardsRow({
             <span
               className={`tabular-nums ${
                 studio
-                  ? "text-[clamp(13px,1.75vh,19px)] text-ink-muted"
+                  ? "text-[clamp(12.5px,1.75vh,19px)] text-ink-muted"
                   : "text-[clamp(10px,1.3vh,14.5px)] font-medium text-ink-subtle"
               }`}
             >
               {g.wins > 0
-                ? t("{n} wins", { n: g.wins })
-                : t("{n} nominations", { n: g.nominations })}
+                ? t(g.wins === 1 ? "{n} win" : "{n} wins", { n: g.wins })
+                : t(g.nominations === 1 ? "{n} nomination" : "{n} nominations", { n: g.nominations })}
             </span>
           </button>
         ))}

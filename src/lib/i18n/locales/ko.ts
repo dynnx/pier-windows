@@ -87,6 +87,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./ko/ebook-sources";
 import settingsRefinements from "./ko/settings-refinements";
+import bpSettingsLook from "./ko/bp-settings-look";
 import coverage from "./ko/coverage";
 import subtitles from "./ko/subtitles";
 import catalog01 from "./ko/catalog-01";
@@ -306,6 +307,7 @@ const ko: Record<string, string> = {
   ...catalog13,
   ...currentTail,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -452,6 +454,10 @@ const ko: Record<string, string> = {
   ...ownServers,
   ...videoSites,
   ...readerPlugins,
+  ...googleTvLink,
+  ...googleTvOffline,
+  ...homeOnTv,
+  ...googleTvBooks,
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
@@ -483,6 +489,17 @@ const ko: Record<string, string> = {
   ...worksWith,
   ...community,
   ...youtubePlayer,
+  ...debridStop,
+  ...firstRun,
+  ...downloadsHub,
+  ...downloadSettings,
+  ...web,
+  ...jumpSwipe,
+  ...livingColor,
+  ...sportsFront,
+  ...sublingAccount,
+  ...supportPier,
+  ...homeGetStarted,
 };
 
 export default ko;
@@ -494,6 +511,10 @@ import ownServers from "./ko/own-servers";
 import videoSites from "./ko/video-sites";
 import readerPlugins from "./ko/reader-plugins";
 import menuPosition from "./ko/menu-position";
+import googleTvLink from "./ko/google-tv-link";
+import googleTvOffline from "./ko/google-tv-offline";
+import homeOnTv from "./ko/home-on-tv";
+import googleTvBooks from "./ko/google-tv-books";
 import studioShell from "./ko/studio-shell";
 import studioMenu from "./ko/studio-menu";
 import studioHome from "./ko/studio-home";
@@ -520,7 +541,17 @@ import googleTvStudio from "./ko/google-tv-studio";
 import googleTvAddons from "./ko/google-tv-addons";
 import togetherSimple from "./ko/together-simple";
 import mangaImport from "./ko/manga-import";
-import bpSettingsLook from "./ko/bp-settings-look";
 import worksWith from "./ko/works-with";
 import community from "./ko/community";
 import youtubePlayer from "./ko/youtube-player";
+import debridStop from "./ko/debrid-stop";
+import firstRun from "./ko/first-run";
+import downloadsHub from "./ko/downloads-hub";
+import downloadSettings from "./ko/download-settings";
+import web from "./ko/web";
+import livingColor from "./ko/living-color";
+import jumpSwipe from "./ko/jump-swipe";
+import sportsFront from "./ko/sports-front";
+import sublingAccount from "./ko/subling-account";
+import supportPier from "./ko/support-pier";
+import homeGetStarted from "./ko/home-get-started";

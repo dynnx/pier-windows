@@ -41,6 +41,8 @@ function switcherHarness() {
           return { ok: true, via: "debrid", data: { url: "https://cdn.test/next.mkv" } };
         },
       },
+      "@/lib/debrid/stop-flow": { offerAfterFailure: async () => null },
+      "@/lib/torrent/direct-gate": { videoKey: () => "fixture" },
       "@/lib/stream-proxy": {
         registerStreamProxy: async () => ({ url: "", sessionId: "" }),
         unregisterStreamProxy: async () => {},

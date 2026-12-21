@@ -80,14 +80,14 @@ function BpCastCaption({ person }: { person: CastEntry }) {
     <span className="pointer-events-none mt-[clamp(7px,1.1vh,12px)] flex w-full flex-col gap-0.5 text-start">
       <span
         data-bp-cell-name
-        className="line-clamp-1 w-full text-[clamp(13px,1.7vh,18px)] font-medium leading-snug text-ink"
+        className="line-clamp-1 w-full text-[clamp(12px,1.7vh,18px)] font-medium leading-snug text-ink"
       >
         {person.name}
       </span>
       {person.character && (
         <span
           data-bp-cell-sub
-          className="line-clamp-2 w-full text-[clamp(13px,1.5vh,16px)] leading-tight text-ink-subtle"
+          className="line-clamp-2 w-full text-[clamp(11px,1.5vh,16px)] leading-tight text-ink-subtle"
         >
           {person.character}
         </span>

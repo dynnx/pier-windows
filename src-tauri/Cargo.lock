@@ -2727,10 +2727,12 @@ dependencies = [
 name = "harbor"
 version = "1.0.4"
 dependencies = [
+ "aes",
  "anyhow",
  "async-trait",
  "axum",
  "base64 0.22.1",
+ "cbc",
  "core-foundation 0.10.1",
  "core-video",
  "crc32fast",

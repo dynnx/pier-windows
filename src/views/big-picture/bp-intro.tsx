@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Poster } from "@/components/poster";
 import { CustomArtwork } from "@/components/custom-artwork";
-import { HARBOR_MARK_BOX, HarborMarkShape } from "@/components/icons/harbor-mark";
+import { HarborMark } from "@/components/icons/harbor-mark";
 import type { Meta } from "@/lib/cinemeta";
 import { isAndroidTv } from "@/lib/platform";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
@@ -136,76 +136,22 @@ export function BpIntro({ pool, leaving }: { pool: Meta[]; leaving: boolean }) {
   );
 }
 
-// The logo animation is 161 frames. Stopping a little short lets it settle
-// rather than snapping at the very end.
-const LOTTIE_LAST_FRAME = 146;
-
-// Static twin of the animation's resting pose, and the same art index-tv.html
-// inlines. Used whenever the boot splash already played the arrival, so the
-// viewer is not shown the logo assembling itself a second time.
-function BpIntroStaticMark() {
-  return (
-    <svg
-      viewBox={HARBOR_MARK_BOX.join(" ")}
-      fill="currentColor"
-      aria-hidden
-      className="h-full w-full text-ink"
-    >
-      <HarborMarkShape />
-    </svg>
-  );
-}
-
+// When the boot splash already drew the mark (index-tv.html, same size and place)
+// it is simply left standing. Otherwise it arrives once, with the name beside it.
 function BpIntroMark({ settled }: { settled: boolean }) {
-  const host = useRef<HTMLDivElement | null>(null);
-
-  // lottie-web and its 200KB of animation data are imported here rather than at
-  // the top of the file so they stay out of the shell's eager graph. On a
-  // television that graph is about sixty chunks parsed before the first paint,
-  // and this pair was half a megabyte of it for one logo.
-  useEffect(() => {
-    const el = host.current;
-    if (!el || settled) return;
-    let anim: import("lottie-web").AnimationItem | null = null;
-    let dead = false;
-    void (async () => {
-      try {
-        const [{ default: lottie }, { default: data }] = await Promise.all([
-          import("lottie-web"),
-          import("@/assets/harbor-lottie.json"),
-        ]);
-        if (dead) return;
-        const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        anim = lottie.loadAnimation({
-          container: el,
-          renderer: "svg",
-          loop: false,
-          autoplay: false,
-          animationData: data as object,
-        });
-        if (reduce) anim.goToAndStop(LOTTIE_LAST_FRAME, true);
-        else anim.playSegments([0, LOTTIE_LAST_FRAME], true);
-      } catch {}
-    })();
-    return () => {
-      dead = true;
-      anim?.destroy();
-    };
-  }, [settled]);
-
   if (settled) {
     return (
       <div className="h-[min(22vh,200px)] w-[min(24vw,200px)]">
-        <BpIntroStaticMark />
+        <HarborMark className="h-full w-full text-ink" />
       </div>
     );
   }
 
   return (
-    <div
-      ref={host}
-      className="w-[min(58vw,780px)] [animation:bp-intro-mark_1200ms_var(--bp-ease)_both] motion-reduce:[animation:none]"
-    />
+    <div className="flex items-center gap-[0.22em] whitespace-nowrap font-display text-[min(13vw,176px)] font-medium leading-none text-ink [animation:bp-intro-mark_1200ms_var(--bp-ease)_both] motion-reduce:[animation:none]">
+      <HarborMark className="h-[0.86em] w-[0.86em] shrink-0" />
+      Pier
+    </div>
   );
 }
 

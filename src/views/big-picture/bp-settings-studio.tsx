@@ -4,7 +4,6 @@ import { ServiceLogo } from "@/components/service-logo";
 import type { StreamingService } from "@/lib/settings";
 import type { Settings } from "@/lib/settings/types";
 import type { BpCategory, BpCatId, BpControl, BpPane, BpT } from "./bp-settings-catalog";
-import { BpHomeRowsGroup } from "./bp-home-rows-group";
 import { BpSettingsPreview } from "./bp-settings-pane";
 import { BP_CAT_ICON, BP_SUB_SIZE_PX, bpIsToggle, bpMultiValue } from "./bp-settings-parts";
 import { BpsPageHeader, BpsSettingsGroup, BpsSettingsRow, bpsFocus } from "./studio";
@@ -127,7 +126,7 @@ export function BpSettingsStudio({
         </header>
         {groups.map((group) => (
           <section key={group.title} className="mt-[clamp(12px,2vh,24px)]">
-            <h2 className="px-[clamp(10px,0.9vw,18px)] pb-[4px] text-[clamp(13px,1.75vh,19px)] font-medium text-ink-subtle">
+            <h2 className="px-[clamp(10px,0.9vw,18px)] pb-[4px] text-[clamp(12.5px,1.75vh,19px)] font-medium text-ink-subtle">
               {t(group.title)}
             </h2>
             <div className="flex flex-col gap-[2px]">
@@ -201,7 +200,6 @@ export function BpSettingsStudio({
                   />
                 ))}
               </BpsSettingsGroup>
-              {view.cat === "home" && <BpHomeRowsGroup />}
             </>
           )}
         </div>

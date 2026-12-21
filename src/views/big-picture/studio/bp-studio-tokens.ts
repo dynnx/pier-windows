@@ -10,7 +10,7 @@ export const BP_STUDIO_TOKENS = `
   --bp-glass: color-mix(in srgb, var(--color-ink) 6%, transparent);
   --bp-edge: var(--color-edge);
   --bp-edge-2: color-mix(in srgb, var(--color-ink) 15%, transparent);
-  --bp-on: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  --bp-on: rgba(255, 255, 255, 0.14);
   --bp-touch: var(--color-ink);
   --bp-focus-stroke: var(--color-ink);
   --bp-focus-face: var(--color-raised);
@@ -44,6 +44,10 @@ export const BP_STUDIO_TOKENS = `
   --bps-ring-inside: inset 0 0 0 3px var(--color-ink), inset 0 0 0 5px var(--color-canvas);
   --bps-on-ink-muted: color-mix(in srgb, var(--color-canvas) 72%, var(--color-ink));
 }
+/* PARITY-DRIFT: the Mac mixes this from the theme ink; the television keeps plain white (Chrome 87 has no color-mix). */
+[data-bp-root][data-bp-studio]:not([data-bp-tv]) {
+  --bp-on: color-mix(in srgb, var(--color-ink) 14%, transparent);
+}
 
 /* In a window the header keeps its full height, so less is left for the Christmas picture. */
 [data-bp-root][data-bp-studio]:not([data-bp-tv]) {
@@ -74,6 +78,31 @@ html[data-theme-preset="studio"] [data-bp-root][data-bp-studio] .bg-ink.text-can
 }
 [data-bp-root][data-bp-studio] [data-bp-row-see-all] {
   font-size: clamp(14px, 2vh, 22px);
+}
+
+/* Below the first row the header is one line: the title in words. A logo is unreadable that small.
+   Both looks: Harbor classic shows the same line on TV (bp-menu-side.ts). */
+[data-bp-root] [data-bp-hero-short] {
+  display: none;
+  max-width: 620px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+[data-bp-root][data-bp-studio][data-bp-tv] [data-bp-hero-mode="slim"] [data-bp-hero-short],
+[data-bp-root][data-bp-studio][data-bp-tv] [data-bp-anime-hero="slim"] [data-bp-hero-short] {
+  display: block;
+}
+[data-bp-root][data-bp-studio][data-bp-tv] [data-bp-hero-mode="slim"] [data-bp-hero-logo],
+[data-bp-root][data-bp-studio][data-bp-tv] [data-bp-hero-mode="slim"] [data-bp-hero-title],
+[data-bp-root][data-bp-studio][data-bp-tv] [data-bp-anime-hero="slim"] [data-bp-anime-logo] {
+  display: none;
 }
 
 /* Cards */
@@ -303,6 +332,8 @@ html[data-theme-preset="studio"] [data-bp-root][data-bp-studio] .bg-ink.text-can
   margin-inline-end: -14px;
   border-radius: 9999px;
   padding: 7px 14px;
+  /* The television's Chrome 87 skips color-mix and keeps the plain colour. */
+  background: var(--color-canvas);
   background: color-mix(in srgb, var(--color-canvas) 86%, transparent);
 }
 [data-bp-root][data-bp-studio] [data-bp-hint-chip] {

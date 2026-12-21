@@ -12,7 +12,7 @@ import { useT } from "@/lib/i18n";
 import { AnchoredMenu } from "@/components/anchored-menu";
 import { clearShowcase, setShowcase, useShowcaseMetaId } from "@/lib/social/showcase";
 import { CreateListModal } from "./create-list-modal";
-import { emitListToast } from "./list-toast";
+import { emitListToast, emitUndoToast } from "./list-toast";
 import { captureMembershipProfile, type MembershipProfile } from "@/lib/membership-operations";
 import { membershipFailureMessage } from "@/lib/membership-actions";
 
@@ -41,7 +41,10 @@ export function AddToListMenu({
 
   const toggle = (listId: string, name: string) => {
     const nowIn = toggleInList(listId, item);
-    emitListToast(nowIn ? t('Added to "{name}"', { name }) : t('Removed from "{name}"', { name }));
+    emitUndoToast(
+      nowIn ? t('Added to "{name}"', { name }) : t('Removed from "{name}"', { name }),
+      () => toggleInList(listId, item),
+    );
   };
 
   const toggleShowcase = async () => {

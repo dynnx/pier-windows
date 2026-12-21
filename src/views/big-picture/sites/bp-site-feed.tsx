@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ListVideo, UserRound } from "lucide-react";
 import type { SiteItem } from "@/lib/addon-formats/grayjay";
 import { useUiLanguage } from "@/lib/i18n";
+import { isAndroidTv } from "@/lib/platform";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { SFX } from "@/lib/sfx";
 import { clock, shortNumber, siteErrorText, sinceText, viewsText } from "@/views/video-sites/copy";
@@ -108,7 +109,7 @@ export function BpSiteFeed({
 
 function Badge({ children }: { children: ReactNode }) {
   return (
-    <b className="absolute bottom-[8px] end-[8px] flex items-center gap-1 rounded-[6px] bg-black/75 px-[7px] py-[2px] text-[clamp(13px,1.5vh,17px)] font-semibold tabular-nums text-white">
+    <b className="absolute bottom-[8px] end-[8px] flex items-center gap-1 rounded-[6px] bg-black/75 px-[7px] py-[2px] text-[clamp(11px,1.5vh,17px)] font-semibold tabular-nums text-white">
       {children}
     </b>
   );
@@ -138,7 +139,10 @@ function SiteTile({
       ? t("{count} followers", { count: shortNumber(item.subscribers, lang) })
       : ""
     : kind === null
-      ? t("This can't be opened here.")
+      ? // PARITY-DRIFT: "on a TV" on the Google TV app, "here" elsewhere
+        isAndroidTv()
+        ? t("This can't be opened on a TV.")
+        : t("This can't be opened here.")
       : [
           item.author?.name,
           item.views !== null && item.views > 0 ? viewsText(t, item.views, lang) : "",
@@ -209,7 +213,7 @@ function SiteTile({
         >
           {item.name}
         </span>
-        <span className="truncate text-[clamp(13px,1.5vh,17px)] text-ink-subtle group-data-[bp-focus=true]:text-ink">
+        <span className="truncate text-[clamp(11.5px,1.5vh,17px)] text-ink-subtle group-data-[bp-focus=true]:text-ink">
           {facts}
         </span>
       </span>

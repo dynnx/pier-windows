@@ -1,5 +1,6 @@
 import { ListVideo, RotateCcw, ServerCrash, WifiOff } from "lucide-react";
 import { useIsStudio } from "@/chrome/studio/use-studio";
+import { isAndroidTv } from "@/lib/platform";
 import { Button } from "@/components/studio";
 import { useT } from "@/lib/i18n";
 import type { SourceError } from "./hooks/use-auto-retry";
@@ -71,7 +72,8 @@ export function SourceErrorCard({
   onRetry: () => void;
 }) {
   const t = useT();
-  const studio = useIsStudio();
+  // PARITY-DRIFT: the Google TV app never had the Studio version of this screen.
+  const studio = useIsStudio() && !isAndroidTv();
   const info = reason
     ? { title: "Pier couldn't play this source", detail: reason, offline: false }
     : describe(error);

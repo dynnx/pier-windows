@@ -1,9 +1,11 @@
-import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, rmSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { defineConfig, type HttpProxy, type Plugin, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import pkg from "./package.json" with { type: "json" };
+import { browserBundle, browserEntry, pierWebBase, pierWebBuild } from "./vite.web";
+import { releaseVersion } from "./scripts/release-version.mjs";
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -73,15 +75,8 @@ function dropDesktopAssets(): Plugin {
 }
 
 // Harbor Server (`vite build --mode server --outDir <folder>`) is the web app with a small server
-// behind it. What needs a desktop app is left out, and src/lib/server/boot.ts starts first.
-const NOT_ON_SERVER = [
-  /^(mp-wasm|models|manga-demos|shader-demos)$/,
-  /^ort-wasm-.*\.wasm$/,
-  /\.(onnx|tflite)$/,
-  // Only Music shows these, and Music needs the desktop app.
-  /^miku-.*\.webp$/,
-];
-
+// behind it. What needs a desktop app is left out, and src/lib/server/boot.ts starts first. Pier in
+// a browser (`--mode web`, vite.web.ts) shares these steps.
 function harborServerBuild(): Plugin {
   let outDir = "dist";
   return {
@@ -91,27 +86,17 @@ function harborServerBuild(): Plugin {
     },
     transformIndexHtml: {
       order: "pre",
-      handler: (html) =>
-        html
-          .replace('<script type="module" src="/src/boot-artwork.ts"></script>', "")
-          .replace('src="/src/main.tsx"', 'src="/src/lib/server/boot.ts"'),
+      handler: (html) => browserEntry(html, "/src/lib/server/boot.ts"),
     },
     async closeBundle() {
-      for (const dir of [outDir, `${outDir}/assets`])
-        for (const name of readdirSync(dir))
-          if (NOT_ON_SERVER.some((pattern) => pattern.test(name)))
-            rmSync(`${dir}/${name}`, { recursive: true });
-      // Manga add-ons run in this file, which the server sends without any network access.
-      const sandbox = readFileSync("src/lib/manga/plugins/sandbox.ts", "utf8");
-      const source = /SANDBOX_SOURCE = String\.raw`([\s\S]*?)`;/.exec(sandbox);
-      if (!source) throw new Error("The manga add-on worker was not found in sandbox.ts.");
-      writeFileSync(`${outDir}/plugin-worker.js`, source[1]);
+      browserBundle(outDir);
     },
   };
 }
 
 export default defineConfig(({ mode }) => {
   const server = mode === "server";
+  const web = mode === "web";
   const android = mode === "android" || process.env.HARBOR_TARGET === "android";
   const devHost = process.env.TAURI_DEV_HOST;
   return {
@@ -123,10 +108,21 @@ export default defineConfig(({ mode }) => {
       servePublicMediapipe(),
       ...(android ? [dropDesktopAssets()] : []),
       ...(server ? [harborServerBuild()] : []),
+      ...(web
+        ? [
+            pierWebBuild({
+              version: pkg.version,
+              build: process.env.HARBOR_BUILD_ID || String(Date.now()),
+            }),
+          ]
+        : []),
     ],
     clearScreen: false,
+    ...(web ? { base: pierWebBase() } : {}),
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
+      // Shown on the Licenses page; the stamped version of this target (scripts/release-version.mjs).
+      __RELEASE_VERSION__: JSON.stringify(releaseVersion({ android, server: server || web })),
       __IS_BETA_BUILD__: JSON.stringify(process.env.HARBOR_CHANNEL !== "stable"),
       __BUILD_ID__: JSON.stringify(
         process.env.HARBOR_BUILD_ID ||
@@ -156,7 +152,7 @@ export default defineConfig(({ mode }) => {
             rollupOptions: { input: { tv: "index-tv.html", main: "index.html" } },
           },
         }
-      : server
+      : server || web
         ? { build: { sourcemap: false, rollupOptions: { input: { main: "index.html" } } } }
         : {
             build: {

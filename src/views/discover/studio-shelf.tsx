@@ -8,8 +8,8 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { Play } from "lucide-react";
-import { Badge, Button, RatingBadge, SectionHeader } from "@/components/studio";
+import { ChevronRight, Play } from "lucide-react";
+import { Badge, RatingBadge, SectionHeader } from "@/components/studio";
 import { usePosterChain } from "@/components/poster";
 import { useTitleContext } from "@/components/context-menu/use-title-context";
 import { narrowMediaType, type Meta } from "@/lib/cinemeta";
@@ -96,9 +96,19 @@ export function StudioShelf({
               <span className="flex items-center gap-1">
                 {menu}
                 {onViewAll && !loading && (
-                  <Button variant="ghost" size="sm" onClick={onViewAll}>
+                  <button
+                    type="button"
+                    data-row-view-all
+                    onClick={onViewAll}
+                    className="group/va inline-flex shrink-0 items-center gap-1 px-2 text-[12.5px] font-medium text-ink-subtle transition-colors hover:text-ink"
+                  >
                     {t("See all")}
-                  </Button>
+                    <ChevronRight
+                      size={14}
+                      strokeWidth={2.2}
+                      className="dir-icon transition-transform duration-200 group-hover/va:translate-x-0.5"
+                    />
+                  </button>
                 )}
               </span>
             ) : undefined
@@ -287,17 +297,6 @@ export function useMetaSubtitle() {
   };
 }
 
-/** Where a title's id says it came from, for the badge on its art. */
-export function metaSourceLabel(meta: Meta): string | undefined {
-  const id = meta.id;
-  if (id.startsWith("anilist:")) return "AniList";
-  if (id.startsWith("kitsu:")) return "Kitsu";
-  if (id.startsWith("mal:")) return "MyAnimeList";
-  if (id.startsWith("tmdb:")) return "TMDB";
-  if (id.startsWith("tt")) return "IMDb";
-  return meta.providerBadge?.name;
-}
-
 /** A title card for Studio rows: Harbor's poster chain, its context menu and its detail page. */
 export const StudioMetaCard = memo(function StudioMetaCard({
   meta,
@@ -306,7 +305,7 @@ export const StudioMetaCard = memo(function StudioMetaCard({
   exact = false,
 }: {
   meta: Meta;
-  /** Overrides the badge read from the id, for rows that know their provider. */
+  /** A badge on the art, for rows whose source matters (ebook libraries). Titles carry none. */
   source?: string | null;
   /** Runs before the detail page opens, for example to close search. */
   onBeforeOpen?: () => void;
@@ -326,8 +325,14 @@ export const StudioMetaCard = memo(function StudioMetaCard({
       image={chain.src ?? null}
       fallbackImage={meta.poster}
       onImageError={chain.onError}
-      source={source === null ? undefined : (source ?? metaSourceLabel(meta))}
-      topRight={Number.isFinite(rating) && rating > 0 ? <RatingBadge value={rating} /> : undefined}
+      source={source ?? undefined}
+      topRight={
+        Number.isFinite(rating) && rating > 0 ? (
+          <span data-card-badges>
+            <RatingBadge value={rating} />
+          </span>
+        ) : undefined
+      }
       onOpen={() => {
         onBeforeOpen?.();
         if (exact) openMeta(meta, { exact: true });

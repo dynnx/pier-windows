@@ -143,7 +143,7 @@ function Tile({
         >
           {label}
         </span>
-        <span className="hidden shrink-0 text-[13px] font-bold uppercase leading-[17px] tracking-[0.72px] text-ink-subtle sm:inline">
+        <span className="hidden min-w-0 truncate text-[13px] font-bold uppercase leading-[17px] tracking-[0.72px] text-ink-subtle min-[1400px]:inline">
           {sub}
         </span>
       </div>

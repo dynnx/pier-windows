@@ -1,23 +1,26 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { surfaceClass } from "@/components/studio/overlay";
 import { pushBackHandler } from "@/lib/back-intercept";
 
 /** Space between the rail and the list, and between the list and the window's edge. */
 const GAP = 8;
+/** How long the list takes to fade back into its button when it is dismissed. */
+const CLOSE_MS = 110;
 
-/** One line of a flyout: a plain name, nothing in front of it. */
+/** One line of a flyout: its icon and its name. */
 export const flyoutRowClass =
-  "relative flex h-10 w-full shrink-0 items-center gap-3 rounded-[9px] px-3.5 text-start text-[15px] text-ink-muted transition-colors duration-100 hover:bg-[var(--studio-hover)] hover:text-ink focus-visible:bg-[var(--studio-hover)] focus-visible:text-ink focus-visible:outline-none aria-[current=page]:text-ink";
+  "studio-menu-row relative flex h-[34px] w-full shrink-0 items-center gap-2.5 rounded-[9px] px-2.5 text-start text-[14px] text-ink transition-colors duration-100 hover:bg-[var(--studio-hover)] focus-visible:bg-[var(--studio-hover)] focus-visible:outline-none aria-[current=page]:bg-[var(--studio-on)]";
 
 export function FlyoutRow({
   label,
   hint,
+  icon,
   active = false,
   onSelect,
 }: {
   label: string;
   hint?: ReactNode;
+  icon?: ReactNode;
   active?: boolean;
   onSelect: () => void;
 }) {
@@ -26,17 +29,31 @@ export function FlyoutRow({
       type="button"
       role="menuitem"
       onClick={onSelect}
-      className={`${flyoutRowClass} ${active ? "text-ink" : ""}`}
+      aria-current={active ? "page" : undefined}
+      className={flyoutRowClass}
     >
+      {icon && (
+        <span aria-hidden className="studio-menu-icon grid shrink-0 place-items-center">
+          {icon}
+        </span>
+      )}
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {hint}
     </button>
   );
 }
 
+/** A thin line between the groups of a flyout. */
+export function FlyoutSeparator() {
+  return (
+    <div role="separator" aria-hidden className="studio-menu-line mx-2 my-[5px] h-px shrink-0" />
+  );
+}
+
 /**
- * The list that opens beside a rail button (above it when Aero turns the rail into a dock). Closes
- * on Escape, Back, a click outside it, and when the window changes size.
+ * The list that opens beside a rail button (above it when Aero turns the rail into a dock, and above
+ * the profile row of the open panel, as wide as the row). Closes on Escape, Back, a click outside
+ * it, and when the window changes size.
  */
 export function RailFlyout({
   anchor,
@@ -56,9 +73,25 @@ export function RailFlyout({
   children: ReactNode;
 }) {
   const panel = useRef<HTMLDivElement>(null);
-  const [place, setPlace] = useState<{ left: number; top: number } | null>(null);
+  const [place, setPlace] = useState<{
+    left: number;
+    top: number;
+    width?: number;
+    /** Where the opening animation grows from: the side of the button. */
+    origin: string;
+  } | null>(null);
   const close = useRef(onClose);
   close.current = onClose;
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef<number | undefined>(undefined);
+  /** Dismissed (a click outside, Escape, Back): the list shrinks away before it goes. */
+  const dismiss = useRef(() => {});
+  dismiss.current = () => {
+    if (closeTimer.current !== undefined) return;
+    setClosing(true);
+    closeTimer.current = window.setTimeout(() => close.current(), CLOSE_MS);
+  };
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
   useLayoutEffect(() => {
     const el = panel.current;
@@ -79,13 +112,34 @@ export function RailFlyout({
       setPlace({
         left: within(anchor.dataset.list === "start" ? start : middle, width, window.innerWidth),
         top: Math.max(button.bottom, button.top + 38) + GAP,
+        origin: "top center",
+      });
+      return;
+    }
+    // The open panel's profile row: the list sits on top of it, as wide as the row.
+    if (!dock && rail.width > 120 && anchor.closest("[data-rail-foot]")) {
+      const wide = Math.max(width, button.width);
+      setPlace({
+        left: within(rtl ? button.right - wide : button.left, wide, window.innerWidth),
+        top: within(button.top - GAP - height, height, window.innerHeight),
+        width: wide,
+        origin: "bottom center",
       });
       return;
     }
     const beside = rtl ? rail.left - GAP - width : rail.right + GAP;
+    const top = within(
+      dock ? rail.top - GAP - height : button.top - GAP,
+      height,
+      window.innerHeight,
+    );
+    const side = rtl ? "right" : "left";
     setPlace({
       left: within(dock ? button.left : beside, width, window.innerWidth),
-      top: within(dock ? rail.top - GAP - height : button.top - GAP, height, window.innerHeight),
+      top,
+      origin: dock
+        ? "bottom center"
+        : `${side} ${Math.round(button.top + button.height / 2 - top)}px`,
     });
   }, [anchor, below]);
 
@@ -96,14 +150,14 @@ export function RailFlyout({
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
       const target = e.target as Node | null;
-      if (target && !panel.current?.contains(target) && !anchor.contains(target)) close.current();
+      if (target && !panel.current?.contains(target) && !anchor.contains(target)) dismiss.current();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         // Only the list closes, not the page under it.
         e.preventDefault();
         e.stopPropagation();
-        close.current();
+        dismiss.current();
         anchor.focus();
         return;
       }
@@ -114,12 +168,13 @@ export function RailFlyout({
       e.stopPropagation();
       const at = rows.indexOf(document.activeElement as HTMLButtonElement);
       const step = e.key === "ArrowDown" ? 1 : -1;
-      rows[at < 0 ? (step > 0 ? 0 : rows.length - 1) : (at + step + rows.length) % rows.length]
-        .focus();
+      rows[
+        at < 0 ? (step > 0 ? 0 : rows.length - 1) : (at + step + rows.length) % rows.length
+      ].focus();
     };
     const onResize = () => close.current();
     const forgetBack = pushBackHandler(() => {
-      close.current();
+      dismiss.current();
       return true;
     });
     document.addEventListener("pointerdown", onDown, true);
@@ -140,10 +195,13 @@ export function RailFlyout({
       aria-label={label}
       data-rail-flyout
       data-below={below || undefined}
-      className={`studio-anim-pop fixed z-[290] flex max-h-[calc(100vh-16px)] min-w-[200px] max-w-[280px] flex-col overflow-y-auto p-2 ${surfaceClass}`}
+      data-closing={closing || undefined}
+      className="studio-menu studio-sheet fixed z-[290] flex max-h-[calc(100vh-16px)] min-w-[220px] max-w-[300px] flex-col gap-px overflow-y-auto p-1.5"
       style={{
         left: place?.left ?? 0,
         top: place?.top ?? 0,
+        width: place?.width,
+        transformOrigin: place?.origin,
         visibility: place ? undefined : "hidden",
       }}
     >

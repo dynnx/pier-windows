@@ -203,7 +203,7 @@ function BpAudioLane({ delaySec, engine, onDelay, onClose }: BpPlayerAudioProps)
           className={`ms-[clamp(6px,0.6vw,12px)] ${
             studio
               ? S_LABEL
-              : "shrink-0 text-[clamp(13px,1.7vh,19px)] font-bold uppercase tracking-[0.12em] text-ink-subtle"
+              : "shrink-0 text-[clamp(12.5px,1.7vh,19px)] font-bold uppercase tracking-[0.12em] text-ink-subtle"
           } ${dim}`}
         >
           {t("Sync Offset")}
@@ -287,7 +287,7 @@ function BpAudioRow({ track, selected, autofocus, onPick }: RowProps) {
           {label}
         </span>
         {detail && (
-          <span className="line-clamp-1 text-[clamp(13px,1.6vh,18px)] font-medium opacity-65">
+          <span className="line-clamp-1 text-[clamp(12px,1.6vh,18px)] font-medium opacity-65">
             {detail}
           </span>
         )}

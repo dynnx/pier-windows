@@ -125,6 +125,15 @@ for (const [file, kind] of [["ios/engine.html", "engine"], ...pages.map((p) => [
   writeFileSync(path, text.slice(0, at) + first(kind) + text.slice(at));
 }
 
+const engine = join(out, "ios/engine.html");
+const background = `<script src="../bg/background.js"></script>\n`;
+const engineHtml = readFileSync(engine, "utf8");
+if (!engineHtml.includes(background)) throw new Error("engine.html: no background.js");
+writeFileSync(
+  engine,
+  engineHtml.replace(background, `${background}<script src="../host/link.js"></script>\n`),
+);
+
 const overlay = join(out, "mac/overlay.html");
 const html = readFileSync(overlay, "utf8");
 const scripts = [

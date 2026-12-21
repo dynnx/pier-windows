@@ -16,6 +16,7 @@ import {
   type FavouriteTeam,
   type TeamOutcome,
 } from "@/lib/sports/favourites";
+import { useCoveredScores } from "@/lib/sports/hide-scores";
 import { useSports } from "@/views/live/live-home/use-sports";
 import { fmtClock } from "@/views/live/live-home/now-format";
 import { LiveBadge } from "./live-badge";
@@ -45,7 +46,8 @@ export function useTeamGames(
   team: FavouriteTeam | null,
   board?: SportsGame[],
 ): { games: SportsGame[]; loading: boolean } {
-  const { games: schedule, loading } = useTeamSchedule(team);
+  const { games: published, loading } = useTeamSchedule(team);
+  const schedule = useCoveredScores(published);
   const ownBoard = !board;
   const leagues = useMemo(
     () => (team && ownBoard ? [team.leagueKey] : []),

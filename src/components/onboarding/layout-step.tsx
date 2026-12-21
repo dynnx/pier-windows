@@ -34,7 +34,7 @@ export function LayoutStep() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
-        <h2 className="font-display text-[26px] font-medium leading-tight tracking-tight text-ink">
+        <h2 className="font-display text-[28px] font-medium leading-tight tracking-tight text-ink">
           {t("Pick a home layout")}
         </h2>
         <p className="text-[14px] leading-relaxed text-ink-muted">

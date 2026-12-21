@@ -40,6 +40,7 @@ export function QueueSubscriptionsPanel() {
         )}
       </p>
       <input
+        data-search-box=""
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}

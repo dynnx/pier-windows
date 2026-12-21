@@ -54,7 +54,7 @@ const BUILT_IN_HOME_ROW_TITLES: Readonly<Record<string, string>> = {
   "tmdb-popular-tv": "Popular Series",
   "tmdb-top-rated-tv": "Top Rated Series",
   "tmdb-top-rated-movies": "Top Rated Movies",
-  "cm-top-movies": "Top 10 on Stremio",
+  "cm-top-movies": "Top 10 today",
   "cm-popular": "Popular Movies",
   "cm-drama": "Top 10 Drama",
   "cm-trending-tv": "Trending Series",
@@ -173,10 +173,10 @@ function RowTitle({
       <RowAddonTag label={addonLabel} />
       <span
         data-row-see-all
-        className="inline-flex items-center gap-0.5 text-[12px] font-medium text-ink-subtle opacity-0 transition-opacity duration-200 group-hover/see:opacity-100"
+        className="inline-flex items-center gap-1 text-[12.5px] font-medium text-ink-subtle opacity-0 transition-opacity duration-200 group-hover/see:opacity-100"
       >
         {t("See all")}
-        <ChevronRight size={14} strokeWidth={2.4} className="dir-icon" />
+        <ChevronRight size={14} strokeWidth={2.2} className="dir-icon" />
       </span>
     </button>
   );

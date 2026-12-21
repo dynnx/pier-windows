@@ -80,7 +80,7 @@ export function BpTmdbKeyNote() {
       className={
         studio
           ? "mt-[clamp(8px,1.2vh,16px)] max-w-[min(58vw,900px)] text-[clamp(13.5px,1.85vh,20px)] leading-[1.5] text-ink-muted"
-          : "mt-[clamp(14px,1.7vh,26px)] max-w-[min(46vw,820px)] text-[clamp(13px,1.62vh,19px)] font-medium leading-[1.55] text-ink-subtle"
+          : "mt-[clamp(14px,1.7vh,26px)] max-w-[min(46vw,820px)] text-[clamp(12px,1.62vh,19px)] font-medium leading-[1.55] text-ink-subtle"
       }
     >
       {t("Add a TMDB key in Settings to see the cast, crew, and details.")}

@@ -4,6 +4,10 @@ export type DownloadProgress = {
   receivedBytes: number;
   totalBytes: number | null;
   ratio: number;
+  /** Only on a TV: why nothing moves for now. */
+  waiting?: "playing" | "network";
+  /** Only on a TV: the file got another name than the one asked for. */
+  path?: string;
 };
 
 export type DownloadHandle = {
@@ -12,7 +16,9 @@ export type DownloadHandle = {
 };
 
 type DownloadEvent =
-  | { kind: "started"; total: number | null; resumed: number }
+  | { kind: "started"; total: number | null; resumed: number; path?: string }
+  | { kind: "waiting"; reason: "playing" | "network" }
+  | { kind: "length"; received: number; seconds: number; whole: number }
   | { kind: "progress"; received: number; total: number | null }
   | { kind: "done"; received: number }
   | { kind: "error"; message: string }
@@ -34,18 +40,35 @@ export function startDownload(
   const fail = (error: unknown) =>
     finish(error instanceof Error ? error : new Error(String(error)));
 
-  const emit = (received: number, total: number | null) =>
-    onProgress({
+  let last: DownloadProgress = { receivedBytes: 0, totalBytes: null, ratio: 0 };
+  const emit = (received: number, total: number | null) => {
+    last = {
       receivedBytes: received,
       totalBytes: total,
       ratio: total ? Math.min(1, received / total) : 0,
-    });
+    };
+    onProgress(last);
+  };
 
   const channel = new Channel<DownloadEvent>();
   channel.onmessage = (ev) => {
     switch (ev.kind) {
       case "started":
-        emit(ev.resumed, ev.total);
+        last = { receivedBytes: ev.resumed, totalBytes: ev.total, ratio: 0 };
+        if (ev.total) last.ratio = Math.min(1, ev.resumed / ev.total);
+        onProgress(ev.path ? { ...last, path: ev.path } : last);
+        break;
+      case "waiting":
+        onProgress({ ...last, waiting: ev.reason });
+        break;
+      case "length":
+        // A film in pieces has no size to go by, only how much of its length is here.
+        last = {
+          receivedBytes: ev.received,
+          totalBytes: null,
+          ratio: ev.whole > 0 ? Math.min(1, ev.seconds / ev.whole) : 0,
+        };
+        onProgress(last);
         break;
       case "progress":
         emit(ev.received, ev.total);

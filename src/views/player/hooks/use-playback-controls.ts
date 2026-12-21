@@ -55,6 +55,8 @@ export function usePlaybackControls(params: {
   onControlLocked?: () => void;
   /** The host played, paused or seeked in a started room. */
   onRoomAction?: (action: PlaybackAction) => void;
+  /** True: something else takes care of this press of Play. */
+  beforePlay?: () => boolean;
 }) {
   const {
     bridgeRef,
@@ -72,6 +74,7 @@ export function usePlaybackControls(params: {
     seekCast,
     sendCommand,
     controlLocked = false,
+    beforePlay,
     onControlLocked,
     onRoomAction,
   } = params;
@@ -235,6 +238,7 @@ export function usePlaybackControls(params: {
     if (!b) return;
     const pausing = snapRef.current.status === "playing";
     if (hostActs) onRoomAction?.(pausing ? "pause" : "play");
+    if (!pausing && beforePlay?.()) return;
     if (pausing) b.pause("toggle");
     else b.play({ reason: "toggle" }).catch(() => {});
   };

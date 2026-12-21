@@ -52,14 +52,17 @@ export function castNetworkScan(env: CastEnv): boolean {
   return env.server === true || (!env.web && !env.android);
 }
 
-/** Said in the cast menu where the device scan cannot run, or where it misses devices. */
-export function castMenuNote(env: CastEnv): string | null {
+/**
+ * Said in the cast menu where the device scan cannot run, or where it misses devices.
+ * hasVideoElement is passed by the Google TV app's callers; Mac/Windows answer without it.
+ */
+export function castMenuNote(env: CastEnv, _hasVideoElement?: boolean): string | null {
   if (env.server) return null;
   if (env.web) {
     return "A browser can't scan for Roku or DLNA TVs. Use AirPlay in Safari or Google Cast in Chrome, or the Pier app on a computer for every kind of TV.";
   }
   if (env.android) {
-    return "Google TV can't cast to Chromecast, Roku or DLNA TVs: Pier's casting engine is in the desktop app only. Play on another Pier still works.";
+    return "On Google TV, Chromecast, Roku and DLNA TVs are in the TV player's menu, under Cast to another screen.";
   }
   // The AirPlay row above the list covers the Apple TVs the scan can't reach.
   if (env.windows) {
@@ -137,7 +140,7 @@ export function castButtonState(
   if (env.android) {
     return {
       enabled: false,
-      reason: "Google TV can't cast to other TVs. Use Play on another Pier.",
+      reason: "On Google TV, use Cast to another screen in the TV player's menu.",
     };
   }
   if (env.web) {

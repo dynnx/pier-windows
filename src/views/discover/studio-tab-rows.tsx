@@ -68,7 +68,6 @@ export function StudioAnimeRows() {
             key={row.id}
             anchor={`discover:studio-anime-${row.id}`}
             title={row.title}
-            caption="AniList"
             loading={row.items === null}
             onViewAll={
               row.items
@@ -83,7 +82,7 @@ export function StudioAnimeRows() {
             }
           >
             {(row.items ?? []).map((m) => (
-              <StudioMetaCard key={m.id} meta={m} source="AniList" />
+              <StudioMetaCard key={m.id} meta={m} />
             ))}
           </StudioShelf>
         ),
@@ -182,7 +181,6 @@ export function StudioListenRows() {
         <StudioShelf
           anchor="discover:studio-albums"
           title={t("Top albums")}
-          caption="Deezer"
           shape="square"
           loading={loading}
           onViewAll={() => setView("music")}
@@ -194,7 +192,6 @@ export function StudioListenRows() {
               title={a.title}
               subtitle={a.artist}
               image={a.artwork}
-              source="Deezer"
               onOpen={() => openMusic(`${a.title} ${a.artist}`.trim())}
             />
           ))}
@@ -204,7 +201,6 @@ export function StudioListenRows() {
         <StudioShelf
           anchor="discover:studio-artists"
           title={t("Top artists")}
-          caption="Deezer"
           shape="round"
           loading={loading}
           onViewAll={() => setView("music")}

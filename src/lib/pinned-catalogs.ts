@@ -44,8 +44,8 @@ export function pinnedBuiltinTitle(
 ): PinnedBuiltinTitle | null {
   if (!railKey) return null;
   if (source === "anilist") {
-    if (railKey === "trending") return { key: "Trending on AniList" };
-    if (railKey === "top100") return { key: "Top 100 on AniList" };
+    if (railKey === "trending") return { key: "Trending anime" };
+    if (railKey === "top100") return { key: "Top anime" };
     if (railKey === "recommended") return { key: "Recommended for you" };
     const valueKey = LIST_RAIL_TITLE_KEYS[railKey];
     return valueKey ? { key: "Your AniList: {name}", valueKey } : null;

@@ -321,14 +321,14 @@ test("a file-scope series ignores the pack size", async () => {
   assert.equal(result.ok, true);
 });
 
-test("a debrid link failure survives a later engine failure", async () => {
+test("a debrid link failure is reported and no engine is asked behind it", async () => {
   const h = harness({ ok: false, code: "link-failure", status: 502 }, { allowP2pFallback: true });
   const result = await h.resolve(episodeSelection, {
     behaviorHints: { filename: "Show.S02E05.mkv" },
   });
   assert.equal(result.ok, false);
   assert.equal(result.code, "link-failure");
-  assert.ok(result.diagnostics.some((d: AttemptDiagnostic) => d.slug === "engine"));
+  assert.ok(!result.diagnostics.some((d: AttemptDiagnostic) => d.slug === "engine"));
 });
 
 test("an engine-only failure returns the engine code", async () => {

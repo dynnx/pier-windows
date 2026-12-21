@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
-import { emitListToast } from "@/components/lists/list-toast";
+import { emitListToast, emitUndoToast } from "@/components/lists/list-toast";
 import type { EBook } from "@/lib/ebook/api";
 import {
   ebookInLibrary,
@@ -238,7 +238,9 @@ export function EBookWheelMenu({
         onClick: () => {
           const next = toggleEBookLibrary(ebook);
           setOnShelf(next);
-          emitListToast(next ? t("Added to Shelf") : t("Removed from Shelf"));
+          emitUndoToast(next ? t("Added to Shelf") : t("Removed from Shelf"), () => {
+            toggleEBookLibrary(ebook);
+          });
           onClose();
         },
       },
@@ -250,7 +252,9 @@ export function EBookWheelMenu({
         onClick: () => {
           const next = toggleEBookReadLater(ebook);
           setReadLater(next);
-          emitListToast(next ? t("Bookmarked to read later") : t("Bookmark removed"));
+          emitUndoToast(next ? t("Bookmarked to read later") : t("Bookmark removed"), () => {
+            toggleEBookReadLater(ebook);
+          });
           onClose();
         },
       },

@@ -64,7 +64,10 @@ export function CommunityPane() {
         >
           <Upload size={18} strokeWidth={2.2} /> {t("Share a theme")}
         </button>
-        <div className="flex h-11 items-center gap-2 rounded-full bg-elevated px-4">
+        <div
+          data-search-box=""
+          className="flex h-11 items-center gap-2 rounded-full bg-elevated px-4"
+        >
           <Search size={18} className="text-ink-subtle" />
           <input
             value={query}

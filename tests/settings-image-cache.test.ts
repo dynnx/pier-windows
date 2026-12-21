@@ -49,6 +49,9 @@ function fixture() {
         return adoptionWorks;
       },
     },
+    "@/lib/subling/tv/config": { SUBLING_TV_DEFAULTS: { on: false } },
+    // The desktop defaults; nothing here depends on the platform.
+    "@/lib/platform": { isAndroidTv: () => false },
     "@/lib/library-groups": {
       normalizeLibraryGroups: identity,
       normalizeLibraryGroupSections: identity,

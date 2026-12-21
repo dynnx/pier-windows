@@ -142,6 +142,9 @@ export function BpSpotlight(_props: { phase?: BpPagePhase }) {
             {shown.meta.name}
           </h1>
         )}
+        <p data-bp-hero-short aria-hidden>
+          {shown.meta.name}
+        </p>
 
         <div
           data-bp-hero-meta

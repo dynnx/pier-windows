@@ -92,7 +92,8 @@ export function themeLines(stores: ThemeStores): SyncLine[] {
       },
       write: (changes) => {
         const value = changes["theme.use"];
-        if (!stores.follows() || !value || typeof value !== "object" || Array.isArray(value)) return;
+        if (!stores.follows() || !value || typeof value !== "object" || Array.isArray(value))
+          return;
         if (typeof value.id !== "string") return;
         const look = typeof value.look === "string" && stores.known(value.look) ? value.look : null;
         const id =

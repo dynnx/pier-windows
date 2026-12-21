@@ -744,7 +744,7 @@ const FOUR = ["Release", "Audio", "Resolution", "HDR"];
 
 test("a row behind More filters stays when its filter is let go, and the focus in it", async () => {
   const view = await renderEpisode(episode().six);
-  const there = [...FOUR, "Addon", "Source", "Video codec"];
+  const there = [...FOUR, "Add-on", "Source", "Video codec"];
   try {
     await act(() => view.state().setFilter("source", "WEB-DL"));
     assert.deepEqual(groups().map(groupName), there);
@@ -785,17 +785,17 @@ test("what the TV navigation had focused stays its own, and is scrolled to", asy
 test("a group that changes sides of More filters keeps its buttons and the focus", async () => {
   const { six, noAddon, noHdr } = episode();
   const drawn = new Map([
-    [six, [...FOUR, "Addon", "Source", "Video codec"]],
+    [six, [...FOUR, "Add-on", "Source", "Video codec"]],
     [noAddon, [...FOUR, "Source", "Video codec"]],
-    [noHdr, ["Release", "Audio", "Resolution", "Source", "Addon", "Video codec"]],
+    [noHdr, ["Release", "Audio", "Resolution", "Source", "Add-on", "Video codec"]],
   ]);
   for (const [before, after, group, label] of [
     [noAddon, six, "Source", "WEB-DL"],
     [six, noAddon, "Source", "WEB-DL"],
     [noHdr, six, "Source", "WEB-DL"],
     [six, noHdr, "Source", "WEB-DL"],
-    [noHdr, six, "Addon", "Comet"],
-    [six, noHdr, "Addon", "Comet"],
+    [noHdr, six, "Add-on", "Comet"],
+    [six, noHdr, "Add-on", "Comet"],
   ] as const) {
     for (const opened of [true, false]) {
       const view = await renderEpisode(before);

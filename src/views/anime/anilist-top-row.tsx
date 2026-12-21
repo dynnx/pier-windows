@@ -14,18 +14,18 @@ export function AnilistTrendingRow({
   const { metas, loading, error, retry } = browse;
   if (metas.length === 0)
     return loading || error ? (
-      <AnimeRowStatus title={t("Trending on AniList")} loading={loading} onRetry={retry} />
+      <AnimeRowStatus title={t("Trending anime")} loading={loading} onRetry={retry} />
     ) : null;
   return (
     <div data-scroll-anchor="row:anilist-trending">
       <Row
         title={
           <span className="inline-flex items-center gap-2">
-            {t("Trending on AniList")}
+            {t("Trending anime")}
             <PinHomeButton
               id="anilist:trending"
               source="anilist"
-              name="Trending on AniList"
+              name="Trending anime"
               params={{ railKey: "trending" }}
             />
           </span>
@@ -45,18 +45,18 @@ export function AnilistTopRow() {
   const { metas, loading, error, retry } = useAnilistBrowseState("top");
   if (metas.length === 0)
     return loading || error ? (
-      <AnimeRowStatus title={t("Top 100 on AniList")} loading={loading} onRetry={retry} />
+      <AnimeRowStatus title={t("Top anime")} loading={loading} onRetry={retry} />
     ) : null;
   return (
     <div data-scroll-anchor="row:anilist-top">
       <Row
         title={
           <span className="inline-flex items-center gap-2">
-            {t("Top 100 on AniList")}
+            {t("Top anime")}
             <PinHomeButton
               id="anilist:top100"
               source="anilist"
-              name="Top 100 on AniList"
+              name="Top anime"
               params={{ railKey: "top100" }}
             />
           </span>

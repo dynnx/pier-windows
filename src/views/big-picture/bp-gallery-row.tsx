@@ -120,7 +120,7 @@ function BpGalleryLightbox({
         className={`pointer-events-none absolute bottom-[calc(clamp(16px,2.4vh,34px)_+_var(--bp-safe-y,0px))] left-1/2 flex -translate-x-1/2 items-center gap-[clamp(8px,0.8vw,15px)] rounded-full tabular-nums ${
           studio
             ? "bg-black/75 px-[clamp(14px,1.2vw,24px)] py-[clamp(7px,1vh,13px)] text-[clamp(14px,2vh,22px)] font-medium text-white"
-            : "bg-[var(--bp-void)]/80 px-[clamp(12px,1.1vw,20px)] py-[clamp(5px,0.6vh,9px)] text-[clamp(13px,1.5vh,17px)] font-semibold text-ink-muted ring-1 ring-[var(--bp-edge-2)]"
+            : "bg-[var(--bp-void)]/80 px-[clamp(12px,1.1vw,20px)] py-[clamp(5px,0.6vh,9px)] text-[clamp(11px,1.5vh,17px)] font-semibold text-ink-muted ring-1 ring-[var(--bp-edge-2)]"
         }`}
       >
         <ChevronLeft

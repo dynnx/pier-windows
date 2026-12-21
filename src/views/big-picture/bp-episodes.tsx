@@ -133,7 +133,7 @@ export function BpEpisodeSeasonChips({
             className={`flex-1 text-start tabular-nums text-ink-subtle ${
               studio
                 ? "text-[clamp(13px,1.85vh,20px)] font-normal"
-                : "text-[clamp(13px,1.6vh,19px)] font-semibold"
+                : "text-[clamp(12px,1.6vh,19px)] font-semibold"
             }`}
           >
             {t("{n} episodes", { n: state.seasonCounts.get(state.active) ?? 0 })}

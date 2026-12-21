@@ -50,7 +50,16 @@ test("a digit group is rebound by its modifier, or turned off", () => {
 
 test("the moved keys are table rows and match their old keys", () => {
   assert.equal(findHotkeyMatch(key("F11"), {}, "Global"), "globalWindowFullscreen");
-  assert.equal(findHotkeyMatch(key("k", { ctrlKey: true }), {}, "Global"), "globalSearchOverlay");
+  // The jump bar has Cmd+K on a Mac and Ctrl+K elsewhere; search keeps a key of its own next to it.
+  for (const id of ["globalJump", "globalSearchOverlay"] as const) {
+    const [last, ...held] = effectiveBinding(id, {}).split("+").reverse();
+    const event = key(held.includes("shift") ? last.toUpperCase() : last, {
+      ctrlKey: held.includes("ctrl"),
+      metaKey: held.includes("meta"),
+      shiftKey: held.includes("shift"),
+    });
+    assert.equal(findHotkeyMatch(event, {}, "Global"), id);
+  }
   assert.equal(findHotkeyMatch(key("Tab", { ctrlKey: true }), {}, "Global"), "globalRoomNext");
   assert.equal(
     findHotkeyMatch(key("Tab", { ctrlKey: true, shiftKey: true }), {}, "Global"),
@@ -76,6 +85,7 @@ test("digit groups collide by digit and never lose all ten to one taken digit", 
 test("the moved rows add no default that collides with a live one", () => {
   const added = new Set([
     "globalSearchOverlay",
+    "globalJump",
     "globalRoomNext",
     "globalRoomPrev",
     "globalRoomDigits",

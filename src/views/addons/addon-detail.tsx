@@ -189,8 +189,8 @@ export function AddonDetail({
   }, [resolved.transportUrl]);
 
   return (
-    <main ref={mainRef} className="h-full overflow-y-auto px-12 pb-0 pt-24">
-      <header className="relative isolate -mx-12 -mt-24 flex min-h-[460px] items-start gap-10 px-12 pt-32 pb-10">
+    <main ref={mainRef} className="h-full overflow-y-auto px-[var(--page-x,3rem)] pb-0 pt-24">
+      <header className="relative isolate -mx-[var(--page-x,3rem)] -mt-24 flex min-h-[460px] items-start gap-10 px-[var(--page-x,3rem)] pt-32 pb-10">
         <DetailHeaderBackdrop background={m?.background ?? undefined} />
         <div className="relative shrink-0">
           <AddonLogo
@@ -389,7 +389,7 @@ export function AddonDetail({
       )}
 
       <section
-        className="-mx-12 px-12 py-12"
+        className="-mx-[var(--page-x,3rem)] px-[var(--page-x,3rem)] py-12"
         style={{
           background:
             "linear-gradient(180deg, transparent 0, color-mix(in oklch, var(--color-elevated) 15%, transparent) 160px)",

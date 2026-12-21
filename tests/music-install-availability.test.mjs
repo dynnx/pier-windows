@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 
-function store(invoke) {
+function store(invoke, { tv = false } = {}) {
   const source = readFileSync(new URL("../src/lib/features/install.ts", import.meta.url), "utf8");
   const compiled = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
@@ -13,6 +13,7 @@ function store(invoke) {
   new Function("require", "module", "exports", compiled)(
     (id) => {
       if (id === "@tauri-apps/api/core") return { invoke };
+      if (id === "@/lib/platform") return { isAndroidTv: () => tv };
       if (id === "react")
         return {
           useSyncExternalStore(subscribe, snapshot) {
@@ -72,6 +73,21 @@ test("web previews keep Music and eBooks when native installation lookup is unav
   unsubscribe();
 });
 
+test("on the Google TV, Music and eBooks stay off when native installation lookup is unavailable", async () => {
+  const { api, subscriptions } = store(async () => {
+    throw new Error("no native host");
+  }, { tv: true });
+  assert.equal(api.useInstallFeaturesReady(), false);
+  const unsubscribe = subscriptions[0](() => {});
+  await flush();
+  assert.equal(api.useInstallFeaturesReady(), true);
+  assert.equal(api.useInstallFeatures().music, false);
+  assert.equal(api.useInstallFeatures().ebook, false);
+  assert.equal(api.useInstallFeatures().games, true);
+  assert.equal(api.useInstallFeatures().manga, true);
+  unsubscribe();
+});
+
 test("the desktop app is built with Music and eBooks", () => {
   const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
   assert.match(
@@ -81,4 +97,9 @@ test("the desktop app is built with Music and eBooks", () => {
   const native = read("src-tauri/src/install_features.rs");
   assert.match(native, /music: cfg!\(feature = "music"\) && on\("music"\)/);
   assert.match(native, /ebook: cfg!\(feature = "ebook"\) && on\("ebook"\)/);
+});
+
+test("the Google TV app is built without Music and eBooks", () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  assert.match(read("android-tv/build-apk.sh"), /tauri android build[^\n]*--no-default-features/);
 });

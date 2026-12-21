@@ -44,7 +44,7 @@ function mix(lists: Meta[][]): Meta[] {
   return out;
 }
 
-async function loadTitles(tmdbKey: string): Promise<Meta[]> {
+export async function loadTitles(tmdbKey: string): Promise<Meta[]> {
   if (tmdbKey) {
     const [movies, series, ...byGenre] = await Promise.all([
       tmdbTrending(tmdbKey, "movie", "week").catch(() => [] as Meta[]),
@@ -98,10 +98,10 @@ export function TasteStep({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1.5">
-        <h2 className="text-[23px] font-semibold tracking-tight text-ink">
+        <h2 className="font-display text-[28px] font-medium leading-tight tracking-tight text-ink">
           {t("Pick a few you love")}
         </h2>
-        <p className="text-[13.5px] leading-relaxed text-ink-muted">
+        <p className="text-[14px] leading-relaxed text-ink-muted">
           {t(
             "Choose up to 5 movies or shows you already like. Pier uses them to tune your featured picks and recommendations. Totally optional.",
           )}
@@ -114,7 +114,7 @@ export function TasteStep({
           ))}
         </div>
       ) : (
-        <div className="-mx-1 max-h-[46vh] overflow-y-auto px-1 py-0.5">
+        <div className="py-0.5">
           <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-5">
             {items.map((m) => {
               const sel = selectedIds.has(m.id);

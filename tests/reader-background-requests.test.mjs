@@ -230,6 +230,7 @@ async function ebookSearchWorkers(plugin) {
   mocks["./search-performance"] = load("src/lib/ebook/search-performance.ts", {});
   mocks["./downloaded-book"] = { DOWNLOADED_BOOKS: "local:downloads" };
   mocks["./local-details"] = { applyLocalEBookDetails: (item) => item };
+  mocks["@/lib/platform"] = { isAndroid: () => false, isAndroidTv: () => false };
   const api = load(path, mocks);
   await api.searchSourceEBookCatalog("Title", "all", { background: true });
   await api.searchSourceEBookCatalog("Title", "plugin:one");

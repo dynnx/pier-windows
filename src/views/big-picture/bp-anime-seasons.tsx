@@ -128,7 +128,7 @@ function BpAnimeEpisodeCard({
             <BpsProgress value={ratio} className="absolute inset-x-0 bottom-0" />
           )}
         </button>
-        <span className="mt-[clamp(9px,1.3vh,14px)] flex items-center gap-[8px] text-[clamp(13px,1.75vh,19px)] leading-[1.35] tabular-nums text-ink-muted">
+        <span className="mt-[clamp(9px,1.3vh,14px)] flex items-center gap-[8px] text-[clamp(12.5px,1.75vh,19px)] leading-[1.35] tabular-nums text-ink-muted">
           <span className="truncate">{[tag, ...facts].join(" · ")}</span>
           {ep.filler && <BpsBadge tone="neutral">{t("Filler")}</BpsBadge>}
         </span>
@@ -141,7 +141,7 @@ function BpAnimeEpisodeCard({
         </span>
         {showSynopsis && ep.synopsis && (
           <span
-            className={`mt-[2px] line-clamp-2 text-[clamp(13px,1.75vh,19px)] leading-[1.45] text-ink-muted ${
+            className={`mt-[2px] line-clamp-2 text-[clamp(12.5px,1.75vh,19px)] leading-[1.45] text-ink-muted ${
               spoiler.desc ? PEER_SPOILER_TEXT : ""
             }`}
           >

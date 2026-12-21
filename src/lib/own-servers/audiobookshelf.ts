@@ -1,3 +1,4 @@
+import { exoAvailable } from "@/lib/player/exo-video";
 import { OwnServerError } from "./errors";
 import {
   ownServerSecret,
@@ -110,6 +111,9 @@ const PLAYS = [
   "audio/aiff",
   "audio/x-aiff",
 ];
+
+// The TV's player does not know these, so the server turns them into something it does.
+const NOT_ON_TV = new Set(["audio/x-ms-wma", "audio/aiff", "audio/x-aiff"]);
 
 const readUser = (value: { user?: AbsUser } | null): AbsUser => {
   if (!value?.user || typeof value.user.id !== "string") throw new OwnServerError("wrong-server");
@@ -280,6 +284,7 @@ export function makeAudiobookshelfClient(
 
     /** Opens a session on the server, which is how it knows where listening stopped. */
     play(itemId: string, episodeId: string | undefined, join: boolean): Promise<AbsSession> {
+      const onTv = exoAvailable();
       return request(
         `api/items/${encodeURIComponent(itemId)}/play${
           episodeId ? `/${encodeURIComponent(episodeId)}` : ""
@@ -289,9 +294,9 @@ export function makeAudiobookshelfClient(
           timeoutMs: 60_000,
           body: {
             deviceInfo: { clientName: "Harbor", clientVersion: "1" },
-            supportedMimeTypes: PLAYS,
-            mediaPlayer: "mpv",
-            forceDirectPlay: !join,
+            supportedMimeTypes: onTv ? PLAYS.filter((type) => !NOT_ON_TV.has(type)) : PLAYS,
+            mediaPlayer: onTv ? "ExoPlayer" : "mpv",
+            forceDirectPlay: !join && !onTv,
             forceTranscode: join,
           },
         },

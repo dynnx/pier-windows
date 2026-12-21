@@ -10,14 +10,16 @@ import { BpStepStreaming } from "./steps/bp-step-streaming";
 import { BpStepSubtitles } from "./steps/bp-step-subtitles";
 import { BpStepTaste } from "./steps/bp-step-taste";
 import { BpStepTmdb } from "./steps/bp-step-tmdb";
+import { BpStepWatch } from "./steps/bp-step-watch";
 
 /**
- * The ten decision surfaces, for BpOnboarding's `steps` prop. Typed against
+ * The eleven decision surfaces, for BpOnboarding's `steps` prop. Typed against
  * bp-onboarding-frame, never against bp-onboarding itself: the frame is the
  * leaf of that tree and importing the machine from a step is a require cycle.
  */
 export const BP_ONBOARD_STEP_VIEWS: Record<BpOnboardStepId, ComponentType<BpOnboardStepProps>> = {
   language: BpStepLanguage,
+  watch: BpStepWatch,
   phone: BpStepPhone,
   tmdb: BpStepTmdb,
   stremio: BpStepStremio,

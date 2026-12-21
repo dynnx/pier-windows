@@ -271,6 +271,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,su
 /* Subling's on/off switch, top right of the picture; it stays there while Subling is off (player.js
    OffTab). The bar is centred in the room left of it. */
 .sl-top .tb{margin:0 auto}
+/* A line that only names a sound ("[music]"): no buttons beside it. */
+.sound .sl-subs>button{display:none!important}
 .sl-pw{display:flex;align-items:center;flex:none;height:40px;box-sizing:border-box;margin-left:auto;padding:0 8px;border-radius:12px;background:rgba(28,28,30,.8);border:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .16s ease-out,transform .16s ease-out,visibility 0s linear .16s}
 .tb+.sl-pw{margin-left:8px}
 .tb-folded .tb+.sl-pw{margin-left:auto}

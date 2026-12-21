@@ -7,6 +7,7 @@ import {
   CalendarDays,
   Clapperboard,
   Compass,
+  Download,
   Ellipsis,
   Globe,
   Headphones,
@@ -29,44 +30,54 @@ import {
 } from "lucide-react";
 import { goBigPictureTab, type BigPictureTabKind } from "@/lib/big-picture";
 import type { LockableTab } from "@/lib/parental";
+import { isAndroidTv } from "@/lib/platform";
 import { useHasBooks } from "./books/bp-books-state";
-import { bpMenuOrder, bpMenuPlaces, type BpMenuGroupId, type BpNavKind } from "./bp-studio-places";
+import { bpBarPlaces } from "./bp-bar-style";
+import {
+  bpMenuOrder,
+  bpMenuPlaces,
+  bpNavId,
+  type BpMenuGroupId,
+  type BpNavKind,
+} from "./bp-studio-places";
 import { visibleTabs, type BpTabGate } from "./bp-top-bar";
 
-// What stands in the Studio menu: the same pages in the same order as the Mac
-// window, the Apple TV and the Google TV. The panel down the side has every page
-// (bp-studio-places.ts); the bar across the top keeps the main ones.
+// What the two Studio menus show: the floating panel (bp-studio-rail.tsx, pages in
+// the order of bp-studio-places.ts) and the bar across the top (bp-studio-bar.tsx,
+// the groups below). Names and icons are the Mac app's. Rooms that live under More
+// on the TV have a row of their own in the panel, as on the Mac.
 
-export type { BpNavKind } from "./bp-studio-places";
+export type { BpNavKind };
+
+type Section = "main" | "watch" | "more" | "library" | "explore" | "manage";
 
 export type BpNavEntry = { kind: BpNavKind; label: string; icon: LucideIcon };
-export type BpNavGroup = { id: "search" | "main" | "manage"; entries: BpNavEntry[] };
+export type BpNavGroup = { id: Section; label: string | null; entries: BpNavEntry[] };
+
 export type BpStudioMenu = {
   search: BpNavEntry | null;
   pinned: BpNavEntry[];
   groups: { id: BpMenuGroupId; label: string; icon: LucideIcon; entries: BpNavEntry[] }[];
-  /** Every entry top to bottom, for the page keys. */
+  foot: BpNavEntry[];
+  /** Every page the menu leads to, in the order the page keys walk them. */
   kinds: BpNavKind[];
 };
 
-const GROUPS: { id: BpNavGroup["id"]; kinds: BigPictureTabKind[] }[] = [
-  { id: "search", kinds: ["search"] },
-  {
-    id: "main",
-    kinds: [
-      "home",
-      "movies",
-      "shows",
-      "anime",
-      "manga",
-      "discover",
-      "live",
-      "sports",
-      "library",
-      "more",
-    ],
-  },
-  { id: "manage", kinds: ["settings"] },
+/** The short bars across the top (bp-bar.tsx): a row of rooms, and the rest under More. */
+export type BpBarMenu = {
+  search: BpNavEntry | null;
+  rooms: BpNavEntry[];
+  more: BpNavEntry[];
+  kinds: BpNavKind[];
+};
+
+const GROUPS: { id: Section; label: string | null; kinds: BpNavKind[] }[] = [
+  { id: "main", label: null, kinds: ["home", "anime", "manga", "search"] },
+  { id: "watch", label: "Watch", kinds: ["movies", "shows", "sports", "live"] },
+  { id: "more", label: "More", kinds: ["more"] },
+  { id: "library", label: "Library", kinds: ["library", "collections"] },
+  { id: "explore", label: "Explore", kinds: ["discover"] },
+  { id: "manage", label: null, kinds: ["settings"] },
 ];
 
 /** A cherry blossom for Anime, picked by the user over the desktop app's face. */
@@ -98,33 +109,39 @@ const ICONS: Partial<Record<BpNavKind, LucideIcon>> = {
   "more-calendar": CalendarDays,
   discover: Compass,
   "more-addons": Blocks,
-  settings: Settings,
   "more-notices": Bell,
   "more-kids": Smile,
   "more-extensions": Puzzle,
   "more-audiobooks": Headphones,
   "more-together": UsersRound,
+  "more-downloads": Download,
   "more-phone": Smartphone,
   "more-account": UserRound,
+  settings: Settings,
 };
 
-// Hidden and locked the way the Mac window's page they mirror is. Each stays open
-// under More. `adult` ones are not for a kids profile, the same as on the More page.
+// Hidden and locked the way the desktop item they mirror is. Each stays open under More.
+// `adult` ones are not for a kids profile, the same as on the More page.
+// PARITY-DRIFT: `tvOnly` matches the More page: the Downloads room saves to the TV's own
+// storage, so a Mac or browser Big Picture leaves it out.
 const ROOMS: {
   kind: BpNavKind;
   label: string;
-  navId?: string;
   lock?: LockableTab;
   adult?: boolean;
+  tvOnly?: boolean;
 }[] = [
   { kind: "more-kids", label: "Kids" },
   { kind: "more-sites", label: "Video sites", adult: true },
-  { kind: "more-books", label: "Books", navId: "ebook", adult: true },
+  { kind: "more-books", label: "Books", adult: true },
   { kind: "more-audiobooks", label: "Audiobooks", adult: true },
-  { kind: "more-calendar", label: "Calendar", navId: "calendar", lock: "calendar" },
-  { kind: "more-addons", label: "Add-ons", navId: "addons", lock: "addons" },
+  { kind: "more-downloads", label: "Downloads", tvOnly: true },
+  { kind: "more-calendar", label: "Calendar", lock: "calendar" },
+  { kind: "more-addons", label: "Add-ons", lock: "addons" },
   { kind: "more-extensions", label: "Extensions", adult: true },
+  { kind: "more-together", label: "Watch together" },
   { kind: "more-phone", label: "Phone remote" },
+  { kind: "more-account", label: "Account" },
 ];
 
 /** Opens a menu entry as its own room, so Back leads to the menu and then Home. */
@@ -136,19 +153,27 @@ export function bpNavIcon(kind: BpNavKind): LucideIcon {
   return ICONS[kind] ?? LayoutGrid;
 }
 
+/** The bar across the top. It has no space for the extra rooms, so it leaves them in More. */
 export function useBpNavGroups(gate: BpTabGate): BpNavGroup[] {
   return useMemo(() => {
+    // visibleTabs has already applied the owner's order inside each section.
     const labels = new Map<BpNavKind, string>();
     for (const tab of visibleTabs(gate)) labels.set(tab.kind, tab.label);
+    const order = [...labels.keys()];
+    const placed = (kinds: BpNavKind[]): BpNavKind[] => {
+      const tabs = kinds.filter((k) => order.includes(k) && k !== "search");
+      tabs.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      let next = 0;
+      return kinds.filter((k) => labels.has(k)).map((k) => (k !== "search" ? tabs[next++] : k));
+    };
     return GROUPS.map((group) => ({
       id: group.id,
-      entries: group.kinds
-        .filter((kind) => labels.has(kind))
-        .map((kind) => ({
-          kind,
-          label: kind === "shows" ? "TV" : (labels.get(kind) ?? ""),
-          icon: bpNavIcon(kind),
-        })),
+      label: group.label,
+      entries: placed(group.kinds).map((kind) => ({
+        kind,
+        label: labels.get(kind) ?? "",
+        icon: bpNavIcon(kind),
+      })),
     })).filter((group) => group.entries.length > 0);
   }, [gate]);
 }
@@ -161,8 +186,9 @@ export function useBpStudioMenu(gate: BpTabGate): BpStudioMenu {
     for (const tab of visibleTabs(gate)) labels.set(tab.kind, tab.label);
     for (const room of ROOMS) {
       if (room.kind === "more-books" && !books) continue;
+      if (room.tvOnly && !isAndroidTv()) continue;
       if (room.adult && gate.kid) continue;
-      if (room.navId && gate.navHidden.includes(room.navId)) continue;
+      if (gate.navHidden.includes(bpNavId(room.kind))) continue;
       if (gate.locked && room.lock && gate.hiddenTabs[room.lock]) continue;
       labels.set(room.kind, room.label);
     }
@@ -170,7 +196,7 @@ export function useBpStudioMenu(gate: BpTabGate): BpStudioMenu {
     // The two pages that share their group's name.
     if (labels.has("library")) labels.set("library", "My Library");
     if (labels.has("more")) labels.set("more", "See all");
-    const places = bpMenuPlaces([...labels.keys()]);
+    const places = bpMenuPlaces([...labels.keys()], gate.navOrder);
     const entries = (kinds: BpNavKind[]): BpNavEntry[] =>
       kinds.map((kind) => ({ kind, label: labels.get(kind) ?? "", icon: bpNavIcon(kind) }));
     const groups: BpStudioMenu["groups"] = [
@@ -181,7 +207,34 @@ export function useBpStudioMenu(gate: BpTabGate): BpStudioMenu {
       search: entries(places.search)[0] ?? null,
       pinned: entries(places.pinned),
       groups: groups.filter((group) => group.entries.length > 0),
+      foot: entries(places.foot),
       kinds: bpMenuOrder(places),
     };
   }, [gate, books]);
+}
+
+/** The same pages as the panel, split for the short bars (bp-bar-style.ts). */
+export function useBpBarMenu(menu: BpStudioMenu, gate: BpTabGate): BpBarMenu {
+  const books = useHasBooks();
+  return useMemo(() => {
+    const entries = new Map<BpNavKind, BpNavEntry>();
+    for (const entry of [
+      ...menu.pinned,
+      ...menu.groups.flatMap((group) => group.entries),
+      ...menu.foot,
+    ]) {
+      entries.set(entry.kind, entry.kind === "library" ? { ...entry, label: "Library" } : entry);
+    }
+    const rooms = ROOMS.filter((room) => isAndroidTv() || !room.tvOnly)
+      .map((room) => room.kind)
+      .filter((kind) => books || kind !== "more-books");
+    const places = bpBarPlaces(menu.kinds, gate.navOrder, rooms);
+    const list = (kinds: BpNavKind[]) => kinds.flatMap((kind) => entries.get(kind) ?? []);
+    return {
+      search: places.search ? menu.search : null,
+      rooms: list(places.rooms),
+      more: list(places.more),
+      kinds: places.kinds,
+    };
+  }, [menu, gate.navOrder, books]);
 }

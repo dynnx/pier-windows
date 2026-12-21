@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { Avatar } from "@/components/together-modal/avatar";
+import { useT } from "@/lib/i18n";
 import type { Participant } from "@/lib/together/protocol";
 import type { ToastPosition } from "@/lib/toast-position";
 
@@ -15,6 +16,8 @@ type Toast = {
   position: "center" | "right";
   overlayPosition?: ToastPosition;
   ms?: number;
+  /** Puts things back the way they were. Only given when that really works. */
+  undo?: () => void;
 };
 
 const POSITION_CLASSES: Record<ToastPosition, string> = {
@@ -23,6 +26,9 @@ const POSITION_CLASSES: Record<ToastPosition, string> = {
   "top-left": "left-6 top-16",
   "top-right": "right-6 top-16",
 };
+
+const SHOWN_MS = 2400;
+const SHOWN_WITH_UNDO_MS = 6000;
 
 const listeners = new Set<(t: Toast) => void>();
 let seq = 0;
@@ -41,6 +47,11 @@ export function emitListToast(
   showToast({ text, tone, position: "center", overlayPosition, ms });
 }
 
+/** A message about something that can be reversed, with an Undo button. */
+export function emitUndoToast(text: string, undo: () => void): void {
+  showToast({ text, tone: "success", position: "center", undo });
+}
+
 export function emitListenAlongToast(
   text: string,
   tone: Toast["tone"] = "success",
@@ -52,12 +63,18 @@ export function emitListenAlongToast(
 export function ListToastHost() {
   const [toast, setToast] = useState<Toast | null>(null);
   const timerRef = useRef<number | null>(null);
+  // Read from the page so a message can show without the settings wrapper around it.
+  const studio = document.documentElement.dataset.themeLayout === "studio";
+  const t = useT();
 
   useEffect(() => {
     const onToast = (t: Toast) => {
       setToast(t);
       if (timerRef.current != null) window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setToast(null), t.ms ?? 2400);
+      timerRef.current = window.setTimeout(
+        () => setToast(null),
+        t.undo ? SHOWN_WITH_UNDO_MS : (t.ms ?? SHOWN_MS),
+      );
     };
     listeners.add(onToast);
     return () => {
@@ -85,7 +102,11 @@ export function ListToastHost() {
       className={`pointer-events-none fixed z-[260] ${placement ?? `bottom-6 animate-popover-in ${defaultPlacement}`}`}
     >
       <div
-        className={`pointer-events-auto flex items-center gap-2.5 rounded-full border border-edge-soft bg-elevated/95 py-1.5 ps-1.5 pe-4 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.7)] backdrop-blur-md ${placement ? "max-w-[calc(100vw-3rem)] animate-popover-in" : ""}`}
+        className={`pointer-events-auto flex items-center border border-edge-soft bg-elevated/95 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.7)] backdrop-blur-md ${
+          studio
+            ? `min-h-10 gap-3 rounded-[10px] py-2 ${toast.undo ? "ps-4 pe-2" : "px-4"}`
+            : `gap-2.5 rounded-full py-1.5 ps-1.5 ${toast.undo ? "pe-1.5" : "pe-4"}`
+        } ${placement ? "max-w-[calc(100vw-3rem)] animate-popover-in" : ""}`}
       >
         {toast.listener ? (
           <span aria-hidden="true" className="shrink-0">
@@ -96,6 +117,15 @@ export function ListToastHost() {
               size={28}
             />
           </span>
+        ) : studio ? (
+          toast.tone === "error" && (
+            <CircleAlert
+              size={16}
+              strokeWidth={2}
+              aria-hidden="true"
+              className="shrink-0 text-danger"
+            />
+          )
         ) : (
           <span
             aria-hidden="true"
@@ -109,10 +139,22 @@ export function ListToastHost() {
           </span>
         )}
         <span
-          className={`text-[12.5px] font-medium text-ink ${placement ? "min-w-0 [overflow-wrap:anywhere]" : ""}`}
+          className={`${studio ? "text-[13.5px]" : "text-[12.5px]"} font-medium text-ink ${placement ? "min-w-0 [overflow-wrap:anywhere]" : ""}`}
         >
           {toast.text}
         </span>
+        {toast.undo && (
+          <button
+            type="button"
+            onClick={() => {
+              toast.undo?.();
+              setToast(null);
+            }}
+            className="shrink-0 rounded-md px-2.5 py-1 text-[13px] font-semibold text-ink transition-colors hover:bg-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            {t("Undo")}
+          </button>
+        )}
       </div>
     </div>,
     document.body,

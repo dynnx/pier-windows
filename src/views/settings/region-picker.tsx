@@ -175,7 +175,7 @@ export function RegionPicker({
           style={{ animation: "harbor-fade-in 140ms ease-out both" }}
         >
           <div className="p-2">
-            <div className="flex items-center gap-2 rounded-md bg-canvas px-3">
+            <div data-search-box="" className="flex items-center gap-2 rounded-md bg-canvas px-3">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <circle
                   cx="11"

@@ -86,12 +86,12 @@ export function BrowserCard({
             </span>
           )}
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={onActivate}
             disabled={active}
-            className={`h-11 flex-1 rounded-md text-[15.5px] font-semibold transition-opacity ${
+            className={`h-11 min-w-24 flex-1 rounded-md text-[15.5px] font-semibold transition-opacity ${
               active ? "bg-elevated text-ink" : "bg-ink text-canvas hover:opacity-90"
             }`}
           >

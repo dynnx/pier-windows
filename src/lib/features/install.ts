@@ -1,21 +1,24 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useSyncExternalStore } from "react";
+import { isAndroidTv } from "@/lib/platform";
+import { isPierWeb } from "@/lib/web/flag";
 
 export type InstallFeatureKey = "plugins" | "games" | "music" | "ebook" | "manga";
 export type InstallFeatures = Record<InstallFeatureKey, boolean>;
 
-/** The desktop app ships with Music and eBooks; both still wait for the app to say otherwise. */
+// PARITY-DRIFT: the desktop app ships with Music and eBooks; the Google TV app has neither. Both wait for the app to say otherwise.
 const DEFAULTS: InstallFeatures = {
   plugins: true,
   games: true,
-  music: true,
-  ebook: true,
+  music: !isAndroidTv(),
+  ebook: !isAndroidTv(),
   manga: true,
 };
 
 let snapshot: InstallFeatures = DEFAULTS;
 // Before the first read, a server page already knows its answer.
-const initial = (): InstallFeatures => (onServer() ? ON_SERVER : DEFAULTS);
+const initial = (): InstallFeatures =>
+  isPierWeb() ? IN_BROWSER : onServer() ? ON_SERVER : DEFAULTS;
 let loading: Promise<void> | null = null;
 let ready = false;
 const listeners = new Set<() => void>();
@@ -23,8 +26,11 @@ const listeners = new Set<() => void>();
 /** Harbor Server is a browser: Games and Music need the installed app. boot.ts sets the global. */
 const onServer = () => typeof window !== "undefined" && window.__HARBOR_SERVER__ != null;
 const ON_SERVER: InstallFeatures = { ...DEFAULTS, games: false, music: false };
+/** Pier in a browser has no app and no server behind it: plugins need one of them too. */
+const IN_BROWSER: InstallFeatures = { ...ON_SERVER, plugins: false };
 
 export async function readInstallFeatures(): Promise<InstallFeatures> {
+  if (isPierWeb()) return IN_BROWSER;
   if (onServer()) return ON_SERVER;
   const value = await invoke<Partial<InstallFeatures>>("install_features");
   return { ...DEFAULTS, ...value };

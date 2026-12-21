@@ -1,3 +1,4 @@
+import { isImageSubTrack } from "@/lib/player/sub-format";
 import { langScore } from "./language";
 import { subtitleConfidenceRank, type SubtitleMatchConfidence } from "./release-match";
 import type { SubtitleTimingStatus } from "./candidate-preflight";
@@ -13,6 +14,7 @@ type SelectableSubtitleTrack = {
   foreignOnly?: boolean;
   title?: string;
   label?: string;
+  codec?: string;
   matchScore?: number;
   matchConfidence?: SubtitleMatchConfidence;
   timingStatus?: SubtitleTimingStatus;
@@ -68,6 +70,8 @@ export function pickDesiredSubtitleTrack<T extends SelectableSubtitleTrack>(
   tracks: T[],
   preferredLanguages: string[],
   preferEmbedded: boolean,
+  /** Text before pictures of text, which Subling cannot read. */
+  preferText = false,
 ): T | null {
   const eligible = tracks.filter(
     (track) =>
@@ -82,6 +86,10 @@ export function pickDesiredSubtitleTrack<T extends SelectableSubtitleTrack>(
     const languageDelta =
       langScore(b.lang ?? "", preferredLanguages) - langScore(a.lang ?? "", preferredLanguages);
     if (languageDelta !== 0) return languageDelta;
+    if (preferText) {
+      const textDelta = Number(isImageSubTrack(a)) - Number(isImageSubTrack(b));
+      if (textDelta !== 0) return textDelta;
+    }
     // Timing confidence must not override an explicit embedded-source preference.
     if (preferEmbedded) {
       const embeddedDelta = Number(!b.external) - Number(!a.external);
@@ -108,8 +116,15 @@ export function desiredSubtitleIsEmbedded<T extends SelectableSubtitleTrack>(
   tracks: readonly T[],
   preferredLanguages: string[],
   preferEmbedded: boolean,
+  preferText = false,
 ): boolean {
   if (!preferEmbedded) return false;
-  const desired = pickDesiredSubtitleTrack([...tracks], preferredLanguages, preferEmbedded);
+  const desired = pickDesiredSubtitleTrack(
+    [...tracks],
+    preferredLanguages,
+    preferEmbedded,
+    preferText,
+  );
+  if (preferText && isImageSubTrack(desired)) return false;
   return desired != null && desired.external !== true;
 }

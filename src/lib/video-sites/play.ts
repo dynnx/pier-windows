@@ -2,6 +2,7 @@ import type { SiteDetails, SiteStream } from "@/lib/addon-formats/grayjay";
 import { assertSafeUrl } from "@/lib/manga/plugins/host-http";
 import { harborServer } from "@/lib/server/info";
 import { noteStream } from "@/lib/server/streams";
+import { exoAvailable } from "@/lib/player/exo-video";
 import { registerStreamProxy } from "@/lib/stream-proxy";
 import { prepareSubtitleBytes } from "@/lib/subtitles/prepare";
 import type { PlayerSrc } from "@/lib/view";
@@ -55,6 +56,13 @@ function headersOf(stream: SiteStream): Record<string, string> {
   return headers;
 }
 
+/** The TV's player knows a playlist by its address only, so one that hides it gets a note. */
+function named(url: string, stream: SiteStream): string {
+  return stream.kind === "hls" && exoAvailable() && !/m3u8/i.test(url)
+    ? `${url.split("#")[0]}#.m3u8`
+    : url;
+}
+
 /** The player's address for one video. Picture and sound apart may each need headers of their own,
  *  and mpv sends one set for both, so each goes through Harbor's relay. The relay also asks in
  *  pieces where a site refuses to send the whole file at once. */
@@ -69,16 +77,19 @@ async function addressOf({
     noteStream(video, { addon: true, headers: headersOf(stream), audio: audio ?? undefined });
     return { url: video, headers: headersOf(stream) };
   }
-  if (!sound) return { url: video, headers: headersOf(stream) };
+  if (!sound) return { url: named(video, stream), headers: headersOf(stream) };
   const audio = assertSafeUrl(sound.url);
   try {
     const [picture, voice] = await Promise.all([
       registerStreamProxy(video, headersOf(stream)),
       registerStreamProxy(audio, headersOf(sound)),
     ]);
-    return { url: joinedAddress(picture.url, voice.url), proxySessionId: picture.sessionId };
+    return {
+      url: joinedAddress(named(picture.url, stream), voice.url),
+      proxySessionId: picture.sessionId,
+    };
   } catch {
-    return { url: joinedAddress(video, audio), headers: headersOf(stream) };
+    return { url: joinedAddress(named(video, stream), audio), headers: headersOf(stream) };
   }
 }
 

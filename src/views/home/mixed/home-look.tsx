@@ -59,8 +59,8 @@ export function NoNames({ children }: { children: ReactNode }) {
   return <SettingsScope settings={bare}>{children}</SettingsScope>;
 }
 
-const WIDE_WINDOW = { poster: 150, wide: 270, big: 168, rank: 202, day: 236 };
-const SMALL_WINDOW = { poster: 124, wide: 236, big: 132, rank: 168, day: 220 };
+const WIDE_WINDOW = { poster: 150, wide: 270, big: 168, rank: 180, day: 236 };
+const SMALL_WINDOW = { poster: 124, wide: 236, big: 132, rank: 150, day: 220 };
 
 /** Card widths of the Studio Home. */
 export function useMixSizes(): typeof WIDE_WINDOW {

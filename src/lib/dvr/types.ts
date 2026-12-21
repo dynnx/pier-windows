@@ -18,8 +18,9 @@ export type DvrStartArgs = {
   durationSec: number;
   channelName: string;
   programTitle: string | null;
-  /** Only Pier Server reads these: it fetches the channel itself. */
+  /** What the channel wants to be asked with. Pier Server and the TV read these. */
   headers?: Record<string, string>;
+  /** Only Pier Server reads these: it fetches the channel itself. */
   channelId?: string;
   poster?: string;
   later?: { startsAtMs: number; endsAtMs: number };
@@ -34,4 +35,14 @@ export type PlannedRecording = {
   endsAtMs: number;
   state: "waiting" | "recording" | "missed";
   note: string | null;
+};
+
+/** A show that will be recorded when it starts. Only on a TV. */
+export type DvrPlan = {
+  id: string;
+  startMs: number;
+  endMs: number;
+  show: DvrStartArgs;
+  /** Why it was not recorded, once that is certain. */
+  missed?: string | null;
 };

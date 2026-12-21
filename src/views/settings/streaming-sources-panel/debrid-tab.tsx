@@ -21,6 +21,7 @@ import { SRow } from "../ui";
 import { ManualAddonCard, ServiceCard } from "../streaming-panel";
 import { AioStatusModal } from "../aiostatus-modal";
 import { useT } from "@/lib/i18n";
+import { isPierWeb } from "@/lib/web/flag";
 
 export type DebridKey = "rd" | "tb" | "ad" | "pm" | "dl";
 
@@ -58,9 +59,15 @@ export function DebridTab({
     <>
       <Section
         title={t("Debrid services")}
-        subtitle={t(
-          "Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link. Cached streams play direct. Keys stay local.",
-        )}
+        subtitle={
+          isPierWeb()
+            ? t(
+                "In a browser, Pier plays through debrid only. Real-Debrid and TorBox work through your Torrentio add-on. Keys stay in this browser.",
+              )
+            : t(
+                "Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link. Cached streams play direct. Keys stay local.",
+              )
+        }
       >
         {aioHealth && <AioStatusBanner snapshot={aioHealth} />}
         <KeyField

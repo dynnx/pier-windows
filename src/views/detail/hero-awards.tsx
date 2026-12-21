@@ -15,9 +15,12 @@ export function HeroAwardsCorner({
   interactive = true,
   onDark,
   className,
+  chip,
 }: {
   summary: { type: string; wins: number; nominations: number }[];
   inline?: boolean;
+  /** One quiet line, such as "Oscar winner · 2 BAFTA nominations", for the studio title header. */
+  chip?: boolean;
   interactive?: boolean;
   onDark?: boolean;
   className?: string;
@@ -37,6 +40,37 @@ export function HeroAwardsCorner({
 
   const top = summary[0];
   if (!top || tier === "hidden") return null;
+  if (chip) {
+    const parts = summary.slice(0, 2).flatMap((item) => {
+      const award = bidiIsolate(chipName(item.type));
+      if (item.wins === 1) return [t("{award} winner", { award })];
+      if (item.wins > 1) return [t("{count} {award} wins", { count: item.wins, award })];
+      if (item.nominations === 1) return [t("{award} nominee", { award })];
+      if (item.nominations > 1)
+        return [t("{count} {award} nominations", { count: item.nominations, award })];
+      return [];
+    });
+    if (parts.length === 0) return null;
+    return (
+      <button
+        type="button"
+        data-hero-awards
+        onClick={(e) => {
+          e.stopPropagation();
+          scrollToDetailSection("awards", "awards-section");
+        }}
+        className="inline-flex h-7 max-w-full items-center gap-2 rounded-full bg-white/[0.06] pe-3 ps-2 text-[12.5px] font-medium text-ink-muted transition-colors hover:bg-white/[0.10] hover:text-ink"
+      >
+        <span
+          className="shrink-0 opacity-80"
+          style={laurelColorFor(top.type) ? { color: laurelColorFor(top.type) } : undefined}
+        >
+          <AwardLogo type={top.type} size={14} />
+        </span>
+        <span className="truncate">{parts.join(" · ")}</span>
+      </button>
+    );
+  }
   const compact = tier === "compact";
   const nominationsLabel = (n: number) => (n === 1 ? t("nomination") : t("nominations"));
   const lines: string[] = [];
@@ -51,7 +85,7 @@ export function HeroAwardsCorner({
     } else if (item.nominations > 0) {
       lines.push(
         bidiIsolate(
-          `${item.nominations} ${awardNoun(item.type, item.nominations)} ${nominationsLabel(item.nominations)}`,
+          `${item.nominations} ${awardNoun(item.type, 1)} ${nominationsLabel(item.nominations)}`,
         ),
       );
     }
@@ -161,6 +195,19 @@ export function awardNoun(type: string, n: number): string {
       const base = AWARD_CATALOG[type as AwardType]?.shorthand;
       return base ? `${base} Award${plural}` : `Award${plural}`;
     }
+  }
+}
+
+function chipName(type: string): string {
+  switch (type) {
+    case "oscar":
+      return "Oscar";
+    case "emmy":
+      return "Emmy";
+    case "sag":
+      return "SAG";
+    default:
+      return headlineFor(type);
   }
 }
 

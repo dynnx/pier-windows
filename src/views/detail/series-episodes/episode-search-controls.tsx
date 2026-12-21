@@ -72,7 +72,10 @@ export function EpisodeSearchBar({
 }) {
   const t = useT();
   return (
-    <div className="flex items-center gap-2.5 rounded-2xl bg-elevated px-3.5 ring-1 ring-edge-soft">
+    <div
+      data-search-box=""
+      className="flex items-center gap-2.5 rounded-2xl bg-elevated px-3.5 ring-1 ring-edge-soft"
+    >
       <Search size={16} className="shrink-0 text-ink-subtle" />
       <input
         autoFocus

@@ -146,7 +146,7 @@ export function OfflineHome({
       className={
         studio
           ? "flex-1 overflow-y-auto overflow-x-hidden bg-canvas px-8 pb-16 pt-20"
-          : "flex-1 overflow-y-auto overflow-x-hidden bg-canvas px-12 pb-16 pt-28"
+          : "flex-1 overflow-y-auto overflow-x-hidden bg-canvas px-[var(--page-x,3rem)] pb-16 pt-28"
       }
     >
       <header

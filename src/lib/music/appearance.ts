@@ -295,6 +295,26 @@ export function musicArtworkPalette(pixels: ArrayLike<number>, wanted = 3): stri
 const palettes = new Map<string, string[]>();
 const palettePending = new Map<string, Promise<string[]>>();
 
+/** The same colors for a page that has no player of its own. An image that will not load gives none. */
+export function artworkPalette(src: string, wanted: number): Promise<string[]> {
+  // Metahub redirects without a CORS header; the host behind it allows reading the pixels.
+  const url = src.replace(/^https:\/\/images\.metahub\.space\//i, "https://live.metahub.space/");
+  const key = `${wanted}|${url}`;
+  const cached = palettes.get(key);
+  if (cached) return Promise.resolve(cached);
+  const job =
+    palettePending.get(key) ??
+    artworkPixels(url)
+      .then((pixels) => {
+        const value = pixels ? musicArtworkPalette(pixels, wanted) : [];
+        if (value.length) palettes.set(key, value);
+        return value;
+      })
+      .finally(() => palettePending.delete(key));
+  palettePending.set(key, job);
+  return job;
+}
+
 export function useMusicArtworkPalette(src: string | undefined, enabled: boolean): string[] {
   const [result, setResult] = useState<{ src: string; value: string[] } | null>(null);
   useEffect(() => {

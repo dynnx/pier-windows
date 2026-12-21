@@ -3,7 +3,6 @@ import { BackToTop } from "@/components/back-to-top";
 import { CatalogRows } from "@/components/catalog/catalog-rows";
 import { CatalogCustomizeBar } from "@/components/catalog/customize-bar";
 import { ScrollRootContext } from "@/components/row";
-import { TmdbNudge } from "@/components/nudge";
 import { topMovies, type Meta } from "@/lib/cinemeta";
 import { kidsCap, useKidsAge } from "@/lib/kids-age";
 import { recentlyPlayed } from "@/lib/playback-history";
@@ -202,7 +201,7 @@ export function Kids({ active = true }: { active?: boolean }) {
     <main ref={scrollCb} data-kids="on" className="relative h-full overflow-y-auto bg-canvas">
       <ScrollRootContext.Provider value={scrollEl}>
         <KidsHero featured={hero} />
-        <div className="relative z-10 -mt-[14vh] flex w-full flex-col gap-6 px-12 pb-32 pt-3">
+        <div className="relative z-10 -mt-[14vh] flex w-full flex-col gap-6 px-[var(--page-x,3rem)] pb-32 pt-3">
           <div aria-hidden className="kids-page-glow pointer-events-none absolute inset-0 -z-10" />
           <KidsDoodles />
           <div className="relative">
@@ -246,7 +245,6 @@ export function Kids({ active = true }: { active?: boolean }) {
               kids
             />
           </div>
-          {!settings.tmdbKey && <TmdbNudge />}
           <CatalogRows
             rows={restRows}
             editMode={pageRows.editMode}

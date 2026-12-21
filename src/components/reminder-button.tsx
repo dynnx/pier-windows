@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { UiIcon } from "@/components/ui-icon";
 import { AnchoredMenu } from "@/components/anchored-menu";
 import { HoverTooltip } from "@/components/hover-tooltip";
-import { emitListToast } from "@/components/lists/list-toast";
+import { emitListToast, emitUndoToast } from "@/components/lists/list-toast";
 import { useT } from "@/lib/i18n";
 import {
   ensureNotifyPermission,
@@ -20,14 +20,14 @@ const TONES: Array<{ id: ReminderTone; label: string }> = [
   { id: "silent", label: "Silent" },
 ];
 
-type ReminderSeed = {
+export type ReminderSeed = {
   id: string;
   type: "movie" | "series";
   name: string;
   poster?: string;
 };
 
-function ReminderMenu({
+export function ReminderMenu({
   seed,
   anchorRef,
   open,
@@ -75,7 +75,8 @@ function ReminderMenu({
   const remove = () => {
     removeReminder(seed.id);
     onClose();
-    emitListToast(t("Reminder removed"));
+    if (existing) emitUndoToast(t("Reminder removed"), () => setReminder(existing));
+    else emitListToast(t("Reminder removed"));
   };
 
   const rows = [

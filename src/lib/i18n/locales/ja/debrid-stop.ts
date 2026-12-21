@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "Debridがオフラインです",
+  "Your video is paused and your place is saved.": "動画を一時停止し、再生位置を保存しました。",
+  "Your debrid service isn't answering right now.": "debridサービスが現在応答していません。",
+  "Check your internet connection.": "インターネット接続を確認してください。",
+  "Debrid doesn't have this one": "Debridにはこれがありません",
+  "Pick another source, or play it without debrid.": "別の配信元を選ぶか、debridなしで再生してください。",
+  "Pick another source.": "別の配信元を選んでください。",
+  "Check your debrid sign-in": "debridのサインインを確認してください",
+  "Debrid couldn't open this one": "Debridでこれを開けませんでした",
+  "No debrid service linked": "debridサービスが連携されていません",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "「debridなしでは再生しない」がオンです。設定でdebridサービスを連携するか、これをオフにするとdebridなしでトレントを再生できます。",
+  "Debrid is back": "Debridが復旧しました",
+  "You're back online": "オンラインに戻りました",
+  "Your place is saved.": "再生位置は保存されています。",
+  "You can play it now.": "今すぐ再生できます。",
+  "Trying again…": "再試行中…",
+  "Play without debrid": "debridなしで再生",
+  "Download without debrid": "debridなしでダウンロード",
+  "Playing without debrid lets other people sharing this file see your IP address.": "debridなしで再生すると、このファイルを共有しているほかの人にIPアドレスが見えます。",
+  "Never play without debrid": "debridなしでは再生しない",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "トレントはdebridサービス経由でのみ再生されるため、ファイルを共有している人にIPアドレスは見えません。",
+  "The key was rejected. Check that it was copied in full.": "キーが拒否されました。全体がコピーされているか確認してください。",
+  "This account has no active premium subscription.": "このアカウントには有効なプレミアム契約がありません。",
+  "This account has used up its traffic for now.": "このアカウントは現在、通信量を使い切っています。",
+  "The service is rate limiting requests. Try again in a moment.": "サービスがリクエストを制限しています。少し待ってからもう一度お試しください。",
+  "The service couldn't produce a download link for this file.": "サービスがこのファイルのダウンロードリンクを作成できませんでした。",
+  "It sent an answer Pier couldn't read.": "Pierが読み取れない応答が返されました。",
+};
+
+export default debridStop;

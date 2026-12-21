@@ -87,6 +87,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./vi/ebook-sources";
 import settingsRefinements from "./vi/settings-refinements";
+import bpSettingsLook from "./vi/bp-settings-look";
 import coverage from "./vi/coverage";
 import subtitles from "./vi/subtitles";
 import gap from "./vi/gap";
@@ -347,6 +348,7 @@ const vi: Record<string, string> = {
   ...bpSources,
   ...ageGate,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -493,6 +495,10 @@ const vi: Record<string, string> = {
   ...ownServers,
   ...videoSites,
   ...readerPlugins,
+  ...googleTvLink,
+  ...googleTvOffline,
+  ...homeOnTv,
+  ...googleTvBooks,
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
@@ -524,6 +530,17 @@ const vi: Record<string, string> = {
   ...worksWith,
   ...community,
   ...youtubePlayer,
+  ...debridStop,
+  ...firstRun,
+  ...downloadsHub,
+  ...downloadSettings,
+  ...web,
+  ...jumpSwipe,
+  ...livingColor,
+  ...sportsFront,
+  ...sublingAccount,
+  ...supportPier,
+  ...homeGetStarted,
 };
 
 export default vi;
@@ -535,6 +552,10 @@ import ownServers from "./vi/own-servers";
 import videoSites from "./vi/video-sites";
 import readerPlugins from "./vi/reader-plugins";
 import menuPosition from "./vi/menu-position";
+import googleTvLink from "./vi/google-tv-link";
+import googleTvOffline from "./vi/google-tv-offline";
+import homeOnTv from "./vi/home-on-tv";
+import googleTvBooks from "./vi/google-tv-books";
 import studioShell from "./vi/studio-shell";
 import studioMenu from "./vi/studio-menu";
 import studioHome from "./vi/studio-home";
@@ -561,7 +582,17 @@ import googleTvStudio from "./vi/google-tv-studio";
 import googleTvAddons from "./vi/google-tv-addons";
 import togetherSimple from "./vi/together-simple";
 import mangaImport from "./vi/manga-import";
-import bpSettingsLook from "./vi/bp-settings-look";
 import worksWith from "./vi/works-with";
 import community from "./vi/community";
 import youtubePlayer from "./vi/youtube-player";
+import debridStop from "./vi/debrid-stop";
+import firstRun from "./vi/first-run";
+import downloadsHub from "./vi/downloads-hub";
+import downloadSettings from "./vi/download-settings";
+import web from "./vi/web";
+import livingColor from "./vi/living-color";
+import jumpSwipe from "./vi/jump-swipe";
+import sportsFront from "./vi/sports-front";
+import sublingAccount from "./vi/subling-account";
+import supportPier from "./vi/support-pier";
+import homeGetStarted from "./vi/home-get-started";

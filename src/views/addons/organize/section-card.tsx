@@ -41,8 +41,8 @@ export function SectionCard({
           : "rounded-2xl border border-edge-soft bg-elevated/40 p-5 sm:p-6"
       }
     >
-      <div className={`flex items-center justify-between gap-3 ${flat ? "mb-3" : "mb-4"}`}>
-        <div className="flex min-w-0 flex-col gap-1">
+      <div className={`flex flex-wrap items-center justify-between gap-3 ${flat ? "mb-3" : "mb-4"}`}>
+        <div className="flex min-w-[min(100%,16rem)] flex-1 flex-col gap-1">
           <h2
             className={
               flat

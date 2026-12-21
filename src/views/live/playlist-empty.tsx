@@ -30,7 +30,7 @@ export function PlaylistEmpty({
     <>
       <MediaStartPage kind="live" actionRef={actionRef} onSetup={() => setStage("form")} />
       {offerFree && (
-        <div className="w-full px-[clamp(24px,5vw,64px)] pb-16 pt-4">
+        <div className="media-start-aside w-full px-[clamp(24px,5vw,64px)] pb-16 pt-4">
           <div className="mx-auto max-w-[720px]">
             <LiveSuggestions onAdd={onSave} />
           </div>

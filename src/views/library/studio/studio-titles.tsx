@@ -148,7 +148,7 @@ export function StudioTitles<T extends Entry>({
   ) : !hasAny ? (
     <EmptyState
       icon={<Bookmark size={22} strokeWidth={1.8} />}
-      title={t("Your watchlist is empty")}
+      title={t("Nothing here yet")}
       description={emptyDescription}
       className="py-24"
     />
@@ -390,13 +390,15 @@ function Toolbar({
         )}
       </Popover>
 
-      <div className="ms-auto flex items-center gap-1.5">
+      <div
+        className={`ms-auto flex items-center justify-end gap-1.5 ${compact ? "" : "min-w-0 flex-[1_1_340px]"}`}
+      >
         <SearchField
           size="sm"
           value={query}
           onChange={setQuery}
-          placeholder={t("Search titles")}
-          className="w-56"
+          placeholder={compact ? t("Search titles") : t("Search")}
+          className={compact ? "w-56" : "w-56 min-w-0 shrink"}
         />
         <button
           ref={sortRef}
@@ -404,7 +406,7 @@ function Toolbar({
           aria-haspopup="menu"
           aria-expanded={menu === "sort"}
           onClick={() => setMenu(menu === "sort" ? null : "sort")}
-          className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-ink-muted transition-colors duration-150 hover:bg-[var(--studio-hover)] hover:text-ink"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-medium text-ink-muted transition-colors duration-150 hover:bg-[var(--studio-hover)] hover:text-ink"
         >
           <ArrowUpDown size={14} strokeWidth={2} aria-hidden />
           {sortLabels[sort]}

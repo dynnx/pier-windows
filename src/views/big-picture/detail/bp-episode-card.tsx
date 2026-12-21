@@ -117,14 +117,14 @@ export function BpEpisodeCard({
           {facts.length > 0 && <span className={BPD_SUB}>{facts.join(" · ")}</span>}
           {overview && settings.showEpisodeDescription !== false && (
             <span
-              className={`mt-[4px] line-clamp-2 text-[clamp(13px,1.75vh,19px)] leading-[1.4] text-ink-subtle ${spoiler.desc ? UNMASK : ""}`}
+              className={`mt-[4px] line-clamp-2 text-[clamp(12.5px,1.75vh,19px)] leading-[1.4] text-ink-subtle ${spoiler.desc ? UNMASK : ""}`}
             >
               {overview}
             </span>
           )}
           <EpisodeReleaseCountdown
             date={ep.airDate ?? fact?.airDate}
-            className="mt-[4px] text-[clamp(13px,1.75vh,19px)] text-ink-muted"
+            className="mt-[4px] text-[clamp(12.5px,1.75vh,19px)] text-ink-muted"
           />
         </div>
       </div>
@@ -177,20 +177,20 @@ export function BpEpisodeCard({
           {name || epLabel}
         </span>
         {facts.length > 0 && (
-          <span className="line-clamp-1 text-[clamp(13px,1.35vh,15px)] font-medium tabular-nums text-ink-subtle">
+          <span className="line-clamp-1 text-[clamp(10.5px,1.35vh,15px)] font-medium tabular-nums text-ink-subtle">
             {facts.join(" · ")}
           </span>
         )}
         {overview && settings.showEpisodeDescription !== false && (
           <span
-            className={`line-clamp-2 text-[clamp(13px,1.4vh,15.5px)] leading-[1.45] text-ink-subtle ${spoiler.desc ? BP_SPOILER_TEXT : ""}`}
+            className={`line-clamp-2 text-[clamp(10.5px,1.4vh,15.5px)] leading-[1.45] text-ink-subtle ${spoiler.desc ? BP_SPOILER_TEXT : ""}`}
           >
             {overview}
           </span>
         )}
         <EpisodeReleaseCountdown
           date={ep.airDate ?? fact?.airDate}
-          className="text-[clamp(13px,1.35vh,15px)]"
+          className="text-[clamp(10.5px,1.35vh,15px)]"
         />
       </span>
     </button>

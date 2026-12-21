@@ -26,15 +26,16 @@ import {
 import {
   buildTorrentStreamUrl,
   createAndListFiles,
-  directTorrentEnabled,
   engineP2pEligible,
   mayGoDirect,
   isHostedTorrentServerUrl,
   isVideoFileName,
   localTorrentAllowed,
+  torrentHashInUrl,
   trackersFromSources,
   type TorrentFile,
 } from "@/lib/torrent/stremio-stream";
+import { DEBRID_ONLY, directAllowedFor, needsDirectYes } from "@/lib/torrent/direct-gate";
 import {
   probeStremioServer,
   remoteStreamServerStrict,
@@ -288,7 +289,7 @@ async function openYoutube(
 }
 
 export async function resolveStream(
-  stream: ParsedStream | ScoredStream,
+  requested: ParsedStream | ScoredStream,
   debrids: DebridStore[],
   signal: AbortSignal,
   userCommitted = false,
@@ -298,6 +299,14 @@ export async function resolveStream(
   allowCompletedDownload = true,
   selection?: SelectionContext,
 ): Promise<ResolveResult> {
+  // With debrid in charge, "Play without debrid" is the only way to the torrent itself. A link to a
+  // streaming server is the same torrent by another road, so debrid is asked for that one too.
+  const debridFirst = debrids.length > 0 || needsDirectYes();
+  const serverHash = debridFirst ? torrentHashInUrl(requested.url) : null;
+  const hash = requested.infoHash ?? serverHash;
+  const direct = forceP2p && (!debridFirst || directAllowedFor(hash));
+  const stream =
+    serverHash && !direct ? { ...requested, url: undefined, infoHash: hash ?? undefined } : requested;
   // A series pack's `size` is the whole torrent; only the per-file size is evidence about the link.
   const expectedSize =
     stream.behaviorHints?.videoSize ??
@@ -331,7 +340,7 @@ export async function resolveStream(
     }
   }
 
-  if (forceP2p && stream.infoHash && engineP2pEligible(stream)) {
+  if (direct && stream.infoHash && engineP2pEligible(stream)) {
     const engine = await tryTorrentEngine(stream, signal, hint, selection);
     if (engine.ok) return { ok: true, data: engine.data, via: "p2p" };
     if (signal.aborted) return { ok: false, code: "aborted", tried, selection, diagnostics };
@@ -432,6 +441,7 @@ export async function resolveStream(
     return { ok: false, code: "no-source", tried };
   }
   if (debrids.length === 0) {
+    if (debridFirst) return { ok: false, code: DEBRID_ONLY, tried, selection };
     if (!allowP2pFallback) return { ok: false, code: "no-debrid-configured", tried, selection };
     const engine = await tryTorrentEngine(stream, signal, hint, selection);
     if (engine.ok) return { ok: true, data: engine.data, via: "p2p" };
@@ -455,9 +465,6 @@ export async function resolveStream(
       return { ok: false, code: "uncached-not-committed", tried };
     }
   }
-  const cachedMap = stream.cached ?? {};
-  const libMap = (stream as { inLibrary?: Record<string, boolean> }).inLibrary ?? {};
-  const anyCached = sorted.some((d) => cachedMap[d.slug] === true || libMap[d.slug] === true);
   const magnet = magnetFromHash(stream.infoHash);
   const fileName = stream.behaviorHints?.filename ?? stream.behaviorHints?.fileName;
   for (const d of sorted) {
@@ -492,22 +499,6 @@ export async function resolveStream(
       verified: true,
     });
   }
-  if (allowP2pFallback && !anyCached) {
-    const engine = await tryTorrentEngine(stream, signal, hint, selection);
-    if (engine.ok) return { ok: true, data: engine.data, via: "p2p" };
-    if (signal.aborted) return { ok: false, code: "aborted", tried, selection, diagnostics };
-    lastEngineOutcome = engine;
-    recordEngine(engine);
-    if (directTorrentEnabled() && !hasDebridDiagnostics()) {
-      return {
-        ok: false,
-        code: engineFailureCode(engine.failure),
-        tried,
-        selection,
-        diagnostics,
-      };
-    }
-  }
   if (hasDebridDiagnostics()) {
     return {
       ok: false,
@@ -539,7 +530,9 @@ export function shouldPreferP2pDownload(
   stream: ParsedStream | ScoredStream,
   debrids: readonly DebridStore[],
 ): boolean {
-  return debrids.length === 0 && isP2pStream(stream) && engineP2pEligible(stream);
+  return (
+    debrids.length === 0 && isP2pStream(stream) && engineP2pEligible(stream) && mayGoDirect(debrids)
+  );
 }
 
 function validateLink(link: DirectLink, expectedSize: number | null): LinkValidation {
@@ -833,6 +826,7 @@ async function tryTorrentEngine(
   hint?: EpisodeHint,
   selection?: SelectionContext,
 ): Promise<EngineOutcome> {
+  if (!directAllowedFor(stream.infoHash)) return { ok: false, failure: null };
   let fallback: EngineFailure = null;
   const remoteBase = remoteStreamServerUrl();
   if (remoteBase) {

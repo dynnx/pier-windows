@@ -1,5 +1,6 @@
+import { isAndroidTv } from "@/lib/platform";
 import { safeFetchBytes } from "@/lib/safe-fetch";
-import { BOOK_USER_AGENT, bookFetch } from "./book-fetch";
+import { BOOK_USER_AGENT, MAX_BOOK_BYTES, bookFetch, withBookDeadline } from "./book-fetch";
 
 /**
  * Free, legal book catalogues that publish open APIs or OPDS feeds:
@@ -39,13 +40,16 @@ function fetchJson(url: string, signal?: AbortSignal): Promise<Response> {
 const ARCHIVE_WAIT_MS = 6_000;
 
 /** An Internet Archive search that gives up early and says which site is the problem. */
-async function archiveQueryJson(params: URLSearchParams, signal?: AbortSignal): Promise<Response> {
-  const timeout = AbortSignal.timeout(ARCHIVE_WAIT_MS);
+async function archiveQueryJson(
+  params: URLSearchParams,
+  signal?: AbortSignal,
+  waitMs = ARCHIVE_WAIT_MS,
+): Promise<Response> {
   let response: Response;
   try {
-    response = await fetchJson(
-      `${ARCHIVE_BASE}/advancedsearch.php?${params}`,
-      signal ? AbortSignal.any([signal, timeout]) : timeout,
+    // The TV's browser has no AbortSignal.timeout or AbortSignal.any; this works everywhere.
+    response = await withBookDeadline(waitMs, signal, (until) =>
+      fetchJson(`${ARCHIVE_BASE}/advancedsearch.php?${params}`, until),
     );
   } catch (error) {
     if (signal?.aborted) throw error;
@@ -86,7 +90,11 @@ export async function archiveSearch(term: string, offset: number, signal?: Abort
   params.append("sort[]", term.trim() ? "downloads desc" : "downloads desc");
   const response = await archiveQueryJson(params, signal);
   const data = (await response.json()) as { response?: { docs?: Record<string, unknown>[] } };
-  return (data.response?.docs ?? []).flatMap((doc) => {
+  return archiveBooks(data.response?.docs);
+}
+
+function archiveBooks(docs: Record<string, unknown>[] | undefined): OpenBook[] {
+  return (docs ?? []).flatMap((doc) => {
     const id = typeof doc.identifier === "string" ? doc.identifier : "";
     const title = asList(doc.title)[0];
     if (!id || !title) return [];
@@ -103,6 +111,35 @@ export async function archiveSearch(term: string, offset: number, signal?: Abort
   });
 }
 
+/** What the Archive puts first when nothing was typed: stories in English, most read first. */
+const ARCHIVE_FRONT =
+  'language:(eng OR English) AND subject:(fiction OR novel OR novels OR adventure OR "fairy tales" OR "short stories") AND -subject:(erotic OR erotica OR sex OR sexual) AND -title:(dictionary OR grammar OR encyclopedia OR index) AND ';
+
+/** One page of the Archive's free books, counted from 1, and whether there are more. */
+export async function archiveBooksPage(
+  term: string,
+  page: number,
+  signal?: AbortSignal,
+): Promise<{ books: OpenBook[]; more: boolean }> {
+  const rows = term.trim() ? ARCHIVE_PAGE * 2 : ARCHIVE_PAGE;
+  const params = new URLSearchParams({
+    q: `${term.trim() ? "" : ARCHIVE_FRONT}${archiveQuery(term)}`,
+    rows: String(rows),
+    page: String(page),
+    output: "json",
+  });
+  for (const field of ["identifier", "title", "creator", "subject"]) params.append("fl[]", field);
+  params.append("sort[]", "downloads desc");
+  const response = await archiveQueryJson(params, signal, 12_000);
+  const data = (await response.json()) as {
+    response?: { numFound?: number; docs?: Record<string, unknown>[] };
+  };
+  return {
+    books: archiveBooks(data.response?.docs),
+    more: page * rows < (data.response?.numFound ?? 0),
+  };
+}
+
 function flipName(name: string): string {
   const parts = name.replace(/,\s*\d{4}.*$/, "").split(",").map((part) => part.trim());
   return parts.length === 2 && parts[1] ? `${parts[1]} ${parts[0]}` : name;
@@ -112,14 +149,16 @@ export function stripHtml(value: string): string {
   return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-type ArchiveFile = { name?: string; format?: string; size?: string };
+type ArchiveFile = { name?: string; format?: string; size?: string; private?: string | boolean };
 
 /** The file to read from an item's metadata, or null when it cannot be downloaded openly. */
 export function pickArchiveEpub(meta: { metadata?: Record<string, unknown>; files?: ArchiveFile[] }): string | null {
   const info = meta.metadata ?? {};
   if (String(info["access-restricted-item"] ?? "").toLowerCase() === "true") return null;
   if (LENDING.test(asList(info.collection).join(","))) return null;
-  const files = (meta.files ?? []).filter((file) => /\.epub$/i.test(file.name ?? ""));
+  const files = (meta.files ?? []).filter(
+    (file) => /\.epub$/i.test(file.name ?? "") && String(file.private ?? "") !== "true",
+  );
   // The smallest copy first: derived EPUBs of picture-heavy scans can be huge.
   files.sort((a, b) => Number(a.size ?? 0) - Number(b.size ?? 0));
   return files[0]?.name ?? null;
@@ -158,6 +197,8 @@ export async function archiveEpub(ids: string[]): Promise<{ id: string; buffer: 
         `${ARCHIVE_BASE}/download/${encodeURIComponent(id)}/${file.split("/").map(encodeURIComponent).join("/")}`,
         undefined,
         90_000,
+        // PARITY-DRIFT: only the Google TV app caps a book's size (its memory); Mac/Windows take any size.
+        isAndroidTv() ? MAX_BOOK_BYTES : undefined,
       );
       if (!download.ok) {
         lastError = `Internet Archive download ${download.status}`;
@@ -178,7 +219,11 @@ export async function archiveEpub(ids: string[]): Promise<{ id: string; buffer: 
 }
 
 /** Which of these Internet Archive items have an openly downloadable EPUB, with their titles (one query for the lot). */
-export async function archiveOpenIds(ids: string[], signal?: AbortSignal): Promise<Map<string, string>> {
+export async function archiveOpenIds(
+  ids: string[],
+  signal?: AbortSignal,
+  cleared = false,
+): Promise<Map<string, string>> {
   const unique = [...new Set(ids)].filter((id) => /^[A-Za-z0-9._-]+$/.test(id));
   const found = new Map<string, string>();
   const batches: string[][] = [];
@@ -186,7 +231,7 @@ export async function archiveOpenIds(ids: string[], signal?: AbortSignal): Promi
   await Promise.all(
     batches.map(async (batch) => {
       const params = new URLSearchParams({
-        q: `identifier:(${batch.map((id) => `"${id}"`).join(" OR ")}) AND ${OPEN_BASE}`,
+        q: `identifier:(${batch.map((id) => `"${id}"`).join(" OR ")}) AND ${OPEN_BASE}${cleared ? ` AND ${CLEARED}` : ""}`,
         rows: String(batch.length),
         output: "json",
       });
@@ -256,6 +301,58 @@ export async function openLibrarySearch(term: string, offset: number, signal?: A
 
 export { OL_PAGE };
 
+const OL_ROWS = 40;
+/** Many Open Library pages hold nothing that is free, so a few are looked through at once. */
+const OL_SKIPS = 4;
+
+/** A page of Open Library from `offset`: only books whose scans are free to download. */
+export async function openLibraryBooksPage(
+  term: string,
+  offset: number,
+  signal?: AbortSignal,
+): Promise<{ books: OpenBook[]; next: number | null }> {
+  let at = offset;
+  for (let tries = 0; tries < OL_SKIPS; tries += 1) {
+    const params = new URLSearchParams({
+      q: term.trim() || "language:eng",
+      has_fulltext: "true",
+      public_scan_b: "true",
+      limit: String(OL_ROWS),
+      offset: String(at),
+      fields: "key,title,author_name,cover_i,ia,subject,ebook_access",
+    });
+    if (!term.trim()) params.set("sort", "readinglog");
+    const response = await fetchJson(`${OPENLIBRARY_BASE}/search.json?${params}`, signal);
+    if (!response.ok) throw new Error(`Open Library ${response.status}`);
+    const all = ((await response.json()) as { docs?: Record<string, unknown>[] }).docs ?? [];
+    at += OL_ROWS;
+    const docs = all.filter((doc) => doc.ebook_access === "public");
+    const scans = (doc: Record<string, unknown>) => asList(doc.ia).slice(0, 8);
+    const open = await archiveOpenIds(docs.flatMap(scans), signal, true);
+    const books = docs.flatMap((doc) => {
+      const title = typeof doc.title === "string" ? doc.title : "";
+      const ia = openScans(scans(doc), open, title).slice(0, 4);
+      if (!ia.length || !title) return [];
+      return [
+        {
+          id: ia.join(","),
+          title,
+          authors: asList(doc.author_name).slice(0, 3),
+          subjects: asList(doc.subject).slice(0, 8),
+          description: "",
+          cover:
+            typeof doc.cover_i === "number"
+              ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`
+              : `${ARCHIVE_BASE}/services/img/${encodeURIComponent(ia[0])}`,
+        },
+      ];
+    });
+    const next = all.length < OL_ROWS ? null : at;
+    if (books.length || next === null) return { books, next };
+  }
+  return { books: [], next: at };
+}
+
 /* -------------------------------- Unglue.it -------------------------------- */
 
 const decode = (value: string): string =>
@@ -315,6 +412,34 @@ export async function unglueSearch(term: string, offset: number, signal?: AbortS
   return books;
 }
 
+/** Unglue.it's feed from `page`, counted from 0. Pages with few EPUBs are joined together. */
+export async function unglueBooksPage(
+  term: string,
+  page: number,
+  signal?: AbortSignal,
+): Promise<{ books: OpenBook[]; next: number | null }> {
+  const keyword = term.replace(/[^\p{L}\p{N}\s'-]/gu, " ").trim();
+  const books: OpenBook[] = [];
+  let at = page;
+  for (let tries = 0; tries < 4; tries += 1) {
+    const shelf = keyword ? `kw.${encodeURIComponent(keyword)}` : "all";
+    const response = await bookFetch(
+      `${UNGLUE_BASE}/api/opds/${shelf}/?order_by=popular&page=${at}`,
+      { signal, headers: { "User-Agent": BOOK_USER_AGENT } },
+    );
+    if (!response.ok) throw new Error(`Unglue.it ${response.status}`);
+    const xml = await response.text();
+    for (const book of parseUnglueFeed(xml)) {
+      unglueSeen.set(book.id, book);
+      books.push(book);
+    }
+    if (!/rel="next"/.test(xml)) return { books, next: null };
+    at += 1;
+    if (books.length >= 9) break;
+  }
+  return { books, next: at };
+}
+
 export function unglueKnown(id: string): OpenBook | undefined {
   return unglueSeen.get(id);
 }
@@ -324,6 +449,8 @@ export async function unglueEpub(id: string): Promise<ArrayBuffer> {
   const response = await safeFetchBytes(`${UNGLUE_BASE}/download_ebook/${id}/?feed=opds`,
     { headers: { "User-Agent": BOOK_USER_AGENT } },
     90_000,
+    // PARITY-DRIFT: only the Google TV app caps a book's size (its memory); Mac/Windows take any size.
+    isAndroidTv() ? MAX_BOOK_BYTES : undefined,
   );
   if (!response.ok) throw new Error(`Unglue.it download ${response.status}`);
   const buffer = await response.arrayBuffer();

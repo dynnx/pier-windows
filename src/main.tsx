@@ -37,6 +37,13 @@ import {
   startupMarkOnce,
 } from "@/lib/startup-trace";
 
+// Dev-only colour playground: `vite dev` with `?lab` in the address. Never part of a build.
+if (import.meta.env.DEV && new URLSearchParams(location.search).has("lab")) {
+  const mount = () => void import("@/dev/theme-lab").then((m) => m.mountThemeLab());
+  if (document.body) mount();
+  else addEventListener("DOMContentLoaded", mount, { once: true });
+}
+
 // Loaded only when a DJ window is actually opened; not part of the core entry graph.
 const DjDeckApp = lazy(() =>
   import("@/views/dj-deck-app").then((module) => ({ default: module.DjDeckApp })),
@@ -219,6 +226,12 @@ function StartupReady() {
  */
 const MIN_BOOT_MS = 300;
 
+/**
+ * Longest the splash stays up. The app counts as ready once Home's first picture is in, and on a
+ * slow connection that can take minutes. After this the app shows with its loading placeholders.
+ */
+const MAX_BOOT_MS = 4000;
+
 function MainRoot() {
   const [appReady, setAppReady] = useState(false);
   const markAppReady = useCallback(() => setAppReady(true), []);
@@ -259,6 +272,16 @@ function MainRoot() {
     }, wait);
     return () => window.clearTimeout(timer);
   }, [appReady]);
+
+  // Only lifts the splash: startup is still acknowledged by the real ready signal above.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      if (!document.getElementById("harbor-boot")) return;
+      revealRoot();
+      dismissBootSplash();
+    }, MAX_BOOT_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return <App onReady={markAppReady} />;
 }

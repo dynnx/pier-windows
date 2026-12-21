@@ -7,6 +7,7 @@ import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
 import type { RemoteLibraryItem } from "@/lib/remote/protocol";
 import { useMobileRemote } from "./mobile-remote";
+import { libraryTabOffInBrowser } from "@/lib/web/unavailable";
 import { MobileDetail } from "./mobile-detail";
 
 type SectionId = "watchlist" | "history" | "favorites" | "local" | "mediaServers";
@@ -124,7 +125,7 @@ function TabStrip({ tab, onTab }: { tab: SectionId; onTab: (t: SectionId) => voi
   const t = useT();
   return (
     <div className="flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
-      {SECTIONS.map((s) => {
+      {SECTIONS.filter((s) => !libraryTabOffInBrowser(s.id)).map((s) => {
         const on = s.id === tab;
         const Icon = s.icon;
         return (

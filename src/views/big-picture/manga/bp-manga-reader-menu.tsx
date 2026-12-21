@@ -21,6 +21,7 @@ import type { MangaChapter } from "@/lib/manga/model";
 import type { PageBackground } from "@/lib/manga/reading-prefs";
 import type { SourceRow } from "@/lib/manga/source-match";
 import type { ReaderMode } from "@/lib/manga/tv-reader";
+import { isAndroidTv } from "@/lib/platform";
 import { pushBpBack } from "../bp-back";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
@@ -133,6 +134,8 @@ export function BpMangaReaderMenu({
       onSelect={() => setSection("main")}
     />
   );
+  // PARITY-DRIFT: after a failed chapter the Mac puts Source right after Try again, the Google TV app keeps it in place
+  const sourcesFirst = failed && !isAndroidTv();
   const sources = rows.length > 1 && (
     <BpChip
       label={t("Source")}
@@ -198,7 +201,7 @@ export function BpMangaReaderMenu({
                   onSelect={onRetry}
                 />
               )}
-              {failed && sources}
+              {sourcesFirst && sources}
               <BpChip
                 label={
                   automatic
@@ -232,7 +235,7 @@ export function BpMangaReaderMenu({
                 icon={<List {...ICON} />}
                 onSelect={() => setSection("chapters")}
               />
-              {!failed && sources}
+              {!sourcesFirst && sources}
               <BpChip
                 label={t("Look")}
                 icon={<Sun {...ICON} />}
@@ -325,7 +328,7 @@ export function BpMangaReaderMenu({
             </>
           )}
         </BpChipRow>
-        <p className="text-[clamp(13px,1.6vh,18px)] text-white/55 [[data-bp-studio]_&]:text-[clamp(13px,1.8vh,20px)] [[data-bp-studio]_&]:text-white/70">
+        <p className="text-[clamp(11.5px,1.6vh,18px)] text-white/55 [[data-bp-studio]_&]:text-[clamp(13px,1.8vh,20px)] [[data-bp-studio]_&]:text-white/70">
           {hint}
         </p>
       </div>

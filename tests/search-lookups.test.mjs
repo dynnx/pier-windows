@@ -84,6 +84,8 @@ async function mountSearch(t, { settings = {}, hiddenTabs = {}, localAddons = []
 
   const install = load("src/lib/features/install.ts", {
     "@tauri-apps/api/core": { invoke: () => probe.promise },
+    // The desktop app; nothing here depends on the platform.
+    "@/lib/platform": { isAndroidTv: () => false },
     react: React,
   });
   const allSettings = {

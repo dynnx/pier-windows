@@ -16,6 +16,12 @@ const community: Record<string, string> = {
   "No comics source is on.": "没有已开启的美漫来源。",
   "Manage sources": "管理来源",
   "Adding…": "正在添加…",
+  "No add-ons match": "没有匹配的插件",
+  "Reading the list…": "正在读取列表…",
+  "Movies and TV": "电影和电视",
+  "Stremio add-ons": "Stremio 插件",
+  "If you have a link to one, add it here.": "如果你有链接，请在这里添加。",
+  "Nothing else to add here": "这里没有其他可添加的内容",
 };
 
 export default community;

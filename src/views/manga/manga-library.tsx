@@ -8,6 +8,7 @@ import { onShelf } from "@/lib/manga/sources";
 import type { MangaSummary } from "@/lib/manga/types";
 import { MyListsTab } from "../library/my-lists-tab";
 import { VirtualGrid } from "@/components/virtual-grid";
+import { useAnilistMangaRails } from "@/lib/use-anilist-manga-rails";
 import { useMangaContext } from "@/lib/use-manga-context";
 import { observeWithin } from "@/lib/visibility";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
@@ -79,6 +80,54 @@ function FavCell({
         </p>
       )}
     </button>
+  );
+}
+
+/** Every AniList status as a full page of covers, one at a time. */
+function AnilistLists({
+  scrollRef,
+  onOpen,
+  missing,
+}: {
+  scrollRef: React.RefObject<HTMLElement | null>;
+  onOpen: (item: MangaSummary) => void;
+  missing: { has: (id: string) => boolean };
+}) {
+  const t = useT();
+  const { rails } = useAnilistMangaRails();
+  const [chosen, setChosen] = useState<string | null>(null);
+  const current = rails.find((rail) => rail.key === chosen) ?? rails[0];
+  if (!current) return null;
+  return (
+    <section id="manga-anilist" className="flex flex-col gap-4">
+      <h2 className="text-[22px] font-medium tracking-tight text-ink">{t("Your AniList")}</h2>
+      <div className="flex flex-wrap gap-x-5 gap-y-1">
+        {rails.map((rail) => (
+          <button
+            key={rail.key}
+            type="button"
+            aria-pressed={rail === current}
+            onClick={() => setChosen(rail.key)}
+            className={`min-h-11 text-[14px] font-medium transition-colors ${
+              rail === current ? "text-ink" : "text-ink-subtle hover:text-ink"
+            }`}
+          >
+            {t(rail.title)} <span className="tabular-nums text-ink-subtle">{rail.items.length}</span>
+          </button>
+        ))}
+      </div>
+      <VirtualGrid
+        key={current.key}
+        items={current.items}
+        scrollRef={scrollRef}
+        minColumnWidth={150}
+        gapX={16}
+        gapY={28}
+        estimateRowHeight={270}
+        getKey={(m) => m.id}
+        renderItem={(m) => <FavCell m={m} onOpen={onOpen} missing={missing.has(m.id)} />}
+      />
+    </section>
   );
 }
 
@@ -235,6 +284,7 @@ export function MangaLibrary({ scrollRef }: { scrollRef: React.RefObject<HTMLEle
             />
           </section>
         )}
+        <AnilistLists scrollRef={scrollRef} onOpen={openRailTitle} missing={missing} />
         <section id="manga-lists" className="flex flex-col gap-4 -mx-4 px-4 pb-4 -mb-4">
           <h2 className="text-[22px] font-medium tracking-tight text-ink">{t("Lists")}</h2>
           <MyListsTab

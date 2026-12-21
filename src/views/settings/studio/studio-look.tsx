@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "../icons";
 import { Select } from "@/components/studio";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
@@ -77,7 +77,13 @@ export function StudioLookSection({ general = false }: { general?: boolean }) {
           title={t("More themes")}
           description={t("Every Pier theme, your own themes, fonts and the app icon.")}
           onClick={() => setActive("theme")}
-          trailing={<ChevronRight size={16} className="dir-icon text-ink-subtle" aria-hidden />}
+          trailing={
+            <ChevronRight
+              size={20}
+              strokeWidth={2.2}
+              className="shrink-0 text-ink-subtle rtl:-scale-x-100"
+            />
+          }
         />
       )}
       {general && (

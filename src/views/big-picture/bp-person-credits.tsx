@@ -34,7 +34,7 @@ function BpCreditRating({ credit, imdb }: { credit: PersonCredit; imdb?: string 
     return (
       <span
         data-bp-cell-meta
-        className="flex items-center gap-1.5 text-[clamp(13px,1.6vh,18px)] font-semibold tabular-nums text-ink"
+        className="flex items-center gap-1.5 text-[clamp(12px,1.6vh,18px)] font-semibold tabular-nums text-ink"
       >
         <ImdbIcon className="h-[1.25em] w-auto shrink-0" />
         {imdb}
@@ -45,7 +45,7 @@ function BpCreditRating({ credit, imdb }: { credit: PersonCredit; imdb?: string 
   return (
     <span
       data-bp-cell-meta
-      className="flex items-center gap-1.5 text-[clamp(13px,1.6vh,18px)] font-semibold tabular-nums text-ink-muted"
+      className="flex items-center gap-1.5 text-[clamp(12px,1.6vh,18px)] font-semibold tabular-nums text-ink-muted"
     >
       <img
         src={tmdbLogo}
@@ -154,7 +154,7 @@ function BpCreditCard({ credit, onSelect, autofocus, ratings }: CreditCardProps)
       <span className="flex w-full flex-col gap-[2px] p-[clamp(9px,0.9vw,15px)]">
         <span
           data-bp-cell-name
-          className="line-clamp-2 text-[clamp(13px,1.55vh,17.5px)] font-semibold leading-tight text-ink"
+          className="line-clamp-2 text-[clamp(11.5px,1.55vh,17.5px)] font-semibold leading-tight text-ink"
         >
           {meta.name}
         </span>
@@ -162,7 +162,7 @@ function BpCreditCard({ credit, onSelect, autofocus, ratings }: CreditCardProps)
         {sub && (
           <span
             data-bp-cell-meta
-            className="line-clamp-1 text-[clamp(13px,1.6vh,18px)] font-medium leading-tight text-ink-subtle"
+            className="line-clamp-1 text-[clamp(12px,1.6vh,18px)] font-medium leading-tight text-ink-subtle"
           >
             {sub}
           </span>
@@ -264,7 +264,7 @@ export function BpFilterRow({
   const studio = useBpStudio();
   const note = studio
     ? "text-[clamp(13px,1.85vh,20px)] font-medium text-ink-muted"
-    : "text-[clamp(13px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle";
+    : "text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle";
   return (
     // A one-line row would otherwise reserve the 340px row placeholder that the
     // Big Picture tokens give every off-screen [data-bp-row].
@@ -292,7 +292,7 @@ export function BpFilterRow({
                 SFX.click();
                 onChange(o.value);
               }}
-              className={`bp-chip h-[clamp(44px,4.8vh,58px)] shrink-0 rounded-full px-[clamp(14px,1.2vw,22px)] text-[clamp(13px,1.78vh,20px)] font-semibold transition-colors duration-[var(--bp-dur-fast)] ${
+              className={`bp-chip h-[clamp(44px,4.8vh,58px)] shrink-0 rounded-full px-[clamp(14px,1.2vw,22px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold transition-colors duration-[var(--bp-dur-fast)] ${
                 o.value === value
                   ? "bg-[var(--bp-on)] text-ink"
                   : "border border-[var(--bp-edge)] text-ink-subtle"
@@ -308,8 +308,8 @@ export function BpFilterRow({
         <p
           className={`px-[var(--bp-gutter)] font-medium leading-tight tabular-nums ${
             studio
-              ? "pt-[clamp(8px,1.2vh,14px)] text-[clamp(13px,1.75vh,19px)] text-ink-muted"
-              : "pt-[clamp(3px,0.5vh,8px)] text-[clamp(13px,1.4vh,15px)] text-ink-subtle"
+              ? "pt-[clamp(8px,1.2vh,14px)] text-[clamp(12.5px,1.75vh,19px)] text-ink-muted"
+              : "pt-[clamp(3px,0.5vh,8px)] text-[clamp(10.5px,1.4vh,15px)] text-ink-subtle"
           }`}
         >
           {caption}

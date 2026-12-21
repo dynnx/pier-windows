@@ -2,16 +2,19 @@ import {
   AlarmClock,
   ArrowLeft,
   Bell,
+  BellOff,
   BookOpen,
   CalendarClock,
   Check,
   CircleAlert,
   Download,
   Gamepad2,
+  ListChecks,
   Loader2,
   MessageSquare,
   Pause,
   RefreshCw,
+  Settings2,
   Sparkles,
   Tv,
   UserPlus,
@@ -19,11 +22,12 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   RailLabel,
   RailTip,
   railItemClass,
+  useIconRail,
   useRailOpen,
 } from "@/chrome/studio/rail-open";
 import { useWindowButtonsOver } from "@/chrome/studio/use-window-buttons-over";
@@ -63,7 +67,7 @@ type Translate = ReturnType<typeof useT>;
 
 /** Tasks listed before "All tasks" expands the list. */
 const TASKS_SHOWN = 6;
-const CLOSE_MS = 110;
+const CLOSE_MS = 120;
 
 /** On top of the shared rail control: stays lit while the drawer is open. */
 const BELL_OPEN = "data-[open]:bg-[var(--studio-hover)] data-[open]:text-ink";
@@ -89,6 +93,7 @@ export function StudioNotificationCenter({
   const { setView, openSettings } = useView();
   const t = useT();
   const railOpen = useRailOpen();
+  const iconRail = useIconRail();
   const reduced = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -102,6 +107,8 @@ export function StudioNotificationCenter({
   const wasOpen = useRef(false);
   const viewedProfile = useRef(nc.profile);
   const closeTimer = useRef<number | undefined>(undefined);
+  /** Beside the rail the card grows up out of the bell: its bottom, from the window's bottom. */
+  const [rise, setRise] = useState<number | null>(null);
 
   const running = tasks.filter((task) => task.status === "running").length;
   const liveTasks = tasks.filter((task) => task.status === "running" || task.status === "paused");
@@ -122,7 +129,17 @@ export function StudioNotificationCenter({
   const closeRef = useRef(close);
   closeRef.current = close;
 
+  const measure = () => {
+    const bell = bellRef.current?.getBoundingClientRect();
+    setRise(
+      besideRail && bell && bell.height > 0
+        ? Math.max(10, Math.round(window.innerHeight - bell.bottom - 2))
+        : null,
+    );
+  };
+
   const show = (next?: Tab) => {
+    measure();
     window.clearTimeout(closeTimer.current);
     setClosing(false);
     if (next) setTab(next);
@@ -177,9 +194,11 @@ export function StudioNotificationCenter({
     };
     window.addEventListener("keydown", onKey, true);
     window.addEventListener("pointerdown", onPointer, true);
+    window.addEventListener("resize", measure);
     return () => {
       window.removeEventListener("keydown", onKey, true);
       window.removeEventListener("pointerdown", onPointer, true);
+      window.removeEventListener("resize", measure);
     };
   }, [open, detail, settingsOpen]);
 
@@ -302,6 +321,9 @@ export function StudioNotificationCenter({
   useWindowButtonsOver(open);
   const subview = settingsOpen || detail;
   const shownTasks = allTasks ? tasks : tasks.slice(0, Math.max(TASKS_SHOWN, liveTasks.length));
+  const lang = useUiLanguage();
+  // Today, yesterday and everything before: headings only once there is more than one.
+  const days = new Set(nc.items.map((notif) => dayGroup(notif.createdAt)));
   const hasFinished = tasks.some((task) => task.status === "done" || task.status === "failed");
 
   return (
@@ -319,13 +341,26 @@ export function StudioNotificationCenter({
             onClick={() => (open && !closing ? close() : show())}
             className={`${railItemClass(railOpen)} ${BELL_OPEN}`}
           >
-            <Bell size={railOpen ? 20 : 22} strokeWidth={1.8} className="shrink-0" aria-hidden />
+            <Bell
+              size={railOpen || iconRail ? 20 : 22}
+              strokeWidth={1.8}
+              className="shrink-0"
+              aria-hidden
+            />
             <RailLabel>{t("Notifications")}</RailLabel>
             {nc.badge > 0 ? (
               railOpen ? (
                 <span
                   key={nc.badge}
-                  className="studio-anim-badge pointer-events-none flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[var(--studio-notice)] px-1.5 text-[12px] font-bold tabular-nums leading-none text-[var(--studio-notice-ink)]"
+                  className="studio-anim-badge pointer-events-none flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-ink px-1.5 text-[12px] font-bold tabular-nums leading-none text-canvas"
+                >
+                  {nc.badge > 99 ? "99+" : nc.badge}
+                </span>
+              ) : iconRail ? (
+                <span
+                  key={nc.badge}
+                  aria-hidden
+                  className="studio-anim-badge pointer-events-none absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-raised px-1 text-[10px] font-semibold tabular-nums leading-none text-ink ring-2 ring-canvas"
                 >
                   {nc.badge > 99 ? "99+" : nc.badge}
                 </span>
@@ -334,7 +369,7 @@ export function StudioNotificationCenter({
                 <span
                   key={nc.badge}
                   aria-hidden
-                  className="studio-anim-badge pointer-events-none absolute end-2.5 top-2 h-2.5 w-2.5 rounded-full bg-[var(--studio-notice)] ring-2 ring-canvas"
+                  className="studio-anim-badge pointer-events-none absolute end-2.5 top-2 h-2.5 w-2.5 rounded-full bg-ink ring-2 ring-canvas"
                 />
               )
             ) : running > 0 ? (
@@ -355,10 +390,16 @@ export function StudioNotificationCenter({
             aria-label={t("Notices and tasks")}
             data-tv-nav-zone="notifications"
             data-closing={closing ? "" : undefined}
-            className="studio-notify-drawer fixed bottom-[var(--studio-dock-h,0px)] top-0 z-[120] flex flex-col border-e border-edge bg-surface shadow-[var(--studio-shadow-panel)]"
+            className="studio-notify-drawer studio-sheet fixed z-[120] flex flex-col overflow-hidden"
             style={{
-              insetInlineStart: besideRail ? "var(--studio-rail-w, 64px)" : 0,
-              width: "min(360px, 100vw)",
+              insetInlineStart: besideRail ? "calc(var(--studio-rail-w, 64px) + 8px)" : 10,
+              // As tall as what it holds, up to the top of the window.
+              bottom: rise ?? "calc(var(--studio-dock-h, 0px) + 10px)",
+              maxHeight:
+                rise != null
+                  ? `calc(100vh - ${rise + 10}px)`
+                  : "calc(100vh - var(--studio-dock-h, 0px) - 20px)",
+              width: "min(380px, calc(100vw - 20px))",
             }}
           >
             {subview ? (
@@ -369,7 +410,7 @@ export function StudioNotificationCenter({
                     setDetail(null);
                     setSettingsOpen(false);
                   }}
-                  className="flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium text-ink-muted transition-colors hover:bg-elevated hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
+                  className="flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium text-ink-muted transition-colors hover:bg-[var(--studio-hover)] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
                 >
                   <ArrowLeft size={15} strokeWidth={2} aria-hidden /> {t("Back")}
                 </button>
@@ -379,54 +420,68 @@ export function StudioNotificationCenter({
                 <CloseButton onClick={close} label={t("Close")} />
               </div>
             ) : (
-              <div className="flex h-14 shrink-0 items-center gap-2 ps-4 pe-3">
-                <SegmentedPills<Tab>
-                  size="sm"
-                  label={t("Notices and tasks")}
-                  value={tab}
-                  onChange={setTab}
-                  options={[
-                    {
-                      id: "notices",
-                      label: (
-                        <TabLabel
-                          text={t("Notices")}
-                          count={nc.badge}
-                          selected={tab === "notices"}
-                        />
-                      ),
-                    },
-                    {
-                      id: "tasks",
-                      label: (
-                        <TabLabel
-                          text={t("Tasks")}
-                          count={liveTasks.length}
-                          selected={tab === "tasks"}
-                        />
-                      ),
-                    },
-                  ]}
-                />
-                <span className="flex-1" />
-                {nc.loading && tab === "notices" && (
-                  <Loader2
-                    size={14}
-                    className="animate-spin text-ink-subtle motion-reduce:animate-none"
-                    aria-hidden
+              <div className="flex shrink-0 flex-col gap-3 px-4 pb-3 pt-3.5">
+                <div className="flex h-8 items-center gap-1">
+                  <h2 className="min-w-0 flex-1 truncate text-ink">{t("Notifications")}</h2>
+                  {nc.loading && tab === "notices" && (
+                    <Loader2
+                      size={14}
+                      className="me-1 animate-spin text-ink-subtle motion-reduce:animate-none"
+                      aria-hidden
+                    />
+                  )}
+                  {tab === "notices" && (
+                    <IconButton
+                      onClick={() => setSettingsOpen(true)}
+                      label={t("Notification settings")}
+                    >
+                      <Settings2 size={16} strokeWidth={1.8} aria-hidden />
+                    </IconButton>
+                  )}
+                  <CloseButton onClick={close} label={t("Close")} />
+                </div>
+                <div className="flex items-center gap-2">
+                  <SegmentedPills<Tab>
+                    size="sm"
+                    className="studio-notify-tabs"
+                    label={t("Notices and tasks")}
+                    value={tab}
+                    onChange={setTab}
+                    options={[
+                      {
+                        id: "notices",
+                        label: (
+                          <TabLabel
+                            text={t("Notices")}
+                            count={nc.badge}
+                            selected={tab === "notices"}
+                          />
+                        ),
+                      },
+                      {
+                        id: "tasks",
+                        label: (
+                          <TabLabel
+                            text={t("Tasks")}
+                            count={liveTasks.length}
+                            selected={tab === "tasks"}
+                          />
+                        ),
+                      },
+                    ]}
                   />
-                )}
-                {tab === "notices" && nc.items.length > 0 && (
-                  <TextButton onClick={dismissAll}>{t("Dismiss all")}</TextButton>
-                )}
-                {tab === "tasks" && hasFinished && (
-                  <TextButton onClick={clearFinishedTasks}>{t("Clear finished")}</TextButton>
-                )}
-                <CloseButton onClick={close} label={t("Close")} />
+                  <span className="flex-1" />
+                  {tab === "notices" && nc.items.length > 0 && (
+                    <TextButton onClick={dismissAll}>{t("Dismiss all")}</TextButton>
+                  )}
+                  {tab === "tasks" && hasFinished && (
+                    <TextButton onClick={clearFinishedTasks}>{t("Clear finished")}</TextButton>
+                  )}
+                </div>
               </div>
             )}
 
-            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-2 pb-2">
               {settingsOpen ? (
                 <div className="flex flex-col pb-4">
                   <NotificationPreferences onUpdated={() => void nc.refresh()} />
@@ -451,11 +506,11 @@ export function StudioNotificationCenter({
                 />
               ) : tab === "notices" ? (
                 <div
-                  className="studio-notify-list flex flex-col"
+                  className="studio-notify-list flex flex-1 flex-col"
                   data-clearing={clearing ? "" : undefined}
                 >
                   {nc.pending.length > 0 && (
-                    <div className="flex flex-col gap-2 px-4 pb-2">
+                    <div className="flex flex-col gap-2 px-2 pb-2">
                       <span className="px-1 text-[11px] font-medium text-ink-subtle">
                         {t("Friend requests")}
                       </span>
@@ -471,24 +526,36 @@ export function StudioNotificationCenter({
                       ))}
                     </div>
                   )}
-                  {nc.items.map((notif) => (
-                    <NoticeRow
-                      key={notif.id}
-                      notif={notif}
-                      onOpen={openNotif}
-                      onDismiss={nc.dismiss}
-                      reduced={reduced}
-                    />
-                  ))}
+                  {nc.items.map((notif, i) => {
+                    const day = dayGroup(notif.createdAt);
+                    const heading =
+                      days.size > 1 && (i === 0 || dayGroup(nc.items[i - 1].createdAt) !== day);
+                    return (
+                      <Fragment key={notif.id}>
+                        {heading && (
+                          <span className="px-3 pb-1 pt-3 text-[12px] font-medium text-ink-subtle first:pt-1">
+                            {dayLabel(day, lang, t)}
+                          </span>
+                        )}
+                        <NoticeRow
+                          notif={notif}
+                          onOpen={openNotif}
+                          onDismiss={nc.dismiss}
+                          reduced={reduced}
+                        />
+                      </Fragment>
+                    );
+                  })}
                   {noticeCount === 0 && (
                     <Empty
+                      Icon={BellOff}
                       title={t("No notices")}
                       body={t("Invites, finished downloads and other news show up here.")}
                     />
                   )}
                 </div>
               ) : (
-                <div className="flex flex-col">
+                <div className="flex flex-1 flex-col">
                   {shownTasks.map((task) => (
                     <TaskRow
                       key={task.id}
@@ -500,6 +567,7 @@ export function StudioNotificationCenter({
                   ))}
                   {tasks.length === 0 && (
                     <Empty
+                      Icon={ListChecks}
                       title={t("No tasks")}
                       body={t("Downloads, syncing and other background work show up here.")}
                     />
@@ -508,29 +576,24 @@ export function StudioNotificationCenter({
               )}
             </div>
 
-            {!subview && (
-              <div className="flex h-11 shrink-0 items-center border-t border-edge px-5">
-                {tab === "notices" ? (
-                  <FooterLink onClick={() => setSettingsOpen(true)}>
-                    {t("Notification settings")}
-                  </FooterLink>
-                ) : (
-                  <FooterLink
-                    onClick={() => {
-                      // Expand the list first; once everything shows, open the Downloads page.
-                      if (tasks.length > shownTasks.length) {
-                        setAllTasks(true);
-                        return;
-                      }
-                      close();
-                      setView("downloads");
-                    }}
-                  >
-                    {tasks.length > shownTasks.length
-                      ? t("All tasks ({n})", { n: tasks.length })
-                      : t("All tasks")}
-                  </FooterLink>
-                )}
+            {/* The notices' settings sit in the header; the tasks keep a way to the full list. */}
+            {!subview && tab === "tasks" && tasks.length > 0 && (
+              <div className="flex h-11 shrink-0 items-center border-t border-[var(--studio-line)] px-5">
+                <FooterLink
+                  onClick={() => {
+                    // Expand the list first; once everything shows, open the Downloads page.
+                    if (tasks.length > shownTasks.length) {
+                      setAllTasks(true);
+                      return;
+                    }
+                    close();
+                    setView("downloads");
+                  }}
+                >
+                  {tasks.length > shownTasks.length
+                    ? t("All tasks ({n})", { n: tasks.length })
+                    : t("All tasks")}
+                </FooterLink>
               </div>
             )}
           </div>,
@@ -547,7 +610,7 @@ function TabLabel({ text, count, selected }: { text: string; count: number; sele
       {count > 0 && (
         <span
           className={`grid h-[18px] min-w-[18px] place-items-center rounded-full px-1 text-[10.5px] font-semibold tabular-nums leading-none ${
-            selected ? "bg-black/80 text-white" : "text-ink-subtle"
+            selected ? "text-ink-muted" : "text-ink-subtle"
           }`}
         >
           {count > 99 ? "99+" : count}
@@ -562,7 +625,29 @@ function TextButton({ onClick, children }: { onClick: () => void; children: Reac
     <button
       type="button"
       onClick={onClick}
-      className="h-7 shrink-0 rounded-md px-2 text-[13px] font-medium text-ink transition-colors hover:bg-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
+      className="h-7 shrink-0 rounded-full px-2.5 text-[12.5px] font-medium text-ink-muted transition-colors hover:bg-[var(--studio-hover)] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
+    >
+      {children}
+    </button>
+  );
+}
+
+function IconButton({
+  onClick,
+  label,
+  children,
+}: {
+  onClick: () => void;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink-muted transition-colors hover:bg-[var(--studio-hover)] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
     >
       {children}
     </button>
@@ -571,14 +656,9 @@ function TextButton({ onClick, children }: { onClick: () => void; children: Reac
 
 function CloseButton({ onClick, label }: { onClick: () => void; label: string }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={label}
-      className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-ink-muted transition-colors hover:bg-elevated hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
-    >
+    <IconButton onClick={onClick} label={label}>
       <X size={16} strokeWidth={2} aria-hidden />
-    </button>
+    </IconButton>
   );
 }
 
@@ -594,10 +674,13 @@ function FooterLink({ onClick, children }: { onClick: () => void; children: Reac
   );
 }
 
-function Empty({ title, body }: { title: string; body: string }) {
+function Empty({ Icon, title, body }: { Icon: LucideIcon; title: string; body: string }) {
   return (
-    <div className="studio-anim-fade-in flex flex-col items-center gap-1 px-8 pb-10 pt-10 text-center">
-      <span className="text-[13.5px] font-semibold text-ink">{title}</span>
+    <div className="studio-anim-fade-in flex flex-1 flex-col items-center justify-center gap-1 px-8 pb-16 pt-10 text-center">
+      <span className="mb-3 grid h-12 w-12 place-items-center rounded-full bg-[var(--studio-hover)] text-ink-muted">
+        <Icon size={20} strokeWidth={1.8} aria-hidden />
+      </span>
+      <span className="text-[14px] font-semibold text-ink">{title}</span>
       <span className="max-w-[220px] text-[12.5px] leading-relaxed text-ink-muted">{body}</span>
     </div>
   );
@@ -641,16 +724,16 @@ function NoticeRow({
   return (
     <div className="studio-notify-row" data-leaving={leaving ? "" : undefined}>
       <div>
-        <div className="group relative flex items-start gap-3 px-5 py-2.5 transition-colors hover:bg-[var(--studio-hover)]">
+        <div className="group relative flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[var(--studio-hover)]">
           <button
             type="button"
             data-tv-nav-cell=""
             onClick={() => onOpen(notif)}
-            className="absolute inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink/60"
+            className="absolute inset-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink/60"
             aria-label={notif.body ? `${title}. ${notif.body}` : title}
           />
           <IconTile cover={notif.cover} Icon={Icon} />
-          <div className="pointer-events-none flex min-w-0 flex-1 flex-col gap-0.5 pt-[1px]">
+          <div className="pointer-events-none flex min-w-0 flex-1 flex-col gap-0.5 pt-px">
             <span
               className={`line-clamp-2 text-[13px] leading-snug ${notif.read ? "text-ink/85" : "font-medium text-ink"}`}
             >
@@ -664,14 +747,14 @@ function NoticeRow({
           {!notif.read && (
             <span
               aria-hidden
-              className="pointer-events-none absolute start-2 top-[22px] h-1.5 w-1.5 rounded-full bg-ink"
+              className="pointer-events-none absolute start-[3px] top-[24px] h-1.5 w-1.5 rounded-full bg-ink"
             />
           )}
           <button
             type="button"
             onClick={leave}
             aria-label={t("Dismiss")}
-            className="relative z-[1] -me-1 grid h-7 w-7 shrink-0 place-items-center rounded-md text-ink-subtle transition-colors hover:bg-elevated hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
+            className="relative z-[1] -me-1 grid h-7 w-7 shrink-0 place-items-center rounded-full text-ink-subtle opacity-0 transition-[opacity,color,background-color] hover:bg-[var(--studio-hover)] hover:text-ink focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
           >
             <X size={14} strokeWidth={2} aria-hidden />
           </button>
@@ -714,16 +797,16 @@ function TaskRow({
   return (
     <div className="studio-notify-row" data-leaving={leaving ? "" : undefined}>
       <div>
-        <div className="group relative flex items-start gap-3 px-5 py-2.5 transition-colors hover:bg-[var(--studio-hover)]">
+        <div className="group relative flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[var(--studio-hover)]">
           <button
             type="button"
             data-tv-nav-cell=""
             onClick={() => onOpen(task)}
-            className="absolute inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink/60"
+            className="absolute inset-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink/60"
             aria-label={`${title}. ${status}`}
           />
           {/* A plain line icon, as in the reference: the task's kind while it runs, then its outcome. */}
-          <span className="relative grid h-[18px] w-4 shrink-0 place-items-center text-ink-muted">
+          <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[var(--studio-hover)] text-ink-muted">
             {task.status === "paused" ? (
               <Pause size={16} strokeWidth={1.8} aria-hidden />
             ) : task.status === "failed" ? (
@@ -734,7 +817,7 @@ function TaskRow({
               <Icon size={16} strokeWidth={1.8} aria-hidden />
             )}
           </span>
-          <div className="pointer-events-none flex min-w-0 flex-1 flex-col gap-0.5 pt-[1px]">
+          <div className="pointer-events-none flex min-w-0 flex-1 flex-col gap-0.5 pt-px">
             <span className="truncate text-[13px] font-medium leading-snug text-ink">{title}</span>
             <span
               className={`text-[12px] tabular-nums ${task.status === "failed" ? "text-danger/90" : "text-ink-subtle"}`}
@@ -742,9 +825,9 @@ function TaskRow({
               {status}
             </span>
             {task.status !== "done" && task.status !== "failed" && (
-              <span className="mt-1.5 block h-[2px] w-full overflow-hidden rounded-full bg-raised">
+              <span className="mt-1.5 block h-[2px] w-full overflow-hidden rounded-full bg-[var(--studio-hover)]">
                 <span
-                  className={`block h-full rounded-full bg-ink-muted transition-[width] duration-300 ease-out motion-reduce:transition-none ${pct == null && task.status === "running" ? "w-1/3 motion-safe:animate-pulse" : ""}`}
+                  className={`block h-full rounded-full bg-ink transition-[width] duration-300 ease-out motion-reduce:transition-none ${pct == null && task.status === "running" ? "w-1/3 motion-safe:animate-pulse" : ""}`}
                   style={pct != null ? { width: `${Math.max(2, pct)}%` } : undefined}
                 />
               </span>
@@ -755,7 +838,7 @@ function TaskRow({
               type="button"
               onClick={leave}
               aria-label={t("Dismiss")}
-              className="relative z-[1] -me-1 grid h-7 w-7 shrink-0 place-items-center rounded-md text-ink-subtle transition-colors hover:bg-elevated hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
+              className="relative z-[1] -me-1 grid h-7 w-7 shrink-0 place-items-center rounded-full text-ink-subtle opacity-0 transition-[opacity,color,background-color] hover:bg-[var(--studio-hover)] hover:text-ink focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
             >
               <X size={14} strokeWidth={2} aria-hidden />
             </button>
@@ -768,9 +851,16 @@ function TaskRow({
 
 function IconTile({ cover, Icon }: { cover?: string; Icon: LucideIcon }) {
   const [broken, setBroken] = useState(false);
+  const poster = !!cover && !broken;
   return (
-    <span className="relative grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-full bg-raised text-ink-muted">
-      {cover && !broken ? (
+    <span
+      className={`relative grid shrink-0 place-items-center overflow-hidden bg-[var(--studio-hover)] text-ink-muted ${
+        poster
+          ? "h-[48px] w-8 rounded-[6px] shadow-[0_0_0_1px_var(--studio-line)]"
+          : "h-8 w-8 rounded-full"
+      }`}
+    >
+      {poster ? (
         <CoverImg
           src={cover}
           alt=""
@@ -852,6 +942,29 @@ function taskTitle(task: NoticeTask, t: Translate): string {
 }
 
 /** "now", "4 minutes ago", "last week", in the app's language. Refreshes every 30 seconds. */
+type DayGroup = "today" | "yesterday" | "earlier";
+
+function dayGroup(ms: number): DayGroup {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  if (ms >= start.getTime()) return "today";
+  if (ms >= start.getTime() - 86_400_000) return "yesterday";
+  return "earlier";
+}
+
+/** "Today" and "Yesterday" in the app's language from Intl; "Earlier" from the catalogue. */
+function dayLabel(day: DayGroup, lang: string, t: Translate): string {
+  if (day === "earlier") return t("Earlier");
+  let rtf: Intl.RelativeTimeFormat;
+  try {
+    rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
+  } catch {
+    rtf = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+  }
+  const word = rtf.format(day === "today" ? 0 : -1, "day");
+  return word.charAt(0).toLocaleUpperCase(lang) + word.slice(1);
+}
+
 function useRelativeTime(ms: number): string {
   const lang = useUiLanguage();
   const [, tick] = useState(0);

@@ -621,7 +621,7 @@ const PosterCard = memo(function PosterCard({
             <FriendReviewBadges metaId={meta.id} kind={meta.type} className="" avatarSize={22} />
           </div>
         )}
-        <div className={badgeFade}>
+        <div data-card-badges className={badgeFade}>
           {showTop10 && <TopTenRibbon side={settings.top10RibbonSide} />}
           {hasDub && (
             <span

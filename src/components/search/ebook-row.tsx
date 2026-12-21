@@ -47,7 +47,7 @@ export function EBookRow({ items, onClose }: { items: EBook[]; onClose: () => vo
                 {meta && <span className="truncate text-[12.5px] text-ink-muted">{meta}</span>}
                 <span className="flex items-center gap-1 text-[12px] text-ink-subtle">
                   <BookMarked size={11} strokeWidth={2.2} />
-                  {t("eBook")}
+                  {t("Book")}
                 </span>
               </div>
             </button>

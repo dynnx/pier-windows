@@ -1,4 +1,10 @@
 import type { MangaChapter, MangaProvider, MangaSummary } from "@/lib/manga/types";
+import {
+  browserFileUrl,
+  isBrowserPath,
+  readBrowserDir,
+  readBrowserFile,
+} from "@/lib/web/local-files";
 
 const IMG_RE = /\.(jpe?g|png|webp|gif|avif|bmp)$/i;
 const ARCHIVE_RE = /\.(cbz|zip)$/i;
@@ -15,6 +21,23 @@ async function fsMod(): Promise<FsMod> {
 }
 async function coreMod(): Promise<CoreMod> {
   return (coreCache ??= await import("@tauri-apps/api/core"));
+}
+
+// Pier in a browser keeps the picked files in the browser's own storage (lib/web/local-files.ts).
+async function readDirAt(path: string) {
+  if (isBrowserPath(path)) return readBrowserDir(path);
+  const { readDir } = await fsMod();
+  return readDir(path);
+}
+async function readFileAt(path: string): Promise<Uint8Array> {
+  if (isBrowserPath(path)) return readBrowserFile(path);
+  const { readFile } = await fsMod();
+  return readFile(path);
+}
+async function fileSrc(path: string): Promise<string> {
+  if (isBrowserPath(path)) return browserFileUrl(path);
+  const { convertFileSrc } = await coreMod();
+  return convertFileSrc(path);
 }
 
 function sep(base: string): string {
@@ -47,8 +70,7 @@ function mimeFor(name: string): string {
 async function listDir(
   path: string,
 ): Promise<{ dirs: string[]; images: string[]; archives: string[] }> {
-  const { readDir } = await fsMod();
-  const entries = await readDir(path).catch(() => [] as Awaited<ReturnType<typeof readDir>>);
+  const entries = await readDirAt(path).catch(() => []);
   const dirs: string[] = [];
   const images: string[] = [];
   const archives: string[] = [];
@@ -64,15 +86,14 @@ async function listDir(
 }
 
 async function firstCover(mangaPath: string): Promise<string | undefined> {
-  const { convertFileSrc } = await coreMod();
   const { dirs, images } = await listDir(mangaPath);
   const cover = images.find((n) => COVER_RE.test(n));
-  if (cover) return convertFileSrc(joinPath(mangaPath, cover));
-  if (images.length) return convertFileSrc(joinPath(mangaPath, images[0]));
+  if (cover) return fileSrc(joinPath(mangaPath, cover));
+  if (images.length) return fileSrc(joinPath(mangaPath, images[0]));
   for (const d of dirs) {
     const sub = joinPath(mangaPath, d);
     const inner = await listDir(sub);
-    if (inner.images.length) return convertFileSrc(joinPath(sub, inner.images[0]));
+    if (inner.images.length) return fileSrc(joinPath(sub, inner.images[0]));
   }
   return undefined;
 }
@@ -140,8 +161,7 @@ export function makeLocalProvider(root: string): MangaProvider {
       if (ARCHIVE_RE.test(chapterId)) {
         const cached = archiveBlobs.get(chapterId);
         if (cached) return cached;
-        const { readFile } = await fsMod();
-        const bytes = await readFile(chapterId);
+        const bytes = await readFileAt(chapterId);
         const { readCbzImages } = await import("./cbz");
         const imgs = (await readCbzImages(bytes)).sort((a, b) => naturalCmp(a.name, b.name));
         const urls = imgs.map((im) =>
@@ -150,9 +170,8 @@ export function makeLocalProvider(root: string): MangaProvider {
         cacheBlobs(chapterId, urls);
         return urls;
       }
-      const { convertFileSrc } = await coreMod();
       const { images } = await listDir(chapterId);
-      return images.map((name) => convertFileSrc(joinPath(chapterId, name)));
+      return Promise.all(images.map((name) => fileSrc(joinPath(chapterId, name))));
     },
   };
 }

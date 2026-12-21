@@ -21,7 +21,7 @@ const CHIP =
   "inline-flex max-w-full items-center gap-[0.42em] whitespace-nowrap rounded-md bg-[var(--color-canvas)]/95 px-[0.55em] py-[0.3em] text-[clamp(10px,1.3vh,15px)] font-semibold leading-none tabular-nums text-ink";
 
 const STUDIO_CHIP =
-  "inline-flex h-[clamp(20px,3vh,32px)] max-w-full items-center gap-[0.42em] whitespace-nowrap rounded-full bg-black/70 px-[clamp(8px,0.7vw,14px)] text-[clamp(13px,1.65vh,18px)] font-medium leading-none tabular-nums text-white";
+  "inline-flex h-[clamp(20px,3vh,32px)] max-w-full items-center gap-[0.42em] whitespace-nowrap rounded-full bg-black/70 px-[clamp(8px,0.7vw,14px)] text-[clamp(12px,1.65vh,18px)] font-medium leading-none tabular-nums text-white";
 
 const MARK = "h-[1.1em] w-auto max-w-[2.4em] shrink-0 object-contain";
 

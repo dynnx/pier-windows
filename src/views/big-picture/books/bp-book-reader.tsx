@@ -2,11 +2,12 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { ebookParagraphs, ebookTextIdentity } from "@/lib/ebook/chapter-locations";
 import {
   prefetchSourceEBookContent,
-  sourceEBookContent,
   type EBookChapter,
   type EBookChapterContent,
 } from "@/lib/ebook/providers";
+import { sentenceAt } from "@/lib/ebook/read-aloud";
 import { loadEBookProgress, saveEBookProgress, saveEBookResume } from "@/lib/ebook/reader-state";
+import { bookContent } from "@/lib/ebook/saved-books";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { SFX } from "@/lib/sfx";
 import { pushBpBack } from "../bp-back";
@@ -16,15 +17,29 @@ import { setBpFocus } from "../use-bp-focus";
 import { BpBookMenu } from "./bp-book-menu";
 import { bookChapterLabel } from "./bp-book-label";
 import { BOOK_PAPERS, BOOK_SIZES, bookPrefs, saveBookPrefs } from "./bp-books-state";
+import { firstOnPage, pagesOf, partsOf } from "./bp-book-pages";
+import { useBpReadAloud } from "./use-bp-read-aloud";
 
 const SAVE_MS = 600;
 const TOAST_MS = 2_600;
+const READ_ON_MS = 450;
 /** Only this much text is laid out at a time, so a huge chapter opens as fast as a short one. */
 const PART = 24_000;
 
 /** Where to stand once the pages are known: on a paragraph, or at either end. */
-type Place = { line: number } | "start" | "end";
+type Place = { line: number; into?: number } | "start" | "end";
 type Unit = { from: number; to: number } | { image: string };
+
+/** The page that holds the point this far (0 to 1) into a paragraph. */
+function pageInto(el: HTMLElement, child: Element, into: number): number {
+  const parts = partsOf(el, child);
+  let left = into * parts.reduce((sum, part) => sum + part.height, 0) + 1;
+  for (const part of parts) {
+    if (left <= part.height) return part.page;
+    left -= part.height;
+  }
+  return parts.length ? parts[parts.length - 1].page : 0;
+}
 
 function unitsOf(lines: string[], images: string[]): Unit[] {
   const units: Unit[] = [];
@@ -70,6 +85,8 @@ export function BpBookReader({
   const surface = useRef<HTMLButtonElement | null>(null);
   const sheet = useRef<HTMLDivElement | null>(null);
   const place = useRef<Place>(start.fresh ? "start" : { line: -1 });
+  /** The words the text size is being changed around, until the page is turned. */
+  const held = useRef<{ line: number; into: number } | null>(null);
   /** The page each paragraph on the sheet starts on. */
   const starts = useRef<number[]>([]);
   const label = useCallback((one: EBookChapter, at: number) => bookChapterLabel(one, at, t), [t]);
@@ -94,7 +111,7 @@ export function BpBookReader({
     let gone = false;
     setContent(null);
     setFailed(false);
-    sourceEBookContent(bookId, chapter.id, chapter.title)
+    bookContent(bookId, chapter.id, chapter.title)
       .then((got) => {
         if (gone) return;
         const found = unitsOf(got.pdf ? [] : ebookParagraphs(got.text ?? ""), got.images ?? []);
@@ -145,12 +162,15 @@ export function BpBookReader({
       return box ? Math.max(0, Math.round((box.left - left) / step)) : 0;
     });
     const at = place.current;
+    const child = typeof at === "object" && at.into ? el.children[at.line - shown.from] : null;
     const to =
       at === "start"
         ? 0
         : at === "end"
           ? count - 1
-          : (starts.current[Math.max(0, at.line - shown.from)] ?? 0);
+          : child && typeof at === "object"
+            ? pageInto(el, child, at.into ?? 0)
+            : (starts.current[Math.max(0, at.line - shown.from)] ?? 0);
     const next = Math.min(count - 1, to);
     el.scrollLeft = next * step;
     setPages(count);
@@ -164,6 +184,63 @@ export function BpBookReader({
     el.scrollLeft = page * (el.clientWidth + gap);
   }, [page]);
 
+  const readOn = useRef(false);
+  const [moved, setMoved] = useState(0);
+  const mark = useRef<HTMLElement | null>(null);
+  /** Where in the paragraph being read the next page begins. */
+  const over = useRef<{ line: number; offset: number; page: number } | null>(null);
+  const aloud = useBpReadAloud({
+    lines,
+    prefs,
+    onPrefs: (patch) => change(patch),
+    onWord: ({ index: line, offset }) => {
+      const next = over.current;
+      if (!next || line !== next.line || offset < next.offset) return;
+      over.current = null;
+      setPage(next.page);
+    },
+    onFinished: () => {
+      if (chapters[index + 1]) {
+        openChapter(index + 1);
+        readOn.current = true;
+      } else say(t("You have reached the end."));
+    },
+    onFailed: () => say(t("The voice isn't answering. Try again, or pick another one.")),
+  });
+  const { sentence } = aloud;
+  const aloudNow = useRef(aloud);
+  aloudNow.current = aloud;
+
+  // The page goes along with the voice. A sentence that runs on to the next page takes the
+  // page with it when the voice gets there.
+  useLayoutEffect(() => {
+    over.current = null;
+    if (!sentence || !shown || "image" in shown) return;
+    if (sentence.line < shown.from || sentence.line >= shown.to) {
+      const home = units.findIndex(
+        (one) => "to" in one && sentence.line >= one.from && sentence.line < one.to,
+      );
+      if (home < 0) return;
+      place.current = { line: sentence.line };
+      setUnit(home);
+      return;
+    }
+    const el = sheet.current;
+    const words = mark.current;
+    if (!el || !words) return;
+    const on = pagesOf(el, words);
+    if (!on.length) return;
+    held.current = null;
+    setPage(on[0]);
+    const end = on[on.length - 1];
+    if (end > on[0])
+      over.current = {
+        line: sentence.line,
+        offset: sentence.from + firstOnPage(el, words, on[0] + 1),
+        page: on[0] + 1,
+      };
+  }, [sentence, shown, units]);
+
   const last = unit >= units.length - 1 && page >= pages - 1;
   // The first paragraph that starts on this page, or the one that runs through it.
   const lineHere = (): number => {
@@ -174,6 +251,45 @@ export function BpBookReader({
     const through = starts.current.filter((at) => at < page).length - 1;
     return shown.from + Math.max(0, through);
   };
+  // The very first words on this page, also when they are halfway through a long paragraph.
+  const wordsHere = (): { line: number; into: number } => {
+    const el = sheet.current;
+    if (!el || !shown || "image" in shown) return { line: lineHere(), into: 0 };
+    const children = Array.from(el.children);
+    for (let i = 0; i < children.length; i++) {
+      const parts = partsOf(el, children[i]);
+      if (!parts.some((part) => part.page === page)) continue;
+      const all = parts.reduce((sum, part) => sum + part.height, 0);
+      const before = parts.reduce((sum, part) => sum + (part.page < page ? part.height : 0), 0);
+      return { line: shown.from + i, into: all ? before / all : 0 };
+    }
+    return { line: lineHere(), into: 0 };
+  };
+  const readHere = () => {
+    const el = sheet.current;
+    if (!el || !shown || "image" in shown) return;
+    const child = Array.from(el.children).findIndex((one) => pagesOf(el, one).includes(page));
+    if (child < 0) return;
+    const line = shown.from + child;
+    const offset = firstOnPage(el, el.children[child], page);
+    const { from, to } = sentenceAt(lines[line], offset);
+    // Halfway through a sentence at the top of the page: begin with the next one.
+    if (from >= offset) aloud.start(line, from);
+    else if (to < lines[line].length) aloud.start(line, to);
+    else if (line + 1 < shown.to && starts.current[child + 1] === page) aloud.start(line + 1, 0);
+    else aloud.start(line, from);
+  };
+  // After a page turned by hand, or a new chapter, the voice goes on from there.
+  const readHereNow = useRef(readHere);
+  readHereNow.current = readHere;
+  useEffect(() => {
+    if (!readOn.current || !content || !shown) return;
+    const timer = window.setTimeout(() => {
+      readOn.current = false;
+      readHereNow.current();
+    }, READ_ON_MS);
+    return () => window.clearTimeout(timer);
+  }, [content, shown, page, moved]);
   const share = (): number => {
     if (!units.length) return 0;
     if (last) return 100;
@@ -218,7 +334,9 @@ export function BpBookReader({
       const one = chapters[next];
       if (!one) return;
       save.current();
+      readOn.current = aloudNow.current.leave() || readOn.current;
       place.current = at;
+      held.current = null;
       setMenu(false);
       setContent(null);
       setIndex(next);
@@ -230,6 +348,10 @@ export function BpBookReader({
 
   const turn = (way: 1 | -1, repeat: boolean) => {
     if (!content) return;
+    held.current = null;
+    if (!readOn.current) readOn.current = aloud.leave();
+    // Every press waits again, so leafing through pages does not start the voice on each.
+    if (readOn.current) setMoved((n) => n + 1);
     if (way > 0 ? page < pages - 1 : page > 0) {
       setPage(page + way);
       if (!repeat) SFX.pageTurn(way > 0 ? "next" : "prev");
@@ -268,7 +390,8 @@ export function BpBookReader({
       if (!e.key.startsWith("MediaPlay") && e.key !== "MediaPause") return;
       e.preventDefault();
       e.stopPropagation();
-      setMenu((open) => !open);
+      if (aloudNow.current.active) aloudNow.current.toggle();
+      else setMenu((open) => !open);
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
@@ -290,8 +413,11 @@ export function BpBookReader({
   }, [menu]);
 
   const change = (patch: Partial<typeof prefs>) => {
-    // Bigger words move to other pages, so the place is held by its paragraph.
-    place.current = last && !("size" in patch) ? "end" : { line: lineHere() };
+    // Bigger words move to other pages, so the place is held by the words on top of this one.
+    if ("size" in patch) {
+      held.current = held.current ?? wordsHere();
+      place.current = held.current;
+    }
     const next = { ...prefs, ...patch };
     saveBookPrefs(next);
     setPrefs(next);
@@ -342,16 +468,36 @@ export function BpBookReader({
                 className="mb-[0.8em] break-words text-start"
                 style={{ orphans: 2, widows: 2 }}
               >
-                {line}
+                {sentence?.line === shown.from + i ? (
+                  <>
+                    {line.slice(0, sentence.from)}
+                    <span ref={mark} data-book-spoken className={BOOK_PAPERS[prefs.paper].spoken}>
+                      {line.slice(sentence.from, sentence.to)}
+                    </span>
+                    {line.slice(sentence.to)}
+                  </>
+                ) : (
+                  line
+                )}
               </p>
             ))}
           </div>
         )}
-        <p className="flex w-full max-w-[86vw] shrink-0 justify-between gap-[3vw] pt-[2.2vh] text-[clamp(13px,1.75vh,20px)] opacity-60">
+        <p className="flex w-full max-w-[86vw] shrink-0 justify-between gap-[3vw] pt-[2.2vh] text-[clamp(12px,1.75vh,20px)] opacity-60">
           <span dir="auto" className="truncate">
             {chapter ? label(chapter, index) : title}
           </span>
-          <span className="shrink-0 tabular-nums">{content ? `${share()}%` : ""}</span>
+          <span className="shrink-0 tabular-nums">
+            {aloud.active &&
+              `${
+                aloud.status === "loading"
+                  ? t("Getting the voice ready…")
+                  : aloud.status === "paused"
+                    ? t("Paused")
+                    : t("Reading aloud")
+              } · `}
+            {content ? `${share()}%` : ""}
+          </span>
         </p>
       </div>
       {toast && !menu && (
@@ -370,8 +516,18 @@ export function BpBookReader({
           share={content ? share() : 0}
           failed={failed}
           prefs={prefs}
+          aloud={aloud}
           label={label}
           onPrefs={change}
+          onRead={() => {
+            setMenu(false);
+            if (aloud.status === "paused") aloud.toggle();
+            else readHere();
+          }}
+          onStop={() => {
+            readOn.current = false;
+            aloud.stop();
+          }}
           onRetry={() => {
             setMenu(false);
             setAttempt((n) => n + 1);

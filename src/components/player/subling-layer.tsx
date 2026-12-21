@@ -137,7 +137,8 @@ export function SublingLayer(props: Props) {
   // The pointer over Harbor: ask Subling whether something of its own is there.
   useEffect(() => {
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
+      // A button held down is a drag that has its owner already: the seek bar's, or Subling's line.
+      if (event.pointerType === "touch" || event.buttons) return;
       const rect = frameRef.current?.getBoundingClientRect();
       if (!rect) return;
       const target = event.target instanceof Element ? event.target : null;
@@ -184,7 +185,7 @@ export function SublingLayer(props: Props) {
     if (!page) return;
     touchInFrame(page, touchRef.current);
     page.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch") return;
+      if (event.pointerType === "touch" || event.buttons) return;
       setOver(linkRef.current?.pointer(event.clientX, event.clientY, true) ?? false);
     });
     page.document.documentElement.addEventListener("pointerleave", (event) => {

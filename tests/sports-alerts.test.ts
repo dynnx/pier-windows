@@ -11,6 +11,7 @@ import {
   toggleLiveAlert,
   twitchLogin,
 } from "../src/lib/sports/live-alerts.ts";
+import { mayBePlaying, scoreNews, type KnownScores } from "../src/lib/sports/score-alerts.ts";
 import { dueReminderChannels } from "../src/lib/sports/reminder-state.ts";
 import {
   readSportsReminders,
@@ -116,4 +117,40 @@ test("a channel name is taken from a name or an address, and nothing else", () =
     followed: [],
     seen: [],
   });
+});
+
+test("a followed game is told when it starts, scores and ends, and only then", () => {
+  const known: KnownScores = new Map();
+  const at = (state: SportsGame["state"], away: string, home: string, league = "NHL") =>
+    game({
+      league,
+      state,
+      home: { ...side("1", "Home"), score: home },
+      away: { ...side("2", "Away"), score: away },
+    });
+  const look = (one: SportsGame, group = "hockey") =>
+    scoreNews(known, [one], () => group).map((news) => `${news.kind}:${news.changed.join()}`);
+  assert.deepEqual(look(at("pre", "", "")), []);
+  assert.deepEqual(look(at("in", "0", "0")), ["start:"]);
+  assert.deepEqual(look(at("in", "0", "0")), []);
+  assert.deepEqual(look(at("in", "1", "0")), ["score:away"]);
+  assert.deepEqual(look(at("in", "", "")), [], "a feed that forgot the score");
+  assert.deepEqual(look(at("in", "1", "0")), []);
+  assert.deepEqual(look({ ...at("in", "3", "0"), savedAt: 1 }), [], "an old answer");
+  assert.deepEqual(look(at("post", "1", "2")), ["end:"]);
+  assert.deepEqual(look(at("post", "1", "2")), []);
+  assert.equal(mayBePlaying(at("post", "1", "2"), known, START + MINUTE), false);
+
+  // Every basket would be too much.
+  assert.deepEqual(look(at("in", "10", "8", "NBA"), "basketball"), [], "first seen while playing");
+  assert.deepEqual(look(at("in", "12", "8", "NBA"), "basketball"), []);
+  assert.deepEqual(look(at("post", "90", "88", "NBA"), "basketball"), ["end:"]);
+});
+
+test("nothing is asked for while no followed game is on", () => {
+  const known: KnownScores = new Map();
+  assert.equal(mayBePlaying(game(), known, START - 10 * MINUTE), false);
+  assert.equal(mayBePlaying(game(), known, START), true);
+  assert.equal(mayBePlaying(game(), known, START + 9 * 60 * MINUTE), false);
+  assert.equal(mayBePlaying(game({ dateOnly: "2026-12-16" }), known, START), false);
 });

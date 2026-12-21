@@ -188,7 +188,7 @@ function StatBar({ row }: { row: MatchTeamStatRow }) {
 function EventCard({ event, mirrored }: { event: MatchEvent; mirrored: boolean }) {
   return (
     <div
-      className={`flex max-w-[260px] items-center gap-2 rounded-lg bg-elevated px-2.5 py-1.5 ${mirrored ? "flex-row-reverse text-end" : ""}`}
+      className={`sh-moment flex max-w-[260px] items-center gap-2 rounded-lg bg-elevated px-2.5 py-1.5 ${mirrored ? "flex-row-reverse text-end" : ""}`}
     >
       <PlayEventIcon event={event} size={16} />
       <div className="min-w-0">

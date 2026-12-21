@@ -24,7 +24,7 @@ import { useBpNoTitle } from "../bp-focus-meta";
 import { currentBpFocus, setBpFocus } from "../use-bp-focus";
 
 export const GROUP = "mt-[clamp(10px,1.8vh,24px)]";
-export const HEADING = `${GROUP} text-[clamp(13px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle [[data-bp-studio]_&]:mt-[clamp(16px,2.8vh,36px)] [[data-bp-studio]_&]:text-[clamp(17px,2.5vh,28px)] [[data-bp-studio]_&]:font-semibold [[data-bp-studio]_&]:normal-case [[data-bp-studio]_&]:tracking-[-0.01em] [[data-bp-studio]_&]:text-ink`;
+export const HEADING = `${GROUP} text-[clamp(11px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle [[data-bp-studio]_&]:mt-[clamp(16px,2.8vh,36px)] [[data-bp-studio]_&]:text-[clamp(17px,2.5vh,28px)] [[data-bp-studio]_&]:font-semibold [[data-bp-studio]_&]:normal-case [[data-bp-studio]_&]:tracking-[-0.01em] [[data-bp-studio]_&]:text-ink`;
 export const NOTE =
   "max-w-[80ch] text-[clamp(13px,1.8vh,21px)] leading-[1.45] text-ink-subtle [[data-bp-studio]_&]:text-[clamp(14.5px,2vh,22px)] [[data-bp-studio]_&]:text-ink-muted";
 

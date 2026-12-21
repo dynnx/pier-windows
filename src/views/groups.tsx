@@ -62,7 +62,10 @@ export function GroupsView() {
           </div>
 
           <div className="flex flex-col gap-3">
-            <div className="flex h-12 items-center gap-2.5 rounded-full bg-surface px-4 ring-1 ring-edge-soft transition-[box-shadow,background-color] focus-within:bg-elevated focus-within:ring-edge">
+            <div
+              data-search-box=""
+              className="flex h-12 items-center gap-2.5 rounded-full bg-surface px-4 ring-1 ring-edge-soft transition-[box-shadow,background-color] focus-within:bg-elevated focus-within:ring-edge"
+            >
               <Search size={17} className="shrink-0 text-ink-subtle" />
               <input
                 value={d.q}

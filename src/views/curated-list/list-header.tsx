@@ -71,7 +71,7 @@ export function ListHeader({ list }: { list: CuratedList }) {
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas via-canvas/10 to-transparent"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-col gap-5 px-12">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-col gap-5 px-[var(--page-x,3rem)]">
         <span className="text-[11px] font-bold uppercase tracking-[0.36em] text-ink-subtle">
           {t(list.curator)}
         </span>

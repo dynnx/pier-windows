@@ -1,5 +1,5 @@
 import { TeamProfileLink } from "./team-profile-link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useT } from "@/lib/i18n";
 import { ListOrdered } from "lucide-react";
 import { MatchDisclosure } from "./match-disclosure";
@@ -220,17 +220,22 @@ export function StandingsPanel({
   leagueTag,
   highlight = [],
   title,
+  children,
 }: {
   leagueTag: string;
   highlight?: string[];
   title?: string;
+  /** Shows the table open, without a heading, and draws this until and unless there is one. */
+  children?: (loading: boolean) => ReactNode;
 }) {
   const t = useT();
   const [table, setTable] = useState<StandingsTable | null>(null);
+  const [loading, setLoading] = useState(true);
   const [groupId, setGroupId] = useState("");
 
   useEffect(() => {
     let alive = true;
+    setLoading(true);
     setTable(null);
     setGroupId("");
     fetchStandings(leagueTag)
@@ -239,6 +244,9 @@ export function StandingsPanel({
       })
       .catch(() => {
         if (alive) setTable(null);
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
       });
     return () => {
       alive = false;
@@ -257,10 +265,10 @@ export function StandingsPanel({
     return table.groups[0];
   }, [table, groupId, marks]);
 
-  if (!table || !group) return null;
+  if (!table || !group) return children?.(loading) ?? null;
 
-  return (
-    <MatchDisclosure title={title ?? t("Standings")} icon={ListOrdered} scroll={false}>
+  const content = (
+    <>
       {table.groups.length > 1 && (
         <GroupTabs groups={table.groups} selected={group.id} onSelect={setGroupId} />
       )}
@@ -270,6 +278,13 @@ export function StandingsPanel({
         columns={headerSet(t, table.sport)}
         highlight={marks}
       />
+    </>
+  );
+  return children ? (
+    content
+  ) : (
+    <MatchDisclosure title={title ?? t("Standings")} icon={ListOrdered} scroll={false}>
+      {content}
     </MatchDisclosure>
   );
 }

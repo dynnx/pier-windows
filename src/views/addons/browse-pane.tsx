@@ -8,6 +8,7 @@ export function BrowsePane({
   installedIds,
   onOpen,
   onRefetch,
+  grid,
 }: {
   mode: BrowseMode;
   category: string | null;
@@ -16,6 +17,7 @@ export function BrowsePane({
   installedIds: Set<string>;
   onOpen: (id: string) => void;
   onRefetch?: () => void;
+  grid?: boolean;
 }) {
   return (
     <CommunityBrowseList
@@ -26,6 +28,7 @@ export function BrowsePane({
       installedIds={installedIds}
       onOpen={onOpen}
       onChange={onRefetch}
+      grid={grid}
     />
   );
 }

@@ -1142,7 +1142,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Who's watching background",
     section: "account",
-    tab: "stremio",
+    tab: "sync",
     anchorTitle: "Who's watching background",
     keywords: [
       "profile picker background",
@@ -1268,6 +1268,25 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
       "auto update plugins",
       "newer version",
     ],
+  },
+  {
+    label: "Transparency",
+    section: "theme",
+    anchorTitle: "Background",
+    keywords: [
+      "living color",
+      "colors from the artwork",
+      "blended background",
+      "ambient color",
+      "poster colors",
+      "black background",
+    ],
+  },
+  {
+    label: "Seasonal look",
+    section: "theme",
+    anchorTitle: "Seasonal events",
+    keywords: ["falling snow", "halloween look", "summer look", "fireflies", "turn off snow"],
   },
   {
     label: "Custom screensaver",
@@ -3312,7 +3331,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Stremio install links",
     section: "account",
-    tab: "stremio",
+    tab: "sync",
     anchorTitle: "Stremio install links",
     keywords: ["stremio install links", "deeplink", "protocol handler", "install addon"],
   },
@@ -3385,21 +3404,21 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Pier identity (avatar / color)",
     section: "account",
-    tab: "you",
+    tab: "profile",
     anchorTitle: "Your profile",
     keywords: ["avatar", "profile photo", "upload photo", "color", "identity", "picture"],
   },
   {
     label: "Stremio account (email / sign out)",
     section: "account",
-    tab: "stremio",
+    tab: "sync",
     anchorTitle: "Stremio account",
     keywords: ["stremio", "email", "sign out", "logout", "re-authenticate", "login", "account"],
   },
   {
     label: "Profile songs",
     section: "account",
-    tab: "you",
+    tab: "profile",
     anchorTitle: "Profile songs",
     keywords: [
       "profile song",
@@ -3416,7 +3435,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Synced addons",
     section: "account",
-    tab: "nuvio",
+    tab: "sync",
     anchorTitle: "Synced addons",
     keywords: ["synced addons", "addons", "stremio addons", "installed addons"],
   },
@@ -3633,7 +3652,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Pier identity",
     section: "account",
-    tab: "you",
+    tab: "profile",
     anchorTitle: "Your profile",
     keywords: [
       "display name",
@@ -3648,14 +3667,14 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Upload photo",
     section: "account",
-    tab: "you",
+    tab: "profile",
     anchorTitle: "Your profile",
     keywords: ["avatar", "upload", "profile picture", "custom photo", "image", "change avatar"],
   },
   {
     label: "or use one of our avatars",
     section: "account",
-    tab: "you",
+    tab: "profile",
     anchorTitle: "Your profile",
     keywords: [
       "avatar catalog",
@@ -3669,21 +3688,21 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Random avatar",
     section: "account",
-    tab: "you",
+    tab: "profile",
     anchorTitle: "Your profile",
     keywords: ["random", "shuffle", "surprise avatar", "dice"],
   },
   {
     label: "Reset to Stremio avatar",
     section: "account",
-    tab: "you",
+    tab: "profile",
     anchorTitle: "Your profile",
     keywords: ["reset avatar", "default avatar", "remove photo", "revert", "reset to default"],
   },
   {
     label: "Your color",
     section: "account",
-    tab: "you",
+    tab: "profile",
     anchorTitle: "Your profile",
     keywords: [
       "color",
@@ -3698,7 +3717,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Profiles (switch, add, edit)",
     section: "account",
-    tab: "you",
+    tab: "profile",
     anchorTitle: "Your profile",
     keywords: [
       "pin",
@@ -3729,42 +3748,42 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Sign in",
     section: "account",
-    tab: "stremio",
+    tab: "sync",
     anchorTitle: "Stremio account",
     keywords: ["login", "sign in", "stremio", "connect account", "not signed in"],
   },
   {
     label: "Re-authenticate",
     section: "account",
-    tab: "stremio",
+    tab: "sync",
     anchorTitle: "Stremio account",
     keywords: ["reauth", "refresh session", "login again", "expired token", "re-login"],
   },
   {
     label: "Sign out",
     section: "account",
-    tab: "stremio",
+    tab: "sync",
     anchorTitle: "Stremio account",
     keywords: ["logout", "sign out", "log off", "disconnect account"],
   },
   {
     label: "Reveal",
     section: "account",
-    tab: "stremio",
+    tab: "sync",
     anchorTitle: "Stremio account",
     keywords: ["show email", "hide email", "mask email", "privacy", "stremio id"],
   },
   {
     label: "Sync now",
     section: "account",
-    tab: "stremio",
+    tab: "sync",
     anchorTitle: "Synced addons",
     keywords: ["sync addons", "refresh addons", "pull collection", "addon sync", "last synced"],
   },
   {
     label: "Manage",
     section: "account",
-    tab: "stremio",
+    tab: "sync",
     anchorTitle: "Synced addons",
     keywords: ["manage addons", "installed addons", "addons page", "open addons"],
   },
@@ -5218,6 +5237,13 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
     ],
   },
   {
+    label: "Never play without debrid",
+    section: "p2p",
+    tab: "engine",
+    anchorTitle: "Power tools & diagnostics",
+    keywords: ["debrid only", "ip address", "hide ip", "privacy", "torrent", "without debrid"],
+  },
+  {
     label: "Auto-confirm peer-to-peer streaming",
     section: "p2p",
     tab: "engine",
@@ -5350,7 +5376,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Subling in the player",
     section: "subtitles",
-    tab: "languages",
+    tab: "subling",
     anchorTitle: "Subling",
     keywords: [
       "subling",
@@ -5363,14 +5389,14 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Subling's line keys come first",
     section: "subtitles",
-    tab: "languages",
+    tab: "subling",
     anchorTitle: "Subling",
     keywords: ["subling keys", "previous line", "replay line", "line shortcuts"],
   },
   {
     label: "Offer subtitles made from the sound",
     section: "subtitles",
-    tab: "languages",
+    tab: "subling",
     anchorTitle: "Subling",
     keywords: [
       "make subtitles",
@@ -8310,7 +8336,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Catch stremio:// install links inside Pier",
     section: "account",
-    tab: "stremio",
+    tab: "sync",
     anchorTitle: "Stremio install links",
     keywords: [
       "protocol handler",
@@ -8521,14 +8547,14 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Pier account",
     section: "account",
-    tab: "harbor",
+    tab: "sync",
     anchorTitle: "Your Pier account",
     keywords: ["pier account", "github", "sync", "passphrase", "sign in", "log in"],
   },
   {
     label: "Sign in to the community",
     section: "account",
-    tab: "harbor",
+    tab: "sync",
     anchorTitle: "Community",
     keywords: [
       "sign in",
@@ -8542,7 +8568,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Create community account",
     section: "account",
-    tab: "harbor",
+    tab: "sync",
     anchorTitle: "Community",
     keywords: [
       "create account",
@@ -8556,7 +8582,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Claim your handle",
     section: "account",
-    tab: "harbor",
+    tab: "sync",
     anchorTitle: "Community",
     keywords: [
       "handle",
@@ -8571,7 +8597,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Reset password (recovery key)",
     section: "account",
-    tab: "harbor",
+    tab: "sync",
     anchorTitle: "Community",
     keywords: [
       "forgot password",
@@ -8585,21 +8611,21 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Sign out of the community account",
     section: "account",
-    tab: "harbor",
+    tab: "sync",
     anchorTitle: "Community",
     keywords: ["sign out", "logout", "log off", "harbor account", "disconnect"],
   },
   {
     label: "Verified status",
     section: "account",
-    tab: "harbor",
+    tab: "sync",
     anchorTitle: "Community",
     keywords: ["verified", "verification", "verified badge", "checkmark", "ownership"],
   },
   {
     label: "Settings for this profile (shared or independent)",
     section: "account",
-    tab: "profiles",
+    tab: "profile",
     anchorTitle: "Profiles",
     keywords: [
       "profile settings",
@@ -8614,7 +8640,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "PIN-locked profiles",
     section: "account",
-    tab: "profiles",
+    tab: "profile",
     anchorTitle: "Profiles",
     keywords: [
       "pin",
@@ -10805,7 +10831,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "Start as",
     section: "account",
-    tab: "stremio",
+    tab: "sync",
     anchorTitle: "Startup & default",
     keywords: ["default profile", "start as", "skip whos watching", "auto select profile"],
   },
@@ -10922,7 +10948,7 @@ const SETTINGS_OPTIONS: SettingsOption[] = [
   {
     label: "When you open a profile",
     section: "account",
-    tab: "you",
+    tab: "profile",
     anchorTitle: "Profile songs",
     keywords: ["profile open", "on profile switch", "profile startup", "what happens on switch"],
   },

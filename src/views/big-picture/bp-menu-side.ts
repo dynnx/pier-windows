@@ -1,39 +1,121 @@
-import type { ThemeSettings } from "@/lib/theme";
+import type { Settings } from "@/lib/settings/types";
+import { BP_BAR_TOKENS } from "./bp-bar-css";
+import { BP_STUDIO_MENU_TOKENS } from "./bp-studio-menu-css";
 
-// Where Big Picture's menu is. Studio floats it over the page on the left, out of
-// sight until the ring goes left of the page (bp-studio-rail.tsx). Settings →
-// Appearance → Menu can put it across the top instead (bp-studio-bar.tsx). Harbor
-// classic keeps its own top bar (bp-top-bar.tsx).
+// Big Picture's menu sits down the left (bp-side-rail.tsx, drawn like the desktop
+// and Harbor Server sidebar) or across the top (bp-top-bar.tsx). Settings →
+// Appearance → Menu picks it, the same theme.menuPosition the desktop app reads,
+// and Left is the default, except on a television, where a person who never chose gets
+// the top. "Collapse menu" (settings.sidebarCollapsed) folds the
+// left menu down to its icons until the ring moves onto it. In Studio the left menu
+// is bp-studio-rail.tsx in one of two styles (settings.studioMenuStyle): Classic, this
+// same column, or Floating, a panel that the collapse setting puts out of sight.
 //
 // The focus engine asks bpMenuLeft() on every move, so the shell writes the
 // current choice here on each render (syncBpMenu) instead of the engine reading
 // settings. The choice only changes from Settings, so the root attribute that
 // follows it (data-bp-menu) changes once per pick, never per key press.
 let menuLeft = true;
+let menuPanel = false;
+let opening: (() => void) | null = null;
 
 export function bpMenuLeft(): boolean {
   return menuLeft;
 }
 
-export function syncBpMenu(left: boolean): void {
+/** The left menu is Studio's, in either style. The ring goes in only when asked to, and never waits there. */
+export function bpMenuPanel(): boolean {
+  return menuPanel;
+}
+
+export function syncBpMenu(left: boolean, panel = false): void {
   menuLeft = left;
+  menuPanel = left && panel;
 }
 
-export function bpMenuIsLeft(menuPosition: ThemeSettings["menuPosition"], studio: boolean): boolean {
-  return studio && menuPosition !== "top";
+/** Runs just before the ring goes to the menu, so the open page's row can be there for it. */
+export function onBpMenuOpening(fn: () => void): () => void {
+  opening = fn;
+  return () => {
+    if (opening === fn) opening = null;
+  };
 }
 
-// Appended to BP_TOKENS.
+export function bpMenuOpening(): void {
+  opening?.();
+}
+
+/** Big Picture is the same television screen on every Pier: the menu runs across the top unless
+ *  Left was picked (here or in the desktop app's Appearance → Interface → Menu). */
+export function bpMenuIsLeft(menuPosition: "left" | "top" | undefined): boolean {
+  return menuPosition === "left";
+}
+
+type MenuSettings = Pick<Settings, "sidebarCollapsed" | "studioRailOpen" | "studioMenuStyle"> & {
+  theme: Pick<Settings["theme"], "menuPosition">;
+};
+
+/** Studio's left menu is the floating panel rather than the classic column. */
+export function bpMenuFloats(s: MenuSettings, studio: boolean): boolean {
+  return studio && bpMenuIsLeft(s.theme.menuPosition) && s.studioMenuStyle === "floating";
+}
+
+// "Collapse menu". The floating panel has its own setting and starts closed, as on the
+// desktop app. The classic column, the top bar and kids profiles share the older one.
+export function bpMenuCollapsed(s: MenuSettings, studio: boolean): boolean {
+  return bpMenuFloats(s, studio) ? !s.studioRailOpen : s.sidebarCollapsed;
+}
+
+export function bpMenuCollapsePatch(
+  s: MenuSettings,
+  studio: boolean,
+  collapsed: boolean,
+): Partial<Settings> {
+  return bpMenuFloats(s, studio) ? { studioRailOpen: !collapsed } : { sidebarCollapsed: collapsed };
+}
+
+// Appended to BP_TOKENS. The sidebar is a fixed column, sized like the desktop
+// and server sidebar (240px on a 720px-tall window), and the page starts after
+// it. Only the top offset shrinks, since there is no bar above the page.
+//
+// Collapsed, the column is as wide as one icon row (two paddings each side of the
+// icon, like the open rows) and the page starts there. Opening it as the ring
+// arrives widens only the column, which is absolutely placed over the page, so
+// the page itself never moves or lays out again.
 export const BP_SIDE_RAIL_TOKENS = `
-/* The floating menu (bp-studio-rail.tsx). The page has the whole screen; the panel
-   slides in over it. Sizes are in vh, so every window shape shows the same menu. */
 [data-bp-root][data-bp-root][data-bp-menu="left"] {
+  --bp-rail-w: calc(clamp(200px, 33vh, 400px) + var(--bp-safe-x, 0px));
+  --bp-rail-open-w: var(--bp-rail-w);
+  --bp-rail-item-h: clamp(28px, 4.9vh, 60px);
   --bp-gutter: max(clamp(28px, 3.8vw, 72px), calc(var(--bp-safe-x, 0px) + 12px));
+  --bp-rail-font: clamp(13px, 2.15vh, 26px);
+  --bp-rail-icon: clamp(18px, 3.1vh, 36px);
   --bp-bar-h: calc(clamp(44px, 6.5vh, 72px) + var(--bp-safe-y, 0px));
-  --bp-page-top: calc(var(--bp-bar-h) + clamp(14px, 2.6vh, 34px));
-  --bp-panel-w: 40.56vh;
-  --bp-panel-gap: max(2.5vh, var(--bp-safe-y, 0px));
-  --bp-panel-x: max(2.5vh, var(--bp-safe-x, 0px));
+  --bp-page-top: calc(var(--bp-bar-h) + clamp(6px, 1vh, 16px));
+}
+[data-bp-root][data-bp-root][data-bp-menu="left"][data-bp-menu-mini] {
+  --bp-rail-open-w: calc(clamp(200px, 33vh, 400px) + var(--bp-safe-x, 0px));
+  --bp-rail-w: calc(4 * clamp(11px, 2.2vh, 26px) + var(--bp-rail-icon) + 1px + var(--bp-safe-x, 0px));
+}
+[data-bp-side-rail][data-bp-rail-mini] {
+  transition: width var(--bp-dur-fast) var(--bp-ease), box-shadow var(--bp-dur-fast) var(--bp-ease);
+}
+[data-bp-side-rail][data-bp-rail-mini]:not([data-bp-rail-open]) [data-bp-rail-label],
+[data-bp-side-rail][data-bp-rail-mini]:not([data-bp-rail-open]) [data-bp-rail-wordmark] {
+  display: none;
+}
+[data-bp-side-rail][data-bp-rail-mini]:not([data-bp-rail-open]) [data-bp-rail-brand] {
+  justify-content: center;
+  padding-inline: 0;
+}
+[data-bp-side-rail][data-bp-rail-mini][data-bp-rail-open] {
+  width: var(--bp-rail-open-w);
+  box-shadow: 18px 0 48px -12px rgba(0, 0, 0, 0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-bp-side-rail][data-bp-rail-mini] {
+    transition: none;
+  }
 }
 
 /* Top menu on the television. The hero heights in bp-tokens.ts are measured for
@@ -50,6 +132,25 @@ export const BP_SIDE_RAIL_TOKENS = `
 }
 [data-bp-root][data-bp-tv]:not([data-bp-menu="left"]) [data-bp-hero-mode="slim"] [data-bp-hero-box] {
   height: calc(78px - var(--bp-hero-trim));
+}
+/* Harbor classic and kids: the low hero has no room for the name under the bar. */
+[data-bp-root][data-bp-tv]:not([data-bp-menu="left"]) [data-bp-hero-mode="slim"] [data-bp-hero-logo],
+[data-bp-root][data-bp-tv]:not([data-bp-menu="left"]) [data-bp-hero-mode="slim"] [data-bp-hero-title],
+[data-bp-root][data-bp-tv]:not([data-bp-menu="left"]) [data-bp-anime-hero="slim"] [data-bp-anime-logo] {
+  display: none;
+}
+/* In their place the one-line title, as Studio does (bp-studio-tokens.ts). */
+[data-bp-root][data-bp-tv]:not([data-bp-studio]):not([data-bp-menu="left"]) [data-bp-hero-mode="slim"] [data-bp-hero-short],
+[data-bp-root][data-bp-tv]:not([data-bp-studio]):not([data-bp-menu="left"]) [data-bp-anime-hero="slim"] [data-bp-hero-short] {
+  display: block;
+  flex: none;
+}
+/* One line more than the scores, for that title (24px at 1.3). Studio sizes its own. */
+[data-bp-root][data-bp-tv]:not([data-bp-studio]):not([data-bp-menu="left"]) [data-bp-hero-mode="slim"] [data-bp-hero-box] {
+  height: calc(78px + 32px - var(--bp-hero-trim));
+}
+[data-bp-root][data-bp-tv]:not([data-bp-studio]):not([data-bp-menu="left"]) [data-bp-anime-hero="slim"] {
+  height: calc(var(--bp-page-top) + 78px + 32px - var(--bp-hero-trim));
 }
 [data-bp-root][data-bp-tv]:not([data-bp-menu="left"]) [data-bp-anime-hero="top"] {
   height: calc(var(--bp-page-top) + 186px - var(--bp-hero-trim));
@@ -71,82 +172,14 @@ export const BP_SIDE_RAIL_TOKENS = `
   }
 }
 
-[data-bp-studio-rail] {
-  position: absolute;
-  inset-block: var(--bp-panel-gap);
-  inset-inline-start: var(--bp-panel-x);
-  z-index: 32;
-  display: flex;
-  flex-direction: column;
-  width: var(--bp-panel-w);
-  padding-block: 1.4vh;
-  border-radius: 2.5vh;
-  color: var(--color-ink-muted);
-  background: color-mix(in srgb, var(--color-elevated) 72%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 10%, transparent),
-    0 2.4vh 7vh -1.6vh rgb(0 0 0 / 0.65);
-  contain: layout;
-  opacity: 0;
-  pointer-events: none;
-  translate: calc(-100% - var(--bp-panel-x)) 0;
-  transition: translate var(--bp-dur) var(--bp-ease), opacity var(--bp-dur-fast) linear;
-}
-[dir="rtl"] [data-bp-studio-rail] {
-  translate: calc(100% + var(--bp-panel-x)) 0;
-}
-[data-bp-studio-rail][data-bp-rail-open],
-[dir="rtl"] [data-bp-studio-rail][data-bp-rail-open] {
-  opacity: 1;
-  pointer-events: auto;
-  translate: 0 0;
-  -webkit-backdrop-filter: blur(34px) saturate(1.7);
-  backdrop-filter: blur(34px) saturate(1.7);
-}
-/* A television's browser pays too much for the blur. */
-[data-bp-tv] [data-bp-studio-rail][data-bp-studio-rail][data-bp-studio-rail] {
-  background: var(--color-elevated);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-[data-bp-rail-shade] {
-  position: absolute;
-  inset: 0;
-  z-index: 31;
-  background: rgb(0 0 0 / 0.5);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--bp-dur) linear;
-}
-[data-bp-studio-rail][data-bp-rail-open] + [data-bp-rail-shade] {
-  opacity: 1;
-  pointer-events: auto;
-}
-/* Pier's name in the corner, where the panel's own sits. A click opens the menu. */
-[data-bp-menu-open] {
-  position: absolute;
-  top: calc(var(--bp-safe-y, 0px) + 1.9vh);
-  inset-inline-start: var(--bp-gutter);
-  z-index: 30;
-  height: 4.4vh;
-  padding: 0;
-  cursor: pointer;
-}
-/* The panel brings its own. */
-[data-bp-menu-open][data-bp-rail-open] {
-  visibility: hidden;
-}
+/* What the Studio bar (bp-studio-bar.tsx) is drawn with, in vh so a 960x540 and a
+   1280x720 page look the same. The panel down the side has its own sheet. */
 [data-bp-nav-brand] {
   display: flex;
   flex: none;
   align-items: center;
   gap: 1.4vh;
   color: var(--color-ink);
-}
-[data-bp-studio-rail] > [data-bp-nav-brand] {
-  height: 5.6vh;
-  margin-bottom: 0.8vh;
-  padding-inline-start: 2.6vh;
-  gap: 1.6vh;
 }
 [data-bp-nav-brand] > svg,
 [data-bp-nav-brand] > img {
@@ -161,16 +194,6 @@ export const BP_SIDE_RAIL_TOKENS = `
   letter-spacing: -0.025em;
   white-space: nowrap;
 }
-[data-bp-studio-rail] > nav {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden auto;
-  padding: 0 1.4vh;
-  scrollbar-width: none;
-}
-[data-bp-studio-rail] > nav::-webkit-scrollbar {
-  display: none;
-}
 [data-bp-nav-item] {
   position: relative;
   display: flex;
@@ -183,87 +206,6 @@ export const BP_SIDE_RAIL_TOKENS = `
   white-space: nowrap;
   color: var(--color-ink-muted);
   transition: transform var(--bp-dur-fast) var(--bp-ease);
-}
-[data-bp-studio-rail] [data-bp-nav-item] {
-  width: 100%;
-  height: 5.84vh;
-  padding-inline: 1.4vh;
-  gap: 1.7vh;
-  border-radius: 1.4vh;
-  font-size: 2.5vh;
-  color: var(--color-ink);
-}
-[data-bp-studio-rail] [data-bp-nav-item] + [data-bp-nav-item],
-[data-bp-studio-rail] [data-bp-nav-item] + [data-bp-nav-pages],
-[data-bp-studio-rail] [data-bp-nav-pages] + [data-bp-nav-item] {
-  margin-top: 0.28vh;
-}
-[data-bp-studio-rail] [data-bp-nav-item][data-bp-tab-on="true"] {
-  font-weight: 600;
-}
-[data-bp-studio-rail] [data-bp-nav-item] > [data-bp-nav-name] {
-  flex: 1;
-  text-align: start;
-}
-/* Search has a darker plate of its own, so it reads as a field. */
-[data-bp-studio-rail] [data-bp-nav-item][data-bp-nav-look="search"] {
-  width: auto;
-  height: 5.6vh;
-  margin: 0 1.4vh 1.4vh;
-  color: var(--color-ink-muted);
-}
-[data-bp-studio-rail]
-  [data-bp-nav-look="search"]:not([data-bp-tab-on="true"]):not([data-bp-focus="true"]) {
-  background: color-mix(in srgb, var(--color-canvas) 55%, transparent);
-}
-/* A page inside Library or More. */
-[data-bp-studio-rail] [data-bp-nav-item][data-bp-nav-look="page"] {
-  height: 5.2vh;
-  padding-inline-start: 5.74vh;
-  font-size: 2.3vh;
-}
-[data-bp-studio-rail]
-  [data-bp-nav-look="page"]:not([data-bp-tab-on="true"]):not([data-bp-focus="true"]) {
-  color: var(--color-ink-muted);
-}
-[data-bp-nav-pages] {
-  animation: bp-nav-pages var(--bp-dur-fast) var(--bp-ease) backwards;
-}
-@keyframes bp-nav-pages {
-  from {
-    opacity: 0;
-    transform: translateY(-1vh);
-  }
-}
-[data-bp-nav-item] > [data-bp-nav-fold] {
-  flex: none;
-  width: 2.2vh;
-  height: 2.2vh;
-  opacity: 0.7;
-  transition: transform var(--bp-dur-fast) var(--bp-ease);
-}
-[dir="rtl"] [data-bp-nav-fold] {
-  transform: rotate(180deg);
-}
-[data-bp-nav-item][aria-expanded="true"] > [data-bp-nav-fold] {
-  transform: rotate(90deg);
-}
-[data-bp-rail-cut="top"] {
-  mask-image: linear-gradient(transparent, #000 4vh);
-}
-[data-bp-rail-cut="bottom"] {
-  mask-image: linear-gradient(#000 calc(100% - 4vh), transparent);
-}
-[data-bp-rail-cut="both"] {
-  mask-image: linear-gradient(transparent, #000 4vh, #000 calc(100% - 4vh), transparent);
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-bp-nav-pages] {
-    animation: none;
-  }
-  [data-bp-nav-item] > [data-bp-nav-fold] {
-    transition: none;
-  }
 }
 [data-bp-nav-item="icon"] {
   width: 5.2vh;
@@ -280,31 +222,23 @@ export const BP_SIDE_RAIL_TOKENS = `
   width: 100%;
   height: 100%;
 }
-[data-bp-nav-item] > [data-bp-nav-name] {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.3;
-}
 [data-bp-nav-item][data-bp-tab-on="true"] {
   color: var(--color-ink);
 }
-/* The open room's plate. */
+/* The open room's plate. The television's Chrome 87 has no color-mix. */
 [data-bp-nav-item][data-bp-tab-on="true"]:not([data-bp-focus="true"])::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  background: var(--color-ink);
+  opacity: 0.11;
 }
 [data-bp-root] [data-bp-nav-item][data-bp-focus="true"] {
   background: var(--color-ink);
   color: var(--color-canvas);
   transform: scale(1.025);
-}
-[data-bp-root] [data-bp-studio-rail] [data-bp-nav-item][data-bp-focus="true"]:not([data-bp-press="true"]) {
-  transform: none;
 }
 /* The app's keyboard outline would double the fill; the repeats outrank it. */
 [data-bp-root] [data-bp-nav-item][data-bp-nav-item][data-bp-nav-item][data-bp-focus="true"] {
@@ -316,41 +250,6 @@ export const BP_SIDE_RAIL_TOKENS = `
 }
 [data-bp-root] [data-bp-nav-item][data-bp-focus="true"][data-bp-press="true"] {
   transform: scale(0.98);
-}
-[data-bp-rail-foot] {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  margin-inline: 1.4vh;
-  padding-top: 1vh;
-}
-[data-bp-nav-count] {
-  margin-inline-start: auto;
-  font-size: 2.1vh;
-  font-variant-numeric: tabular-nums;
-}
-[data-bp-nav-item] > [data-bp-nav-face] {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 3.7vh;
-  height: 3.7vh;
-  margin-inline: -0.45vh;
-  overflow: hidden;
-  border-radius: 50%;
-  font-size: 1.6vh;
-  font-weight: 700;
-}
-[data-bp-nav-face] > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-[data-bp-nav-head] {
-  padding: 1vh 1.4vh 1.2vh;
-  font-size: 2.1vh;
-  line-height: 1.3;
-  color: var(--color-ink-muted);
 }
 /* The profile button has pixel minimums that outgrow a 540 high page. */
 [data-bp-studio-bar] button:not([data-bp-nav-item]) {
@@ -444,13 +343,11 @@ export const BP_SIDE_RAIL_TOKENS = `
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-bp-nav-item],
-  [data-bp-studio-rail],
-  [data-bp-rail-shade] {
+  [data-bp-nav-item] {
     transition: none;
   }
   [data-bp-root] [data-bp-nav-item][data-bp-nav-item][data-bp-focus="true"] {
     transform: none;
   }
 }
-`;
+${BP_STUDIO_MENU_TOKENS}${BP_BAR_TOKENS}`;

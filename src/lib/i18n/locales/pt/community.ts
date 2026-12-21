@@ -17,6 +17,12 @@ const community: Record<string, string> = {
   "No comics source is on.": "Nenhuma fonte de quadrinhos está ativada.",
   "Manage sources": "Gerenciar fontes",
   "Adding…": "Adicionando…",
+  "No add-ons match": "Nenhum addon corresponde",
+  "Reading the list…": "Lendo a lista…",
+  "Movies and TV": "Filmes e TV",
+  "Stremio add-ons": "Addons do Stremio",
+  "If you have a link to one, add it here.": "Se você tiver um link, adicione aqui.",
+  "Nothing else to add here": "Não há mais nada para adicionar aqui",
 };
 
 export default community;

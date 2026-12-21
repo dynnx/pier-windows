@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowUpRight, LoaderCircle, Search, Shield, Trophy } from "lucide-react";
 import { ModalShell } from "@/components/modal-shell";
 import { useT, useUiLanguage } from "@/lib/i18n";
@@ -10,6 +10,9 @@ import {
 } from "@/lib/sports/team-profile";
 import { hubLeague } from "@/lib/sports/hub-data";
 import { getLeagueLabel } from "@/lib/sports/espn";
+import { useScoreCover } from "@/lib/sports/hide-scores";
+import { StandingsPanel } from "./standings-panel";
+import { TeamSchedule } from "./team-schedule";
 import { AthleteProfile } from "./athlete-profile";
 import { LeagueLogo } from "./league-logo";
 import { TeamLinkIcon, TeamFactValue } from "./team-profile-details";
@@ -30,6 +33,19 @@ function TeamImage({ src, player = false }: { src?: string; player?: boolean }) 
     />
   ) : (
     <Shield aria-hidden size={player ? 24 : 48} />
+  );
+}
+
+/** A result of this source, covered like every other score until it is asked for. */
+function EventScore({ id, score }: { id: string; score: string }) {
+  const t = useT();
+  const { covered, reveal } = useScoreCover(`team-event:${id}`);
+  return covered ? (
+    <button type="button" className="sh-text-button" onClick={reveal}>
+      {t("Show the score")}
+    </button>
+  ) : (
+    <b>{score}</b>
   );
 }
 
@@ -84,6 +100,7 @@ export function TeamProfile({ team, onClose }: { team: TeamIdentity; onClose: ()
     <ModalShell closing={false} onDismiss={onClose} width={1100} labelledBy={titleId}>
       <article
         className="sh-team-profile"
+        style={data?.color ? ({ "--sh-team": data.color } as CSSProperties) : undefined}
         onKeyDown={(event) => {
           if (event.key !== "Tab" || athlete) return;
           const buttons = Array.from(
@@ -138,9 +155,10 @@ export function TeamProfile({ team, onClose }: { team: TeamIdentity; onClose: ()
         <nav className="sh-team-profile-tabs" aria-label={t("Team profile")}>
           {[
             "Overview",
+            ...(league && team.id ? ["Schedule", "Standings"] : []),
             "Roster",
             "Statistics",
-            "Results",
+            ...(league && team.id ? [] : ["Results"]),
             ...(espnTeamPath(team) ? ["Injuries"] : []),
             "Honors",
             ...(espnTeamPath(team) ? ["News"] : []),
@@ -204,6 +222,18 @@ export function TeamProfile({ team, onClose }: { team: TeamIdentity; onClose: ()
                 </p>
               )}
             </>
+          )}
+          {tab === "Schedule" && league && (
+            <TeamSchedule leagueKey={league.key} team={team} onClose={onClose} />
+          )}
+          {tab === "Standings" && (
+            <StandingsPanel leagueTag={team.league} highlight={[team.id]}>
+              {(waiting) => (
+                <p className="sh-team-profile-empty" role="status">
+                  {t(waiting ? "Loading team details…" : "No standings from this source.")}
+                </p>
+              )}
+            </StandingsPanel>
           )}
           {tab === "Roster" && (
             <>
@@ -304,7 +334,7 @@ export function TeamProfile({ team, onClose }: { team: TeamIdentity; onClose: ()
                         .join(" · ")}
                     </small>
                   </span>
-                  <b>{event.score}</b>
+                  {event.score && <EventScore id={event.id} score={event.score} />}
                   {event.sourceUrl && (
                     <button
                       className="sh-icon"

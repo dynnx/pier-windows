@@ -32,7 +32,7 @@ const CHIP =
 const CHIP_ON = "bg-[var(--bp-on)] text-ink";
 const CHIP_OFF = "border border-[var(--bp-edge-2)] text-ink";
 const LABEL =
-  "shrink-0 pe-[clamp(6px,0.6vw,12px)] text-[clamp(13px,1.5vh,17px)] font-bold uppercase tracking-[0.16em] text-ink-subtle";
+  "shrink-0 pe-[clamp(6px,0.6vw,12px)] text-[clamp(11.5px,1.5vh,17px)] font-bold uppercase tracking-[0.16em] text-ink-subtle";
 const MUTED = "text-[clamp(13px,1.8vh,20px)] font-medium text-ink-subtle";
 // line-clamp sets display:-webkit-box, so it can never share a class with the
 // flex status lines. Two consts, never one.
@@ -44,11 +44,11 @@ const LINE_OFF = "border-[var(--bp-edge)] bg-[var(--bp-panel)]";
 const DISC =
   "flex h-[clamp(44px,5vh,60px)] w-[clamp(44px,5vh,60px)] shrink-0 items-center justify-center rounded-full bg-[var(--bp-panel-2)] group-data-[bp-focus=true]:bg-[var(--bp-void)]/25";
 const BADGE =
-  "shrink-0 rounded-full bg-[var(--bp-glass)] px-[clamp(8px,0.7vw,13px)] py-[3px] text-[clamp(13px,1.35vh,15px)] font-bold uppercase tracking-[0.12em] group-data-[bp-focus=true]:bg-[var(--bp-void)]/25";
+  "shrink-0 rounded-full bg-[var(--bp-glass)] px-[clamp(8px,0.7vw,13px)] py-[3px] text-[clamp(10.5px,1.35vh,15px)] font-bold uppercase tracking-[0.12em] group-data-[bp-focus=true]:bg-[var(--bp-void)]/25";
 const S_CHIP =
   "flex h-[clamp(42px,5vh,58px)] shrink-0 items-center gap-[clamp(6px,0.5vw,10px)] whitespace-nowrap rounded-full bg-raised px-[clamp(15px,1.3vw,25px)] text-[clamp(14px,1.95vh,21px)] font-medium text-ink transition-colors duration-[var(--bp-dur-fast)]";
 const S_BADGE =
-  "shrink-0 rounded-full bg-[color-mix(in_srgb,currentColor_12%,transparent)] px-[clamp(8px,0.7vw,13px)] py-[2px] text-[clamp(13px,1.6vh,17px)] font-medium";
+  "shrink-0 rounded-full bg-[color-mix(in_srgb,currentColor_12%,transparent)] px-[clamp(8px,0.7vw,13px)] py-[2px] text-[clamp(12px,1.6vh,17px)] font-medium";
 const TEXT = { label: LABEL, muted: MUTED, note: NOTE };
 const S_TEXT_SET = {
   label: `${S_LABEL} pe-[clamp(4px,0.4vw,8px)]`,
@@ -182,7 +182,7 @@ export function SubLine(p: {
             ))}
           </span>
           {p.detail && (
-            <span className="line-clamp-1 text-[clamp(13px,1.6vh,18px)] font-medium opacity-65">
+            <span className="line-clamp-1 text-[clamp(12px,1.6vh,18px)] font-medium opacity-65">
               {p.detail}
             </span>
           )}

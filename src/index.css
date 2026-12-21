@@ -4452,6 +4452,8 @@ html:not([data-input-modality="pointer"])
       .hset-title[tabindex="-1"],
       .music-library-playlist-hero[tabindex="-1"],
       [data-search-overlay] input,
+      [data-jump] input,
+      [data-swipe][tabindex="-1"],
       [data-settings-search-field] input,
       .music-genre-search input,
       [data-plugins-search] input
@@ -6052,6 +6054,7 @@ html:not([data-input-modality="pointer"]) [data-settings-search-field]:has(input
 }
 
 .hset-osslist {
+  overflow-x: clip;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
   gap: 2px 40px;

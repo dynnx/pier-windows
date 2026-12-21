@@ -3,7 +3,6 @@ import { Bell, BellRing, ExternalLink, Eye, Heart } from "lucide-react";
 import { openUrl } from "@/lib/window";
 import { useUiLanguage } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
-import { useView } from "@/lib/view";
 import { getLeagueLabel } from "@/lib/sports/espn-leagues";
 import type { LeagueDef, SportsGame, SportsMatchDetail, SportsSide } from "@/lib/sports/espn-types";
 import { formatSportsEventDate } from "@/lib/sports/event-date";
@@ -27,6 +26,7 @@ import { useAthletePortrait } from "@/views/sports/use-athlete-portrait";
 import { useBoxingEvent } from "@/views/sports/use-boxing-event";
 import { useMatchDetail } from "@/views/sports/use-match-detail";
 import { useBpT } from "../bp-i18n";
+import { bpTvShell } from "../bp-logic";
 import type { BpDetailAction } from "../use-bp-detail-actions";
 
 const INDIVIDUAL = new Set(["tennis", "combat", "golf", "motorsport"]);
@@ -141,7 +141,6 @@ export function useBpSportsEventActions(data: BpSportsEventData): BpDetailAction
   const t = useBpT();
   const { game, league, group } = data;
   const { settings } = useSettings();
-  const { openSettings } = useView();
   const favourites = useFavourites();
   const reminders = useSportsReminders();
   const id = reminderId(game);
@@ -160,22 +159,19 @@ export function useBpSportsEventActions(data: BpSportsEventData): BpDetailAction
       saveSportsReminder(null, id);
       return;
     }
-    if (channels.length === 0) {
-      openSettings("webhooks");
-      return;
-    }
     saveSportsReminder({
       id,
       name: game.context?.name || `${game.away.name} · ${game.home.name}`,
       league: game.league,
       startMs: game.startMs,
       leadMinutes: DEFAULT_LEAD,
-      channels: [...channels],
-      sent: {},
+      channels: ["desktop", ...channels],
+      // Followed after it began: there is no start left to tell.
+      sent: game.state === "in" ? { desktop: Date.now() } : {},
       attempted: {},
       failed: [],
     });
-  }, [reminded, id, channels, game, openSettings]);
+  }, [reminded, id, channels, game]);
 
   return useMemo(() => {
     const out: BpDetailAction[] = [];
@@ -198,9 +194,15 @@ export function useBpSportsEventActions(data: BpSportsEventData): BpDetailAction
         key: "reminder",
         label: reminded
           ? t("Reminder set")
-          : channels.length === 0
-            ? t("Set up reminders")
-            : t("Remind me {n} minutes before", { n: DEFAULT_LEAD }),
+          : t("Remind me {n} minutes before", { n: DEFAULT_LEAD }),
+        icon: reminded ? BellRing : Bell,
+        active: reminded,
+        onPress: toggleReminder,
+      });
+    } else if (game.state === "in" && settings.sportsScoreAlerts && bpTvShell()) {
+      out.push({
+        key: "reminder",
+        label: reminded ? t("Following this game") : t("Follow this game"),
         icon: reminded ? BellRing : Bell,
         active: reminded,
         onPress: toggleReminder,
@@ -233,5 +235,5 @@ export function useBpSportsEventActions(data: BpSportsEventData): BpDetailAction
       });
     }
     return out;
-  }, [t, game, data.covered, data.reveal, reminded, channels.length, toggleReminder, group, leagueKey, favourites]);
+  }, [t, game, data.covered, data.reveal, reminded, settings.sportsScoreAlerts, toggleReminder, group, leagueKey, favourites]);
 }

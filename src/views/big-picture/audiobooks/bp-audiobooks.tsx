@@ -513,7 +513,7 @@ function BookTile({
           >
             {audiobookTitle(item)}
           </div>
-          <div dir="auto" className="truncate text-[clamp(13px,1.75vh,19px)] text-ink-muted">
+          <div dir="auto" className="truncate text-[clamp(12.5px,1.75vh,19px)] text-ink-muted">
             {audiobookAuthor(item)}
           </div>
         </div>
@@ -557,7 +557,7 @@ function BookTile({
         </span>
         <span
           dir="auto"
-          className="min-h-[1.4em] truncate text-[clamp(13px,1.5vh,17px)] text-ink-subtle group-data-[bp-focus=true]:text-ink"
+          className="min-h-[1.4em] truncate text-[clamp(11.5px,1.5vh,17px)] text-ink-subtle group-data-[bp-focus=true]:text-ink"
         >
           {audiobookAuthor(item)}
         </span>

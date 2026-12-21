@@ -199,7 +199,7 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
 
   const idleMessage = t("Start typing to search movies, series and everything your addons carry.");
   const Empty = studio ? BpStudioSearchEmpty : BpEmptyState;
-  const status = busy ? t("Searching") : settled && total > 0 ? t("{n} results", { n: total }) : "";
+  const status = busy ? t("Searching") : settled && total > 0 ? t(total === 1 ? "{n} result" : "{n} results", { n: total }) : "";
   const pickFilter = (id: BpSearchFilter) => setChosen({ q: query, id });
 
   return (
@@ -261,7 +261,7 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
                     SFX.click();
                     pickFilter(c.id);
                   }}
-                  className={`flex h-[clamp(44px,4.8vh,56px)] shrink-0 items-center gap-[clamp(6px,0.5vw,10px)] rounded-full px-[clamp(14px,1.2vw,22px)] text-[clamp(13px,1.78vh,20px)] font-semibold transition-colors duration-[var(--bp-dur-fast)] ${
+                  className={`flex h-[clamp(44px,4.8vh,56px)] shrink-0 items-center gap-[clamp(6px,0.5vw,10px)] rounded-full px-[clamp(14px,1.2vw,22px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold transition-colors duration-[var(--bp-dur-fast)] ${
                     active === c.id
                       ? "border border-transparent bg-[var(--bp-on)] text-ink"
                       : "border border-[var(--bp-edge)] text-ink-subtle"
@@ -274,7 +274,7 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
                     />
                   )}
                   {c.label}
-                  <span className="text-[clamp(13px,1.4vh,16px)] font-bold opacity-60">
+                  <span className="text-[clamp(10.5px,1.4vh,16px)] font-bold opacity-60">
                     {c.count}
                   </span>
                 </button>
@@ -283,7 +283,7 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
             {/* Never a running total. Printing a count while addons are still
                 answering and then growing more rows underneath it reads as the
                 app finishing and then glitching. */}
-            <span className="ms-auto shrink-0 text-[clamp(13px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
+            <span className="ms-auto shrink-0 text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
               {status}
             </span>
           </div>
@@ -294,7 +294,7 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
             className={`rounded-[var(--bp-r-md)] border px-[clamp(14px,1.2vw,24px)] py-[clamp(10px,1.2vh,18px)] font-medium text-ink-muted ${
               studio
                 ? "border-transparent bg-[var(--bp-panel-2)] text-[clamp(14px,2vh,22px)]"
-                : "border-[var(--bp-edge-2)] bg-[var(--bp-panel)] text-[clamp(13px,1.65vh,19px)]"
+                : "border-[var(--bp-edge-2)] bg-[var(--bp-panel)] text-[clamp(12px,1.65vh,19px)]"
             }`}
           >
             {t("TMDB is temporarily unavailable, so these results may be incomplete.")}
@@ -322,7 +322,7 @@ export function BpSearch({ onSelect }: { onSelect: (m: Meta) => void }) {
             )}
             {!studio && suggestions.length > 0 && (
               <>
-                <h2 className="mb-[clamp(9px,1.1vh,16px)] text-[clamp(13px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
+                <h2 className="mb-[clamp(9px,1.1vh,16px)] text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
                   {t("Suggested")}
                 </h2>
                 <div

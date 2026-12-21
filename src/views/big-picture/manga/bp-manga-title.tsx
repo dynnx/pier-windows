@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { BookOpen, Check, CheckCheck, Heart, ListPlus, RotateCcw } from "lucide-react";
+import { BookOpen, Check, CheckCheck, Download, Heart, ListPlus, RotateCcw } from "lucide-react";
 import { useAnilist } from "@/lib/anilist/provider";
 import type { MediaListStatus } from "@/lib/anilist/types";
 import { pushBigPicture } from "@/lib/big-picture";
 import {
   MANGA_LIST_STATUSES,
   mangaListStatus,
+  removeFromMangaList,
   setMangaListStatus,
 } from "@/lib/manga/anilist-status";
 import { fetchListing, findListing, type MangaListing } from "@/lib/manga/directory";
@@ -15,7 +16,17 @@ import { ensureMangaSources, ownerOf, providerById } from "@/lib/manga/sources";
 import { linkOf, linkListing } from "@/lib/manga/reading-links";
 import { coverage, readableChapters, type SourceRow } from "@/lib/manga/source-match";
 import { mangaTitleKey } from "@/lib/manga/title";
+import { isAndroidTv } from "@/lib/platform";
 import type { MangaChapter } from "@/lib/manga/model";
+import {
+  deleteMangaDownload,
+  downloadAllChapters,
+  downloadChapter,
+  mangaDownloadStatus,
+  pauseMangaDownloadBatch,
+  resumeMangaDownloadBatch,
+  useMangaDownloadBatch,
+} from "@/lib/manga-downloads";
 import { markMangaChapterRead, markMangaReadThrough } from "@/lib/manga/read-through";
 import { setMangaReadingPrefs, useMangaReadingPrefs } from "@/lib/manga/reading-prefs";
 import { chapterName, startFrom, type ReadingStart } from "@/lib/manga/tv-reader";
@@ -39,6 +50,8 @@ import { BP_ROW_TITLE } from "../bp-row-header";
 import { BpsButton, BpsButtonRow, BpsSkeleton, useBpStudio } from "../studio";
 import { setBpFocus } from "../use-bp-focus";
 import { bpShowTop } from "../extensions/bp-room";
+import { BpConfirm } from "../bp-confirm";
+import { BpChapterSaved } from "./bp-chapter-saved";
 import { BpMangaChapterMenu } from "./bp-manga-chapter-menu";
 import { bpMangaFacts } from "./bp-manga-facts";
 import { bpChapterLabel } from "./bp-manga-label";
@@ -47,11 +60,14 @@ import { focusBpManga } from "./use-bp-manga";
 import { useBpMangaTitle } from "./use-bp-manga-title";
 
 const PAGE = 60;
+const REMOVE = "remove";
 
 function sourceStatus(row: SourceRow, language: string, t: ReturnType<typeof useBpT>): string {
   if (row.state.kind === "looking") return t("Looking…");
   if (row.state.kind === "missing") return t("Doesn't have it");
-  if (row.state.kind === "failed") return sourceFailureLine(t, row.name, row.state.why);
+  if (row.state.kind === "failed")
+    // PARITY-DRIFT: the Mac says why a source failed, the Google TV app says "Not answering"
+    return isAndroidTv() ? t("Not answering") : sourceFailureLine(t, row.name, row.state.why);
   const { count, latest } = coverage(readableChapters(row.state.chapters, language));
   if (count === 1) return t("{n} chapter", { n: count });
   return latest > 0
@@ -62,7 +78,7 @@ function sourceStatus(row: SourceRow, language: string, t: ReturnType<typeof use
 /** The sentence about a failed source already names it. */
 function sourceLabel(row: SourceRow, language: string, t: ReturnType<typeof useBpT>): string {
   const status = sourceStatus(row, language, t);
-  return row.state.kind === "failed" ? status : `${row.name} · ${status}`;
+  return row.state.kind === "failed" && !isAndroidTv() ? status : `${row.name} · ${status}`;
 }
 
 const CHAPTER_GRID = "grid gap-[clamp(8px,0.8vw,16px)]";
@@ -123,6 +139,33 @@ export function BpMangaTitle({
   const [unreadOnly, setUnreadOnly] = useState(false);
   // While marking, OK on a chapter opens its choices instead of the chapter.
   const [marking, setMarking] = useState(false);
+  // While saving, OK on a chapter saves it to the TV, or takes it off again.
+  const [saving, setSaving] = useState(false);
+  const [removing, setRemoving] = useState<MangaChapter | null>(null);
+  const batch = useMangaDownloadBatch(chosen?.manga.id ?? "");
+  const saveInfo = (chapter: MangaChapter) => ({
+    title: listing.title,
+    cover: listing.cover,
+    chapter: chapter.chapter,
+  });
+  const saveChapter = (chapter: MangaChapter) => {
+    if (!chosen) return;
+    const { status: now } = mangaDownloadStatus(chapter.id);
+    if (now === "done") return setRemoving(chapter);
+    if (now === "downloading" || now === "paused") return deleteMangaDownload(chapter.id);
+    void downloadChapter(chosen.manga.id, chapter.id, saveInfo(chapter)).catch(() => undefined);
+  };
+  const saveAll = () => {
+    if (!chosen) return;
+    const id = chosen.manga.id;
+    if (batch.status === "downloading") return pauseMangaDownloadBatch(id);
+    if (batch.status === "paused") return resumeMangaDownloadBatch(id);
+    const all = chosen.chapters.map((chapter) => ({
+      chapterId: chapter.id,
+      info: saveInfo(chapter),
+    }));
+    void downloadAllChapters(id, all).catch(() => undefined);
+  };
   const [asking, setAsking] = useState<{ chapter: MangaChapter; index: number } | null>(null);
   const cover = useProxiedImageSrc(listing.cover);
   const banner = useProxiedImageSrc(listing.banner);
@@ -337,7 +380,7 @@ export function BpMangaTitle({
                 {listing.title}
               </h1>
               {listing.altTitles[0] && (
-                <p className="truncate text-[clamp(13px,1.7vh,20px)] text-ink-subtle [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)]">
+                <p className="truncate text-[clamp(12px,1.7vh,20px)] text-ink-subtle [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)]">
                   {listing.altTitles[0]}
                 </p>
               )}
@@ -437,7 +480,7 @@ export function BpMangaTitle({
           {chosen && (
             <section data-bp-rail-row="2" className="flex flex-col gap-[clamp(6px,0.9vh,13px)]">
               <h2 className={BP_ROW_TITLE}>{t("Chapters")}</h2>
-              {chosen.chapters.length > 1 && (
+              {chosen.chapters.length > 0 && (
                 <BpChipRow>
                   <BpChip
                     label={newestFirst ? t("Newest first") : t("Oldest first")}
@@ -455,13 +498,44 @@ export function BpMangaTitle({
                     icon={<CheckCheck size={18} />}
                     selected={marking}
                     restoreKey="manga-title:mark"
-                    onSelect={() => setMarking((v) => !v)}
+                    onSelect={() => {
+                      setSaving(false);
+                      setMarking((v) => !v);
+                    }}
                   />
+                  <BpChip
+                    label={t("Save chapters")}
+                    icon={<Download size={18} />}
+                    selected={saving}
+                    restoreKey="manga-title:save"
+                    onSelect={() => {
+                      setMarking(false);
+                      setSaving((v) => !v);
+                    }}
+                  />
+                  {(saving || batch.status === "downloading" || batch.status === "paused") && (
+                    <BpChip
+                      label={
+                        batch.status === "downloading"
+                          ? `${t("Pause")} · ${batch.done}/${batch.total}`
+                          : batch.status === "paused"
+                            ? t("Resume")
+                            : t("Save all chapters")
+                      }
+                      restoreKey="manga-title:save-all"
+                      onSelect={saveAll}
+                    />
+                  )}
                 </BpChipRow>
               )}
               {marking && (
                 <p role="status" className="text-[clamp(13px,1.8vh,21px)] text-ink-muted">
                   {t("Pick a chapter to mark it read or unread.")}
+                </p>
+              )}
+              {saving && (
+                <p role="status" className="text-[clamp(13px,1.8vh,21px)] text-ink-muted">
+                  {t("Pick a chapter to save it.")}
                 </p>
               )}
               {unreadOnly && chapters.length === 0 && (
@@ -487,6 +561,7 @@ export function BpMangaTitle({
                           setAsking({ chapter, index });
                           return;
                         }
+                        if (saving) return saveChapter(chapter);
                         setReading(
                           here && start?.index === index ? start : { index, page: 0, total: 0 },
                         );
@@ -508,13 +583,14 @@ export function BpMangaTitle({
                           {bpChapterLabel(chapter, t)}
                         </span>
                         {number && title && (
-                          <span className="truncate text-[clamp(13px,1.5vh,17px)] [[data-bp-studio]_&]:text-[clamp(13px,1.75vh,19px)] text-ink-subtle group-data-[bp-focus=true]:text-ink">
+                          <span className="truncate text-[clamp(11px,1.5vh,17px)] [[data-bp-studio]_&]:text-[clamp(12.5px,1.75vh,19px)] text-ink-subtle group-data-[bp-focus=true]:text-ink">
                             {title}
                           </span>
                         )}
                       </span>
+                      <BpChapterSaved id={chapter.id} />
                       {here && places[0].page > 0 ? (
-                        <span className="shrink-0 text-[clamp(13px,1.5vh,17px)] [[data-bp-studio]_&]:text-[clamp(13px,1.75vh,19px)] font-semibold text-[var(--bp-touch)] group-data-[bp-focus=true]:text-ink">
+                        <span className="shrink-0 text-[clamp(11px,1.5vh,17px)] [[data-bp-studio]_&]:text-[clamp(12.5px,1.75vh,19px)] font-semibold text-[var(--bp-touch)] group-data-[bp-focus=true]:text-ink">
                           {t("Page {n}", { n: places[0].page })}
                         </span>
                       ) : (
@@ -539,13 +615,19 @@ export function BpMangaTitle({
               {
                 key: "status",
                 heading: t("Your list"),
-                options: MANGA_LIST_STATUSES.map((s) => ({ id: s.id, label: t(s.label) })),
+                options: [
+                  ...MANGA_LIST_STATUSES.map((s) => ({ id: s.id, label: t(s.label) })),
+                  ...(status ? [{ id: REMOVE, label: t("Remove from AniList") }] : []),
+                ],
                 active: status ?? "",
                 onPick: (id) => {
-                  const next = id as MediaListStatus;
+                  const next = id === REMOVE ? null : (id as MediaListStatus);
                   const before = status;
                   setStatus(next);
-                  setMangaListStatus(listing.id, next).catch(() => {
+                  const saved = next
+                    ? setMangaListStatus(listing.id, next)
+                    : removeFromMangaList(listing.id);
+                  saved.catch(() => {
                     setStatus(before);
                     setNotice(t("AniList didn't save that. Try again in a moment."));
                   });
@@ -553,6 +635,22 @@ export function BpMangaTitle({
               },
             ]}
             onClose={() => setPicking(false)}
+          />,
+          root,
+        )}
+      {removing &&
+        root &&
+        createPortal(
+          <BpConfirm
+            title={t("Remove from this TV")}
+            body={bpChapterLabel(removing, t)}
+            cancelLabel={t("Keep")}
+            confirmLabel={t("Remove")}
+            onCancel={() => setRemoving(null)}
+            onConfirm={() => {
+              deleteMangaDownload(removing.id);
+              setRemoving(null);
+            }}
           />,
           root,
         )}

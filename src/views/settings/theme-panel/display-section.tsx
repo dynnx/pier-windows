@@ -218,6 +218,20 @@ export function DisplaySection() {
   return (
     <>
       <MenuSection />
+      {settings.theme.preset === "studio" && (
+        <Section title={t("Background")}>
+          <SettingGroup>
+            <ToggleRow
+              label={t("Transparency")}
+              sub={t(
+                "Let the colors of the title in front of you show through the background. Off keeps it plain black.",
+              )}
+              value={settings.livingColor}
+              onChange={(livingColor) => update({ livingColor })}
+            />
+          </SettingGroup>
+        </Section>
+      )}
       <SeasonalEventsSection />
       {libraryAvailable && (
         <Section title={t("music.library")}>
@@ -491,11 +505,7 @@ function MenuSection() {
           />
         </SettingRow>
         {hasBarStyles && (
-          <SettingRow
-            wide
-            icon={<PanelTop size={18} strokeWidth={2} />}
-            label={t("Top bar style")}
-          >
+          <SettingRow wide icon={<PanelTop size={18} strokeWidth={2} />} label={t("Top bar style")}>
             <Segmented<TopBarStyle>
               value={topBarStyleOf(settings.theme)}
               options={TOP_BAR_OPTIONS.map(([value, label]) => ({ value, label: t(label) }))}
@@ -523,11 +533,7 @@ function MenuSection() {
         {canCollapse && (
           <ToggleRow
             label={t("Collapse menu")}
-            sub={
-              studio
-                ? t("Tuck the menu away. Rest the pointer on the left edge of the window to slide it out.")
-                : t("Fold the menu down to icons only. Point at an icon to see its name.")
-            }
+            sub={t("Fold the menu down to icons only. Point at an icon to see its name.")}
             value={studio ? settings.studioMenuHidden : settings.sidebarCollapsed}
             onChange={(collapsed) =>
               update(studio ? { studioMenuHidden: collapsed } : { sidebarCollapsed: collapsed })

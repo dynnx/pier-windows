@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useState, type ReactNode } from "react";
-import { Layers, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useSettings } from "@/lib/settings";
 import { pushBigPicture } from "@/lib/big-picture";
 import { BpGrid, BpGridScroller } from "./bp-grid";
@@ -186,7 +186,7 @@ export function BpCollections({ onOpen }: { onOpen: (target: BpCollectionTarget)
         data-bp-scroll-y
         className="flex h-full flex-col overflow-y-auto bg-[var(--bp-void)] px-[var(--bp-gutter)] pb-[var(--bp-hint-h)] pt-[var(--bp-page-top)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <BpConnect />
+        <BpConnect title={t("Collections")} />
       </div>
     );
   }
@@ -213,7 +213,7 @@ export function BpCollections({ onOpen }: { onOpen: (target: BpCollectionTarget)
         autofocus={feed.entries.length === 0}
         trailing={
           studio ? undefined : (
-            <span className="ms-auto shrink-0 text-[clamp(13px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
+            <span className="ms-auto shrink-0 text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
               {total}
             </span>
           )
@@ -263,7 +263,7 @@ export function BpCollections({ onOpen }: { onOpen: (target: BpCollectionTarget)
             className={`flex items-center justify-center gap-2 pb-8 text-ink-subtle ${
               studio
                 ? "text-[clamp(14px,1.95vh,21px)] font-medium"
-                : "text-[clamp(13px,1.65vh,19px)] font-semibold"
+                : "text-[clamp(12px,1.65vh,19px)] font-semibold"
             }`}
           >
             <Loader2
@@ -276,14 +276,13 @@ export function BpCollections({ onOpen }: { onOpen: (target: BpCollectionTarget)
         )}
         {studio && empty ? (
           <BpsEmptyState
-            icon={<Layers size={28} strokeWidth={1.8} aria-hidden />}
             title={endMessage(t, source, empty, feed)}
           />
         ) : null}
         {feed.done && !(studio && empty) && (
           <p
             className={`flex items-center justify-center pb-8 font-medium text-ink-subtle ${
-              studio ? "text-[clamp(14px,1.95vh,21px)]" : "text-[clamp(13px,1.65vh,19px)]"
+              studio ? "text-[clamp(14px,1.95vh,21px)]" : "text-[clamp(12px,1.65vh,19px)]"
             }`}
           >
             {endMessage(t, source, empty, feed)}

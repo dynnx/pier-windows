@@ -157,6 +157,7 @@ test("offline validation rejects corrupt bytes and a valid but modified page", a
     const m = load("src/lib/manga-downloads.ts", {
       "./download/filename": { avoidReservedName: (name) => name },
       "./manga/server-chapters": { chaptersOnServer: () => false },
+      "@/lib/download/tv-room": { roomInside: async () => true },
       react: {},
       "@/lib/manga/api": {},
       "@/lib/manga/sources/suwayomi/auth-registry": {},
@@ -230,6 +231,7 @@ test("repair keeps healthy matching pages and refetches both corrupt and revised
     const m = load("src/lib/manga-downloads.ts", {
       "./download/filename": { avoidReservedName: (name) => name },
       "./manga/server-chapters": { chaptersOnServer: () => false },
+      "@/lib/download/tv-room": { roomInside: async () => true },
       react: {},
       "@/lib/manga/api": {
         chapterPages: async (_id, refresh) => {
@@ -357,6 +359,7 @@ test("completed chapter queues optional offline pre-upscale without delaying or 
     const m = load("src/lib/manga-downloads.ts", {
       "./download/filename": { avoidReservedName: (name) => name },
       "./manga/server-chapters": { chaptersOnServer: () => false },
+      "@/lib/download/tv-room": { roomInside: async () => true },
       react: {},
       "@/lib/manga/api": { chapterPages: async () => ["https://fixture.invalid/page.png"] },
       "@/lib/manga/sources/suwayomi/auth-registry": { isSuwayomiServerUrl: () => false },

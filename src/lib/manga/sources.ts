@@ -403,7 +403,9 @@ export function sourceIconUrl(s: MangaSource): string | undefined {
   if (s.iconUrl) return s.iconUrl;
   if (s.id === "all" || !s.baseUrl) return undefined;
   try {
-    return `${new URL(s.baseUrl).origin}/favicon.ico`;
+    // A folder kept in the browser (opfs:/manga) has no site: its origin reads "null".
+    const origin = new URL(s.baseUrl).origin;
+    return origin === "null" ? undefined : `${origin}/favicon.ico`;
   } catch {
     return undefined;
   }

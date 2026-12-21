@@ -52,7 +52,7 @@ export function BpHandoffPanel({
             {codeDisplay}
           </span>
         ) : (
-          <span className="text-[clamp(13px,1.5vh,17px)] font-semibold text-ink-subtle">
+          <span className="text-[clamp(11px,1.5vh,17px)] font-semibold text-ink-subtle">
             {waitingLabel(t, phase)}
           </span>
         )}
@@ -80,9 +80,7 @@ export function handoffNote(
 ): string {
   switch (phase) {
     case "noAddress":
-      return t(
-        "Pier cannot find this TV's network address, so the phone hand-off is unavailable here.",
-      );
+      return t("Connect this TV to your Wi-Fi first, or set it up with the remote.");
     case "servingOff":
       return t(
         "This opens Pier to devices on your Wi-Fi. You can turn it off again in Settings.",

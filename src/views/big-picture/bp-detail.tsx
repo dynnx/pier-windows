@@ -60,6 +60,7 @@ import { BpVideosRow } from "./detail/bp-videos-row";
 import { BpWatchOnRow } from "./detail/bp-watch-on-row";
 import { BpStudioDetailEmpty, BpStudioDetailLoading } from "./detail/bp-studio-detail-states";
 import { useBpStudio } from "./studio";
+import { setBpFocus } from "./use-bp-focus";
 
 // The rows read their heading size from this, so one line gives them the Studio size.
 // The rows sit on the page colour, so names under the pictures stay readable over the art.
@@ -114,7 +115,9 @@ export function BpDetail({
   const [trailer, setTrailer] = useState<string | null>(null);
   const [dialog, setDialog] = useState<string | null>(null);
   const [awardType, setAwardType] = useState<AwardType | null>(null);
-  const [download, setDownload] = useState(false);
+  const [download, setDownload] = useState<PlayEpisode | boolean>(false);
+  // A show has no one video to save, so the next episode pressed is the one.
+  const [savingEpisodes, setSavingEpisodes] = useState(false);
   const [seasonMenu, setSeasonMenu] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const groundRef = useBpGroundFade(scrollRef, meta?.id);
@@ -198,6 +201,24 @@ export function BpDetail({
     onSources(meta, ep, onResumeTarget, auto, true);
   };
 
+  const pressEpisode = (episode: PlayEpisode) => {
+    if (!savingEpisodes) return play(episode, true);
+    setSavingEpisodes(false);
+    setDownload(episode);
+  };
+  const askDownload = () => {
+    if (!isSeries) return setDownload(true);
+    setSavingEpisodes(!savingEpisodes);
+    if (savingEpisodes) return;
+    requestAnimationFrame(() => {
+      const strip = scrollRef.current?.querySelector("[data-bp-detail-row='episodes']");
+      const first =
+        strip?.querySelector<HTMLElement>("[data-bp-autofocus='true']") ??
+        strip?.querySelector<HTMLElement>("[data-bp-focusable]");
+      if (first) setBpFocus(first);
+    });
+  };
+
   const [resolvedTrailer, setResolvedTrailer] = useState<{
     id: string;
     ytId: string | null;
@@ -227,6 +248,7 @@ export function BpDetail({
     poster,
     imdbId,
     isSeries,
+    savingEpisodes,
     trailerYtId,
     libraryItem: cwEntry,
     // An explicit Sources press is the user asking to choose, so it must not
@@ -245,7 +267,7 @@ export function BpDetail({
     onTrailer: () => {
       if (trailerYtId) setTrailer(trailerYtId);
     },
-    onDownload: () => setDownload(true),
+    onDownload: askDownload,
     onRate: () => setDialog("rate"),
     onLists: () => setDialog("lists"),
     trackers,
@@ -333,11 +355,23 @@ export function BpDetail({
       ),
     },
     {
+      key: "saving",
+      node:
+        isSeries && savingEpisodes ? (
+          <p
+            role="status"
+            className="px-[var(--bp-gutter)] text-[clamp(14.5px,2vh,22px)] font-medium text-ink"
+          >
+            {t("Pick an episode to save it.")}
+          </p>
+        ) : null,
+    },
+    {
       key: "episodes",
       node: !isSeries ? null : anime.owns ? (
-        <BpAnimeEpisodeStrip anime={anime} onPlay={(e) => play(e, true)} />
+        <BpAnimeEpisodeStrip anime={anime} onPlay={pressEpisode} />
       ) : (
-        <BpEpisodeStrip state={episodeStrip} onPlay={(e) => play(e, true)} />
+        <BpEpisodeStrip state={episodeStrip} onPlay={pressEpisode} />
       ),
     },
     { key: "watch-on", node: <BpWatchOnRow providers={providers} /> },
@@ -406,7 +440,12 @@ export function BpDetail({
               --bp-row-gap, which is up to 52px of dead band per silent row. A
               movie opened with no TMDB key nulls five of these at once. */}
           {rows.map((r, i) => (
-            <div key={r.key} data-bp-rail-row={i} className="empty:hidden">
+            <div
+              key={r.key}
+              data-bp-rail-row={i}
+              data-bp-detail-row={r.key}
+              className="empty:hidden"
+            >
               {r.node}
             </div>
           ))}
@@ -441,7 +480,14 @@ export function BpDetail({
           onClose={() => setAwardType(null)}
         />
       )}
-      {download && <BpStreams meta={meta} intent="download" onClose={() => setDownload(false)} />}
+      {download && (
+        <BpStreams
+          meta={meta}
+          intent="download"
+          episode={download === true ? undefined : download}
+          onClose={() => setDownload(false)}
+        />
+      )}
       {seasonMenu && !anime.owns && episodeStrip.seasons.length > 1 && (
         <BpSeasonMenu
           seasons={episodeStrip.seasons}

@@ -1,4 +1,5 @@
 import { HoverTooltip } from "@/components/hover-tooltip";
+import { PageHeader } from "@/components/studio";
 import { MusicQuickListenIcon } from "@/components/music/music-quick-listen-icon";
 import { MusicSurpriseButton } from "@/components/music/music-surprise-button";
 import "@/components/music/studio-music-type.css";
@@ -8,6 +9,7 @@ import "./music/studio-music-look.css";
 import { useIsStudio } from "@/chrome/studio/use-studio";
 import { StudioMusicMenu } from "@/components/music/studio-music-menu";
 import { StudioAppleRecent, StudioMusicPicks } from "./music/studio-music-picks";
+import { isCodeError } from "@/lib/code-error";
 import { APPLE_MUSIC } from "@/lib/music/apple-music";
 import { reopenMusicMix } from "@/lib/music/recent-context";
 import { MusicBillboardPage } from "@/components/music/music-billboard-page";
@@ -71,7 +73,6 @@ import {
   useMusicSourcePicker,
 } from "@/components/music/music-source-picker";
 import {
-  MUSIC_TAB_LABEL_KEY,
   MusicTabs,
   musicTabButtonId,
   musicTabPanelId,
@@ -1411,8 +1412,9 @@ function MusicViewContent({ active }: { active: boolean }) {
 
   // First run has nothing to play from, so the music home would be an empty shell.
   // Opening connections keeps the full page mounted while a source is being added.
+  // A failed load with no source set up is a first run too, not an error to retry.
   if (
-    connectionsStatus === "ready" &&
+    (connectionsStatus === "ready" || stalled) &&
     !connectionsPage &&
     tab !== "sources" &&
     !hasUsableMusicSource(connections)
@@ -1447,7 +1449,7 @@ function MusicViewContent({ active }: { active: boolean }) {
         // mounted the page must not scroll: otherwise the child slides out over the sidebar
         // and title bar.
         // The shared video surface cuts its native aperture through this painted page.
-        className={`min-h-0 min-w-0 w-full flex-1 overflow-x-hidden px-5 pt-28 pb-14 text-ink bg-canvas sm:px-8 lg:px-12 ${ytm && discoveryPage !== "videos" ? "overflow-y-hidden" : "overflow-y-auto"}`}
+        className={`min-h-0 min-w-0 w-full flex-1 overflow-x-hidden px-5 pt-28 pb-14 text-ink bg-canvas sm:px-8 lg:px-[var(--page-x,3rem)] ${ytm && discoveryPage !== "videos" ? "overflow-y-hidden" : "overflow-y-auto"}`}
       >
         <ScrollRootContext.Provider value={scrollEl}>
           <div
@@ -1458,7 +1460,17 @@ function MusicViewContent({ active }: { active: boolean }) {
               <MusicMast
                 initialQuery={search && search.mode !== "genre" ? search.query : ""}
                 videoSearch={watch !== null && !sourceRequest}
-                leading={studio ? <MusicTabs value={visibleTab} onChange={changeTab} /> : undefined}
+                leading={
+                  studio ? (
+                    <PageHeader
+                      as="div"
+                      inset={false}
+                      focusableTitle
+                      className="min-w-0 flex-1"
+                      title={t("music.title")}
+                    />
+                  ) : undefined
+                }
                 onSubmit={runSearch}
                 onClear={clearSearch}
                 onPick={(item, siblings) => {
@@ -1661,7 +1673,7 @@ function MusicViewContent({ active }: { active: boolean }) {
                   }
                 >
                   {studio ? (
-                    <h1 tabIndex={-1}>{t(MUSIC_TAB_LABEL_KEY[visibleTab])}</h1>
+                    <MusicTabs className="min-w-0 flex-1" value={visibleTab} onChange={changeTab} />
                   ) : (
                     <MusicTabs className="min-w-0 flex-1" value={visibleTab} onChange={changeTab} />
                   )}
@@ -1907,6 +1919,8 @@ function MusicNotice({ notice, onDismiss }: { notice: Notice; onDismiss: () => v
   );
 }
 
+/** True for text meant for developers ("Cannot read properties of undefined"), or no text at all. */
+
 function MusicStalled({ message, onRetry }: { message: string; onRetry: () => void }) {
   const t = useT();
   return (
@@ -1918,7 +1932,7 @@ function MusicStalled({ message, onRetry }: { message: string; onRetry: () => vo
         <Music2 size={26} className="mx-auto text-ink-muted" aria-hidden="true" />
         <h2 className="mt-4 font-display text-2xl text-ink">{t("music.offline.title")}</h2>
         <p className="mt-2 text-[13px] leading-5 text-ink-muted">
-          {message || t("music.error.load")}
+          {isCodeError(message) ? t("music.error.load") : message}
         </p>
         <button
           type="button"

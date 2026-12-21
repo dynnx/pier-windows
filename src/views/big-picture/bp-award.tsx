@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { Trophy } from "lucide-react";
 import { pushBigPicture } from "@/lib/big-picture";
 import type { CategoryWinner } from "@/lib/awards-history";
 import type { Meta } from "@/lib/cinemeta";
@@ -198,7 +197,6 @@ export function BpAward({
         <BpGridScroller>
           {groups.length === 0 && studio ? (
             <BpsEmptyState
-              icon={<Trophy size={26} strokeWidth={1.75} />}
               title={t("No winners match these filters.")}
               action={
                 <BpsButton
@@ -239,7 +237,7 @@ export function BpAward({
                       className={`shrink-0 ${
                         studio
                           ? "text-[clamp(13px,1.85vh,20px)] tabular-nums text-ink-muted"
-                          : "text-[clamp(13px,1.6vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle"
+                          : "text-[clamp(12px,1.6vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle"
                       }`}
                     >
                       {t("{n} winners", { n: g.entries.length })}
@@ -366,7 +364,7 @@ function BpAwardWinner({
       } ${unlinked ? "opacity-70" : ""}`}
     >
       <span
-        className="relative flex h-[clamp(56px,6.6vh,76px)] w-[clamp(38px,4.4vh,52px)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-xs)] bg-[var(--bp-panel-2)] text-[clamp(13px,1.5vh,14px)] font-bold tabular-nums text-ink-subtle"
+        className="relative flex h-[clamp(56px,6.6vh,76px)] w-[clamp(38px,4.4vh,52px)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bp-r-xs)] bg-[var(--bp-panel-2)] text-[clamp(11px,1.5vh,14px)] font-bold tabular-nums text-ink-subtle"
         style={
           studio
             ? undefined

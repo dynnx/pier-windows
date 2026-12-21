@@ -208,11 +208,11 @@ function LibraryCard({
             <span className="text-[15.5px] leading-[22px] text-ink-subtle">{localizedBlurb}</span>
           )}
         </div>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={onActivate}
-            className={`h-11 flex-1 rounded-[8px] text-[15.5px] font-semibold transition-opacity ${
+            className={`h-11 min-w-24 flex-1 rounded-[8px] text-[15.5px] font-semibold transition-opacity ${
               active ? "bg-elevated text-ink" : "bg-ink text-canvas hover:opacity-90"
             }`}
           >

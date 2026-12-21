@@ -15,6 +15,8 @@ function openNotice(notif: CenterNotif): void {
   if (notif.source === "local") markNoticesRead([notif.id]);
   const url = notif.data?.deepLink;
   const link = typeof url === "string" ? parseHarborOpen(url) : null;
+  // A game has no page in Big Picture, so its notice is only read.
+  if (link?.type === "sports") return;
   if (link) pushBigPicture({ kind: "detail", metaId: link.id });
   else if (notif.data?.action === "calendar") pushBigPicture({ kind: "more-calendar" });
 }

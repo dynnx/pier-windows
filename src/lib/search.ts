@@ -192,6 +192,8 @@ type KitsuSearchDatum = {
   attributes: {
     canonicalTitle?: string;
     subtype?: string | null;
+    nsfw?: boolean | null;
+    ageRating?: string | null;
     titles?: { en?: string | null; en_jp?: string | null };
     startDate?: string | null;
     synopsis?: string | null;
@@ -213,7 +215,11 @@ async function kitsuAnimeSearch(
     const res = await safeFetch(url, { headers: { Accept: "application/vnd.api+json" }, signal });
     if (!res.ok) return [];
     const data = (await res.json()) as { data?: KitsuSearchDatum[] };
-    return (data.data ?? []).map((a) => {
+    // Kitsu mixes explicit titles into plain searches.
+    const clean = (data.data ?? []).filter(
+      (a) => !a.attributes.nsfw && a.attributes.ageRating !== "R18",
+    );
+    return clean.map((a) => {
       const at = a.attributes;
       return {
         malId: 0,

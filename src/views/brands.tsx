@@ -117,7 +117,7 @@ export function BrandsView({ brand }: { brand: BrandKind }) {
 
   return (
     <main ref={scrollRef} className="absolute inset-0 z-30 overflow-y-auto bg-canvas">
-      <div className="studio-xt-top studio-xt-px relative px-12 pb-6 pt-28">
+      <div className="studio-xt-top studio-xt-px relative px-[var(--page-x,3rem)] pb-6 pt-28">
         <span className="text-[12.5px] font-medium uppercase tracking-[0.22em] text-ink-subtle">
           {t("Discover")}
         </span>
@@ -145,7 +145,7 @@ export function BrandsView({ brand }: { brand: BrandKind }) {
         </div>
       </div>
 
-      <div className="flex flex-col gap-8 px-12 pb-24">
+      <div className="flex flex-col gap-8 px-[var(--page-x,3rem)] pb-24">
         <div className="brand-toolbar">
           <div className="brand-toolbar-line">
             <input

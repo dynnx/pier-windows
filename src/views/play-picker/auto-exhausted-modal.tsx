@@ -4,6 +4,7 @@ import { parseKitsuId } from "@/lib/providers/kitsu";
 import { splitFranchiseDisplaySeason } from "@/lib/streams/anime-identity-core";
 import { useT } from "@/lib/i18n";
 import { openUrl } from "@/lib/window";
+import { isPierWeb } from "@/lib/web/flag";
 
 export function AutoExhaustedModal({
   meta,
@@ -57,6 +58,11 @@ export function AutoExhaustedModal({
           className="mt-3 space-y-1.5 text-start text-[13.5px] leading-relaxed text-ink-muted"
           dir="auto"
         >
+          {isPierWeb() && (
+            <li dir="auto" className="text-ink">
+              · Pier in a browser plays through debrid only, because a browser can't play torrents.
+            </li>
+          )}
           <li dir="auto">· A debrid key (TorBox, Real-Debrid, etc.) is missing or expired.</li>
           <li dir="auto">· No stream addon is installed yet (Torrentio, MediaFusion, Comet).</li>
           <li dir="auto">· This title is too new and no source has it cached yet.</li>

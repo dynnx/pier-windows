@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
-import { Check, Info, ListVideo, Pause, Plus, X } from "lucide-react";
+import { Check, Info, ListPlus, ListVideo, Pause, X } from "lucide-react";
 import { Play } from "@/components/icons/play-filled";
 import type { Slide } from "@/components/hero-carousel";
-import { MenuItem, MenuSeparator, SplitButton } from "@/components/studio";
+import { MenuItem, MenuSeparator, SplitButton, buttonClass } from "@/components/studio";
 import { useAuth } from "@/lib/auth";
 import type { Meta } from "@/lib/cinemeta";
 import type { ContinueDismiss } from "@/lib/continue-card-actions";
 import { useT, useUiLanguage } from "@/lib/i18n";
 import type { ChannelStat } from "@/lib/iptv/channel-stats";
+import { useLivingArt } from "@/lib/living-color";
 import { peekCachedLogo, resolveLogo } from "@/lib/logo";
 import { resolveMeta } from "@/lib/meta-resource";
 import { useSettings } from "@/lib/settings";
@@ -28,7 +29,7 @@ import { resolveTrailerCandidates } from "@/lib/trailer-resolver";
 import { useTrailerVideo } from "@/lib/use-trailer-video";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { observe, usePageVisible } from "@/lib/visibility";
-import { useView } from "@/lib/view";
+import { useView, type View } from "@/lib/view";
 import { toggleWatchlist, useInWatchlist } from "@/lib/watchlist";
 import { cwCommandsFor } from "./cw-commands";
 import { channelInitials, playLiveStat } from "./live-channels";
@@ -200,9 +201,12 @@ export function StudioHero({
   playTrailers,
   onDismissCw,
   children,
+  page = "home",
 }: {
   slides: StudioHeroSlide[];
   playTrailers: boolean;
+  /** The page it sits on; it only turns and paints the living art while that page is open. */
+  page?: View;
   onDismissCw?: ContinueDismiss;
   /** Customize button and invitations placed over the hero. */
   children?: ReactNode;
@@ -223,8 +227,12 @@ export function StudioHero({
   const count = slides.length;
   const index = count > 0 ? Math.min(active, count - 1) : 0;
   const current = slides[index];
-  const onScreen =
-    pageVisible && inViewport && view === "home" && !openDetail && !player && !picker;
+  const onScreen = pageVisible && inViewport && view === page && !openDetail && !player && !picker;
+
+  useLivingArt(
+    current ? baseDetails(current)?.backdrop : undefined,
+    view === page && !openDetail && !player && !picker,
+  );
 
   useEffect(() => {
     if (!root) return;
@@ -248,7 +256,7 @@ export function StudioHero({
 
   if (!current)
     return (
-      <section ref={setRoot} aria-hidden className="relative h-[clamp(400px,47vh,560px)] w-full">
+      <section ref={setRoot} aria-hidden className="relative h-[clamp(460px,64vh,700px)] w-full">
         <div className="absolute inset-x-[var(--studio-home-x)] bottom-7 flex flex-col gap-4">
           <div className="studio-skeleton h-4 w-44 rounded-full" />
           <div className="studio-skeleton h-16 w-72 rounded-[var(--studio-radius-md)]" />
@@ -272,7 +280,7 @@ export function StudioHero({
       aria-roledescription="carousel"
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
-      className="relative h-[clamp(400px,47vh,560px)] w-full overflow-hidden"
+      className="relative h-[clamp(460px,64vh,700px)] w-full overflow-hidden"
     >
       <div className="studio-hero-stage absolute inset-0">
         {slides.map((slide, i) => {
@@ -289,8 +297,8 @@ export function StudioHero({
             />
           );
         })}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/85 via-canvas/35 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-canvas via-canvas/60 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/75 via-canvas/20 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-canvas via-canvas/45 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-canvas/50 to-transparent" />
       </div>
 
@@ -478,17 +486,17 @@ function TitleArt({ title, logo }: { title: string; logo?: string }) {
   const [broken, setBroken] = useState<string | null>(null);
   const showLogo = logo && logo !== broken;
   return (
-    <div className="shm-hero-rise mt-4 flex h-[76px] items-end" style={rise(1)}>
+    <div className="shm-hero-rise mt-4 flex h-[104px] items-end" style={rise(1)}>
       {showLogo ? (
         <img
           src={logo}
           alt={title}
           draggable={false}
           onError={() => setBroken(logo)}
-          className="max-h-[76px] w-auto max-w-[min(320px,60vw)] object-contain object-left drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]"
+          className="max-h-[104px] w-auto max-w-[min(420px,60vw)] object-contain object-left drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]"
         />
       ) : (
-        <h2 className="line-clamp-2 max-w-[640px] text-[36px] font-semibold leading-[1.1] tracking-tight text-ink">
+        <h2 className="line-clamp-2 max-w-[640px] text-[44px] font-semibold leading-[1.1] tracking-tight text-ink">
           {title}
         </h2>
       )}
@@ -621,6 +629,7 @@ function FeaturedContent({ slide }: { slide: Slide }) {
       ]
     : [];
   const year = meta.releaseInfo?.trim();
+  const about = meta.description?.trim();
   return (
     <div className="min-w-0 max-w-[640px] flex-1">
       {parts.length > 0 && <Breadcrumb parts={parts} />}
@@ -633,7 +642,15 @@ function FeaturedContent({ slide }: { slide: Slide }) {
           {[year, ...(meta.genres ?? []).slice(0, 3)].filter(Boolean).join(" · ")}
         </p>
       )}
-      <div className="shm-hero-rise mt-5 flex items-center gap-3" style={rise(3)}>
+      {about && (
+        <p
+          className="shm-hero-rise mt-2.5 line-clamp-2 max-w-[520px] text-[13.5px] leading-[1.45] text-ink/75"
+          style={rise(3)}
+        >
+          {about}
+        </p>
+      )}
+      <div className="shm-hero-rise mt-5 flex items-center gap-3" style={rise(4)}>
         <SplitButton
           label={t("Play")}
           icon={<Play size={16} />}
@@ -648,24 +665,33 @@ function FeaturedContent({ slide }: { slide: Slide }) {
                   open();
                 }}
               />
-              <MenuItem
-                icon={inWatchlist ? <Check size={16} /> : <Plus size={16} />}
-                label={inWatchlist ? t("Remove from watchlist") : t("Add to watchlist")}
-                onSelect={() => {
-                  close();
-                  toggleWatchlist({
-                    id: meta.id,
-                    type: meta.type,
-                    name: meta.name,
-                    poster: meta.poster,
-                    addonOrigin: meta.addonOrigin,
-                    videos: meta.videos,
-                  });
-                }}
-              />
             </>
           )}
         />
+        {/* Save sits beside Play, as on a title page. */}
+        <button
+          type="button"
+          data-hero-save=""
+          aria-pressed={inWatchlist}
+          onClick={() =>
+            toggleWatchlist({
+              id: meta.id,
+              type: meta.type,
+              name: meta.name,
+              poster: meta.poster,
+              addonOrigin: meta.addonOrigin,
+              videos: meta.videos,
+            })
+          }
+          className={buttonClass("secondary", "lg")}
+        >
+          {inWatchlist ? (
+            <Check size={17} strokeWidth={2.4} aria-hidden />
+          ) : (
+            <ListPlus size={17} strokeWidth={2.1} aria-hidden />
+          )}
+          {inWatchlist ? t("In library") : t("Save to library")}
+        </button>
         <InfoButton label={t("More info")} onClick={open} />
       </div>
     </div>

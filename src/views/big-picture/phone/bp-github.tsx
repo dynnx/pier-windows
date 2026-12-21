@@ -2,7 +2,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Smartphone } from "lucide-react";
 import { canReachGitHub } from "@/lib/cloud/send";
-import { signOutOfGitHub } from "@/lib/cloud/session";
+import { pauseCloud, signOutOfGitHub } from "@/lib/cloud/session";
 import {
   cloudLine,
   KEYS_LOCKED,
@@ -10,6 +10,14 @@ import {
   useCloudState,
   useGitHubSignIn,
 } from "@/lib/cloud/use-github-account";
+import {
+  joinSubling,
+  leaveSubling,
+  sharedWithPier,
+  signOutOfBoth,
+  sublingLine,
+  useSublingAccount,
+} from "@/lib/subling/account";
 import { buildHandoffQr, QR_DARK, QR_LIGHT } from "@/lib/tv-handoff/handoff-qr";
 import { setThemeFollows, subscribeThemeFollows, themeFollows } from "@/lib/tv-link/theme-host";
 import { BpActionRow } from "../bp-action-row";
@@ -23,9 +31,11 @@ import { syncWithGitHubNow } from "./sync-host";
 export function BpGitHub() {
   const t = useBpT();
   const state = useCloudState();
+  const subling = useSublingAccount();
+  const both = sharedWithPier(subling);
   const { step, start, cancel } = useGitHubSignIn();
   const follows = useSyncExternalStore(subscribeThemeFollows, themeFollows, themeFollows);
-  const [asking, setAsking] = useState(false);
+  const [asking, setAsking] = useState<"pier" | "both" | null>(null);
   const root = document.querySelector("[data-bp-root]");
   const page = step.kind === "code" ? step.page : null;
   const qr = useMemo(() => (page ? buildHandoffQr(page) : null), [page]);
@@ -55,9 +65,20 @@ export function BpGitHub() {
                 restoreKey="github:now"
                 name={state.user!.name ?? state.user!.login}
                 note={cloudLine(state, t)}
-                action={state.working ? t("Syncing…") : t("Sync now")}
-                onPress={() => void syncWithGitHubNow()}
+                action={state.paused ? t("Turn on") : state.working ? t("Syncing…") : t("Sync now")}
+                onPress={() => (state.paused ? pauseCloud(false) : void syncWithGitHubNow())}
               />
+              {subling.here && subling.mine && (
+                <BpActionRow
+                  index={5}
+                  restoreKey="github:subling"
+                  name={t("Subling words")}
+                  note={sublingLine(subling, t)}
+                  action={subling.login === null ? t("Turn on") : t("Turn off")}
+                  busy={subling.working}
+                  onPress={() => void (subling.login === null ? joinSubling() : leaveSubling())}
+                />
+              )}
               <BpActionRow
                 index={1}
                 restoreKey="github:theme"
@@ -74,9 +95,19 @@ export function BpGitHub() {
                 note={t(
                   "Everything stays on this device. It just stops following your other ones.",
                 )}
-                action={t("Sign out")}
-                onPress={() => setAsking(true)}
+                action={both ? t("Pier only") : t("Sign out")}
+                onPress={() => setAsking("pier")}
               />
+              {both && (
+                <BpActionRow
+                  index={6}
+                  restoreKey="github:out-both"
+                  name={t("Sign out")}
+                  note={t("Everything stays on this device, and your words stay on GitHub too.")}
+                  action={t("Pier and Subling")}
+                  onPress={() => setAsking("both")}
+                />
+              )}
             </>
           ) : step.kind === "code" ? (
             <>
@@ -128,13 +159,18 @@ export function BpGitHub() {
         createPortal(
           <BpConfirm
             title={t("Sign out of GitHub?")}
-            body={t("Everything stays on this device. It just stops following your other ones.")}
+            body={
+              asking === "both"
+                ? t("Everything stays on this device, and your words stay on GitHub too.")
+                : t("Everything stays on this device. It just stops following your other ones.")
+            }
             cancelLabel={t("Cancel")}
             confirmLabel={t("Sign out")}
-            onCancel={() => setAsking(false)}
+            onCancel={() => setAsking(null)}
             onConfirm={() => {
-              setAsking(false);
-              signOutOfGitHub();
+              setAsking(null);
+              if (asking === "both") void signOutOfBoth();
+              else signOutOfGitHub();
             }}
           />,
           root,

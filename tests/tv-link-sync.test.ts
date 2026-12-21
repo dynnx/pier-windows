@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { DEFAULT } from "../src/lib/settings/defaults";
+import { DEFAULT, NEW_INSTALL } from "../src/lib/settings/defaults";
 import type { Settings } from "../src/lib/settings/types";
 import { playlistIdentity, playlistKey } from "../src/lib/tv-link/playlist-key";
 import {
@@ -331,7 +331,8 @@ test("large pictures travel one at a time and stay out of the book", () => {
 });
 
 function stores() {
-  let settings = { ...DEFAULT } as Settings;
+  // A new install, as a freshly paired device is.
+  let settings = { ...DEFAULT, ...NEW_INSTALL } as Settings;
   let sports = { leagues: [], teams: [], home: {} } as ReturnType<SyncStores["sports"]>;
   let esports: ReturnType<SyncStores["esports"]> = [];
   let twitch: ReturnType<SyncStores["twitch"]> = [];
@@ -588,4 +589,30 @@ test("a channel list is known by host and user name, never by its login", async 
   assert.equal(playlistIdentity({ id: "4", name: "d", url: "file:///x.m3u" }), null);
   // Harbor on the iPhone and Apple TV must arrive at the same key.
   assert.equal(await playlistKey(xtream!), "5ab00b62d59ee90338cb2bc2");
+});
+
+test("the Apple apps' setting lines read and write the web's own settings", () => {
+  const { self } = stores();
+  const lines = syncLines(self);
+  const line = (key: string) => lines.find((l) => l.key === key)!;
+  assert.deepEqual(line("pref|maxQuality").read(), { "pref|maxQuality": "" }, "any reads as the start");
+  line("pref|maxQuality").write({ "pref|maxQuality": "1080" });
+  assert.equal(self.settings().streamMaxQuality, "1080p");
+  assert.deepEqual(line("pref|maxQuality").read(), { "pref|maxQuality": "1080" });
+  line("pref|maxQuality").write({ "pref|maxQuality": "nonsense" });
+  assert.equal(self.settings().streamMaxQuality, "1080p", "an unknown limit changes nothing");
+  self.update({ streamMinQuality: "480p" });
+  assert.equal(line("pref|minQuality").read(), null, "480p stays on this device");
+  line("pref|holdSpeed").write({ "pref|holdSpeed": 3 });
+  assert.equal(self.settings().holdSpeedRate, 3);
+  line("pref|holdSpeed").write({ "pref|holdSpeed": 9 });
+  assert.equal(self.settings().holdSpeedRate, 3, "out of range is ignored");
+  line("pref|hideCinema").write({ "pref|hideCinema": false });
+  assert.equal(self.settings().streamHideCinema, false);
+  line("pref|keepSameSource").write({ "pref|keepSameSource": null });
+  assert.equal(self.settings().seasonSourceLock, true, "null goes back to the start");
+  line("sports.hideScores").write({ "sports.hideScores": true });
+  assert.equal(self.settings().sportsHideScores, true);
+  line("manga.pref|dataSaver").write({ "manga.pref|dataSaver": true });
+  assert.equal(self.manga().dataSaver, true);
 });

@@ -185,7 +185,6 @@ export function BpCollectionEmpty({ text, action }: { text: string; action?: Rea
   if (studio) {
     return (
       <BpsEmptyState
-        icon={<Film size={28} strokeWidth={1.8} aria-hidden />}
         title={text}
         action={action}
       />

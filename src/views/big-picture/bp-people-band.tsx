@@ -53,7 +53,7 @@ function BpPersonCell({ person }: { person: HarborRankExplanation }) {
           <div className="truncate text-[clamp(13.5px,1.95vh,21px)] font-medium text-ink">
             {person.name}
           </div>
-          <div className="truncate text-[clamp(13px,1.75vh,19px)] text-ink-muted">{line}</div>
+          <div className="truncate text-[clamp(12.5px,1.75vh,19px)] text-ink-muted">{line}</div>
         </div>
       </div>
     );
@@ -90,7 +90,7 @@ function BpPersonCell({ person }: { person: HarborRankExplanation }) {
       <span className="flex w-full flex-col gap-0.5 p-[clamp(9px,0.9vw,15px)]">
         <span
           data-bp-cell-name
-          className="line-clamp-1 w-full text-[clamp(13px,1.55vh,17.5px)] font-semibold leading-tight text-ink"
+          className="line-clamp-1 w-full text-[clamp(11.5px,1.55vh,17.5px)] font-semibold leading-tight text-ink"
         >
           {person.name}
         </span>

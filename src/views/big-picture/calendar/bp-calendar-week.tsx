@@ -13,7 +13,7 @@ import type { BpCalendarEntry } from "./bp-calendar-days";
 import { episodeLine, shortDay } from "./bp-calendar-text";
 
 const CARD: BpArtBox = { min: 104, vw: 8.6, max: 168 };
-const CAPTION = "truncate text-[clamp(13px,1.6vh,18px)] leading-[1.3]";
+const CAPTION = "truncate text-[clamp(12px,1.6vh,18px)] leading-[1.3]";
 const STUDIO_CAPTION = "truncate text-[clamp(13.5px,1.85vh,20px)] leading-[1.35]";
 
 function BpWeekCard({
@@ -66,7 +66,7 @@ function BpWeekCard({
         {studio ? (
           <BpsBadge className="absolute start-[8px] top-[8px]">{day}</BpsBadge>
         ) : (
-          <span className="absolute bottom-[6px] start-[6px] rounded-full bg-[var(--bp-void)] px-[9px] py-[3px] text-[clamp(13px,1.45vh,16px)] font-bold text-ink">
+          <span className="absolute bottom-[6px] start-[6px] rounded-full bg-[var(--bp-void)] px-[9px] py-[3px] text-[clamp(11px,1.45vh,16px)] font-bold text-ink">
             {day}
           </span>
         )}

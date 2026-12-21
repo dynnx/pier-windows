@@ -12,7 +12,7 @@ import {
 } from "react";
 import { CircleCheck, Clapperboard, ListVideo, Maximize2, Send, Star } from "lucide-react";
 import { useIsStudio } from "@/chrome/studio/use-studio";
-import { IconButton, UnderlineTabs, type TabItem } from "@/components/studio";
+import { UnderlineTabs, type TabItem } from "@/components/studio";
 import { StudioTitleShell, useStudioTitlePage } from "./detail/studio/title-panel";
 import {
   StudioPlayButton,
@@ -44,6 +44,7 @@ import { resolveDetailAnimeEntry, recoverDetailAnimeEntry } from "./detail/resol
 import { isOrphanAnimeCandidate } from "@/lib/anime-detect";
 import { getAnimeCanonicalId, recordAnimeCwId } from "@/lib/anime-cw-ids";
 import { stripFranchiseSuffix } from "@/lib/providers/jikan";
+import { useLivingArt } from "@/lib/living-color";
 import { peekCachedLogo, resolveLogo } from "@/lib/logo";
 import { pickLocalizedText } from "@/lib/localized-text";
 import { useMalRating } from "@/lib/mal-rating";
@@ -1808,6 +1809,7 @@ function DetailContent({
       : isAnime
         ? primaryBackdrop
         : backdropPool[0] || primaryBackdrop);
+  useLivingArt(backdrop, active);
   const stableLogo = useStableAsset(
     isAnime ? [ownLogo, detail?.logo] : [detail?.logo, meta.logo],
     meta.id,
@@ -3468,7 +3470,11 @@ function DetailContent({
               heroAwardsCorner || mangaAwardCorner ? (
                 <>
                   {mangaAwardCorner}
-                  {heroAwardsCorner}
+                  {!isAnime && heroAwardSummary.length > 0 ? (
+                    <HeroAwardsCorner summary={heroAwardSummary} chip />
+                  ) : (
+                    heroAwardsCorner
+                  )}
                 </>
               ) : undefined
             }
@@ -3487,7 +3493,10 @@ function DetailContent({
             overview={hasSynopsis ? overview : undefined}
             menu={heroMenu}
             actions={
-              <div className="flex flex-wrap items-center gap-2.5 [&>*]:shrink-0">
+              <div
+                data-title-actions
+                className="flex flex-wrap items-center gap-x-1.5 gap-y-2.5 [&>*]:shrink-0"
+              >
                 {upcoming ? (
                   <UpcomingCta detail={detail} onTry={playNow} />
                 ) : (
@@ -3532,14 +3541,6 @@ function DetailContent({
                         : t("Saved locally. Connect Trakt in Settings to sync.")
                   }
                 />
-                <IconButton
-                  label={isFav ? t("Remove from favorites") : t("Add to favorites")}
-                  aria-pressed={isFav}
-                  variant="secondary"
-                  size="lg"
-                  onClick={() => toggleFavorite(favoriteInput)}
-                  icon={<Star size={18} strokeWidth={2} fill={isFav ? "currentColor" : "none"} />}
-                />
                 <HeroActionOverflow
                   meta={playMeta}
                   isFav={isFav}
@@ -3570,16 +3571,13 @@ function DetailContent({
                         }
                       : null
                   }
+                  rating={liveContext ? null : reviewTarget}
+                  reminder={
+                    meta.type === "series" || isAnime
+                      ? { id: meta.id, type: "series", name: title || meta.name, poster }
+                      : null
+                  }
                 />
-                {!liveContext && <RateButton target={reviewTarget} />}
-                {(meta.type === "series" || isAnime) && (
-                  <ReminderButton
-                    id={meta.id}
-                    type="series"
-                    name={title || meta.name}
-                    poster={poster}
-                  />
-                )}
                 {!liveContext && <TitleReviewsEntry target={reviewTarget} />}
               </div>
             }
@@ -3591,6 +3589,7 @@ function DetailContent({
   const detailPage = (
     <main
       ref={scrollRef}
+      data-art-page={studio ? "" : undefined}
       className={
         studio
           ? "absolute inset-0 overflow-y-auto overscroll-contain"
@@ -3636,7 +3635,7 @@ function DetailContent({
             <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/55 via-45% to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-canvas/85 via-canvas/35 to-transparent" />
 
-            <div className="absolute inset-x-0 bottom-0 px-12 pb-14">
+            <div className="absolute inset-x-0 bottom-0 px-[var(--page-x,3rem)] pb-14">
               <div
                 ref={meta.type === "movie" && !liveContext ? movieContextRef : undefined}
                 className={awardsInDescription ? "max-w-3xl" : undefined}
@@ -3706,7 +3705,7 @@ function DetailContent({
                 <MovieReleaseCountdowns detail={detail} />
                 <div
                   ref={actionRowRef}
-                  className={`mt-9 flex ${awardsInDescription ? "" : "w-full max-w-full "}items-center gap-3 [&>*]:shrink-0`}
+                  className={`mt-9 flex flex-wrap ${awardsInDescription ? "" : "w-full max-w-full "}items-center gap-3 [&>*]:shrink-0`}
                 >
                   {upcoming ? (
                     <UpcomingCta detail={detail} onTry={() => trackPlaybackLaunch(smartPlay)} />
@@ -4019,7 +4018,7 @@ function DetailContent({
         className={
           studio
             ? `flex flex-col gap-10 pb-20 pt-7 ${studioPad}`
-            : "flex flex-col gap-16 px-12 pb-24 pt-14"
+            : "flex flex-col gap-16 px-[var(--page-x,3rem)] pb-24 pt-14"
         }
       >
         {studio && studioDetailsShown && hasHeroAside && (

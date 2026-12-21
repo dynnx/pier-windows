@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "Debrid is offline",
+  "Your video is paused and your place is saved.": "Your video is paused and your place is saved.",
+  "Your debrid service isn't answering right now.": "Your debrid service isn't answering right now.",
+  "Check your internet connection.": "Check your internet connection.",
+  "Debrid doesn't have this one": "Debrid doesn't have this one",
+  "Pick another source, or play it without debrid.": "Pick another source, or play it without debrid.",
+  "Pick another source.": "Pick another source.",
+  "Check your debrid sign-in": "Check your debrid sign-in",
+  "Debrid couldn't open this one": "Debrid couldn't open this one",
+  "No debrid service linked": "No debrid service linked",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.",
+  "Debrid is back": "Debrid is back",
+  "You're back online": "You're back online",
+  "Your place is saved.": "Your place is saved.",
+  "You can play it now.": "You can play it now.",
+  "Trying again…": "Trying again…",
+  "Play without debrid": "Play without debrid",
+  "Download without debrid": "Download without debrid",
+  "Playing without debrid lets other people sharing this file see your IP address.": "Playing without debrid lets other people sharing this file see your IP address.",
+  "Never play without debrid": "Never play without debrid",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.",
+  "The key was rejected. Check that it was copied in full.": "The key was rejected. Check that it was copied in full.",
+  "This account has no active premium subscription.": "This account has no active premium subscription.",
+  "This account has used up its traffic for now.": "This account has used up its traffic for now.",
+  "The service is rate limiting requests. Try again in a moment.": "The service is rate limiting requests. Try again in a moment.",
+  "The service couldn't produce a download link for this file.": "The service couldn't produce a download link for this file.",
+  "It sent an answer Pier couldn't read.": "It sent an answer Pier couldn't read.",
+};
+
+export default debridStop;

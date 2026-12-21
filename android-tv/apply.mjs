@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Puts Harbor's Android TV parts into the project `pnpm android:init`
+// Puts Pier's Android TV parts into the project `pnpm android:init`
 // generates. src-tauri/gen is not committed, so run this after every init.
 // Safe to run again: each edit is skipped when it is already there.
 import { cpSync, readFileSync, writeFileSync } from "node:fs";
@@ -24,7 +24,62 @@ function edit(file, edits) {
 cpSync(join(here, "java"), join(main, "java/app/harbor"), { recursive: true });
 cpSync(join(here, "res"), join(main, "res"), { recursive: true });
 
+// The name under the icon, also in a project that was generated with another one.
+const strings = join(main, "res/values/strings.xml");
+writeFileSync(
+  strings,
+  readFileSync(strings, "utf8").replace(
+    /(<string name="(?:app_name|main_activity_title)">)[^<]*/g,
+    (_, tag) => tag + "Pier",
+  ),
+);
+
 edit(join(main, "AndroidManifest.xml"), [
+  // HarborUpdate.kt installs Pier's own updates.
+  [
+    "REQUEST_INSTALL_PACKAGES",
+    "    <application\n",
+    '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n\n    <application\n',
+  ],
+  // HarborCast.kt calls out for TVs on the Wi-Fi.
+  [
+    "CHANGE_WIFI_MULTICAST_STATE",
+    "    <application\n",
+    '    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />\n\n    <application\n',
+  ],
+  // Lets the page know when the connection drops and comes back.
+  [
+    "ACCESS_NETWORK_STATE",
+    "    <application\n",
+    '    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n\n    <application\n',
+  ],
+  // HarborKeep.kt goes on saving and recording while another app is open.
+  [
+    "FOREGROUND_SERVICE_DATA_SYNC",
+    "    <application\n",
+    `    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+`,
+  ],
+  [
+    ".HarborKeep",
+    "        <provider\n",
+    `        <service
+            android:name=".HarborKeep"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <provider
+`,
+  ],
+  [
+    "android:supportsPictureInPicture",
+    '            android:launchMode="singleTask"\n',
+    '            android:launchMode="singleTask"\n            android:supportsPictureInPicture="true"\n',
+  ],
   [
     "android.hardware.touchscreen",
     "    <application\n",

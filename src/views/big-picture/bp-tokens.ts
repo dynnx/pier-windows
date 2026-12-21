@@ -611,25 +611,22 @@ export const BP_TOKENS = `
      tiles was already measured as a large win; this is the same argument for
      the one tile that kept it. */
   transition-delay: var(--bp-focus-dwell), 0ms;
-  /* A drawn stroke around the card was the cheap tell. The reference tier reads
-     focus as the card coming FORWARD, not as a box painted round it: lift,
-     a deeper contact shadow, and a brighter face. The 6px of ring also inflated
-     the raster bounds of the one promoted layer on screen, so losing it is not
-     only a look. */
+  /* Desktop's keyboard focus on a card (index.css, [data-focused-card]): a deep
+     drop shadow and a faint accent halo outside, an accent ring inside (the
+     ::after below, since an inset shadow paints under the poster art). */
   box-shadow:
-    0 0 0 2px var(--bp-void),
-    0 0 0 4px var(--bp-focus-stroke),
-    0 24px 56px -22px rgba(0, 0, 0, 0.92);
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent),
+    0 24px 48px -14px rgb(0 0 0 / 0.65);
   z-index: 5;
 }
 
-/* Studio draws its inside ring here (studio/bp-studio-tokens.ts). */
-[data-bp-root][data-bp-studio] [data-bp-tile][data-bp-focus="true"]::after {
+[data-bp-root] [data-bp-tile][data-bp-focus="true"]::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 30;
   border-radius: inherit;
+  box-shadow: inset 0 0 0 max(2px, 0.3vh) var(--color-accent);
   pointer-events: none;
 }
 
@@ -647,9 +644,8 @@ export const BP_TOKENS = `
   transition-duration: var(--bp-focus-dur), var(--bp-dur-fast), var(--bp-dur);
   transition-delay: var(--bp-focus-dwell), 0ms, 0ms;
   box-shadow:
-    0 0 0 2px var(--bp-void),
-    0 0 0 4px var(--bp-focus-stroke),
-    0 24px 56px -22px rgba(0, 0, 0, 0.92),
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent),
+    0 24px 48px -14px rgb(0 0 0 / 0.65),
     0 12px 20px -6px rgba(var(--bp-art-glow) / 0.62),
     0 24px 38px -16px rgba(var(--bp-art-glow) / 0.5);
 }

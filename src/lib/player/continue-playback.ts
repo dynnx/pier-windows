@@ -8,6 +8,8 @@ import {
 } from "../playback-history";
 import type { Meta } from "../cinemeta";
 import type { PlayEpisode, PlayerSrc } from "../view";
+import { needsDirectYes } from "../torrent/direct-gate";
+import { torrentHashInUrl } from "../torrent/stremio-stream";
 import { isLocalUrl } from "./local-url";
 import { persistablePlaybackIdentity } from "./playback-history-source";
 
@@ -110,6 +112,8 @@ export function canReuseRecentRemotePlayback(
   const age = now - target.playedAt;
   if (!Number.isFinite(age) || age < 0 || age > 2 * 60 * 60 * 1000) return false;
   if (target.requiresSourceRefresh || target.src.streamRef?.infoHash) return false;
+  // An address of a torrent server is a torrent too, and debrid is asked for those first.
+  if (torrentHashInUrl(target.src.url) && needsDirectYes()) return false;
   return /^https?:\/\/(?!127\.0\.0\.1(?:[:/]|$)|localhost(?:[:/]|$)|\[::1\](?:[:/]|$))/i.test(
     target.src.url,
   );

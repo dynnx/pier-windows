@@ -184,7 +184,7 @@ export function BpUpNext({
                 className={
                   studio
                     ? "grid h-full place-items-center px-2 text-center text-[clamp(13px,1.8vh,20px)] font-medium text-ink-muted"
-                    : "grid h-full place-items-center px-2 text-center text-[clamp(13px,1.45vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle"
+                    : "grid h-full place-items-center px-2 text-center text-[clamp(11px,1.45vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle"
                 }
               >
                 {epLabel}
@@ -198,7 +198,7 @@ export function BpUpNext({
                 className={
                   studio
                     ? "pt-[2px] text-[clamp(14px,1.95vh,21px)] font-medium text-ink-muted"
-                    : "pt-[2px] text-[clamp(13px,1.5vh,17px)] font-bold uppercase tracking-[0.14em] text-ink-subtle"
+                    : "pt-[2px] text-[clamp(11.5px,1.5vh,17px)] font-bold uppercase tracking-[0.14em] text-ink-subtle"
                 }
               >
                 {t("Up Next")}
@@ -215,7 +215,7 @@ export function BpUpNext({
             </h3>
 
             {meta && (
-              <p className="line-clamp-1 text-[clamp(13px,1.6vh,18px)] font-medium text-ink-subtle">
+              <p className="line-clamp-1 text-[clamp(12px,1.6vh,18px)] font-medium text-ink-subtle">
                 {meta}
               </p>
             )}

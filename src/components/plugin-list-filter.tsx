@@ -36,6 +36,7 @@ export function usePluginListFilter<T extends ListedPlugin>(items: T[]) {
   const bar = long ? (
     <div className="flex flex-wrap items-center gap-2.5 px-5 py-3">
       <input
+        data-search-box=""
         type="search"
         value={query}
         onChange={(e) => {

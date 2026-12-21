@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { AddonLogo } from "@/components/addon-logo";
-import { Button, EmptyState, SectionHeader, Select } from "@/components/studio";
+import { Button, Chip, EmptyState, SectionHeader, Select } from "@/components/studio";
 import { coversOfPlugin, familyOfFormat, type AddonCover } from "@/lib/addons-store/link-kind";
 import { COMMUNITY_KINDS, COMMUNITY_LISTS } from "@/lib/addons-store/community-lists";
-import { useT } from "@/lib/i18n";
+import { useT, useUiLanguage } from "@/lib/i18n";
 import type { EntryView } from "@/lib/plugins";
 import { useCategories } from "@/lib/providers/stremio-addons";
 import { useSessionState } from "@/lib/session-state";
@@ -14,9 +14,15 @@ import { BrowsePane } from "../browse-pane";
 import { CommunityBrowser } from "../community/community-browser";
 import { DiscoverPane } from "../discover-pane";
 import { WorksWith } from "../works-with";
-import { coversText, familyLabel } from "./words";
+import { Compass, Layers } from "lucide-react";
+import { AddonSpotlight } from "../addon-spotlight";
+import { BrowseCard, CARD_GRID, SectionTitle } from "./browse-card";
+import { categoryName, coverLabel, familyLabel } from "./words";
 
 type Sort = "picks" | "top" | "rising" | "new";
+
+/** Where Browse looks: everywhere, or one place. */
+export type BrowseSource = "all" | "lists" | "community" | "stremio";
 
 /** The public directory's own categories that belong to each filter. */
 const CATEGORIES: Partial<Record<AddonCover, string[]>> = {
@@ -24,12 +30,6 @@ const CATEGORIES: Partial<Record<AddonCover, string[]>> = {
   anime: ["anime"],
   subtitles: ["subtitles"],
   live: ["live+tv"],
-};
-
-/** The directory writes its categories in lower case. */
-const categoryName = (t: ReturnType<typeof useT>, name: string) => {
-  const title = name.replace(/\b(tv|http|nsfw)\b/gi, (word) => word.toUpperCase());
-  return t(title[0].toUpperCase() + title.slice(1));
 };
 
 /** The filters there is something to browse under. */
@@ -66,9 +66,11 @@ export function FindMore({
   onLeaveRepo,
   onAdd,
   community,
+  source = "all",
 }: {
   filter: AddonCover | null;
   search: string;
+  source?: BrowseSource;
   repos: RepoItem[];
   /** The list that was just added: show everything in it, and nothing else. */
   onlyRepo: string | null;
@@ -96,31 +98,45 @@ export function FindMore({
 
   const browses = !filter || !!CATEGORIES[filter];
   const kind = COMMUNITY_KINDS.find((known) => known === filter) ?? null;
-  const hasCommunity = canRunPlugins() && (!filter || kind !== null);
+  const hasCommunity =
+    canRunPlugins() && (!filter || kind !== null) && (source === "all" || source === "community");
+  const showsLists = source === "all" || source === "lists";
+  const showsDirectory = browses && (source === "all" || source === "stremio");
   return (
-    <div className="flex flex-col gap-10">
-      {!filter && !query && <WorksWith />}
-      {filter === "manga" && <RecommendedSources />}
-      {hasCommunity && (
-        <CommunityBrowser place="addons" kinds={kind ? [kind] : null} search={query} />
+    <div className="flex flex-col gap-14">
+      {!query && (source === "all" || source === "stremio") && (!filter || filter === "video") && (
+        <AddonSpotlight
+          installedIds={community.installedIds}
+          onOpen={community.onOpen}
+          onChange={community.onRefetch}
+        />
       )}
-      <ListEntries
-        repos={repos.filter(({ repo }) => !isCommunityList(repo.url))}
-        filter={filter}
-        search={query}
-        title={t("From the lists you added")}
-        empty={
-          browses || hasCommunity ? null : (
-            <EmptyState
-              className="py-14"
-              title={query ? t("No add-ons match") : t("Nothing else to add here")}
-              description={query ? undefined : t("If you have a link to one, add it here.")}
-              action={query ? undefined : <Button onClick={onAdd}>{t("Add a link")}</Button>}
-            />
-          )
-        }
-      />
-      {browses && <Directory key={filter ?? "all"} filter={filter} search={query} {...community} />}
+      {filter === "manga" && source === "all" && <RecommendedSources />}
+      {showsLists && (
+        <ListEntries
+          repos={repos.filter(({ repo }) => !isCommunityList(repo.url))}
+          filter={filter}
+          search={query}
+          title={t("From the lists you added")}
+          empty={
+            showsDirectory || hasCommunity ? null : (
+              <EmptyState
+                className="py-14"
+                title={query ? t("No add-ons match") : t("Nothing else to add here")}
+                description={query ? undefined : t("If you have a link to one, add it here.")}
+                action={query ? undefined : <Button onClick={onAdd}>{t("Add a link")}</Button>}
+              />
+            )
+          }
+        />
+      )}
+      {hasCommunity && (
+        <CommunityBrowser place="addons" kinds={kind ? [kind] : null} search={query} grid />
+      )}
+      {showsDirectory && (
+        <Directory key={filter ?? "all"} filter={filter} search={query} {...community} />
+      )}
+      {!filter && !query && source === "all" && <WorksWith />}
     </div>
   );
 }
@@ -145,10 +161,7 @@ function Directory({
     `addons.studio.category.${filter ?? "all"}`,
     mine?.[0] ?? null,
   );
-  const [sort, setSort] = useSessionState<Sort>(
-    `addons.studio.sort.${filter ?? "all"}`,
-    filter ? "top" : "picks",
-  );
+  const [sort, setSort] = useSessionState<Sort>(`addons.studio.sort.${filter ?? "all"}`, "top");
   useEffect(() => {
     if (category === "nsfw" && !allowAdult) setCategory(null);
   }, [category, allowAdult, setCategory]);
@@ -157,35 +170,46 @@ function Directory({
   const order = sort === "picks" ? "top" : sort;
   return (
     <section className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 className="me-auto text-[20px] font-semibold leading-7 text-ink">
-          {t("Stremio add-ons")}
-        </h2>
-        {categories.length > 1 && (
+      <SectionTitle
+        icon={<Compass />}
+        title={t("Community add-ons")}
+        subtitle={t("From the public Stremio add-on directory.")}
+        action={
           <Select
-            label={t("Categories")}
-            width={200}
-            value={category ?? ""}
+            label={t("Sort by")}
+            width={170}
+            value={!filter && !search && !category ? sort : order}
             options={[
-              ...(mine ? [] : [{ value: "", label: t("All categories") }]),
-              ...categories.map((c) => ({ value: c.slug, label: categoryName(t, c.name) })),
+              ...(!filter && !search && !category ? [{ value: "picks", label: t("Picks") }] : []),
+              { value: "top", label: t("Top rated") },
+              { value: "rising", label: t("Top rising") },
+              { value: "new", label: t("Just added") },
             ]}
-            onChange={(next) => setCategory(next || null)}
+            onChange={(next) => setSort(next as Sort)}
           />
-        )}
-        <Select
-          label={t("Sort by")}
-          width={170}
-          value={!filter && !search && !category ? sort : order}
-          options={[
-            ...(!filter && !search && !category ? [{ value: "picks", label: t("Picks") }] : []),
-            { value: "top", label: t("Top rated") },
-            { value: "rising", label: t("Top rising") },
-            { value: "new", label: t("Just added") },
-          ]}
-          onChange={(next) => setSort(next as Sort)}
-        />
-      </div>
+        }
+      />
+      {categories.length > 1 && (
+        <div role="group" aria-label={t("Categories")} className="flex flex-wrap gap-2">
+          {!mine && (
+            <Chip
+              label={t("All")}
+              selected={category === null}
+              onClick={() => setCategory(null)}
+              className="text-[13.5px]!"
+            />
+          )}
+          {categories.map((c) => (
+            <Chip
+              key={c.slug}
+              label={categoryName(t, c.name)}
+              selected={category === c.slug}
+              onClick={() => setCategory(c.slug)}
+              className="text-[13.5px]!"
+            />
+          ))}
+        </div>
+      )}
       {picks ? (
         <DiscoverPane
           worksWith={false}
@@ -204,6 +228,7 @@ function Directory({
           installedIds={installedIds}
           onOpen={onOpen}
           onRefetch={onRefetch}
+          grid
         />
       )}
     </section>
@@ -211,7 +236,7 @@ function Directory({
 }
 
 /** A list can hold hundreds, so it opens short and grows when asked. */
-const FIRST = 8;
+const FIRST = 12;
 const STEP = 60;
 
 function ListEntries({
@@ -230,31 +255,58 @@ function ListEntries({
   empty?: React.ReactNode;
 }) {
   const t = useT();
+  const ui = useUiLanguage();
   const { busy, errors, run } = useRunner();
   const [limit, setLimit] = useState(withInstalled ? STEP : FIRST);
   // What was added from here stays in sight, so the list doesn't jump under the pointer.
   const [added, setAdded] = useState<ReadonlySet<string>>(new Set());
-  const query = search.toLowerCase();
-  const rows = useMemo(
-    () =>
-      repos.flatMap(({ repo, adapter }) =>
-        repo.entries
-          .map((entry) => ({
+  const words = useMemo(() => searchWords(search), [search]);
+  const rows = useMemo(() => {
+    const spoken = languageNamer(ui);
+    return repos.flatMap(({ repo, adapter }) =>
+      repo.entries
+        .map((entry) => {
+          const covers = coversOfPlugin(adapter.kind, entry.format);
+          const family = familyLabel(t, familyOfFormat(entry.format));
+          const langs = entry.lang.filter((code) => code !== "all" && code !== "multi");
+          return {
             entry,
             repo,
             adapter,
+            covers,
+            family,
+            language:
+              langs.length > 3
+                ? t("Many languages")
+                : langs.length
+                  ? langs.map(spoken).join(", ")
+                  : entry.lang.length
+                    ? t("All languages")
+                    : undefined,
             key: `${adapter.kind}|${repo.url}|${entry.id}`,
-            covers: coversOfPlugin(adapter.kind, entry.format),
-          }))
-          .filter(
-            (row) =>
-              (withInstalled || !row.entry.installed || added.has(row.key)) &&
-              (!filter || row.covers.includes(filter)) &&
-              (!query || `${row.entry.name} ${repo.name}`.toLowerCase().includes(query)),
-          ),
-      ),
-    [repos, filter, query, withInstalled, added],
-  );
+            // Everything a search can find it by: name, list, family, what it covers and languages.
+            text: [
+              entry.name,
+              entry.description ?? "",
+              repo.name,
+              repo.host,
+              family,
+              ...covers.map((cover) => coverLabel(t, cover)),
+              ...entry.lang,
+              ...langs.map(spoken),
+            ]
+              .join(" ")
+              .toLowerCase(),
+          };
+        })
+        .filter(
+          (row) =>
+            (withInstalled || !row.entry.installed || added.has(row.key)) &&
+            (!filter || row.covers.includes(filter)) &&
+            words.every((word) => row.text.includes(word)),
+        ),
+    );
+  }, [repos, filter, words, withInstalled, added, t, ui]);
   const loading = repos.some((r) => r.repo.loading && !r.repo.entries.length);
   const failed = withInstalled ? repos[0]?.repo.error : null;
 
@@ -278,14 +330,17 @@ function ListEntries({
   }
 
   return (
-    <section className="flex flex-col gap-1">
-      {title && <SectionHeader title={title} />}
-      <ul className="divide-y divide-edge-soft">
+    <section className="flex flex-col gap-5">
+      {title && <SectionTitle icon={<Layers />} title={title} count={rows.length} />}
+      <ul className={CARD_GRID}>
         {rows.slice(0, limit).map((row) => (
-          <EntryRow
+          <EntryCard
             key={row.key}
             entry={row.entry}
             covers={row.covers}
+            family={row.family}
+            list={row.repo.name}
+            language={row.language}
             working={busy === row.key}
             blocked={busy !== null}
             error={errors[row.key]}
@@ -311,9 +366,12 @@ function ListEntries({
   );
 }
 
-function EntryRow({
+function EntryCard({
   entry,
   covers,
+  family,
+  list,
+  language,
   working,
   blocked,
   error,
@@ -321,49 +379,54 @@ function EntryRow({
 }: {
   entry: EntryView;
   covers: AddonCover[];
+  family: string;
+  list: string;
+  language?: string;
   working: boolean;
   blocked: boolean;
   error?: string;
   onAdd: () => void;
 }) {
   const t = useT();
-  const note = error ?? (entry.repoDisabled ? t("Turned off by its repository.") : null);
   return (
-    <li className="flex items-center gap-4 py-3">
-      <span className="grid h-10 w-10 shrink-0 place-items-center">
+    <BrowseCard
+      icon={
         <AddonLogo addonId={entry.id} addonName={entry.name} manifestLogo={entry.icon} size="xl" />
-      </span>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className="flex min-w-0 items-baseline gap-2.5">
-          <span className="truncate text-[16px] font-medium leading-6 text-ink">{entry.name}</span>
-          <span className="shrink-0 text-[13px] text-ink-subtle">
-            {familyLabel(t, familyOfFormat(entry.format))}
-            {entry.nsfw && " · 18+"}
-          </span>
-        </span>
-        <span className="truncate text-[15px] leading-[22px] text-ink-muted">
-          {coversText(t, covers)}
-        </span>
-        {note && (
-          <span
-            role={error ? "alert" : undefined}
-            className={`text-[14px] leading-5 ${error ? "text-danger" : "text-ink-subtle"}`}
-          >
-            {note}
-          </span>
-        )}
-      </div>
-      {entry.installed ? (
-        <span className="px-3.5 text-[14px] text-ink-subtle">{t("Added")}</span>
-      ) : (
-        <Button
-          disabled={blocked || entry.repoDisabled}
-          icon={working ? <Spinner /> : undefined}
-          onClick={onAdd}
-        >
-          {t("Add")}
-        </Button>
-      )}
-    </li>
+      }
+      glow={entry.icon}
+      name={entry.name}
+      by={entry.version ? `${list} · ${entry.version}` : list}
+      badge={entry.nsfw ? "18+" : undefined}
+      about={entry.description}
+      language={language}
+      chips={covers.map((cover) => coverLabel(t, cover))}
+      family={family}
+      added={entry.installed}
+      working={working}
+      blocked={blocked || entry.repoDisabled}
+      error={error}
+      note={entry.repoDisabled ? t("Turned off by its repository.") : undefined}
+      addLabel={t("Add {name}", { name: entry.name })}
+      onAdd={onAdd}
+    />
   );
 }
+
+/** A search is words; every one has to be found, in any order. */
+const searchWords = (search: string): string[] => search.toLowerCase().split(/\s+/).filter(Boolean);
+
+const languageNamer = (ui: string): ((code: string) => string) => {
+  let names: Intl.DisplayNames | null = null;
+  try {
+    names = new Intl.DisplayNames([ui], { type: "language" });
+  } catch {
+    /* the code itself is shown */
+  }
+  return (code) => {
+    try {
+      return names?.of(code) ?? code;
+    } catch {
+      return code;
+    }
+  };
+};

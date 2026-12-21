@@ -9,6 +9,7 @@ import {
 } from "./audiobookshelf";
 import { OwnServerError } from "./errors";
 import type { OwnServer } from "./store";
+import { isAndroidTv } from "@/lib/platform";
 
 export const audiobookTitle = (item: AbsItem): string => item.media.metadata.title?.trim() || "?";
 
@@ -57,7 +58,9 @@ export async function openAudiobook(
   let url = trackAddress(server, track.contentUrl);
   // Harbor Server keeps these for the player, and a long book may start just before they end.
   let headers: Record<string, string> | undefined = await client.freshHeaders();
-  if (files === 1 && client.renews()) {
+  // 2 means the server converts it, and then there is no such address.
+  // PARITY-DRIFT: only the Google TV app skips the renewing address when the server converts the book.
+  if (files === 1 && (!isAndroidTv() || session.playMethod !== 2) && client.renews()) {
     // This sign-in runs out while a long book plays. The session's own address does not.
     const open = `public/session/${encodeURIComponent(session.id)}/track/${track.index}`;
     if (await client.answers(open)) {

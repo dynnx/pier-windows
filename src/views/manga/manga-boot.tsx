@@ -1,7 +1,7 @@
 import { Loader2, RotateCcw } from "lucide-react";
 import { useT } from "@/lib/i18n";
 
-const SHELL = "flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24";
+const SHELL = "flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24";
 const INNER =
   "animate-fade-in mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center gap-6 text-center";
 

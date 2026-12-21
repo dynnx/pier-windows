@@ -5,6 +5,7 @@ import type { IptvChannel } from "@/lib/iptv/types";
 import type { LocalCwEntry } from "@/lib/local-cw";
 import type { MangaReadingPrefs } from "@/lib/manga/reading-prefs";
 import type { Settings } from "@/lib/settings";
+import type { QualityLimit } from "@/lib/streams/limits";
 import { esportsTeamKey, type FollowedEsportsTeam } from "@/lib/sports/esports-followed-teams";
 import type { SportsFavourites } from "@/lib/sports/favourites";
 import type { TwitchChannel } from "@/lib/sports/live-alerts";
@@ -170,12 +171,46 @@ export function syncLines(stores: SyncStores): SyncLine[] {
     languages("pref|audioLanguages", "preferredAudioLangs", ["English", "Japanese"]),
     languages("pref|subtitleLanguages", "preferredSubLangs", ["English"]),
     pref("sports.only", "sportsOnlyMyTeams", false),
+    // The Apple apps' lines for settings the web also keeps in set|web| (that line stays as it is).
+    pref("pref|keepSameSource", "seasonSourceLock", true),
+    pref("pref|hideCinema", "streamHideCinema", true),
+    one(
+      "pref|holdSpeed",
+      2,
+      () => s().holdSpeedRate,
+      (value) => {
+        const rate = value === null ? 2 : value;
+        if (typeof rate === "number" && rate >= 1 && rate <= 4) stores.update({ holdSpeedRate: rate });
+      },
+    ),
+    quality("pref|maxQuality", "streamMaxQuality", stores),
+    quality("pref|minQuality", "streamMinQuality", stores),
+    pref("sports.hideScores", "sportsHideScores", false),
     ...rowLines(stores),
     ...sportsLines(stores),
     ...mangaLines(stores),
     ...liveLines(stores),
     ...titleLines(stores),
   ];
+}
+
+/** The shared names of a quality limit; 480p is the web's own and is not told to the others. */
+const QUALITIES: Record<string, QualityLimit> = { "": "any", "2160": "4K", "1080": "1080p", "720": "720p" };
+
+function quality(
+  key: string,
+  name: "streamMaxQuality" | "streamMinQuality",
+  stores: SyncStores,
+): SyncLine {
+  return one(
+    key,
+    "",
+    () => Object.keys(QUALITIES).find((shared) => QUALITIES[shared] === stores.settings()[name]),
+    (value) => {
+      const own = QUALITIES[value === null ? "" : typeof value === "string" ? value : "-"];
+      if (own && own !== stores.settings()[name]) stores.update({ [name]: own });
+    },
+  );
 }
 
 function rowLines(stores: SyncStores): SyncLine[] {
@@ -345,6 +380,12 @@ function mangaLines(stores: SyncStores): SyncLine[] {
       true,
       () => stores.manga().autoNext,
       (value) => stores.saveManga({ autoNext: value !== false }),
+    ),
+    one(
+      "manga.pref|dataSaver",
+      false,
+      () => stores.manga().dataSaver,
+      (value) => stores.saveManga({ dataSaver: value === true }),
     ),
     {
       key: "manga.layout|",

@@ -48,6 +48,7 @@ import { parseTs, sortedGroups, type SortKey } from "@/views/library/shared";
 import { filterLibrary, mergeWatchlist } from "@/views/library/watchlist-tab";
 import { filterHistory, historyItemsToDated, mergeHistory } from "@/views/library/history-merge";
 import { hydrateLibraryMeta } from "@/views/library/hydrate-meta";
+import { libraryTabOffInBrowser } from "@/lib/web/unavailable";
 import { useBpServiceFeed } from "./use-bp-library-services";
 import type {
   BpLibEntry,
@@ -75,7 +76,7 @@ export function useBpLibraryTabs(): Array<{ id: BpLibTab; label: string }> {
   const letterboxd = useLetterboxd();
 
   return useMemo(() => {
-    const out = [...CORE_TABS];
+    const out = CORE_TABS.filter((tab) => !libraryTabOffInBrowser(tab.id));
     if (trakt.isConnected) out.push({ id: "trakt", label: "Trakt" });
     if (anilist.isConnected) out.push({ id: "anilist", label: "AniList" });
     if (mal.isConnected) out.push({ id: "mal", label: "MyAnimeList" });

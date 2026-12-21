@@ -55,7 +55,7 @@ const ON_DEMAND_SOURCES = new Set<SubResult["source"]>([
 ]);
 
 /** Same-origin subtitles of a user-installed local addon bypass the public-only filter. */
-const isAllowedSubtitleUrl = (result: SubResult) =>
+export const isAllowedSubtitleUrl = (result: SubResult) =>
   result.localTrusted === true || isSafeProviderSubtitleUrl(result.url);
 
 export type SubFetchParams = {
@@ -142,7 +142,7 @@ export function streamHintsOf(src: PlayerSrc): StreamHints {
   };
 }
 
-function extraCtx(settings: Settings, deep: boolean, hashOnly: boolean) {
+export function extraCtx(settings: Settings, deep: boolean, hashOnly: boolean) {
   const enabled = settings.subProvidersEnabled ?? {};
   const wantSubdl = enabled.subdl === true && !!settings.subdlApiKey;
   const wantSubsource = enabled.subsource === true && !!settings.subsourceApiKey;

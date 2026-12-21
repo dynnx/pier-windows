@@ -11,6 +11,11 @@
   isAnime: boolean;
   overview: string;
   voteAverage: number;
+  /** Set on the things that are not a show or a movie; `refId` is the game or manga itself. */
+  kind?: "game" | "chapter";
+  refId?: string;
+  /** The line under the title, when the name does not carry it. */
+  detail?: string;
 };
 
 export type CalendarFilter = "all" | "movie" | "tv" | "anime";

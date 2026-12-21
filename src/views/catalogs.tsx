@@ -106,15 +106,15 @@ export function Catalogs({ active = true }: { active?: boolean }) {
   );
 
   return (
-    <main ref={scrollRef} className="flex-1 overflow-y-auto px-12 pb-24 pt-28">
+    <main ref={scrollRef} className="studio-xt-top studio-xt-px flex-1 overflow-y-auto px-[var(--page-x,3rem)] pb-24 pt-28">
       <div {...contentDrag} className="flex flex-col gap-8">
         <header className="flex flex-col gap-5">
           <div className="flex items-end justify-between gap-4">
             <div className="flex flex-col gap-1.5">
-              <h1 className="font-display text-[30px] font-medium tracking-tight text-ink">
+              <h1 className="studio-xt-title font-display text-[30px] font-medium tracking-tight text-ink">
                 {t("Catalogs")}
               </h1>
-              <p className="text-[14px] text-ink-muted">
+              <p className={`text-[14px] text-ink-muted ${customize ? "" : "studio-xt-eyebrow"}`}>
                 {customize
                   ? t("Choose what shows, what stays hidden, and what sits up top.")
                   : t(
@@ -148,6 +148,7 @@ export function Catalogs({ active = true }: { active?: boolean }) {
                     className="absolute start-3.5 top-1/2 -translate-y-1/2 text-ink-subtle"
                   />
                   <input
+                    data-search-box=""
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={t("Search catalogs")}
@@ -341,7 +342,7 @@ function EmptyState({ onOpenAddons }: { onOpenAddons: () => void }) {
         <h2 className="text-[17px] font-semibold text-ink">{t("No catalogs yet")}</h2>
         <p className="max-w-md text-[13px] leading-relaxed text-ink-muted">
           {t(
-            "Install a Stremio addon and its catalogs show up here as poster rails, ready to browse.",
+            "Install an add-on and its catalogs show up here as poster rails, ready to browse.",
           )}
         </p>
       </div>

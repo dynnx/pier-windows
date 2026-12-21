@@ -48,7 +48,7 @@ function fixture() {
   const mpv: Record<string, string> = {};
   const writes: Array<Record<string, string>> = [];
   const status: Array<unknown> = [];
-  const platform = { windows: false };
+  const platform = { windows: false, tv: false };
   let reads = 0;
   // The real module that gives mpv's values back, talking to the fake mpv.
   const props = {} as typeof import("../src/lib/player/smart-picture-props");
@@ -101,7 +101,10 @@ function fixture() {
     "@/lib/player/anime4k-modes": modes,
     "@/lib/player/anime-src": anime,
     "@/lib/player/mpv-tuning": tuning,
-    "@/lib/platform": { isWindowsDesktop: () => platform.windows },
+    "@/lib/platform": {
+      isWindowsDesktop: () => platform.windows,
+      isAndroidTv: () => platform.tv,
+    },
     "@/lib/player/smart-picture-props": props,
     "@/lib/player/shader-chain": general,
     "@/lib/player/smart-picture": smart,
@@ -200,6 +203,33 @@ test("the player menu works on any title, and shows off until a mode applies", (
   assert.equal(h.render().mode, "off");
   h.settings.playerAnime4kOverride = "B";
   assert.equal(h.render().mode, "B");
+});
+
+test("only-on-anime also gates an explicit mode and the startup chain", () => {
+  const h = fixture();
+  // The Google TV app: a mode picked by name does not get past the settings there.
+  h.platform.tv = true;
+  const liveAction = {
+    ...h.source,
+    isAnime: false,
+    meta: { id: "tt777", genres: ["Drama"] },
+  } as PlayerSrc;
+  assert.deepEqual(h.api.anime4kShadersFor(h.settings, liveAction, "A"), []);
+  assert.deepEqual(h.api.fullShaderChain(h.settings, liveAction, "A"), []);
+  assert.ok(h.api.anime4kShadersFor(h.settings, h.source, "A").length > 0);
+  h.settings.playerAnime4kAnimeOnly = false;
+  assert.ok(h.api.anime4kShadersFor(h.settings, liveAction, "A").length > 0);
+});
+
+test("the player menu is unavailable on non-anime while only-on-anime is set", () => {
+  const h = fixture();
+  // The Google TV app: its menu is there only where Anime4K can run.
+  h.platform.tv = true;
+  h.source.isAnime = false;
+  h.source.meta = { id: "tt777", genres: ["Drama"] } as PlayerSrc["meta"];
+  assert.equal(h.render().available, false);
+  h.source.isAnime = true;
+  assert.equal(h.render().available, true);
 });
 
 test("tier, folder and off/on changes replace the active shader chain without changing the source", () => {

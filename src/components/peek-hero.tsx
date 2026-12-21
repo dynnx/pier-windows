@@ -11,6 +11,7 @@ import { useTitleLogo } from "@/lib/title-logo";
 import { smartPlayEpisode } from "@/lib/smart-play";
 import { useView } from "@/lib/view";
 import { useHeroContext } from "@/lib/context-menu";
+import { useLivingArt } from "@/lib/living-color";
 import { observe, usePageVisible } from "@/lib/visibility";
 
 const ROTATE_MS = 9500;
@@ -52,6 +53,8 @@ export function PeekHero({ slides }: { slides: Meta[] }) {
   useEffect(() => {
     if (active >= slides.length) setActive(0);
   }, [slides.length, active]);
+
+  useLivingArt(slides[active]?.background ?? slides[active]?.poster, inViewport && pageVisible);
 
   if (slides.length === 0) {
     return (

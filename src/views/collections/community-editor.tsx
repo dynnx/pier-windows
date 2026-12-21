@@ -387,7 +387,7 @@ export function CommunityCollectionEditor({
   return (
     <main
       ref={scrollRef}
-      className="flex-1 overflow-y-auto px-5 pt-24 pb-24 sm:px-8 lg:px-12 lg:pt-28"
+      className="flex-1 overflow-y-auto px-5 pt-24 pb-24 sm:px-8 lg:px-[var(--page-x,3rem)] lg:pt-28"
     >
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-9">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -617,6 +617,7 @@ export function CommunityCollectionEditor({
               className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-ink-subtle"
             />
             <input
+              data-search-box=""
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("Search movies, shows, and manga to add")}

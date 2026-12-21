@@ -4,7 +4,7 @@
  */
 
 [data-home-mixed] {
-  --studio-text-section: 19px;
+  --studio-text-section: 21px;
 }
 
 /* ───────────── Headings: arrows and View all wait for the pointer ───────────── */
@@ -64,13 +64,15 @@
 /* ───────────── Top 10 ───────────── */
 
 .mix-rank {
-  color: color-mix(in srgb, var(--color-ink) 26%, var(--color-canvas));
+  color: var(--color-canvas);
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--color-ink) 86%, transparent);
+  paint-order: stroke fill;
 }
 
 /* ───────────── The seasonal row ───────────── */
 
 [data-mix-feast] {
-  --studio-text-section: 30px;
+  --studio-text-section: 21px;
 }
 [data-mix-feast] .harbor-row-shell h3 {
   line-height: 1.3;

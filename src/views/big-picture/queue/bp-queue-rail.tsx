@@ -283,7 +283,7 @@ export function BpQueueRail({
           className={
             studio
               ? "pt-[clamp(9px,1.3vh,17px)] text-[clamp(14px,1.95vh,21px)] text-ink-muted"
-              : "pt-[clamp(9px,1.1vh,17px)] text-[clamp(13px,1.6vh,19px)] font-semibold tracking-[0.04em] text-ink-subtle"
+              : "pt-[clamp(9px,1.1vh,17px)] text-[clamp(12px,1.6vh,19px)] font-semibold tracking-[0.04em] text-ink-subtle"
           }
         >
           {hint || " "}

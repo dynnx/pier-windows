@@ -98,7 +98,7 @@ export function BpResumePrompt({
           className={
             studio
               ? "text-[clamp(14px,2vh,22px)] font-medium text-ink-muted"
-              : "text-[clamp(13px,1.5vh,17px)] font-bold uppercase tracking-[0.2em] text-ink-subtle"
+              : "text-[clamp(11.5px,1.5vh,17px)] font-bold uppercase tracking-[0.2em] text-ink-subtle"
           }
         >
           {t("Pick up where you left off")}

@@ -227,49 +227,17 @@
   grid-template-columns: repeat(auto-fill, minmax(max(160px, 22%), 1fr));
 }
 
+/* The page title is the shared PageHeader; only its width and spacing are set here. */
 .sset-head {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
   inline-size: 100%;
   max-inline-size: var(--hset-content-max);
   margin-block-end: 28px;
-}
-
-.sset-head-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.sset-title {
-  flex: 1 1 auto;
-  min-inline-size: 0;
-  margin: 0;
-  color: var(--color-ink);
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 36px;
-  letter-spacing: -0.4px;
-  outline: none;
 }
 
 .sset-title::before {
   content: var(--sset-title-mark, none);
   margin-inline-end: 8px;
   color: var(--sset-title-mark-color, var(--color-accent));
-}
-
-.sset-sub {
-  max-inline-size: 80ch;
-  margin: 0;
-  color: var(--sset-soft-ink);
-  font-size: 15px;
-  line-height: 22px;
-}
-
-.sset-tabs {
-  margin-block-start: 14px;
 }
 
 .sset-browse-toggle {
@@ -307,9 +275,47 @@
   font-weight: 500;
 }
 
-/* The row reaches both edges of its card, so the room left and right is the same. */
+/* A row lines up with the headings around it. Inside a card it reaches both edges instead, so the
+   room left and right is the same and nothing sticks out past the page. */
 .sset-shell .hset-row {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.sset-shell .hset-row::before {
+  inset-inline: 0;
+}
+
+.sset-shell .hset-row[data-interactive]:hover {
+  background: transparent;
+}
+
+.sset-shell .harbor-settings-group:has(> .hset-row) > .hset-row {
   inline-size: calc(100% + 2 * var(--hset-row-pad-inline));
+  margin-inline: calc(var(--hset-row-pad-inline) * -1);
+  padding-inline: var(--hset-row-pad-inline);
+}
+
+.sset-shell .harbor-settings-group:has(> .hset-row) > .hset-row::before {
+  inset-inline: var(--hset-row-pad-inline);
+}
+
+.sset-shell .harbor-settings-group:has(> .hset-row) > .hset-row[data-interactive]:hover {
+  background: var(--color-elevated);
+}
+
+/* A smaller heading further down a page belongs to what follows it, not to the card above. */
+.sset-shell .harbor-settings-group > * + .harbor-settings-section {
+  margin-block-start: 28px;
+}
+
+/* Words that open a card get the same room above them as a row does. */
+.sset-shell .harbor-settings-group:has(> .hset-row) > :first-child:not(.hset-row) {
+  margin-block-start: var(--hset-row-pad-block);
+}
+
+.sset-shell .harbor-settings-group:has(> .hset-row) > :last-child:not(.hset-row) {
+  margin-block-end: var(--hset-row-pad-block);
 }
 
 .sset-shell .hset-row-desc.text-ink-muted,
@@ -546,4 +552,13 @@ html[data-theme-layout="studio"] [data-settings-menu] {
   .sset-shell .hset-row[data-ctl="switch"] > .hset-row-control > span[aria-hidden] > span {
     transition: none;
   }
+}
+
+/* Pages whose sections sit in a plain wrapper (Award icons) get the usual room between them. */
+.sset-shell
+  section:not(.harbor-settings-section)
+  > div:not([class])
+  > *
+  + .harbor-settings-section {
+  margin-block-start: 36px;
 }

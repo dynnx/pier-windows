@@ -191,7 +191,10 @@ export function DmNewMessage({
       </div>
 
       <div className="shrink-0 px-3 pb-2">
-        <label className="flex h-9 items-center gap-2 rounded-full bg-elevated px-3 text-ink-subtle ring-1 ring-edge-soft focus-within:ring-edge">
+        <label
+          data-search-box=""
+          className="flex h-9 items-center gap-2 rounded-full bg-elevated px-3 text-ink-subtle ring-1 ring-edge-soft focus-within:ring-edge"
+        >
           <Search size={15} aria-hidden />
           <input
             autoFocus

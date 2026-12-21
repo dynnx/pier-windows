@@ -5,7 +5,7 @@ import { useT } from "@/lib/i18n";
 import type { HomeRowCustomization } from "@/lib/home-customization";
 
 export const pillClass =
-  "flex h-8 items-center gap-1.5 rounded-md border border-edge-soft/40 bg-canvas/80 px-2.5 text-[12px] font-medium text-ink-muted backdrop-blur-md transition-colors hover:bg-canvas hover:text-ink";
+  "flex h-8 items-center gap-1.5 rounded-md border border-white/15 bg-black/60 px-2.5 text-[12px] font-medium text-white/90 shadow-[0_2px_12px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors hover:bg-black/75 hover:text-white";
 
 export function CustomizeBar({
   plain = false,
@@ -171,7 +171,7 @@ export function CustomizeBar({
         className={`flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[12px] font-medium backdrop-blur-md transition-colors ${
           editMode
             ? "border-ink bg-ink text-canvas hover:opacity-90"
-            : "border-edge-soft/40 bg-canvas/80 text-ink-muted hover:bg-canvas hover:text-ink"
+            : "border-white/15 bg-black/60 text-white/90 shadow-[0_2px_12px_rgba(0,0,0,0.35)] hover:bg-black/75 hover:text-white"
         }`}
       >
         {!plain && <PencilOutlineIcon size={12} />}

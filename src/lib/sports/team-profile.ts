@@ -20,6 +20,8 @@ export type TeamProfileData = {
   identity: TeamIdentity;
   name: string;
   logo?: string;
+  /** The team's own color as "#a71930". */
+  color?: string;
   description?: string;
   facts: { label: string; value: string }[];
   roster: TeamProfilePlayer[];
@@ -68,6 +70,15 @@ const publicUrl = (v: unknown): string | undefined => {
     /* Missing provider URL. */
   }
 };
+/** The first of a team's colors that is neither black, white nor gray: those say nothing. */
+export function teamColor(...colors: unknown[]): string | undefined {
+  for (const value of colors) {
+    const hex = /^#?([\da-f]{6})$/i.exec(text(value))?.[1];
+    if (!hex) continue;
+    const parts = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    if (Math.max(...parts) - Math.min(...parts) >= 40) return `#${hex.toLowerCase()}`;
+  }
+}
 const normalize = (v: unknown) =>
   text(v)
     .normalize("NFKD")
@@ -223,6 +234,7 @@ export function parseEspnTeamProfile(
   const p = teamProfileSeed(identity);
   p.name = text(team.displayName);
   p.logo = publicUrl(rows(team.logos)[0]?.href) ?? p.logo;
+  p.color = teamColor(team.color, team.alternateColor);
   addFact(p, "Location", team.location);
   const records = rows(obj(team.record).items);
   const played = records.some((record) => {
@@ -320,6 +332,7 @@ export function enrichSportsDbTeam(profile: TeamProfileData, team: Row): void {
   const id = text(team.idTeam),
     sourceUrl = `https://www.thesportsdb.com/team/${id}`;
   profile.logo ??= publicUrl(team.strBadge ?? team.strTeamBadge);
+  profile.color ??= teamColor(team.strColour1, team.strColour2, team.strColour3);
   profile.description = text(team.strDescriptionEN, 18000) || undefined;
   for (const [label, key] of [
     ["Country", "strCountry"],

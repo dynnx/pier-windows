@@ -56,6 +56,12 @@ import {
   desiredSubtitleIsEmbedded,
   subtitleAutoSelectionSignature,
 } from "@/lib/subtitles/track-selection";
+import {
+  isLearning,
+  learningLanguage,
+  useSublingLanguages,
+  withSublingLanguages,
+} from "@/lib/subling/languages";
 import { markAddedSub } from "@/lib/subtitles/added-subs";
 import { markImportedSub } from "@/lib/player/imported-subs";
 import { bindSubtitleDownloadAuth } from "@/lib/subtitles/provider-auth";
@@ -81,6 +87,7 @@ export function useTrackAutoload(params: {
   authKey: string | null;
 }) {
   const { bridgeRef, bridgeReady, bridgeKey, src, snap, engine, settings, authKey } = params;
+  const subling = useSublingLanguages();
   const playbackActor = capturePlaybackActor();
   const actorKey = JSON.stringify(playbackActor);
   const sourceKey = playbackSourceKey(src);
@@ -346,7 +353,8 @@ export function useTrackAutoload(params: {
       .map((addon) => addon.transportUrl)
       .sort()
       .join("|");
-    const stageKey = `${key}|all|${addonSignature}`;
+    const learning = learningLanguage(settings);
+    const stageKey = `${key}|all|${addonSignature}|${learning ? `${learning}>${subling?.native}` : ""}`;
     if (autoSubStagesRef.current.has(stageKey)) return;
     const subIsAnime =
       !!src.meta.id?.startsWith("kitsu:") ||
@@ -354,7 +362,10 @@ export function useTrackAutoload(params: {
       (src.meta.genres ?? []).some((g) => g.toLowerCase() === "anime");
     const rawLangs = resolveLangPreference(settings.preferredSubLangs, settings.preferredLanguages);
     const strippedLangs = rawLangs.filter((l) => !isJapanese(l));
-    const langs = subIsAnime || strippedLangs.length === 0 ? rawLangs : strippedLangs;
+    const langs = withSublingLanguages(
+      subIsAnime || strippedLangs.length === 0 ? rawLangs : strippedLangs,
+      settings,
+    );
     const candidateIds = buildStreamIds(
       src.meta.id,
       src.episode,
@@ -486,9 +497,14 @@ export function useTrackAutoload(params: {
           snapRef.current.subtitleTracks,
           selectionLangs,
           settings.preferEmbeddedSubs,
+          learning !== null,
         );
+        // What is on screen is in the language being learned: only that language replaces it.
+        const keepLearning =
+          isLearning(currentTrack?.lang, learning) && !isLearning(language, learning);
         return (
           isActive() &&
+          !keepLearning &&
           !keepLocal &&
           !keepEmbedded &&
           !src.subtitlePreselect &&
@@ -966,6 +982,7 @@ export function useTrackAutoload(params: {
       settings.forcedSubsWhenNativeAudio,
       settings.subtitlesOffByDefault,
       settings.trackBlockWords,
+      settings.sublingInPlayer && subling,
     ]);
     const key = `${src.url}|${audioIdSig}|${subIdSig}|${preferenceSig}|${playbackSrc.meta.originalLanguage ?? ""}|${snap.firstFrameReady ? 1 : 0}`;
     if (autoTrackKeyRef.current === key) return;
@@ -1073,6 +1090,7 @@ export function useTrackAutoload(params: {
     snap.rate,
     snap.firstFrameReady,
     settings,
+    subling,
     rememberedAudio,
     rememberedSession,
     playbackSrc.meta.originalLanguage,

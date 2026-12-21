@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "Debrid ऑफ़लाइन है",
+  "Your video is paused and your place is saved.": "आपका वीडियो रुका हुआ है और आपकी जगह सेव है।",
+  "Your debrid service isn't answering right now.": "आपकी debrid सेवा अभी जवाब नहीं दे रही है।",
+  "Check your internet connection.": "अपना इंटरनेट कनेक्शन जाँचें।",
+  "Debrid doesn't have this one": "Debrid के पास यह नहीं है",
+  "Pick another source, or play it without debrid.": "कोई दूसरा स्रोत चुनें, या इसे debrid के बिना चलाएँ।",
+  "Pick another source.": "कोई दूसरा स्रोत चुनें।",
+  "Check your debrid sign-in": "अपना debrid साइन-इन जाँचें",
+  "Debrid couldn't open this one": "Debrid इसे नहीं खोल सका",
+  "No debrid service linked": "कोई debrid सेवा लिंक नहीं है",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "“Debrid के बिना कभी न चलाएँ” चालू है। सेटिंग्स में debrid सेवा लिंक करें, या उसके बिना टोरेंट चलाने के लिए इसे बंद करें।",
+  "Debrid is back": "Debrid वापस आ गया है",
+  "You're back online": "आप फिर से ऑनलाइन हैं",
+  "Your place is saved.": "आपकी जगह सेव है।",
+  "You can play it now.": "अब आप इसे चला सकते हैं।",
+  "Trying again…": "फिर से कोशिश हो रही है…",
+  "Play without debrid": "Debrid के बिना चलाएँ",
+  "Download without debrid": "Debrid के बिना डाउनलोड करें",
+  "Playing without debrid lets other people sharing this file see your IP address.": "Debrid के बिना, यह फ़ाइल साझा करने वाले दूसरे लोग आपका IP पता देख सकते हैं।",
+  "Never play without debrid": "Debrid के बिना कभी न चलाएँ",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "टोरेंट केवल आपकी debrid सेवा से चलते हैं, इसलिए फ़ाइल साझा करने वाला कोई भी आपका IP पता नहीं देखता।",
+  "The key was rejected. Check that it was copied in full.": "कुंजी अस्वीकार कर दी गई। जाँचें कि वह पूरी कॉपी हुई है।",
+  "This account has no active premium subscription.": "इस खाते में कोई सक्रिय प्रीमियम सदस्यता नहीं है।",
+  "This account has used up its traffic for now.": "इस खाते का ट्रैफ़िक फ़िलहाल खत्म हो गया है।",
+  "The service is rate limiting requests. Try again in a moment.": "सेवा अनुरोध सीमित कर रही है। थोड़ी देर में फिर कोशिश करें।",
+  "The service couldn't produce a download link for this file.": "सेवा इस फ़ाइल का डाउनलोड लिंक नहीं बना सकी।",
+  "It sent an answer Pier couldn't read.": "सेवा ने ऐसा जवाब भेजा जिसे Pier पढ़ नहीं सका।",
+};
+
+export default debridStop;

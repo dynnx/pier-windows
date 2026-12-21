@@ -144,7 +144,7 @@ const BpDayCell = memo(function BpDayCell({
             className={
               studio
                 ? "text-[clamp(13px,1.75vh,19px)] font-medium tabular-nums leading-none text-ink-muted"
-                : "rounded-full bg-[var(--bp-edge)] px-[8px] py-[2px] text-[clamp(13px,1.45vh,16px)] font-bold tabular-nums text-ink"
+                : "rounded-full bg-[var(--bp-edge)] px-[8px] py-[2px] text-[clamp(11px,1.45vh,16px)] font-bold tabular-nums text-ink"
             }
           >
             {entries.length}
@@ -158,7 +158,7 @@ const BpDayCell = memo(function BpDayCell({
           ))}
           {/* Studio has no room for it beside three posters, and the day's number is above. */}
           {!studio && titles.length > POSTERS && (
-            <span className="ps-[2px] text-[clamp(13px,1.45vh,16px)] font-bold tabular-nums text-ink-subtle group-data-[bp-focus=true]:text-ink">
+            <span className="ps-[2px] text-[clamp(11px,1.45vh,16px)] font-bold tabular-nums text-ink-subtle group-data-[bp-focus=true]:text-ink">
               +{titles.length - POSTERS}
             </span>
           )}
@@ -179,7 +179,7 @@ export function BpCalendarWeekdays({ mondayFirst }: { mondayFirst: boolean }) {
           className={`ps-[clamp(7px,0.75vw,14px)] ${
             studio
               ? "text-[clamp(13px,1.75vh,19px)] font-medium text-ink-muted"
-              : "text-[clamp(13px,1.5vh,17px)] font-bold uppercase tracking-[0.1em] text-ink-subtle"
+              : "text-[clamp(11.5px,1.5vh,17px)] font-bold uppercase tracking-[0.1em] text-ink-subtle"
           }`}
         >
           {t(name)}

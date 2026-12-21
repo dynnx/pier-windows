@@ -4,9 +4,15 @@ import {
   AArrowUp,
   ChevronLeft,
   ChevronRight,
+  Gauge,
   List,
+  Pause,
+  Play,
   RotateCw,
+  Square,
   Sun,
+  User,
+  Volume2,
   X,
 } from "lucide-react";
 import type { EBookChapter } from "@/lib/ebook/providers";
@@ -15,7 +21,8 @@ import { bpFocusables } from "../bp-focus-core";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
 import { setBpFocus } from "../use-bp-focus";
-import { BOOK_PAPERS, BOOK_SIZES, type BookPrefs } from "./bp-books-state";
+import { BOOK_PAPERS, BOOK_SIZES, BOOK_SPEEDS, type BookPrefs } from "./bp-books-state";
+import type { BpReadAloud } from "./use-bp-read-aloud";
 
 const ICON = { size: 18, strokeWidth: 2.2 };
 const AROUND = 60;
@@ -27,8 +34,11 @@ export function BpBookMenu({
   share,
   failed,
   prefs,
+  aloud,
   label,
   onPrefs,
+  onRead,
+  onStop,
   onRetry,
   onChapter,
   onHide,
@@ -40,21 +50,24 @@ export function BpBookMenu({
   share: number;
   failed: boolean;
   prefs: BookPrefs;
+  aloud: BpReadAloud;
   label: (chapter: EBookChapter, index: number) => string;
   onPrefs: (patch: Partial<BookPrefs>) => void;
+  onRead: () => void;
+  onStop: () => void;
   onRetry: () => void;
   onChapter: (index: number) => void;
   onHide: () => void;
   onClose: () => void;
 }) {
   const t = useBpT();
-  const [list, setList] = useState(false);
+  const [list, setList] = useState<"chapters" | "voices" | null>(null);
   const panel = useRef<HTMLDivElement | null>(null);
 
   useEffect(
     () =>
       pushBpBack(() => {
-        if (list) setList(false);
+        if (list) setList(null);
         else onHide();
         return true;
       }),
@@ -107,17 +120,32 @@ export function BpBookMenu({
               <BpChip
                 label={t("Done")}
                 icon={<ChevronLeft {...ICON} />}
-                onSelect={() => setList(false)}
+                onSelect={() => setList(null)}
               />
-              {chapters.slice(near, index + AROUND + 1).map((chapter, i) => (
-                <span key={chapter.id} data-current={near + i === index} className="shrink-0">
-                  <BpChip
-                    label={label(chapter, near + i)}
-                    selected={near + i === index}
-                    onSelect={() => onChapter(near + i)}
-                  />
-                </span>
-              ))}
+              {list === "chapters" &&
+                chapters.slice(near, index + AROUND + 1).map((chapter, i) => (
+                  <span key={chapter.id} data-current={near + i === index} className="shrink-0">
+                    <BpChip
+                      label={label(chapter, near + i)}
+                      selected={near + i === index}
+                      onSelect={() => onChapter(near + i)}
+                    />
+                  </span>
+                ))}
+              {list === "voices" &&
+                aloud.voices.map((voice) => (
+                  <span
+                    key={voice.id}
+                    data-current={voice.id === aloud.voice?.id}
+                    className="shrink-0"
+                  >
+                    <BpChip
+                      label={voice.label}
+                      selected={voice.id === aloud.voice?.id}
+                      onSelect={() => aloud.pick(voice.id)}
+                    />
+                  </span>
+                ))}
             </>
           ) : (
             <>
@@ -128,6 +156,51 @@ export function BpBookMenu({
                   selected
                   onSelect={onRetry}
                 />
+              )}
+              {aloud.possible && (
+                <>
+                  <BpChip
+                    label={
+                      !aloud.active
+                        ? t("Read aloud")
+                        : aloud.status === "paused"
+                          ? t("Go on reading")
+                          : t("Pause")
+                    }
+                    icon={
+                      !aloud.active ? (
+                        <Volume2 {...ICON} />
+                      ) : aloud.status === "paused" ? (
+                        <Play {...ICON} />
+                      ) : (
+                        <Pause {...ICON} />
+                      )
+                    }
+                    onSelect={() => {
+                      if (aloud.active && aloud.status !== "paused") aloud.toggle();
+                      else onRead();
+                    }}
+                  />
+                  {aloud.active && (
+                    <BpChip
+                      label={t("Stop reading aloud")}
+                      icon={<Square {...ICON} />}
+                      onSelect={onStop}
+                    />
+                  )}
+                  {aloud.voice && (
+                    <BpChip
+                      label={t("Voice: {name}", { name: aloud.voice.label })}
+                      icon={<User {...ICON} />}
+                      onSelect={() => setList("voices")}
+                    />
+                  )}
+                  <BpChip
+                    label={t("Speed: {speed}", { speed: `${BOOK_SPEEDS[prefs.speed]}×` })}
+                    icon={<Gauge {...ICON} />}
+                    onSelect={() => onPrefs({ speed: (prefs.speed + 1) % BOOK_SPEEDS.length })}
+                  />
+                </>
               )}
               <BpChip
                 label={t("Larger text")}
@@ -149,7 +222,7 @@ export function BpBookMenu({
               <BpChip
                 label={t("Chapters")}
                 icon={<List {...ICON} />}
-                onSelect={() => setList(true)}
+                onSelect={() => setList("chapters")}
               />
               <BpChip
                 label={t("Previous chapter")}
@@ -167,7 +240,7 @@ export function BpBookMenu({
             </>
           )}
         </BpChipRow>
-        <p className="text-[clamp(13px,1.6vh,18px)] text-white/55 [[data-bp-studio]_&]:text-[clamp(13px,1.8vh,20px)] [[data-bp-studio]_&]:text-white/70">
+        <p className="text-[clamp(11.5px,1.6vh,18px)] text-white/55 [[data-bp-studio]_&]:text-[clamp(13px,1.8vh,20px)] [[data-bp-studio]_&]:text-white/70">
           {list
             ? t("Back returns to the menu")
             : t("Right turns to the next page · Back hides this menu")}

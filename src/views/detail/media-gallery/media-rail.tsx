@@ -212,7 +212,9 @@ function RailArrow({
   return (
     <div
       className={`pointer-events-none absolute inset-y-0 z-30 flex w-16 items-center ${
-        isStart ? "start-[-48px] justify-start" : "end-[-48px] justify-end"
+        isStart
+          ? "start-[calc(var(--page-x,3rem)*-1)] justify-start"
+          : "end-[calc(var(--page-x,3rem)*-1)] justify-end"
       }`}
     >
       <button

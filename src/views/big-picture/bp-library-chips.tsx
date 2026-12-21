@@ -82,7 +82,7 @@ export function BpChip({
         SFX.click();
         onSelect();
       }}
-      className={`bp-chip flex h-[clamp(44px,5vh,58px)] shrink-0 items-center gap-[clamp(5px,0.45vw,9px)] rounded-full px-[clamp(14px,1.2vw,22px)] text-[clamp(13px,1.78vh,20px)] font-semibold transition-colors duration-[var(--bp-dur-fast)] ${
+      className={`bp-chip flex h-[clamp(44px,5vh,58px)] shrink-0 items-center gap-[clamp(5px,0.45vw,9px)] rounded-full px-[clamp(14px,1.2vw,22px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold transition-colors duration-[var(--bp-dur-fast)] ${
         disabled ? "opacity-55" : ""
       } ${
         selected ? "bg-[var(--bp-on)] text-ink" : "border border-[var(--bp-edge)] text-ink-subtle"
@@ -91,7 +91,7 @@ export function BpChip({
       {icon}
       <span className="max-w-[clamp(160px,24vw,380px)] truncate">{label}</span>
       {count != null && (
-        <span className="text-[clamp(13px,1.4vh,16px)] font-bold opacity-60">{count}</span>
+        <span className="text-[clamp(10.5px,1.4vh,16px)] font-bold opacity-60">{count}</span>
       )}
     </button>
   );

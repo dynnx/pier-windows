@@ -3,6 +3,10 @@ const googleTvStudio: Record<string, string> = {
   "Pier classic": "Pier classique",
   "Quiet and dark, with a slim icon rail. Pier's default look.":
     "Sobre et sombre, avec une fine barre d’icônes. L’apparence par défaut de Pier.",
+  "Near black and quiet. Pier's default look.":
+    "Presque noir et discret. L’apparence par défaut de Pier.",
+  "Studio grey": "Studio gris",
+  "The softer grey Studio had at first.": "Le gris plus doux que Studio avait au début.",
   "Pier's original look.": "L’apparence d’origine de Pier.",
   "Studio's typeface. One quiet sans everywhere.":
     "La police de Studio. Une seule police sobre, sans empattement, partout.",

@@ -26,7 +26,7 @@ import {
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useActiveAddon } from "@/lib/active-addon";
 import { copyText } from "@/components/player/copy-link-button";
-import { emitListToast } from "@/components/lists/list-toast";
+import { emitListToast, emitUndoToast } from "@/components/lists/list-toast";
 import { shareDeepLink } from "@/lib/deep-link";
 import { readActiveStremioAuthKey, useAuth } from "@/lib/auth";
 import {
@@ -729,19 +729,18 @@ export function ContextMenu() {
           icon={<Heart size={14} strokeWidth={2} fill={isFav ? "currentColor" : "none"} />}
           label={isFav ? t("Remove from favorites") : t("Add to favorites")}
           onClick={async () => {
-            requireMediaActionSuccess(
-              await setContextFavorite(
-                {
-                  id: meta.id,
-                  type: meta.type,
-                  name: meta.name,
-                  poster: meta.poster,
-                  addonOrigin: meta.addonOrigin,
-                  videos: meta.videos,
-                },
-                !isFav,
-              ),
-            );
+            const title = {
+              id: meta.id,
+              type: meta.type,
+              name: meta.name,
+              poster: meta.poster,
+              addonOrigin: meta.addonOrigin,
+              videos: meta.videos,
+            };
+            requireMediaActionSuccess(await setContextFavorite(title, !isFav));
+            emitUndoToast(isFav ? t("Removed from favorites") : t("Added to favorites"), () => {
+              void setContextFavorite(title, isFav);
+            });
             close();
           }}
           accent={isFav}

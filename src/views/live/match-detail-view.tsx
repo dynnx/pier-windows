@@ -20,6 +20,7 @@ import { hubLeague } from "@/lib/sports/hub-data";
 import { BoxingEventDetails } from "@/views/sports/boxing-event-details";
 import { useBoxingEvent } from "@/views/sports/use-boxing-event";
 import "@/views/sports/hub.css";
+import "@/views/sports/studio-look.css";
 import { MatchPanel } from "@/views/sports/match-panel";
 import { PlayerMatchStats } from "@/views/sports/player-match-stats";
 import { WatchSources } from "@/views/sports/watch-sources";
@@ -360,7 +361,7 @@ function SummaryTab({ detail }: { detail: SportsMatchDetail }) {
   const allPlayers = [...detail.homeRoster, ...detail.awayRoster];
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="sh-plays flex flex-col gap-4">
       {detail.events.map((e, i) => {
         let playerImage = "";
         let foundPlayer = null;
@@ -389,9 +390,9 @@ function SummaryTab({ detail }: { detail: SportsMatchDetail }) {
         return (
           <div
             key={i}
-            className="flex items-center gap-4 rounded-xl border border-edge-soft/30 bg-elevated/40 p-4"
+            className="sh-play flex items-center gap-4 rounded-xl border border-edge-soft/30 bg-elevated/40 p-4"
           >
-            <div className="flex w-12 shrink-0 items-center justify-center font-bold text-ink-muted">
+            <div className="sh-play-time flex w-12 shrink-0 items-center justify-center font-bold text-ink-muted">
               {e.time}
             </div>
             {playerImage ? (
@@ -401,7 +402,7 @@ function SummaryTab({ detail }: { detail: SportsMatchDetail }) {
                 alt=""
               />
             ) : (
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-canvas ring-1 ring-edge-soft/50">
+              <div className="sh-play-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-canvas ring-1 ring-edge-soft/50">
                 <PlayEventIcon event={e} />
               </div>
             )}

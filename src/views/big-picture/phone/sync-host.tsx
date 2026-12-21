@@ -41,14 +41,19 @@ export async function syncWithGitHubNow(): Promise<void> {
   await runner?.now();
 }
 
-const signedInto = (): string | null => cloudState().user?.login ?? null;
+const signedInto = (): string | null => {
+  const { user, paused } = cloudState();
+  return paused ? null : (user?.login ?? null);
+};
 
 /** Mount once, in front of everything that talks to other devices. Draws nothing. */
 export function SyncHost() {
   const login = useSyncExternalStore(subscribeCloud, signedInto, signedInto);
   const linked = useSyncExternalStore(subscribeLinkDevices, linkEnabled, linkEnabled);
   const cloud = login !== null && canReachGitHub();
-  return cloud || ((linkAvailable() || linkOnServer()) && linked) ? <OpenSyncHost login={cloud ? login : null} /> : null;
+  return cloud || ((linkAvailable() || linkOnServer()) && linked) ? (
+    <OpenSyncHost login={cloud ? login : null} />
+  ) : null;
 }
 
 function OpenSyncHost({ login }: { login: string | null }) {

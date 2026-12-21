@@ -11,7 +11,9 @@ import {
   type PlayoffConference,
   type PlayoffTeam,
 } from "@/lib/sports/specials";
-import { EventLogo, HubRow } from "./hub-cards";
+import { useCoveredScores, useGameCover } from "@/lib/sports/hide-scores";
+import { GameList } from "./front-page";
+import { EventLogo } from "./hub-cards";
 import { SportsRail } from "./sports-rail";
 import { TeamProfileLink } from "./team-profile-link";
 import { kickoffLabel } from "./team-row";
@@ -45,15 +47,9 @@ export function ChristmasRow({
       .catch(() => {});
     return () => controller.abort();
   }, [picked, shown, active, refresh]);
+  const covered = useCoveredScores(games);
   if (!shown) return null;
-  return (
-    <HubRow
-      title={t("Christmas Day")}
-      description={t("The NBA and NFL games on 25 December.")}
-      games={filter(games)}
-      onOpen={onOpen}
-    />
-  );
+  return <GameList title={t("Christmas Day")} games={filter(covered)} onOpen={onOpen} />;
 }
 
 /** The NFL seeds and the College Football Playoff bracket, for the one(s) the viewer picked. */
@@ -96,10 +92,7 @@ export function PlayoffRow({
   const rounds = college ? bracket : [];
   if (!shown || !(conferences.length || rounds.length)) return null;
   return (
-    <SportsRail
-      title={t("Playoff picture")}
-      description={t("Who would be in if the season ended today, and the college bracket.")}
-    >
+    <SportsRail title={t("Playoff picture")}>
       {conferences.map((conference) => (
         <section key={conference.abbr} className="sh-playoff-card">
           <h3>
@@ -155,7 +148,7 @@ function SeedRow({ team }: { team: PlayoffTeam }) {
 }
 
 function BracketGame({
-  game,
+  game: real,
   bowl,
   onOpen,
 }: {
@@ -165,6 +158,7 @@ function BracketGame({
 }) {
   const t = useT();
   const locale = useUiLanguage();
+  const { game } = useGameCover(real);
   const known = [game.away, game.home].some((side) => side.name && side.name !== "TBD");
   return (
     <button

@@ -87,6 +87,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./ru/ebook-sources";
 import settingsRefinements from "./ru/settings-refinements";
+import bpSettingsLook from "./ru/bp-settings-look";
 import gap from "./ru/gap";
 import experimentalUpdates from "./ru/experimental-updates";
 import coverage from "./ru/coverage";
@@ -359,6 +360,7 @@ const ru: Record<string, string> = {
   ...surfaces5,
   ...experimentalUpdates,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -505,6 +507,10 @@ const ru: Record<string, string> = {
   ...ownServers,
   ...videoSites,
   ...readerPlugins,
+  ...googleTvLink,
+  ...googleTvOffline,
+  ...homeOnTv,
+  ...googleTvBooks,
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
@@ -536,6 +542,17 @@ const ru: Record<string, string> = {
   ...worksWith,
   ...community,
   ...youtubePlayer,
+  ...debridStop,
+  ...firstRun,
+  ...downloadsHub,
+  ...downloadSettings,
+  ...web,
+  ...jumpSwipe,
+  ...livingColor,
+  ...sportsFront,
+  ...sublingAccount,
+  ...supportPier,
+  ...homeGetStarted,
 };
 
 export default ru;
@@ -547,6 +564,10 @@ import ownServers from "./ru/own-servers";
 import videoSites from "./ru/video-sites";
 import readerPlugins from "./ru/reader-plugins";
 import menuPosition from "./ru/menu-position";
+import googleTvLink from "./ru/google-tv-link";
+import googleTvOffline from "./ru/google-tv-offline";
+import homeOnTv from "./ru/home-on-tv";
+import googleTvBooks from "./ru/google-tv-books";
 import studioShell from "./ru/studio-shell";
 import studioMenu from "./ru/studio-menu";
 import studioHome from "./ru/studio-home";
@@ -573,7 +594,17 @@ import googleTvStudio from "./ru/google-tv-studio";
 import googleTvAddons from "./ru/google-tv-addons";
 import togetherSimple from "./ru/together-simple";
 import mangaImport from "./ru/manga-import";
-import bpSettingsLook from "./ru/bp-settings-look";
 import worksWith from "./ru/works-with";
 import community from "./ru/community";
 import youtubePlayer from "./ru/youtube-player";
+import debridStop from "./ru/debrid-stop";
+import firstRun from "./ru/first-run";
+import downloadsHub from "./ru/downloads-hub";
+import downloadSettings from "./ru/download-settings";
+import web from "./ru/web";
+import livingColor from "./ru/living-color";
+import jumpSwipe from "./ru/jump-swipe";
+import sportsFront from "./ru/sports-front";
+import sublingAccount from "./ru/subling-account";
+import supportPier from "./ru/support-pier";
+import homeGetStarted from "./ru/home-get-started";

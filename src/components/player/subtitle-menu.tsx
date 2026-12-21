@@ -11,6 +11,7 @@ import { openStyleBar } from "@/lib/player/sub-presets";
 import { setSecondarySub } from "@/lib/player/secondary-sub";
 import { useT } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
+import { useSublingLanguages, withSublingLanguages } from "@/lib/subling/languages";
 import { wasLimitReached } from "@/lib/subtitles/limit-signal";
 import { wasPendingSub } from "@/lib/subtitles/pending-subs";
 import { bindSubtitleDownloadAuth } from "@/lib/subtitles/provider-auth";
@@ -38,10 +39,13 @@ export function SubtitleMenu(props: Props) {
   const propsRef = useRef(props);
   propsRef.current = props;
   const subtitleContext = useSubtitleContext();
-  const preferredLanguages =
+  useSublingLanguages();
+  const preferredLanguages = withSublingLanguages(
     settings.preferredSubLangs.length > 0
       ? settings.preferredSubLangs
-      : settings.preferredLanguages;
+      : settings.preferredLanguages,
+    settings,
+  );
   const onOpenChange = props.onOpenChange;
   useEffect(() => {
     onOpenChange?.(open && (forceInline || !useOverlay));

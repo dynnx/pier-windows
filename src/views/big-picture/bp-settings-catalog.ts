@@ -1,3 +1,6 @@
+import { canPictureInPicture } from "@/lib/android-tv/tools";
+import { isChristmasSeason } from "@/lib/christmas-season";
+import { isFestiveSeason } from "@/lib/festive";
 import { LANGUAGES } from "@/lib/i18n";
 import { SERVICES } from "@/lib/providers/streaming";
 import type { StreamingService } from "@/lib/settings";
@@ -6,7 +9,10 @@ import { STALL_WAIT_OPTIONS, stallWaitSec } from "@/lib/player/stall-wait";
 import { ALL_LANGUAGE_NAMES } from "@/lib/subtitles/language";
 import { mediaServerConnections } from "@/lib/media-server/connections";
 import { CLASSIC_THEME_ID, getThemeById } from "@/lib/theme";
+import { bpBarStyle } from "./bp-bar-style";
 import { bpTvShell } from "./bp-logic";
+import { bpMenuCollapsed, bpMenuIsLeft } from "./bp-menu-side";
+import { bpSublingControls } from "./subling/bp-subling-settings";
 
 export type BpCatId =
   | "picture"
@@ -19,7 +25,18 @@ export type BpCatId =
   | "setup"
   | "interface";
 
-export type BpPane = "connect" | "debrid" | "live";
+export type BpPane =
+  | "connect"
+  | "debrid"
+  | "live"
+  | "updates"
+  | "support"
+  | "backup"
+  | "home-rows"
+  | "home-tiles"
+  | "menu"
+  | "subling-words"
+  | "subling-sync";
 
 export type BpT = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -133,10 +150,10 @@ export function bpServiceItems(s: Settings): BpMultiItem[] {
   }));
 }
 
-/** Studio and Harbor classic, plus the theme in use when it is another one. */
+/** Studio in its two colours and Harbor classic, plus the theme in use when it is another one. */
 export function bpThemeOptions(s: Settings, t: BpT): BpOption[] {
   const now = s.theme.preset;
-  const ids: string[] = ["studio", CLASSIC_THEME_ID];
+  const ids: string[] = ["studio", "studio-grey", CLASSIC_THEME_ID];
   if (!ids.includes(now)) ids.push(now);
   return ids.map((id) => ({ value: id, label: getThemeById(id)?.name ?? t("Custom") }));
 }
@@ -230,6 +247,7 @@ export function bpSettingsControls(
         letter: true,
         options: SUB_SIZES.map((v) => ({ value: v, label: `${v}px` })),
       },
+      ...bpSublingControls(s, t),
     ];
   }
 
@@ -349,6 +367,42 @@ export function bpSettingsControls(
         value: boolValue(s.instantPlay),
         options: onOff(t),
       },
+      {
+        kind: "options",
+        id: "torrents",
+        label: t("Torrents"),
+        value: boolValue(!s.torrentsDisabled),
+        options: onOff(t),
+      },
+      ...(s.torrentsDisabled
+        ? []
+        : [
+            {
+              kind: "options" as const,
+              id: "torrentsDirect",
+              label: t("Play torrents without debrid"),
+              value: boolValue(s.directTorrentStream),
+              options: onOff(t),
+            },
+            {
+              kind: "options" as const,
+              id: "neverWithoutDebrid",
+              label: t("Never play without debrid"),
+              value: boolValue(s.neverWithoutDebrid),
+              options: onOff(t),
+            },
+          ]),
+      ...(canPictureInPicture()
+        ? [
+            {
+              kind: "options" as const,
+              id: "pipOnHome",
+              label: t("Keep the video in a corner when you press Home"),
+              value: boolValue(s.pipOnHome),
+              options: onOff(t),
+            },
+          ]
+        : []),
     ];
   }
 
@@ -371,12 +425,38 @@ export function bpSettingsControls(
         value: boolValue(s.hideWatchedInCatalogs),
         options: onOff(t),
       },
+      ...(studio
+        ? [
+            {
+              kind: "push" as const,
+              id: "home-rows",
+              label: t("Customize home"),
+              detail: t("Rows, the top banner and Continue Watching"),
+              pane: "home-rows" as const,
+            },
+          ]
+        : []),
+      // The plain Home has no place for tiles.
+      ...(studio && s.homeMode !== "classic"
+        ? [
+            {
+              kind: "push" as const,
+              id: "home-tiles",
+              label: t("Your Home"),
+              detail: t("Build your own Home out of tiles"),
+              pane: "home-tiles" as const,
+            },
+          ]
+        : []),
     ];
   }
 
   // Theme, then the same two settings as the desktop app's Appearance → Interface → Menu:
   // theme.menuPosition (Left unless Top is picked) and the collapse (bp-menu-side.ts).
+  // Across the top, Studio asks for a bar style instead, and only "Full" can collapse.
   if (id === "appearance") {
+    const left = bpMenuIsLeft(s.theme.menuPosition);
+    const barStyle = bpBarStyle(s);
     return [
       {
         kind: "options",
@@ -385,28 +465,78 @@ export function bpSettingsControls(
         value: s.theme.preset,
         options: bpThemeOptions(s, t),
       },
-      // Harbor classic has only its own top bar.
-      ...(studio
-        ? ([
-          {
-            kind: "options",
-            id: "menuPosition",
-            label: t("Menu position"),
-            value: s.theme.menuPosition === "top" ? "top" : "left",
-            options: [
-              { value: "left", label: t("Left") },
-              { value: "top", label: t("Top") },
-            ],
-          },
+      {
+        kind: "options",
+        id: "menuPosition",
+        label: t("Menu position"),
+        value: left ? "left" : "top",
+        options: [
+          { value: "left", label: t("Left") },
+          { value: "top", label: t("Top") },
+        ],
+      },
+      ...(studio && !left
+        ? [
             {
-              kind: "options",
+              kind: "options" as const,
+              id: "topBarStyle",
+              label: t("Top bar style"),
+              value: barStyle,
+              options: [
+                { value: "icons", label: t("Icons") },
+                { value: "apple", label: t("Apple") },
+                { value: "words", label: t("Words") },
+                { value: "one", label: t("One word") },
+                { value: "slide", label: t("Slide") },
+                { value: "full", label: t("Full") },
+              ],
+            },
+          ]
+        : []),
+      ...(studio && left
+        ? [
+            {
+              kind: "options" as const,
+              id: "menuStyle",
+              label: t("Menu style"),
+              value: s.studioMenuStyle === "floating" ? "floating" : "classic",
+              options: [
+                { value: "classic", label: t("Classic") },
+                { value: "floating", label: t("Floating") },
+              ],
+            },
+          ]
+        : []),
+      ...(!studio || left || barStyle === "full"
+        ? [
+            {
+              kind: "options" as const,
+              id: "menuCollapse",
+              label: t("Collapse menu"),
+              value: boolValue(bpMenuCollapsed(s, studio)),
+              options: onOff(t),
+            },
+          ]
+        : []),
+      ...(studio
+        ? [
+            {
+              kind: "options" as const,
               id: "cardLabels",
               label: t("New and dub labels on cards"),
               value: boolValue(s.studioCardLabels),
               options: onOff(t),
             },
-          ] satisfies BpControl[])
+            {
+              kind: "push" as const,
+              id: "menu",
+              label: t("Customize menu"),
+              detail: t("Move or hide pages"),
+              pane: "menu" as const,
+            },
+          ]
         : []),
+      ...(studio ? festiveControls(s, t) : []),
     ];
   }
 
@@ -453,6 +583,24 @@ export function bpSettingsControls(
         options: onOff(t),
       },
       { kind: "action", id: "sportsNotice", label: t("Review Sports notice") },
+      ...(sportsShown
+        ? [
+            {
+              kind: "options" as const,
+              id: "sportsTeamReminders",
+              label: t("Tell me before my teams play"),
+              value: boolValue(s.sportsTeamReminders),
+              options: onOff(t),
+            },
+            {
+              kind: "options" as const,
+              id: "sportsScoreAlerts",
+              label: t("Scores of games I follow, over whatever is on"),
+              value: boolValue(s.sportsScoreAlerts),
+              options: onOff(t),
+            },
+          ]
+        : []),
     ];
   }
 
@@ -471,8 +619,66 @@ export function bpSettingsControls(
       value: boolValue(s.tvNavigation),
       options: onOff(t),
     },
-    ...(bpTvShell() ? [] : leaving(s, t)),
+    // A television runs nothing but Big Picture, updates itself (src/lib/tv-update) and backs up to
+    // a phone; the desktop app does both in its own Settings, and Big Picture can be left there.
+    ...(bpTvShell()
+      ? [backupRow(t), updatesRow(t), supportRow(t)]
+      : [supportRow(t), ...leaving(s, t)]),
   ];
+}
+
+/** The Christmas switches of every Pier, while the season they are for is on. */
+function festiveControls(s: Settings, t: BpT): BpControl[] {
+  const row = (id: string, label: string, on: boolean): BpControl => ({
+    kind: "options",
+    id,
+    label,
+    value: boolValue(on),
+    options: onOff(t),
+  });
+  return [
+    ...(isChristmasSeason()
+      ? [row("christmasBanner", t("Christmas Picks"), s.christmasBanner !== "disabled")]
+      : []),
+    ...(isFestiveSeason()
+      ? [
+          row("festiveCountdown", t("Days until Christmas"), s.festiveCountdown),
+          row("festiveSnow", t("Snow on Home"), s.festiveSnow),
+          row("festivePalette", t("Christmas colors"), s.festivePalette),
+        ]
+      : []),
+  ];
+}
+
+function backupRow(t: BpT): BpControl {
+  return {
+    kind: "push",
+    id: "backup",
+    label: t("Backup and restore"),
+    detail: t("Profiles, settings, lists, sports teams and manga, in one file on your phone."),
+    pane: "backup",
+  };
+}
+
+function updatesRow(t: BpT): BpControl {
+  return {
+    kind: "push",
+    id: "updates",
+    label: t("Updates"),
+    detail: t("Public or Beta, and check for a new version"),
+    pane: "updates",
+  };
+}
+
+/** One quiet row on the television; the pane shows a code to open on a phone. */
+function supportRow(t: BpT): BpControl {
+  return {
+    kind: "push",
+    id: "support",
+    label: t("Support Pier"),
+    detail: t("Pier is free and made by one person. If you enjoy it, you can support development."),
+    pane: "support",
+  };
 }
 
 function leaving(s: Settings, t: BpT): BpControl[] {
@@ -517,11 +723,12 @@ export function bpSettingsCategories(
     subtitles: subLang ? `${subLang} / ${s.subFontSize}px` : t("Off"),
     playback: `${s.playerEngine === "auto" ? t("Auto") : s.playerEngine === "mpv" ? "mpv" : "HTML5"}`,
     home: s.homeMode === "harbor" ? t("Pier") : t("Classic"),
-    appearance: studio
-      ? s.theme.menuPosition === "top"
-        ? t("Top")
-        : t("Left")
-      : t("Pier classic"),
+    appearance: `${bpMenuIsLeft(s.theme.menuPosition) ? t("Left") : t("Top")}${
+      bpMenuCollapsed(s, studio) &&
+      (!studio || bpMenuIsLeft(s.theme.menuPosition) || bpBarStyle(s) === "full")
+        ? ` / ${t("Collapse menu")}`
+        : ""
+    }`,
     services: t("{n} on", { n: services }),
     setup: connected.length > 0 ? connected.join(", ") : t("None"),
     interface: bpSoundLabel(t, s.bigPictureSound),

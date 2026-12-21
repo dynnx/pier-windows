@@ -29,7 +29,7 @@ test("the countdown reaches Christmas and then changes its tune", () => {
 
 test("the palette is off until it is switched on, and gives every color back", () => {
   assert.equal(parseStoredSettings("{}").settings.festivePalette, false);
-  assert.equal(parseStoredSettings("{}").settings.festiveSnow, true);
+  assert.equal(parseStoredSettings("{}").settings.festiveSnow, false);
   // A color only the palette sets would stay behind after the season.
   for (const id of Object.keys(THEME_PRESETS)) {
     const tokens = resolveTokens({ preset: id } as never);

@@ -47,7 +47,7 @@ export function FilterView({ filter }: { filter: MetaFilter }) {
       <SpotlightGateContext.Provider value={gate}>
         <main ref={scrollRef} className="absolute inset-0 z-30 overflow-y-auto bg-canvas">
           <Header filter={filter} />
-          <div className="flex flex-col gap-12 px-12 pb-24">
+          <div className="flex flex-col gap-12 px-[var(--page-x,3rem)] pb-24">
             {filter.kind === "studio" || filter.kind === "network" ? (
               <BrandedBody filter={filter} />
             ) : filter.kind === "country" ? (

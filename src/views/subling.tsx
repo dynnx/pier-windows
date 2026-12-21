@@ -5,6 +5,8 @@ import { installSublingHost, onSublingPage, type SublingWindow } from "@/lib/sub
 import {
   OPEN_SUBLING_EVENT,
   SUBLING_PAGES,
+  isSublingSettings,
+  openSublingPage,
   pageOf,
   takeAskedPage,
   type SublingPageId,
@@ -25,6 +27,7 @@ export function SublingView({ active }: { active: boolean }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [page, setPage] = useSessionState<SublingPageId>("subling.page", "home");
   const [first, setFirst] = useState<string | null>(null);
+  const shown = useRef<string>(SUBLING_PAGES[0].path);
 
   const go = useCallback(
     (path: string) => {
@@ -38,7 +41,8 @@ export function SublingView({ active }: { active: boolean }) {
   useEffect(() => {
     installSublingHost();
     startSublingEngine();
-    const start = takeAskedPage() ?? SUBLING_PAGES.find((p) => p.id === page)?.path;
+    const start =
+      takeAskedPage() ?? (SUBLING_PAGES.find((p) => p.id === page) ?? SUBLING_PAGES[0]).path;
     setFirst(`/subling/${start}`);
     // Only where it starts: after that the frame moves by itself.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -51,10 +55,16 @@ export function SublingView({ active }: { active: boolean }) {
     };
     window.addEventListener(OPEN_SUBLING_EVENT, open);
     const stop = onSublingPage((from) => {
-      const { pathname, hash } = from.location;
-      if (from === frameRef.current?.contentWindow) {
-        setPage(pageOf(pathname.slice("/subling/".length) + hash));
+      if (from !== frameRef.current?.contentWindow) return;
+      const path = from.location.pathname.slice("/subling/".length) + from.location.hash;
+      if (isSublingSettings(path)) {
+        // Its settings are under Settings, Subtitles: they open there, and this stays where it was.
+        openSublingPage(path);
+        from.location.replace(`/subling/${shown.current}`);
+        return;
       }
+      shown.current = path;
+      setPage(pageOf(path));
     });
     return () => {
       window.removeEventListener(OPEN_SUBLING_EVENT, open);
@@ -105,7 +115,7 @@ export function SublingView({ active }: { active: boolean }) {
             src={first}
             tabIndex={active ? 0 : -1}
             allow="microphone; autoplay; clipboard-write"
-            className="studio-anim-fade-in min-h-0 w-full flex-1 border-0 bg-canvas"
+            className="studio-anim-fade-in min-h-0 w-full flex-1 border-0 bg-canvas [:root[data-living-color]_&]:bg-transparent"
           />
         )}
       </main>
@@ -114,9 +124,11 @@ export function SublingView({ active }: { active: boolean }) {
 
   return (
     <main className="flex min-h-0 flex-1 flex-col bg-canvas pt-[max(6rem,var(--harbor-floating-back-space,0px))] lg:pt-[max(7rem,var(--harbor-floating-back-space,0px))]">
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 pb-4 sm:px-8 lg:px-12">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 pb-4 sm:px-8 lg:px-[var(--page-x,3rem)]">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <h1 className="text-[28px] font-semibold tracking-tight text-ink">{t("Subling")}</h1>
+          <h1 data-studio-heading="" className="text-[28px] font-semibold tracking-tight text-ink">
+            {t("Subling")}
+          </h1>
           <nav aria-label={t("Subling")} className="flex flex-wrap items-center gap-1.5">
             {SUBLING_PAGES.map(({ id, label, path }) => (
               <button
@@ -153,7 +165,7 @@ export function SublingView({ active }: { active: boolean }) {
           src={first}
           tabIndex={active ? 0 : -1}
           allow="microphone; autoplay; clipboard-write"
-          className="min-h-0 w-full flex-1 border-0 bg-canvas"
+          className="min-h-0 w-full flex-1 border-0 bg-canvas [:root[data-living-color]_&]:bg-transparent"
         />
       )}
     </main>

@@ -11,6 +11,7 @@ import {
   type RepoView,
 } from "@/lib/plugins";
 import { COMMUNITY_KINDS } from "@/lib/addons-store/community-lists";
+import { isAndroidTv } from "@/lib/platform";
 import { addressesToTrust } from "@/lib/plugins/trust";
 import { useProfiles } from "@/lib/profiles";
 import { useSettings } from "@/lib/settings";
@@ -31,6 +32,7 @@ import { BpConfirm } from "../bp-confirm";
 import { useBpT } from "../bp-i18n";
 import { BpChip, BpChipRow } from "../bp-library-chips";
 import { BpBookSources } from "../books/bp-book-sources";
+import { useHasBooks } from "../books/bp-books-state";
 import {
   BpsButton,
   BpsButtonRow,
@@ -71,6 +73,7 @@ async function addList(link: string): Promise<RepoView> {
 
 export function BpExtensions() {
   const t = useBpT();
+  const books = useHasBooks();
   const studio = useBpStudio();
   const { activeProfile } = useProfiles();
   const { settings, update } = useSettings();
@@ -110,7 +113,9 @@ export function BpExtensions() {
 
   if (activeProfile?.kid) return null;
 
-  const at: Pane = pane ?? (plugins.length || !ready ? "installed" : "add");
+  // PARITY-DRIFT: with nothing installed the Mac opens on "add", the Google TV app on "installed"
+  const at: Pane =
+    pane ?? (isAndroidTv() ? "installed" : plugins.length || !ready ? "installed" : "add");
   const listed = repos.find((repo) => `${repo.kind}|${repo.url}` === open);
   const actingOn = plugins.find((plugin) => pluginKey(plugin) === acting);
   const root = bpRootElement();
@@ -385,21 +390,30 @@ export function BpExtensions() {
               )}
             </div>
             <p className={NOTE}>
-              {t("Pick a box, then type.")}
+              {/* PARITY-DRIFT: each app explains typing and Android extensions in its own words */}
+              {isAndroidTv()
+                ? t("Pick a box, press OK, then type with the remote or your phone.")
+                : t("Pick a box, then type.")}
             </p>
             <p className={studio ? `${NOTE} mb-[clamp(8px,1.2vh,16px)]` : NOTE}>
-              {t(
-                "Links made for Pier, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not.",
-              )}
+              {isAndroidTv()
+                ? t(
+                    "Links made for Pier, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not work on the TV.",
+                  )
+                : t(
+                    "Links made for Pier, Nuvio, Seanime, Sora, Aidoku, Mangayomi and LNReader work here. Android extensions do not.",
+                  )}
             </p>
-            <BpActionRow
-              index={rows++}
-              restoreKey="ext:books"
-              name={t("Books from your own server")}
-              note={t("Komga, Kavita or an OPDS feed. They open in More, under Books.")}
-              action={t("Open")}
-              onPress={() => setServers(true)}
-            />
+            {books && (
+              <BpActionRow
+                index={rows++}
+                restoreKey="ext:books"
+                name={t("Books from your own server")}
+                note={t("Komga, Kavita or an OPDS feed. They open in More, under Books.")}
+                action={t("Open")}
+                onPress={() => setServers(true)}
+              />
+            )}
           </>
         )}
 

@@ -2,6 +2,8 @@ import { carryChapter } from "@/lib/manga/carried-chapter";
 import { linkedIds, placesFor } from "@/lib/manga/reading-links";
 import type { MangaListing } from "@/lib/manga/directory";
 import { listMangaProgress } from "@/lib/manga-progress";
+import { setMangaReadIntent } from "@/lib/manga/read-intent";
+import { isAndroidTv } from "@/lib/platform";
 import { getBigPictureState, goBigPictureTab } from "@/lib/big-picture";
 import { dispatchRemoteCommand, readRemotePlayback } from "@/lib/remote/session";
 import type { LinkControl } from "./control";
@@ -37,6 +39,8 @@ export function openListing(
   onMissing?: () => void,
 ): boolean {
   const place = placesFor(listing, listMangaProgress(profile))[0];
+  // PARITY-DRIFT: the Google TV app still sets a read intent here; Mac/Windows dropped it for carryChapter alone.
+  if (place && isAndroidTv()) setMangaReadIntent(place);
   const id = place?.id ?? linkedIds(listing.key)[0] ?? (listing.id > 0 ? `al::${listing.id}` : null);
   if (!id) return false;
   if (place) carryChapter({ mangaId: id, place, onMissing });

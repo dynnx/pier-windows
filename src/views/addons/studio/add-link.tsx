@@ -22,11 +22,14 @@ const MAX_NAMES = 6;
  * handed over instead of being asked about twice.
  */
 export function AddLinkDialog({
+  initialLink,
   onClose,
   onStremio,
   onAdded,
   onList,
 }: {
+  /** A link to look at straight away, from a list the page offered. */
+  initialLink?: string;
   onClose: () => void;
   onStremio: (url: string) => void;
   onAdded: (text: string, name: string) => void;
@@ -34,7 +37,7 @@ export function AddLinkDialog({
   onList: (repoUrl: string) => void;
 }) {
   const t = useT();
-  const [link, setLink] = useState("");
+  const [link, setLink] = useState(initialLink ?? "");
   const [found, setFound] = useState<LinkFound | null>(null);
   const [sites, setSites] = useState<GrayjayEntry[] | null>(null);
   const [offer, setOffer] = useState<SiteOffer | null>(null);
@@ -74,9 +77,9 @@ export function AddLinkDialog({
     else setOffer(got.offer);
   };
 
-  const look = () =>
+  const look = (address = link) =>
     work("look", async () => {
-      const answer = await lookUpAddonLink(link);
+      const answer = await lookUpAddonLink(address);
       if (!alive.current) return;
       if (answer.goesTo === "stremio") return onStremio(answer.url);
       if (!canRunPlugins())
@@ -103,6 +106,14 @@ export function AddLinkDialog({
       if (!only.installed) await kindFor(repo.kind).install(repo.url, only.id);
       onAdded(t("Installed"), only.name);
     });
+
+  // A link handed in is read once, as if it had been pasted and Continue pressed.
+  const lookedAt = useRef(false);
+  useEffect(() => {
+    if (!initialLink || lookedAt.current) return;
+    lookedAt.current = true;
+    void look(initialLink);
+  }, [initialLink]);
 
   if (offer)
     return (

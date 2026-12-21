@@ -1,5 +1,6 @@
 import { SFX } from "@/lib/sfx";
-import { bpMenuLeft } from "./bp-menu-side";
+import { hasPanels, inSightOfPanel } from "./bp-home-panels";
+import { bpMenuLeft, bpMenuOpening, bpMenuPanel } from "./bp-menu-side";
 import { bpSafeAreaPx } from "./bp-safe-area";
 import { publishBpTarget } from "./bp-focus-meta";
 import { markBpRingMoved } from "./bp-ring-motion";
@@ -369,7 +370,31 @@ function centerScroll(el: HTMLElement): void {
     const first = page.querySelector<HTMLElement>(SEL);
     if (first && first.getBoundingClientRect().bottom > e.top) delta = -rest;
   }
+  if (studio && delta !== 0 && page.scrollTop + delta > 0) {
+    const slack = e.top - delta - (p.top + chromeInset() + heading);
+    delta += slicedBy(page, el, p.top, delta, slack);
+  }
   if (delta !== 0) page.scrollTo({ top: page.scrollTop + delta, behavior });
+}
+
+/** How much further to scroll so a row of buttons or a title is gone instead of cut in half. */
+function slicedBy(
+  page: HTMLElement,
+  el: HTMLElement,
+  top: number,
+  delta: number,
+  slack: number,
+): number {
+  if (slack <= 0) return 0;
+  for (const row of page.querySelectorAll<HTMLElement>(
+    "[data-bp-rail-row], [data-bps-page-header]",
+  )) {
+    if (row.contains(el)) continue;
+    const r = row.getBoundingClientRect();
+    const past = r.bottom - delta - top;
+    if (r.top - delta < top && past > 0) return past + 2 <= slack ? past + 2 : 0;
+  }
+  return 0;
 }
 
 // The last ring and the rows it marked, so the common case clears them directly
@@ -538,7 +563,7 @@ export function recoverBpFocus(root?: HTMLElement | null): boolean {
     // so the page gets the ring back and the menu only when there is nothing else.
     // Studio's panel would slide open over the page, so it never gets it this way.
     const page = pool.filter((el) => !bpInChrome(el));
-    for (const el of [marked, seed, ...page, ...(bpMenuLeft() ? [] : pool)]) {
+    for (const el of [marked, seed, ...page, ...(bpMenuPanel() ? [] : pool)]) {
       if (el && !order.includes(el)) order.push(el);
     }
     return focusFirstOf(order, { silent: true }) !== null;
@@ -564,6 +589,7 @@ export function focusBpTopBar(root: HTMLElement | null, prefer?: string): boolea
   if (bpFocusScope(base) !== base) return false;
   const bar = base.querySelector<HTMLElement>("[data-bp-top-bar]");
   if (!bar) return false;
+  bpMenuOpening();
   const cells = bpFocusables(bar);
   if (cells.length === 0) return false;
   resetBpAnchor();
@@ -771,7 +797,9 @@ export function bpRailStep(from: HTMLElement, dir: BpDir): BpRailPick | null {
     const target = rail.querySelector<HTMLElement>(`[data-bp-rail-row="${i}"]`);
     if (!target) return null;
     const revert = revealBpRows(target);
-    const all = measureFocusables(target);
+    const panels = hasPanels(target);
+    const measured = measureFocusables(target);
+    const all = panels ? inSightOfPanel(measured) : measured;
     if (all.length === 0) {
       revert();
       continue;
@@ -781,7 +809,8 @@ export function bpRailStep(from: HTMLElement, dir: BpDir): BpRailPick | null {
     const chosen = all.filter((c) => c.el.getAttribute("aria-selected") === "true");
     const cells = cards.length > 0 ? cards : chosen.length > 0 ? chosen : all;
     const section = target.matches(ROW) ? target : target.querySelector<HTMLElement>(ROW);
-    const rowKey = section?.dataset.bpRowKey ?? "";
+    // Side by side tiles have a memory each, and only the first would be asked for its own.
+    const rowKey = panels ? "" : (section?.dataset.bpRowKey ?? "");
     const best = bpRailCell(cells, rowKey, from) ?? cells[0];
     anchorX = best.rect.cx;
     return { el: best.el, revert };

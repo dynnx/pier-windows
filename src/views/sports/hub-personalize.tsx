@@ -37,13 +37,15 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
   const t = useT();
   const { settings, update } = useSettings();
   const fav = useFavourites();
-  const [esportsTeams, setEsportsTeams] =
-    useState<FollowedEsportsTeam[]>(readFollowedEsportsTeams);
+  const [esportsTeams, setEsportsTeams] = useState<FollowedEsportsTeam[]>(readFollowedEsportsTeams);
   const [mainSports, setMainSports] = useState(settings.sportsMainSports);
   const [hiddenRows, setHiddenRows] = useState(settings.sportsHiddenRows);
   const [onlyMine, setOnlyMine] = useState(settings.sportsOnlyMyTeams);
   const [hideScores, setHideScores] = useState(settings.sportsHideScores);
   const [teamReminders, setTeamReminders] = useState(settings.sportsTeamReminders);
+  const [closeGames, setCloseGames] = useState(settings.sportsCloseGameAlerts);
+  const [scoreAlerts, setScoreAlerts] = useState(settings.sportsScoreAlerts);
+  const [scoreStrip, setScoreStrip] = useState(settings.sportsScoreStrip);
   const [step, setStep] = useState(0);
   const [leagues, setLeagues] = useState(selected);
   const [chosenGroups, setChosenGroups] = useState<string[]>([]);
@@ -142,6 +144,9 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
       sportsHiddenRows: hiddenRows,
       sportsOnlyMyTeams: onlyMine,
       sportsTeamReminders: teamReminders,
+      sportsCloseGameAlerts: closeGames,
+      sportsScoreAlerts: scoreAlerts,
+      sportsScoreStrip: scoreStrip,
       sportsHideScores: hideScores,
     });
     onClose();
@@ -198,6 +203,14 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
             description={t("Scores and winners stay covered until you open a game and show them.")}
             checked={hideScores}
             onChange={setHideScores}
+          />
+        )}
+        {step === 0 && (
+          <SetupSwitch
+            title={t("Score strip")}
+            description={t("A thin row of scores at the top of every page.")}
+            checked={scoreStrip}
+            onChange={setScoreStrip}
           />
         )}
         {step === 0 && (
@@ -282,6 +295,32 @@ export function HubPersonalize({ selected, onClose }: { selected: string[]; onCl
                 checked={teamReminders}
                 onChange={(on) => {
                   setTeamReminders(on);
+                  if (on) void ensureDesktopNotifyPermission();
+                }}
+              />
+            )}
+            {teams.length > 0 && (
+              <SetupSwitch
+                title={t("Tell me when a game is close")}
+                description={t(
+                  "One notification when a team you follow is tied or nearly tied late in a game.",
+                )}
+                checked={closeGames}
+                onChange={(on) => {
+                  setCloseGames(on);
+                  if (on) void ensureDesktopNotifyPermission();
+                }}
+              />
+            )}
+            {teams.length > 0 && (
+              <SetupSwitch
+                title={t("Scores of games I follow")}
+                description={t(
+                  "A notification on this computer when a game you follow starts, someone scores, or it ends.",
+                )}
+                checked={scoreAlerts}
+                onChange={(on) => {
+                  setScoreAlerts(on);
                   if (on) void ensureDesktopNotifyPermission();
                 }}
               />

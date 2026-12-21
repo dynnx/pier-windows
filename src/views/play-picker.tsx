@@ -14,10 +14,11 @@ import { useT } from "@/lib/i18n";
 import { shouldIgnoreSourceDrawerKey } from "@/views/play-picker/keyboard";
 import { resolveAddonLogo } from "@/components/addon-logo";
 import { torrentEngineStatus } from "@/lib/torrent/local-engine";
-import { directTorrentEnabled, torrentsDisabled } from "@/lib/torrent/stremio-stream";
+import { directTorrentEnabled, mayGoDirect, torrentsDisabled } from "@/lib/torrent/stremio-stream";
 import { useAuth } from "@/lib/auth";
 import type { Meta } from "@/lib/cinemeta";
 import { useDebridClients } from "@/lib/debrid/registry";
+import { DownloadViaBar, debridsFor, useDownloadVia } from "./play-picker/download-via";
 import {
   cachedDebridPreparationSignature,
   prepareCachedDebridStreams,
@@ -61,7 +62,6 @@ import { AutoExhaustedModal } from "./play-picker/auto-exhausted-modal";
 import { AutoPlayTransition } from "./play-picker/auto-play-transition";
 import { BackdropLayer } from "./play-picker/backdrop-layer";
 import { CinematicLoader } from "./play-picker/cinematic-loader";
-import { DebridDownModal } from "./play-picker/debrid-down-modal";
 import { P2pConfirmModal } from "./play-picker/p2p-confirm-modal";
 import { CachedFilterPill, LanguageFilterPill } from "./play-picker/filter-pills";
 import { HiddenSources } from "./play-picker/hidden-sources";
@@ -171,7 +171,13 @@ export function PlayPicker({
   const { settings, update } = useSettings();
   const fs = useWindowFullscreen();
   const { authKey } = useAuth();
-  const debrids = useDebridClients();
+  const linkedDebrids = useDebridClients();
+  const downloadVia = useDownloadVia(linkedDebrids);
+  // A download made "with TorBox" acts as if TorBox were the only service linked.
+  const debrids = useMemo(
+    () => (intent === "download" ? debridsFor(downloadVia.via, linkedDebrids) : linkedDebrids),
+    [intent, downloadVia.via, linkedDebrids],
+  );
   const {
     snapshot: roomSnapshot,
     sendInvite,
@@ -577,7 +583,7 @@ export function PlayPicker({
       (!addonQuorum.queriedAddonIds.length && !!previousPlayback.addonId));
 
   const kidProfile = useActiveKid();
-  const p2pAutoConsent = settings.p2pAutoConsent || !!kidProfile;
+  const p2pAutoConsent = mayGoDirect(debrids) && (settings.p2pAutoConsent || !!kidProfile);
   const autoCandidates = useAutoCandidates({
     filteredPicker,
     previousPlayback,
@@ -791,18 +797,29 @@ export function PlayPicker({
     ],
   );
 
+  const browse = useCallback(() => {
+    setAutoCancelled(true);
+    setAutoExhausted(false);
+  }, []);
+  const tryAutoAgain = useCallback(() => {
+    autoFiredRef.current = false;
+    setAutoAttemptIdx(0);
+    setAutoCancelled(false);
+    refresh();
+  }, [refresh]);
+
   const {
     onPlay,
+    nothingAutomatic,
     onCache,
     queuedHash,
     queuedDownloadKeys,
-    debridDown,
-    resetDebridDown,
     abortResolve,
     p2pConfirm,
     confirmP2p,
     cancelP2p,
   } = usePickHandler({
+    downloadVia: isDownload ? downloadVia.via : "auto",
     meta: metaForDisplay,
     queueItemId,
     imdbId,
@@ -827,10 +844,12 @@ export function PlayPicker({
     seasonEpisodes,
     autoActive,
     autoAttemptIdx,
-    autoCandidatesLength: autoCandidates.length,
+    autoCandidates,
     autoFiredRef,
     setAutoAttemptIdx,
     setAutoExhausted,
+    browse,
+    tryAutoAgain,
     setFailedStreams,
     setResolveError,
     setResolving,
@@ -1052,7 +1071,7 @@ export function PlayPicker({
   }, [streamIds]);
   useEffect(() => {
     if (!autoPlay || !pipelineDone || autoCancelled) return;
-    if (autoCandidates.length === 0) setAutoExhausted(true);
+    if (autoCandidates.length === 0) void nothingAutomatic(filteredPicker?.all ?? []);
     // Sources can still turn up after the search looked empty.
     else if (!autoFiredRef.current) setAutoExhausted(false);
   }, [autoPlay, pipelineDone, autoCandidates.length, autoExhausted, autoCancelled]);
@@ -1152,12 +1171,6 @@ export function PlayPicker({
     );
   }
 
-  if (debridDown) {
-    return (
-      <DebridDownModal meta={meta} onTryAgain={resetDebridDown} onBack={() => backToDetail()} />
-    );
-  }
-
   if (autoExhausted) {
     return (
       <AutoExhaustedModal
@@ -1165,10 +1178,7 @@ export function PlayPicker({
         episode={episode}
         absoluteEpisode={animeAbsoluteEpisode}
         triedCount={autoCandidates.length}
-        onBrowseManually={() => {
-          setAutoCancelled(true);
-          setAutoExhausted(false);
-        }}
+        onBrowseManually={browse}
       />
     );
   }
@@ -1255,6 +1265,14 @@ export function PlayPicker({
                 )
               : t("Choose a source to save offline. You can track progress on the Downloads page.")}
           </div>
+        )}
+
+        {isDownload && (
+          <DownloadViaBar
+            via={downloadVia.via}
+            options={downloadVia.options}
+            onChange={downloadVia.setVia}
+          />
         )}
 
         {stubBanner && (

@@ -26,6 +26,12 @@ import {
   type RemoteSourceInfo,
   type RemoteTarget,
 } from "./protocol";
+import {
+  subscribeSwipe,
+  swipeFromPhone,
+  swipePlayFromPhone,
+  swipeShared,
+} from "@/lib/swipe/swipe-store";
 
 export { readHostTextEntry } from "./text-entry";
 
@@ -322,7 +328,11 @@ export function setRemoteTrackers(next: RemoteTrackers): void {
   remoteTrackers = next;
 }
 
+// A connected phone follows the game through the same snapshots as everything else.
+subscribeSwipe(notify);
+
 export function buildRemoteSnapshot(positionSec?: number): RemoteSnapshot {
+  const swipe = swipeShared();
   return {
     ...buildRemoteSnapshotInner(positionSec),
     tmdbKey: remoteHostConfig.tmdbKey,
@@ -335,6 +345,7 @@ export function buildRemoteSnapshot(positionSec?: number): RemoteSnapshot {
     hostVersion: APP_VERSION,
     ...(remoteLibrary ? { library: remoteLibrary } : {}),
     trackers: remoteTrackers,
+    ...(swipe ? { swipe } : {}),
   };
 }
 
@@ -415,6 +426,15 @@ export async function dispatchRemoteCommand(command: RemoteCommand): Promise<voi
   switch (command.action) {
     case "ping":
     case "castDiscover":
+      return;
+    case "swipeJoin":
+      swipeFromPhone(command.game);
+      return;
+    case "swipeVote":
+      swipeFromPhone(command.game, { cardId: command.id, like: command.like === true });
+      return;
+    case "swipePlay":
+      swipePlayFromPhone(command.game);
       return;
     case "libraryAction": {
       await runLibraryAction(command);

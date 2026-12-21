@@ -434,6 +434,7 @@ export function CinemetaEpisodes({
           key={meta.id}
           data={explorer}
           background={seasonBackdrops?.[active] ?? meta.background}
+          overview={meta.description}
           activeKey={String(active)}
           onSelect={(key) => selectSeason(Number(key))}
         />
@@ -659,6 +660,7 @@ export function CinemetaEpisodeRow({
           season={season}
           episode={epNumber}
           episodeTitle={ep.name || ep.title || undefined}
+          hoverOnly
         />
       )}
       <EpisodeDownloadButton meta={meta} episode={playEpisode} />

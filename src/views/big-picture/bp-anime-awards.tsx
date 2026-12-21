@@ -149,7 +149,6 @@ export function BpAnimeAward({
         >
           {categories.length === 0 ? (
             <BpsEmptyState
-              icon={<Trophy size={26} strokeWidth={1.75} />}
               title={
                 data.categories.length === 0
                   ? t("No data shipped for this award yet.")

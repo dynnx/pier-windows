@@ -85,7 +85,7 @@ function PersonCell({ person, onOpen }: { person: SearchPerson; onOpen: () => vo
         {person.name}
       </div>
       {person.knownFor && (
-        <div className="truncate text-[clamp(13px,1.75vh,19px)] leading-[1.35] text-ink-muted">
+        <div className="truncate text-[clamp(12.5px,1.75vh,19px)] leading-[1.35] text-ink-muted">
           {person.knownFor}
         </div>
       )}

@@ -115,7 +115,9 @@ function harness(initial: DownloadItem[] = []) {
         };
       },
     },
-    "@/lib/platform": { isWindowsDesktop: () => true },
+    "./tv-queue": { nextInQueue: () => null, plainProblem: () => null },
+    "./tv-torrent": { prepareTorrentDownload: async () => null },
+    "@/lib/platform": { isAndroidTv: () => false, isWindowsDesktop: () => true },
     "@/lib/server/saved": {
       savesOnServer: () => false,
       isSavedUrl: () => false,
@@ -123,6 +125,13 @@ function harness(initial: DownloadItem[] = []) {
       subscribeSaved: () => () => {},
     },
     "@/lib/server/streams": { streamNeeds: () => undefined },
+    "@/lib/confirm-action": { confirmAction: async () => false },
+    "@/lib/i18n/translate": { t: (s: string) => s },
+    "@/lib/torrent/direct-gate": {
+      agreeToDownload: () => {},
+      directAllowedFor: () => true,
+      neverWithoutDebrid: () => false,
+    },
     "./saved-download": {},
     "@/lib/torrent/local-engine": {
       localEngineStreamRef: () => null,

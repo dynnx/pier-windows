@@ -1,9 +1,17 @@
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
-import { BookOpen, Check, Headphones, Pencil, RotateCcw } from "lucide-react";
+import {
+  BookOpen,
+  Check,
+  Clapperboard,
+  Headphones,
+  LayoutGrid,
+  Pencil,
+  RotateCcw,
+} from "lucide-react";
 import { BackToTop } from "@/components/back-to-top";
 import { FloatingPageActions } from "@/components/floating-page-actions";
 import { ScrollRootContext } from "@/components/row";
-import { Button, EmptyState, SegmentedPills, type TabItem } from "@/components/studio";
+import { Button, EmptyState, UnderlineTabs, type TabItem } from "@/components/studio";
 import { useInstallFeatures, useInstallFeaturesReady } from "@/lib/features/install";
 import type { Meta } from "@/lib/cinemeta";
 import type { LaneSource } from "@/lib/feed/featured/types";
@@ -39,8 +47,8 @@ function readTab(): StudioDiscoverTab {
 }
 
 /**
- * Studio's Discover page: "Discover" with All / Watch / Read / Listen and Edit over a full-bleed
- * hero carousel, then rows. Watch holds every row Discover already had (`watchRows`, still
+ * Studio's Discover page: "Discover" and Edit over a full-bleed hero carousel, then an
+ * All / Watch / Read / Listen tab bar, then rows. Watch holds every row Discover already had (`watchRows`, still
  * customisable in edit mode) plus AniList anime; Read adds manga and books; Listen adds the
  * music chart; All shows everything.
  */
@@ -96,10 +104,22 @@ export function StudioDiscoverPage({
   const shownTab: StudioDiscoverTab =
     (editMode && tab !== "watch") || (tab === "listen" && !listenTab) ? "all" : tab;
   const tabs: TabItem<StudioDiscoverTab>[] = [
-    { id: "all", label: t("All") },
-    { id: "watch", label: t("Watch") },
-    { id: "read", label: t("Read") },
-    ...(listenTab ? [{ id: "listen" as const, label: t("Listen") }] : []),
+    { id: "all", label: t("All"), icon: <LayoutGrid size={15} strokeWidth={2} aria-hidden /> },
+    {
+      id: "watch",
+      label: t("Watch"),
+      icon: <Clapperboard size={15} strokeWidth={2} aria-hidden />,
+    },
+    { id: "read", label: t("Read"), icon: <BookOpen size={15} strokeWidth={2} aria-hidden /> },
+    ...(listenTab
+      ? [
+          {
+            id: "listen" as const,
+            label: t("Listen"),
+            icon: <Headphones size={15} strokeWidth={2} aria-hidden />,
+          },
+        ]
+      : []),
   ];
   const features = useInstallFeatures();
   const featuresReady = useInstallFeaturesReady();
@@ -142,19 +162,24 @@ export function StudioDiscoverPage({
       <h1 className="shrink-0 text-[length:var(--studio-text-title)] font-semibold leading-8 tracking-[-0.01em] text-ink">
         {t("Discover")}
       </h1>
-      <SegmentedPills
-        options={tabs}
-        value={shownTab}
-        onChange={setTab}
-        label={t("Discover")}
-        className={showHero ? "bg-black/35 backdrop-blur-md" : ""}
-      />
       <div className="ms-auto">{actions}</div>
     </header>
   );
 
+  // The kinds switch sits where the rows begin, as a tab bar, instead of crowding the window's
+  // top edge next to the title.
+  const kinds = (
+    <div className="px-[var(--studio-page-x)] pt-6">
+      <UnderlineTabs tabs={tabs} value={shownTab} onChange={setTab} label={t("Discover")} />
+    </div>
+  );
+
   return (
-    <main ref={scrollCb} className="relative flex-1 overflow-y-auto overflow-x-hidden pb-20">
+    <main
+      ref={scrollCb}
+      data-art-page=""
+      className="relative flex-1 overflow-y-auto overflow-x-hidden pb-20"
+    >
       <ScrollRootContext.Provider value={scrollEl}>
         <div {...contentDrag} data-context-page-background className="flex flex-col">
           {showHero ? (
@@ -180,7 +205,8 @@ export function StudioDiscoverPage({
               />
             </div>
           )}
-          <div key={shownTab} className="studio-anim-fade-in pt-8">
+          {kinds}
+          <div key={shownTab} className="studio-anim-fade-in pt-6">
             {shownTab === "all" && (
               <>
                 <StudioAnimeRows />

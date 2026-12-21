@@ -21,7 +21,7 @@ const MANGA_CELL = bpBoxCss(MANGA_BOX);
 const COLLECTION_BOX: BpArtBox = { min: 230, vw: 19, max: 340 };
 const COLLECTION_CELL = bpBoxCss(COLLECTION_BOX);
 
-const STUDIO_SUB = "text-[clamp(13px,1.75vh,19px)]";
+const STUDIO_SUB = "text-[clamp(12.5px,1.75vh,19px)]";
 
 const COLLECTION_SCRIM =
   "linear-gradient(to top, color-mix(in oklab, var(--bp-void) 92%, transparent) 0%, color-mix(in oklab, var(--bp-void) 45%, transparent) 52%, transparent 100%)";
@@ -76,7 +76,7 @@ export function BpPersonCell({ person, onOpen }: { person: SearchPerson; onOpen:
         )}
       </span>
       <span className="flex w-full flex-col items-center gap-0.5">
-        <span className="line-clamp-1 w-full text-center text-[clamp(13px,1.55vh,17.5px)] font-semibold leading-tight text-ink">
+        <span className="line-clamp-1 w-full text-center text-[clamp(11.5px,1.55vh,17.5px)] font-semibold leading-tight text-ink">
           {person.name}
         </span>
         <span className="line-clamp-1 w-full text-center text-[clamp(10px,1.3vh,14.5px)] font-medium leading-tight text-ink-subtle">
@@ -142,12 +142,12 @@ export function BpChannelCell({ hit, onCommit }: { hit: LiveTvHit; onCommit: () 
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span
-          className={`line-clamp-1 leading-tight text-ink ${studio ? "text-[clamp(14px,2vh,21px)] font-medium" : "text-[clamp(13px,1.7vh,19px)] font-semibold"}`}
+          className={`line-clamp-1 leading-tight text-ink ${studio ? "text-[clamp(14px,2vh,21px)] font-medium" : "text-[clamp(12.5px,1.7vh,19px)] font-semibold"}`}
         >
           {hit.name}
         </span>
         <span
-          className={`line-clamp-1 font-medium leading-tight text-ink-subtle ${studio ? STUDIO_SUB : "text-[clamp(13px,1.4vh,15px)]"}`}
+          className={`line-clamp-1 font-medium leading-tight text-ink-subtle ${studio ? STUDIO_SUB : "text-[clamp(10.5px,1.4vh,15px)]"}`}
         >
           {hit.group ? `${hit.group} · ` : ""}
           {hit.playlistName}
@@ -196,7 +196,7 @@ export function BpCollectionCell({
       <span aria-hidden className="absolute inset-0" style={{ background: COLLECTION_SCRIM }} />
       <span className="relative flex w-full items-center gap-[clamp(6px,0.5vw,10px)] p-[clamp(10px,0.9vw,17px)]">
         <Layers size={17} strokeWidth={2.2} className="shrink-0 text-ink-subtle" />
-        <span className="line-clamp-1 text-[clamp(13px,1.7vh,19px)] font-semibold leading-tight text-ink">
+        <span className="line-clamp-1 text-[clamp(12.5px,1.7vh,19px)] font-semibold leading-tight text-ink">
           {hit.name}
         </span>
       </span>
@@ -244,7 +244,7 @@ export function BpMangaCell({
         </span>
       )}
       <span aria-hidden className="absolute inset-0" style={{ background: COLLECTION_SCRIM }} />
-      <span className="relative line-clamp-2 p-[clamp(8px,0.7vw,14px)] text-[clamp(13px,1.55vh,17px)] font-semibold leading-tight text-ink">
+      <span className="relative line-clamp-2 p-[clamp(8px,0.7vw,14px)] text-[clamp(11.5px,1.55vh,17px)] font-semibold leading-tight text-ink">
         {manga.title}
         {source && <span className="block truncate font-medium text-ink-muted">{t(source)}</span>}
       </span>
@@ -293,12 +293,12 @@ export function BpAddonHitCell({ hit, onOpen }: { hit: AddonHit; onOpen: () => v
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span
-          className={`line-clamp-1 leading-tight text-ink ${studio ? "text-[clamp(14px,2vh,21px)] font-medium" : "text-[clamp(13px,1.7vh,19px)] font-semibold"}`}
+          className={`line-clamp-1 leading-tight text-ink ${studio ? "text-[clamp(14px,2vh,21px)] font-medium" : "text-[clamp(12.5px,1.7vh,19px)] font-semibold"}`}
         >
           {hit.name}
         </span>
         <span
-          className={`flex min-w-0 items-center gap-1 font-medium leading-tight text-ink-subtle ${studio ? STUDIO_SUB : "text-[clamp(13px,1.4vh,15px)]"}`}
+          className={`flex min-w-0 items-center gap-1 font-medium leading-tight text-ink-subtle ${studio ? STUDIO_SUB : "text-[clamp(10.5px,1.4vh,15px)]"}`}
         >
           {hit.installed && <Check size={13} strokeWidth={2.6} className="shrink-0" />}
           <span className="line-clamp-1">{hit.blurb ?? ""}</span>

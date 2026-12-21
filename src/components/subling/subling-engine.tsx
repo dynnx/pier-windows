@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { installSublingHost } from "@/lib/subling/host";
+import { followPierAccount } from "@/lib/subling/account";
+import { installSublingHost, readSublingLanguages } from "@/lib/subling/host";
 import { startSublingEngine, useSublingEngineWanted } from "@/lib/subling/state";
 import { useSettings } from "@/lib/settings";
 
@@ -13,9 +14,12 @@ export function SublingEngine() {
 
   useEffect(() => {
     if (!settings.sublingInPlayer) return;
+    void readSublingLanguages().catch(() => {});
     const timer = setTimeout(startSublingEngine, START_AFTER_MS);
     return () => clearTimeout(timer);
   }, [settings.sublingInPlayer]);
+
+  useEffect(() => followPierAccount(settings.sublingInPlayer), [settings.sublingInPlayer]);
 
   useEffect(() => {
     if (!wanted) return;

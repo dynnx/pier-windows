@@ -14,7 +14,7 @@ export function PickerBody({
     <div
       className={`relative z-20 mx-auto flex min-h-full w-full ${
         shell ? "max-w-[1640px]" : "max-w-5xl"
-      } flex-col gap-5 px-12 pb-32 pt-6`}
+      } flex-col gap-5 px-[var(--page-x,3rem)] pb-32 pt-6`}
     >
       {nav}
       {shell ? <ModernShell {...shell}>{children}</ModernShell> : children}

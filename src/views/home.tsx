@@ -16,7 +16,6 @@ import { HeroCarousel, type Slide } from "@/components/hero-carousel";
 import { Profiled } from "@/components/profiled";
 import { isProfilerRunning, recordRender } from "@/lib/memory-profiler";
 import { CollectionsRow } from "@/components/collections-row";
-import { TmdbNudge } from "@/components/nudge";
 import { Row, ScrollRootContext } from "@/components/row";
 import {
   bannerSlidesOf,
@@ -51,10 +50,11 @@ import { StreamingRail } from "@/components/streaming-rail";
 import { RankRow } from "./home/mixed/catalog-mix-row";
 import { HomeLook, homeRadius } from "./home/mixed/home-look";
 import { StreamingMixRow } from "./home/mixed/streaming-row";
+import { GetStartedCard } from "./home/mixed/get-started";
 import { TopRankCard } from "@/components/top-rank-card";
 import { setTop10Metas } from "@/lib/top10-set";
 import { fetchHeroFeed } from "@/lib/feed/hero-pool";
-import { hasTmdbProviderAddon, loadAddonRows, cachedUserAddons, type AddonRow } from "@/lib/addons";
+import { loadAddonRows, type AddonRow } from "@/lib/addons";
 import { isAnimeRow } from "@/views/anime";
 import { buildArabicHomeRows } from "@/lib/arabic/home-rows";
 import { buildRussianHomeRows } from "@/lib/russian/home-rows";
@@ -182,6 +182,7 @@ import {
 } from "./home/home-rows";
 import type { HomeRow } from "./home/home-types";
 import { useBecauseRow } from "./home/hooks/use-because-row";
+import { useLearnRow, useLovedRow } from "./home/hooks/use-first-run-rows";
 import { useExtraRows } from "./home/hooks/use-extra-rows";
 import { mergeLoadedHomeRows } from "./home/merge-loaded-rows";
 import { RowSkeleton } from "./home/row-skeleton";
@@ -308,7 +309,6 @@ export function Home({
   const [items, setItems] = useState<LibraryItem[]>([]);
   const cwVersion = useCwDismissVersion();
   const animeIdsVersion = useSyncExternalStore(subscribeAnimeCwIds, animeCwIdsVersion);
-  const [tmdbProvidedByAddon, setTmdbProvidedByAddon] = useState(false);
   const [addonsTick, setAddonsTick] = useState(0);
   const [buildTick, setBuildTick] = useState(0);
   const { isConnected: traktConnected, session: traktSession } = useTrakt();
@@ -462,12 +462,6 @@ export function Home({
         retryTimer = window.setTimeout(() => setBuildTick((n) => n + 1), 1500 * 2 ** attempt);
       } else if (nextRows.length === 0 && rowsRef.current.length === 0) {
         setHomeStuck(true);
-      }
-
-      if (authKey) {
-        const installed = await cachedUserAddons(authKey).catch(() => []);
-        if (cancelled) return;
-        setTmdbProvidedByAddon(hasTmdbProviderAddon(installed));
       }
     })().catch(console.error);
     return () => {
@@ -1409,9 +1403,6 @@ export function Home({
   const shownRows = useHideAnimeRows(rows);
   const shownHeroSlides = useHideAnimeSlides(heroSlides);
   const showHero = !heroReady || shownHeroSlides.length > 0 || editMode;
-  const tmdbNudgePosition = showHero
-    ? "pointer-events-none absolute inset-x-0 top-0 z-30"
-    : "relative z-30";
 
   // Studio opens with its own default rows, unless an order from before them is saved. A kid's
   // Home stays as it is.
@@ -1600,6 +1591,8 @@ export function Home({
     listed: defaultRows || tilesOn,
     wanted: (defaultRows ? !cwHidden : tilesOn) && !isRowHidden(homeRowsCustom, BECAUSE_ROW),
   });
+  const lovedRow = useLovedRow(watchedPool, { listed: defaultRows || tilesOn });
+  const learnRow = useLearnRow({ listed: defaultRows || tilesOn });
   const shownFilterableRows = useMemo(
     () => [...(studio ? [] : ownRows), ...ordinaryRows, ...extraRows],
     [studio, ownRows, ordinaryRows, extraRows],
@@ -1620,6 +1613,8 @@ export function Home({
       ...sourceRows,
       ...shownFilterableRows,
       ...becauseRow,
+      ...lovedRow,
+      ...learnRow,
     ];
     return defaultRows ? orderHomeDefaults(all) : all;
   }, [
@@ -1629,6 +1624,8 @@ export function Home({
     sourceRows,
     shownFilterableRows,
     becauseRow,
+    lovedRow,
+    learnRow,
     settings.libraryGroups,
     settings.libraryGroupSections,
   ]);
@@ -1904,7 +1901,7 @@ export function Home({
       className={
         studio
           ? `flex-1 overflow-y-auto overflow-x-hidden px-[var(--studio-home-x)] pb-16 ${heroOnTop ? "pt-0" : "pt-16"}`
-          : "flex-1 overflow-y-auto overflow-x-hidden px-5 pt-24 pb-14 sm:px-8 lg:px-12 lg:pt-28"
+          : "flex-1 overflow-y-auto overflow-x-hidden px-5 pt-24 pb-14 sm:px-8 lg:px-[var(--page-x,3rem)] lg:pt-28"
       }
       style={studio ? ({ "--studio-home-x": "var(--studio-page-x)" } as CSSProperties) : undefined}
     >
@@ -1919,22 +1916,6 @@ export function Home({
               : undefined
           }
         >
-          <div
-            data-home-nudge
-            className={
-              studio && heroOnTop
-                ? "pointer-events-none absolute inset-x-0 top-14 z-30"
-                : heroOff
-                  ? "relative z-30"
-                  : tmdbNudgePosition
-            }
-          >
-            <div className="pointer-events-auto">
-              <TmdbNudge
-                suppress={tmdbProvidedByAddon || settings.homeMode === "classic" || tileEditing}
-              />
-            </div>
-          </div>
           {editMode && (
             <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center pe-4 ps-[calc(var(--studio-rail-w,0px)+1rem)]">
               <div className="pointer-events-auto rounded-xl border border-edge-soft bg-canvas/95 px-3 py-2 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.75)] backdrop-blur-md">
@@ -2116,6 +2097,9 @@ export function Home({
             </HomeLook>
           ) : (
             <HomeLook studio={studio}>
+              {studio && settings.homeMode !== "classic" && !editMode && (
+                <GetStartedCard hasLibrary={cwItems.length > 0} />
+              )}
               {!cwTop && cwBlock}
               {topRows.length > 0 && <CustomizableRows rows={topRows} {...rowsProps} />}
               {settings.homeMode !== "classic" && (

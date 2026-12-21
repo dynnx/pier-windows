@@ -82,7 +82,7 @@ export function BpLeadTile({
           className={`truncate ${
             studio
               ? "text-[clamp(13px,1.85vh,20px)] text-ink-muted"
-              : "text-[clamp(13px,1.4vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle"
+              : "text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.16em] text-ink-subtle"
           }`}
         >
           {action}

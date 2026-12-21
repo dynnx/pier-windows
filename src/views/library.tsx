@@ -6,11 +6,8 @@ import {
   Eye,
   EyeOff,
   HardDrive,
-  Headphones,
   Library,
-  Server,
   SlidersHorizontal,
-  Star,
 } from "lucide-react";
 import { UiIcon } from "@/components/ui-icon";
 import { Profiled } from "@/components/profiled";
@@ -31,6 +28,7 @@ import { useScrollMemory, useView } from "@/lib/view";
 import { useSettings } from "@/lib/settings";
 import { useContentDrag } from "@/lib/window-drag";
 import { useT } from "@/lib/i18n";
+import { libraryTabOffInBrowser } from "@/lib/web/unavailable";
 import { watchlistHas } from "@/lib/watchlist";
 import { useLetterboxd } from "@/lib/stremboxd/provider";
 import { AnilistTab } from "./library/anilist-tab";
@@ -58,9 +56,14 @@ import { LetterboxdTab } from "./library/letterboxd-tab";
 import { MediaServersTab } from "./library/media-servers-tab";
 import { AudiobooksTab, useAudiobookServers } from "./library/audiobooks-tab";
 import { TorboxTab } from "./library/torbox-tab";
-import torboxLogo from "@/assets/addon-logos/torbox.png";
+import { useLocalLibrary } from "@/lib/local-library";
+import {
+  mediaServerConnections,
+  subscribeMediaServerConnections,
+} from "@/lib/media-server/connections";
 import { pushActivityHint } from "@/lib/discord/activity-hint";
 import { HeroCarousel } from "@/components/hero-carousel";
+import { StudioHero, buildStudioHeroSlides } from "./home/studio/studio-hero";
 import { LibraryFeaturedProvider, useLibraryFeatured } from "./library/featured-context";
 import { pickFeatured } from "./library/featured-picks";
 import { useIsStudio } from "@/chrome/studio/use-studio";
@@ -112,6 +115,7 @@ export function LibraryView({ active }: { active: boolean }) {
   const { isConnected: pmdbConnected } = usePublicMetaDb();
   const lb = useLetterboxd();
   const hasAudiobooks = useAudiobookServers().length > 0;
+  const connectedSources = useConnectedSources(hasAudiobooks);
   const scrollRef = useRef<HTMLElement>(null);
   const studio = useIsStudio();
   const [titleCounts, setTitleCounts] = useState<{ library?: number; watchlist?: number }>({});
@@ -194,7 +198,7 @@ export function LibraryView({ active }: { active: boolean }) {
       className={
         studio
           ? "flex-1 overflow-y-auto px-[var(--studio-page-x)] pt-[var(--studio-page-top)] pb-14"
-          : "flex-1 overflow-y-auto px-5 pt-24 pb-14 sm:px-8 lg:px-12 lg:pt-28"
+          : "flex-1 overflow-y-auto px-5 pt-24 pb-14 sm:px-8 lg:px-[var(--page-x,3rem)] lg:pt-28"
       }
     >
       <LibraryFeaturedProvider>
@@ -214,7 +218,7 @@ export function LibraryView({ active }: { active: boolean }) {
             simklConnected={simklConnected}
             pmdbConnected={pmdbConnected}
             lbConnected={lb.isActive}
-            hasAudiobooks={hasAudiobooks}
+            connectedSources={connectedSources}
             studio={studio}
             titleCount={
               tab === "library"
@@ -224,6 +228,14 @@ export function LibraryView({ active }: { active: boolean }) {
                   : null
             }
           />
+          {LIST_TABS.includes(tab) && <LibrarySubTabs tab={tab} ids={LIST_TABS} onTab={setTab} />}
+          {SOURCE_TABS.includes(tab) && (
+            <LibrarySubTabs
+              tab={tab}
+              ids={connectedSources.includes(tab) ? connectedSources : [tab, ...connectedSources]}
+              onTab={setTab}
+            />
+          )}
           {tab === "library" && (
             <Profiled id="library.collection">
               <WatchlistTab
@@ -268,6 +280,65 @@ export function LibraryView({ active }: { active: boolean }) {
   );
 }
 
+// The tab bar keeps four tabs. Lists, groups and favorites share "Lists"; folders, media
+// servers, TorBox and audiobooks share "Sources", which shows only once one of them is set up.
+const LIST_TABS: Tab[] = ["lists", "groups", "favorites"];
+const SOURCE_TABS: Tab[] = ["local", "media-servers", "torbox", "audiobooks"];
+
+function useConnectedSources(hasAudiobooks: boolean): Tab[] {
+  const { settings } = useSettings();
+  const local = useLocalLibrary().length > 0;
+  const [servers, setServers] = useState(() => mediaServerConnections().length > 0);
+  useEffect(
+    () => subscribeMediaServerConnections(() => setServers(mediaServerConnections().length > 0)),
+    [],
+  );
+  const torbox = !!settings.tbKey?.trim();
+  return SOURCE_TABS.filter(
+    (id) =>
+      !libraryTabOffInBrowser(id) &&
+      (id === "local"
+        ? local
+        : id === "media-servers"
+          ? servers
+          : id === "torbox"
+            ? torbox
+            : hasAudiobooks),
+  );
+}
+
+function LibrarySubTabs({ tab, ids, onTab }: { tab: Tab; ids: Tab[]; onTab: (tab: Tab) => void }) {
+  const t = useT();
+  const label: Partial<Record<Tab, string>> = {
+    lists: t("My lists"),
+    groups: t("Groups"),
+    favorites: t("Favorites"),
+    local: t("Folders"),
+    "media-servers": t("Media servers"),
+    torbox: "TorBox",
+    audiobooks: t("Audiobooks"),
+  };
+  if (ids.length < 2) return null;
+  return (
+    <div role="tablist" className="mb-4 flex flex-wrap gap-1.5">
+      {ids.map((id) => (
+        <button
+          key={id}
+          type="button"
+          role="tab"
+          aria-selected={tab === id}
+          onClick={() => onTab(id)}
+          className={`h-8 rounded-full px-3.5 text-[13px] font-medium transition-colors ${
+            tab === id ? "bg-ink text-canvas" : "bg-white/[0.06] text-ink-muted hover:text-ink"
+          }`}
+        >
+          {label[id] ?? id}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /**
  * Featured carousel above the tab bar, drawn from whatever the open tab is
  * showing. Hidden below two slides so a small or unhydrated tab doesn't render
@@ -279,7 +350,23 @@ function LibraryHero({ tabKey }: { tabKey: Tab }) {
     () => pickFeatured(metas, tabKey).map((meta) => ({ meta })),
     [metas, tabKey],
   );
+  const studio = useIsStudio();
+  const { settings } = useSettings();
+  const studioSlides = useMemo(
+    () => (studio ? buildStudioHeroSlides([], [], slides) : []),
+    [studio, slides],
+  );
   if (slides.length < 2) return null;
+  // Studio shows the same hero as Home, full width at the top of the page.
+  if (studio)
+    return (
+      <div
+        className="-mx-[var(--studio-page-x)] -mt-[var(--studio-page-top)] mb-2"
+        style={{ ["--studio-home-x" as string]: "var(--studio-page-x)" }}
+      >
+        <StudioHero page="library" slides={studioSlides} playTrailers={settings.heroTrailers} />
+      </div>
+    );
   return <HeroCarousel slides={slides} />;
 }
 
@@ -293,10 +380,11 @@ function Header({
   simklConnected,
   pmdbConnected,
   lbConnected,
-  hasAudiobooks,
+  connectedSources,
   studio = false,
   titleCount = null,
 }: {
+  connectedSources: Tab[];
   studio?: boolean;
   titleCount?: number | null;
   active: boolean;
@@ -308,7 +396,6 @@ function Header({
   simklConnected: boolean;
   pmdbConnected: boolean;
   lbConnected: boolean;
-  hasAudiobooks: boolean;
 }) {
   const t = useT();
   const { setView } = useView();
@@ -365,30 +452,23 @@ function Header({
     update({ libraryHiddenTabs: next });
     if (id === tab && next.includes(id)) onTab("library");
   };
+  // The grouped tabs take the id of the page inside them that is open, so the bar shows them active.
+  const sourceId = SOURCE_TABS.includes(tab) ? tab : connectedSources[0];
   const tabs: { id: Tab; label: string; icon: ReactNode }[] = [
     { id: "library", label: t("Library"), icon: <Library size={14} strokeWidth={2.2} /> },
     { id: "watchlist", label: t("Watchlist"), icon: <Bookmark size={14} strokeWidth={2.2} /> },
     { id: "history", label: t("History"), icon: <Clock size={14} strokeWidth={2.2} /> },
-    { id: "local", label: t("Local"), icon: <HardDrive size={14} strokeWidth={2.2} /> },
     {
-      id: "media-servers",
-      label: t("Media Servers"),
-      icon: <Server size={14} strokeWidth={2.2} />,
+      id: LIST_TABS.includes(tab) ? tab : "lists",
+      label: t("Lists"),
+      icon: <UiIcon name="list" className="h-3.5 w-3.5" />,
     },
-    {
-      id: "torbox",
-      label: "TorBox",
-      icon: <img src={torboxLogo} alt="" className="h-3.5 w-3.5 object-contain" />,
-    },
-    { id: "lists", label: t("My Lists"), icon: <UiIcon name="list" className="h-3.5 w-3.5" /> },
-    { id: "groups", label: t("My Groups"), icon: <UiIcon name="list" className="h-3.5 w-3.5" /> },
-    { id: "favorites", label: t("Favorites"), icon: <Star size={14} strokeWidth={2.2} /> },
   ];
-  if (hasAudiobooks)
-    tabs.splice(5, 0, {
-      id: "audiobooks",
-      label: t("Audiobooks"),
-      icon: <Headphones size={14} strokeWidth={2.2} />,
+  if (sourceId)
+    tabs.push({
+      id: sourceId,
+      label: t("Sources"),
+      icon: <HardDrive size={14} strokeWidth={2.2} />,
     });
   if (traktConnected)
     tabs.push({
@@ -434,11 +514,7 @@ function Header({
     return (
       <StudioLibraryHeader
         tabs={tabs.map((entry) =>
-          entry.id === "library"
-            ? { ...entry, label: t("Titles") }
-            : entry.id === "local"
-              ? { ...entry, label: t("Folders") }
-              : entry,
+          entry.id === "library" ? { ...entry, label: t("Titles") } : entry,
         )}
         shownIds={
           new Set(tabs.filter((entry) => isLibraryTabShown(entry.id, hidden, tab)).map((e) => e.id))

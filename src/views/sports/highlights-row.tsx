@@ -4,6 +4,7 @@ import { clipLength, type SportsClip } from "@/lib/sports/clips";
 import { getLeagueLabel } from "@/lib/sports/espn";
 import type { FavouriteTeam } from "@/lib/sports/favourites";
 import { hubLeague } from "@/lib/sports/hub-data";
+import { useSettings } from "@/lib/settings";
 import { useView } from "@/lib/view";
 import { SportsRail } from "./sports-rail";
 import { useSportsClips } from "./use-clips";
@@ -25,6 +26,14 @@ export function HighlightsRow({
   const t = useT();
   const { openPlayer } = useView();
   const clips = useSportsClips(leagueKeys, teams, onlyMine, active, refresh);
+  // ESPN's headlines often say who won.
+  const hidden = useSettings().settings.sportsHideScores;
+  const nameOf = (clip: SportsClip) => {
+    const league = hubLeague(clip.league);
+    return hidden
+      ? `${t("Highlights")} · ${league ? getLeagueLabel(league) : clip.league}`
+      : clip.headline;
+  };
   if (!clips.length) return null;
   const play = (clip: SportsClip) =>
     openPlayer({
@@ -32,23 +41,19 @@ export function HighlightsRow({
         // The "vod:" space keeps a two-minute clip out of Continue Watching and history.
         id: `vod:espn-clip:${clip.id}`,
         type: "tv",
-        name: clip.headline,
-        poster: clip.image || undefined,
-        background: clip.image || undefined,
+        name: nameOf(clip),
+        poster: (!hidden && clip.image) || undefined,
+        background: (!hidden && clip.image) || undefined,
       },
       url: clip.url,
-      title: clip.headline,
+      title: nameOf(clip),
       subtitle: "ESPN",
       isLive: false,
       suppressCloudSync: true,
       startFromZero: true,
     });
   return (
-    <SportsRail
-      title={t("Highlights for you")}
-      description={t("From the leagues you picked. Video by ESPN.")}
-      count={clips.length}
-    >
+    <SportsRail title={t("Highlights for you")} count={clips.length}>
       {clips.map((clip) => {
         const league = hubLeague(clip.league);
         return (
@@ -57,16 +62,16 @@ export function HighlightsRow({
             type="button"
             className="sh-clip"
             onClick={() => play(clip)}
-            aria-label={`${t("Play")} · ${clip.headline}`}
+            aria-label={`${t("Play")} · ${nameOf(clip)}`}
           >
-            <span className="sh-clip-art">
+            <span className="sh-clip-art" data-covered={hidden || undefined}>
               {clip.image && <img src={clip.image} alt="" loading="lazy" draggable={false} />}
               <span className="sh-clip-play">
                 <Play size={18} />
               </span>
               {clip.seconds > 0 && <b>{clipLength(clip.seconds)}</b>}
             </span>
-            <strong>{clip.headline}</strong>
+            <strong>{nameOf(clip)}</strong>
             <small>{league ? getLeagueLabel(league) : clip.league}</small>
           </button>
         );

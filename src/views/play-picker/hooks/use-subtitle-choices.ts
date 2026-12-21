@@ -8,6 +8,7 @@ import { rankSubtitleCandidates, searchSubtitles } from "@/lib/subtitles/search"
 import { resolveAnimeSearchCoords } from "@/lib/subtitles/anime-numbering";
 import type { SubResult } from "@/lib/subtitles/types";
 import { useSettings } from "@/lib/settings";
+import { useSublingLanguages, withSublingLanguages } from "@/lib/subling/languages";
 import { buildStreamIds } from "@/lib/streams/stream-ids";
 import type { PlayerSrc } from "@/lib/view";
 
@@ -28,6 +29,7 @@ function isJapanese(lang: string): boolean {
 
 export function useSubtitleChoices(src: PlayerSrc) {
   const { settings } = useSettings();
+  const subling = useSublingLanguages();
   const { authKey } = useAuth();
   const [results, setResults] = useState<SubResult[] | null>(null);
   const [loading, setLoading] = useState(true);
@@ -38,8 +40,17 @@ export function useSubtitleChoices(src: PlayerSrc) {
       ? settings.preferredSubLangs
       : (settings.preferredLanguages ?? []);
     const base = primary.length > 0 ? primary : ["English"];
-    return isAnimeSrc(src) ? base : base.filter((l) => !isJapanese(l));
-  }, [settings.preferredSubLangs, settings.preferredLanguages, src.meta.id]);
+    return withSublingLanguages(
+      isAnimeSrc(src) ? base : base.filter((l) => !isJapanese(l)),
+      settings,
+    );
+  }, [
+    settings.preferredSubLangs,
+    settings.preferredLanguages,
+    settings.sublingInPlayer,
+    subling,
+    src.meta.id,
+  ]);
 
   useEffect(() => {
     let cancelled = false;

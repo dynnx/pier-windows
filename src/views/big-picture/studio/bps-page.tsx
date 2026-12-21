@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { isAndroidTv } from "@/lib/platform";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { BpArt } from "../bp-art-img";
 import { BpsProgress } from "./bps-bits";
@@ -17,7 +18,10 @@ export function BpsPageHeader({
   className?: string;
 }) {
   return (
-    <header className={`flex shrink-0 items-end gap-[clamp(16px,2vw,40px)] ${className}`}>
+    <header
+      data-bps-page-header
+      className={`flex shrink-0 items-end gap-[clamp(16px,2vw,40px)] ${className}`}
+    >
       <div className="min-w-0 flex-1">
         <h1 className="truncate font-display text-[clamp(26px,4vh,46px)] font-semibold leading-[1.2] tracking-[-0.02em] text-ink">
           {title}
@@ -138,7 +142,8 @@ export function BpsEmptyState({
     <div
       className={`flex min-h-[40vh] flex-1 flex-col items-center justify-center px-[var(--bp-gutter)] text-center ${className}`}
     >
-      {icon && (
+      {/* PARITY-DRIFT: Mac shows an icon above empty states, the Google TV app does not */}
+      {icon && !isAndroidTv() && (
         <span className="mb-[clamp(12px,2vh,24px)] text-ink-muted">
           {icon}
         </span>

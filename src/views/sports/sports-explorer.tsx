@@ -56,8 +56,7 @@ export function SportsExplorer({ onSport }: { onSport: (group: string) => void }
     <section className="sh-section" ref={section}>
       <div className="sh-section-head">
         <div>
-          <h2>{t("Find your next obsession")}</h2>
-          <p>{t("From the biggest leagues to a new favorite sport.")}</p>
+          <h2>{t("All sports")}</h2>
         </div>
         <input
           className="sh-explore-search"

@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "Debrid sedang offline",
+  "Your video is paused and your place is saved.": "Videomu dijeda dan posisimu tersimpan.",
+  "Your debrid service isn't answering right now.": "Layanan debrid-mu sedang tidak merespons.",
+  "Check your internet connection.": "Periksa koneksi internetmu.",
+  "Debrid doesn't have this one": "Debrid tidak punya yang ini",
+  "Pick another source, or play it without debrid.": "Pilih sumber lain, atau putar tanpa debrid.",
+  "Pick another source.": "Pilih sumber lain.",
+  "Check your debrid sign-in": "Periksa login debrid-mu",
+  "Debrid couldn't open this one": "Debrid tidak bisa membuka yang ini",
+  "No debrid service linked": "Belum ada layanan debrid yang terhubung",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "“Jangan pernah putar tanpa debrid” aktif. Hubungkan layanan debrid di Pengaturan, atau matikan untuk memutar torrent tanpa layanan.",
+  "Debrid is back": "Debrid sudah kembali",
+  "You're back online": "Kamu kembali online",
+  "Your place is saved.": "Posisimu tersimpan.",
+  "You can play it now.": "Sekarang bisa diputar.",
+  "Trying again…": "Mencoba lagi…",
+  "Play without debrid": "Putar tanpa debrid",
+  "Download without debrid": "Unduh tanpa debrid",
+  "Playing without debrid lets other people sharing this file see your IP address.": "Tanpa debrid, orang lain yang membagikan file ini bisa melihat alamat IP-mu.",
+  "Never play without debrid": "Jangan pernah putar tanpa debrid",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "Torrent hanya diputar lewat layanan debrid-mu, jadi tidak ada yang membagikan file itu melihat alamat IP-mu.",
+  "The key was rejected. Check that it was copied in full.": "Kunci ditolak. Pastikan kunci disalin lengkap.",
+  "This account has no active premium subscription.": "Akun ini tidak punya langganan premium aktif.",
+  "This account has used up its traffic for now.": "Kuota akun ini habis untuk saat ini.",
+  "The service is rate limiting requests. Try again in a moment.": "Layanan sedang membatasi permintaan. Coba lagi sebentar lagi.",
+  "The service couldn't produce a download link for this file.": "Layanan tidak bisa membuat tautan unduhan untuk file ini.",
+  "It sent an answer Pier couldn't read.": "Layanan mengirim jawaban yang tidak bisa dibaca Pier.",
+};
+
+export default debridStop;

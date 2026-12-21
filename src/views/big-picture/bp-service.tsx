@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { Tv } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import { goBigPictureTab } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
@@ -75,7 +74,6 @@ export function BpService({
       return (
         <BpsEmptyState
           className="h-full"
-          icon={<Tv size={28} strokeWidth={1.8} />}
           title={meta.name}
           description={why}
           action={

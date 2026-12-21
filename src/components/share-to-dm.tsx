@@ -233,6 +233,7 @@ export function ShareToDmHost() {
               className="pointer-events-none absolute start-2.5 top-1/2 -translate-y-1/2 text-ink-subtle"
             />
             <input
+              data-search-box=""
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("Search friends")}

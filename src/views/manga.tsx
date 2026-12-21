@@ -226,7 +226,7 @@ export function MangaView() {
 
   if (mode.screen === "sources") {
     return (
-      <main className="flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24">
+      <main className="flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24">
         <PrivateReadingIndicator />
         <MangaSourcesView
           start={side}
@@ -240,7 +240,7 @@ export function MangaView() {
   if (mode.screen === "downloads") {
     const from = mode.from;
     return (
-      <main className="flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24">
+      <main className="flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24">
         <PrivateReadingIndicator />
         <MangaDownloadsView
           onBack={() => setMode(from ? { screen: "detail", mangaId: from } : { screen: "browse" })}
@@ -281,7 +281,7 @@ export function MangaView() {
     }
     return (
       <main className="media-start-scroll pt-24">
-        <div className="flex items-center justify-between gap-4 px-12 pb-4">
+        <div className="flex items-center justify-between gap-4 px-[var(--page-x,3rem)] pb-4">
           <ReadingSideSwitch />
           <PrivateReadingToggle />
         </div>
@@ -291,7 +291,7 @@ export function MangaView() {
           onImport={() => setImporting(true)}
         />
         {importing && <MangaImportDialog onClose={() => setImporting(false)} />}
-        <div className="w-full px-12 pb-16">
+        <div className="w-full px-[var(--page-x,3rem)] pb-16">
           <div className="mx-auto max-w-[720px]">
             <RecommendedSources />
           </div>
@@ -378,7 +378,7 @@ export function MangaView() {
       <main
         ref={browseScrollRef}
         className={
-          "flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-28" + (isBrowse ? "" : " hidden")
+          "flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-28" + (isBrowse ? "" : " hidden")
         }
       >
         {/* Over the banner, so it stays in one place on both sides. */}
@@ -508,7 +508,7 @@ export function MangaView() {
       {isDetail && (
         <main
           ref={detailScrollRef}
-          className="flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24"
+          className="flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24"
         >
           <MangaDetail
             mangaId={mode.mangaId}
@@ -539,7 +539,7 @@ export function MangaView() {
       {mode.screen === "source-browse" && (
         <main
           ref={sourceBrowseScrollRef}
-          className="flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24"
+          className="flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24"
         >
           <button
             type="button"
@@ -564,7 +564,7 @@ export function MangaView() {
       )}
 
       {mode.screen === "collections" && (
-        <main className="flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24">
           <button
             type="button"
             onClick={() => setMode({ screen: "browse" })}
@@ -584,7 +584,7 @@ export function MangaView() {
       {mode.screen === "library" && (
         <main
           ref={libraryScrollRef}
-          className="flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24"
+          className="flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24"
         >
           <button
             type="button"
@@ -603,7 +603,7 @@ export function MangaView() {
       )}
 
       {mode.screen === "universes" && (
-        <main className="flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24">
           <PrivateReadingIndicator />
           <MangaUniverses
             onOpen={(id) => setMode({ screen: "detail", mangaId: id })}
@@ -615,7 +615,7 @@ export function MangaView() {
       {mode.screen === "browse-extension" && (
         <main
           ref={browseExtensionScrollRef}
-          className="flex-1 overflow-y-auto overflow-x-hidden px-12 pb-16 pt-24"
+          className="flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pb-16 pt-24"
         >
           <PrivateReadingIndicator />
           <BrowseResults

@@ -6,6 +6,11 @@ import { activeDownloadFor, cancelDownload, useDownloads } from "@/lib/download/
 import { useView } from "@/lib/view";
 import { useT } from "@/lib/i18n";
 import { AddToListMenu } from "@/components/lists/add-to-list-menu";
+import { RatingModal } from "@/components/ratings/rating-modal";
+import { ReminderMenu, type ReminderSeed } from "@/components/reminder-button";
+import { useRating } from "@/lib/ratings/store";
+import type { RatingTarget } from "@/lib/ratings/types";
+import { useReminder } from "@/lib/reminders";
 import { HoverTooltip } from "@/components/hover-tooltip";
 import type { ListItemInput } from "@/lib/custom-lists";
 import {
@@ -95,6 +100,8 @@ export function HeroActionOverflow({
   anilist = null,
   mal = null,
   pmdb = null,
+  rating = null,
+  reminder = null,
 }: {
   meta: Meta;
   isFav: boolean;
@@ -111,6 +118,8 @@ export function HeroActionOverflow({
   anilist?: { harborId: string } | null;
   mal?: { harborId: string } | null;
   pmdb?: { harborId: string; type: "movie" | "series" } | null;
+  rating?: RatingTarget | null;
+  reminder?: ReminderSeed | null;
 }) {
   const t = useT();
   const { openPicker } = useView();
@@ -118,6 +127,10 @@ export function HeroActionOverflow({
   const btnRef = useRef<HTMLButtonElement | null>(null);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [listMenu, setListMenu] = useState(false);
+  const [rateOpen, setRateOpen] = useState(false);
+  const [remindOpen, setRemindOpen] = useState(false);
+  const score = useRating(rating?.itemKey)?.score ?? 0;
+  const reminderOn = !!useReminder(reminder?.id);
 
   const dl = canDownload ? activeDownloadFor(meta.id, null, null) : null;
   const downloading = dl?.status === "downloading";
@@ -230,6 +243,28 @@ export function HeroActionOverflow({
                 setMenu(null);
               }}
             />
+            {rating && (
+              <Item
+                icon={<UiIcon name="rate" className="h-3.5 w-3.5" />}
+                label={score ? t("Your rating {n}/10", { n: score }) : t("Rate this")}
+                active={!!score}
+                onClick={() => {
+                  setMenu(null);
+                  setRateOpen(true);
+                }}
+              />
+            )}
+            {reminder && (
+              <Item
+                icon={<UiIcon name="remindme" className="h-3.5 w-3.5" />}
+                label={reminderOn ? t("Reminder on") : t("Remind me")}
+                active={reminderOn}
+                onClick={() => {
+                  setMenu(null);
+                  setRemindOpen(true);
+                }}
+              />
+            )}
             {listItem && (
               <Item
                 icon={<UiIcon name="list" className="h-3.5 w-3.5" />}
@@ -300,6 +335,15 @@ export function HeroActionOverflow({
           </div>,
           document.body,
         )}
+      {rateOpen && rating && <RatingModal target={rating} onClose={() => setRateOpen(false)} />}
+      {reminder && (
+        <ReminderMenu
+          seed={reminder}
+          anchorRef={btnRef}
+          open={remindOpen}
+          onClose={() => setRemindOpen(false)}
+        />
+      )}
       {listItem && (
         <AddToListMenu
           item={listItem}

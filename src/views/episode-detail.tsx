@@ -193,7 +193,7 @@ export function EpisodeDetailView({
 
   if (error) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-12">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-[var(--page-x,3rem)]">
         <div className="max-w-md text-center">
           <h2 className="mb-4 text-[24px] font-semibold text-ink">{t("Episode Not Found")}</h2>
           <p className="mb-6 text-[14px] text-ink-muted">{error}</p>
@@ -255,7 +255,7 @@ export function EpisodeDetailView({
           <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/55 via-45% to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-canvas/85 via-canvas/35 to-transparent" />
 
-          <div className="absolute inset-x-0 bottom-0 px-12 pb-14">
+          <div className="absolute inset-x-0 bottom-0 px-[var(--page-x,3rem)] pb-14">
             <div className="max-w-3xl">
               <button
                 onClick={goBack}
@@ -317,7 +317,7 @@ export function EpisodeDetailView({
         </div>
       </section>
 
-      <div className="flex flex-col gap-16 px-12 pb-24 pt-14">
+      <div className="flex flex-col gap-16 px-[var(--page-x,3rem)] pb-24 pt-14">
         {episodeData.overview && <Synopsis text={episodeData.overview} />}
 
         {episodeData.guestStars && episodeData.guestStars.length > 0 && (

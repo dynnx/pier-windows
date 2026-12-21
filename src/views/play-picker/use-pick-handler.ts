@@ -22,7 +22,17 @@ const RETRYABLE_ENGINE_FAILURES = new Set([
   "remote-server-unreachable",
   "remote-server-unreachable-strict",
 ]);
-import { engineP2pEligible, isHostedTorrentServerUrl } from "@/lib/torrent/stremio-stream";
+import {
+  engineP2pEligible,
+  isHostedTorrentServerUrl,
+  mayGoDirect,
+  torrentHashInUrl,
+  trackersFromSources,
+} from "@/lib/torrent/stremio-stream";
+import { agreeToDirect, agreeToDownload, noteVideo, videoKey } from "@/lib/torrent/direct-gate";
+import { debridStopOf, directOffered, servicesStop } from "@/lib/debrid/stop-flow";
+import { answerDebridStop, askDebridStop } from "@/lib/debrid/stop-prompt";
+import type { DebridStop } from "@/lib/debrid/stopped";
 import { hasUncachedMarker } from "@/lib/streams/cached";
 import { PLAY_PREWARM_ABANDON_MS, prewarmP2pStream } from "@/lib/streams/p2p-prewarm";
 import { preflightCheck } from "@/lib/streams/preflight";
@@ -47,7 +57,6 @@ import { isDownloadableSeasonPack } from "@/lib/download/season-pack";
 import {
   formatStreamQuality,
   debridMayHold,
-  debridNeedsAttention,
   isDebridFailure,
   playError,
   streamIdentity,
@@ -97,13 +106,16 @@ export function usePickHandler({
   claimHost,
   openPlayer,
   intent,
+  downloadVia = "auto",
   seasonEpisodes,
   autoActive: pickerAutoActive,
   autoAttemptIdx,
-  autoCandidatesLength,
+  autoCandidates,
   autoFiredRef,
   setAutoAttemptIdx,
   setAutoExhausted,
+  browse,
+  tryAutoAgain,
   setFailedStreams,
   setResolveError,
   setResolving,
@@ -129,24 +141,32 @@ export function usePickHandler({
   claimHost: (fresh: boolean) => void;
   openPlayer: (src: PlayerSrc) => void;
   intent?: "play" | "download";
+  /** For a download: "p2p" when the built-in torrent client was chosen over debrid. */
+  downloadVia?: string;
   seasonEpisodes?: PlayEpisode[];
   autoActive: boolean;
   autoAttemptIdx: number;
-  autoCandidatesLength: number;
+  autoCandidates: readonly ScoredStream[];
   autoFiredRef: React.MutableRefObject<boolean>;
   setAutoAttemptIdx: Dispatch<SetStateAction<number>>;
   setAutoExhausted: Dispatch<SetStateAction<boolean>>;
+  /** Ends the automatic pick and leaves the list of sources on screen. */
+  browse: () => void;
+  /** Starts the automatic pick over, after debrid came back. */
+  tryAutoAgain: () => void;
   setFailedStreams: Dispatch<SetStateAction<Set<ScoredStream>>>;
   setResolveError: (error: PickerError | null) => void;
   setResolving: Dispatch<SetStateAction<ResolvingSelection | null>>;
 }) {
   const [queuedHash, setQueuedHash] = useState<string | null>(null);
   const [queuedDownloadKeys, setQueuedDownloadKeys] = useState<Set<string>>(() => new Set());
-  const [debridDown, setDebridDown] = useState(false);
   const [p2pConfirm, setP2pConfirm] = useState<{ stream: ScoredStream; forceP2p?: boolean } | null>(
     null,
   );
-  const debridFailStreakRef = useRef(0);
+  const autoStopRef = useRef<{ stream: ScoredStream; stop: DebridStop } | null>(null);
+  const askingRef = useRef(false);
+  const emptyAskedRef = useRef(false);
+  const mountedRef = useRef(true);
   const resolveAcRef = useRef<AbortController | null>(null);
   const autoPickRef = useRef(false);
   const sameSourceRetryRef = useRef(0);
@@ -170,15 +190,72 @@ export function usePickHandler({
     return true;
   };
 
+  /** Asks what to do about a torrent debrid can't play. Only the button itself goes around debrid. */
+  const showStop = async (stream: ScoredStream | null, stop: DebridStop) => {
+    autoStopRef.current = null;
+    browse();
+    setResolving(null);
+    askingRef.current = true;
+    const choice = await askDebridStop({
+      stop,
+      inVideo: false,
+      canDirect: !!stream && directOffered(stream, stop),
+      saving: intent === "download",
+      services: debrids,
+    });
+    askingRef.current = false;
+    autoPickRef.current = false;
+    if (!stream) {
+      emptyAskedRef.current = false;
+      if (choice === "again") tryAutoAgain();
+      return;
+    }
+    const hash = stream.infoHash ?? torrentHashInUrl(stream.url);
+    if (choice === "again") startResolve(stream, true);
+    if (choice === "direct" && hash) {
+      agreeToDirect(videoKey(meta, episode), hash);
+      startResolve(stream, true, true);
+    }
+  };
+
+  // The service itself can't answer, so another torrent can't either. Other links still can.
+  const debridIsOut = (stop: DebridStop | undefined) =>
+    stop?.kind === "offline" || stop?.kind === "account" || stop?.kind === "no-account";
+
+  const nextAutoIdx = (): number => {
+    const skipTorrents = debridIsOut(autoStopRef.current?.stop);
+    for (let i = autoAttemptIdx + 1; i < autoCandidates.length; i++) {
+      const s = autoCandidates[i];
+      const torrent = !!s.infoHash && (!s.url || !!torrentHashInUrl(s.url));
+      if (!skipTorrents || !torrent) return i;
+    }
+    return -1;
+  };
+
   const advanceAuto = () => {
     if (!pickerAutoActive || !autoPickRef.current) return;
-    const nextIdx = autoAttemptIdx + 1;
-    if (nextIdx < autoCandidatesLength) {
+    const nextIdx = nextAutoIdx();
+    if (nextIdx >= 0) {
       autoFiredRef.current = false;
       setAutoAttemptIdx(nextIdx);
+    } else if (autoStopRef.current) {
+      void showStop(autoStopRef.current.stream, autoStopRef.current.stop);
     } else {
       setAutoExhausted(true);
     }
+  };
+
+  /** The automatic pick had nothing to start, as debrid holds none of these torrents. */
+  const nothingAutomatic = async (sources: readonly ScoredStream[]) => {
+    const torrent = sources.find((s) => s.infoHash && (!s.url || torrentHashInUrl(s.url)));
+    if (debrids.length === 0 || !torrent) {
+      setAutoExhausted(true);
+      return;
+    }
+    if (emptyAskedRef.current) return;
+    emptyAskedRef.current = true;
+    const stop = await servicesStop(debrids);
+    if (mountedRef.current) void showStop(null, stop ?? { kind: "missing" });
   };
 
   const resolveAndOpen = async (stream: ScoredStream, userCommitted: boolean, forceP2p = false) => {
@@ -250,14 +327,19 @@ export function usePickHandler({
         ? { season: episode.season ?? null, episode: episode.episode ?? null }
         : undefined;
       const allowP2pFallback =
-        (streamMode !== "addons" || !!stream.infoHash) &&
-        (debrids.length === 0 || p2pAutoConsent);
+        (streamMode !== "addons" || !!stream.infoHash) && mayGoDirect(debrids);
       const selection = selectionContextForMetaType(meta.type, stream, hint);
       // A guess asks only the services that tell nothing beforehand. TorBox would start saving the torrent.
       const asked =
         autoActive && !stream.url && !isCached(stream) && debridMayHold(stream, debrids)
           ? debrids.filter((d) => d.slug === "rd" || d.slug === "ad")
           : debrids;
+      // None of the linked services can be asked without saving the torrent there, so this
+      // guess says nothing about debrid: go on quietly instead of saying debrid lacks it.
+      if (autoActive && debrids.length > 0 && asked.length === 0) {
+        advanceAuto();
+        return;
+      }
       const r = await resolveStream(
         stream,
         asked,
@@ -284,39 +366,27 @@ export function usePickHandler({
         if (!RETRYABLE_ENGINE_FAILURES.has(r.code)) {
           setFailedStreams((prev) => new Set(prev).add(stream));
         }
-        // Debrid can't play it. A direct connection shows others this device's internet address, so
-        // that is asked first. The app's own picks just go on to the next source.
-        if (
-          debrids.length > 0 &&
-          !autoActive &&
-          !forceP2p &&
-          !allowP2pFallback &&
-          engineP2pEligible(stream) &&
-          !debridNeedsAttention(r.code)
-        ) {
-          debridFailStreakRef.current = 0;
-          setResolving(null);
-          setP2pConfirm({ stream, forceP2p: true });
+        // Debrid can't play it. Going around it shows others this device's internet address, so
+        // that takes a press. The app's own picks just go on to the next source.
+        const stop = forceP2p ? null : await debridStopOf(r, debrids);
+        if (ac.signal.aborted) return;
+        if (stop) {
+          if (!autoActive || stop.kind === "no-internet") {
+            void showStop(stream, stop);
+            return;
+          }
+          if (!autoStopRef.current || autoStopRef.current.stop.kind === "missing")
+            autoStopRef.current = { stream, stop };
+          advanceAuto();
           return;
         }
         const isDebridSide = isDebridFailure(r.code, r.tried);
         if (isDebridSide && scheduleSameSourceRetry(stream, userCommitted, forceP2p)) return;
-        if (isDebridSide && debrids.length > 0) {
-          debridFailStreakRef.current += 1;
-          if (debridFailStreakRef.current >= 2) {
-            setDebridDown(true);
-            if (autoActive) setAutoExhausted(true);
-            return;
-          }
-        } else {
-          debridFailStreakRef.current = 0;
-        }
-        const willRetry = autoActive && autoAttemptIdx + 1 < autoCandidatesLength;
-        if (!willRetry) setResolveError(playError(r.code));
+        const willRetry = autoActive && nextAutoIdx() >= 0;
+        if (!willRetry && !(autoActive && autoStopRef.current)) setResolveError(playError(r.code));
         advanceAuto();
         return;
       }
-      debridFailStreakRef.current = 0;
       // A download keeps one file, and YouTube hands over picture and sound as two.
       if (intent === "download" && r.via === "youtube") {
         setResolveError({ kind: "play", code: "youtube-download" });
@@ -345,7 +415,7 @@ export function usePickHandler({
           proxySessionId = proxied.sessionId;
         } catch {
           setFailedStreams((prev) => new Set(prev).add(stream));
-          const willRetry = autoActive && autoAttemptIdx + 1 < autoCandidatesLength;
+          const willRetry = autoActive && (nextAutoIdx() >= 0 || !!autoStopRef.current);
           if (!willRetry) {
             setResolveError({ kind: "play", code: "stream-proxy-start-failed" });
           }
@@ -376,14 +446,17 @@ export function usePickHandler({
         console.warn(
           `[picker] preflight detected stub (${preflight.sizeBytes ?? "unknown"} bytes); skipping`,
         );
-        if (!autoActive && !forceP2p && engineP2pEligible(stream)) {
-          setResolving(null);
-          setP2pConfirm({ stream, forceP2p: true });
-          return;
+        if (stream.infoHash && !forceP2p && preparedDebrid) {
+          const stop: DebridStop = { kind: "missing", slug: preparedDebrid.slug };
+          if (!autoActive) {
+            void showStop(stream, stop);
+            return;
+          }
+          autoStopRef.current ??= { stream, stop };
         }
         if (!autoActive && scheduleSameSourceRetry(stream, userCommitted, forceP2p)) return;
         recordStubEvent(reasonStr);
-        const willRetry = autoActive && autoAttemptIdx + 1 < autoCandidatesLength;
+        const willRetry = autoActive && nextAutoIdx() >= 0;
         advanceAuto();
         if (!willRetry && !autoActive) {
           setResolveError({ kind: "play", code: "debrid-source-not-ready" });
@@ -404,6 +477,8 @@ export function usePickHandler({
           streamLabel: label,
           url: r.data.url,
           headers: r.data.headers,
+          via: r.via,
+          trackers: trackersFromSources(stream.sources),
         });
         opened = true;
         setQueuedDownloadKeys((prev) => {
@@ -538,6 +613,7 @@ export function usePickHandler({
   const startResolve = (stream: ScoredStream, committed: boolean, forceP2p = false) => {
     setResolveError(null);
     setQueuedHash(null);
+    noteVideo(videoKey(meta, episode));
     sameSourceRetryRef.current = 0;
     if (retryTimerRef.current != null) {
       window.clearTimeout(retryTimerRef.current);
@@ -558,15 +634,21 @@ export function usePickHandler({
         agreed: true,
       });
     }
+    // "Download with: Torrent" was agreed to when it was picked, so it counts for this torrent.
+    const viaTorrent = intent === "download" && downloadVia === "p2p";
+    const torrentHash = viaTorrent ? (stream.infoHash ?? torrentHashInUrl(stream.url)) : null;
+    if (torrentHash) agreeToDownload(torrentHash);
     const effectiveForceP2p =
-      forceP2p || (intent === "download" && shouldPreferP2pDownload(stream, debrids));
+      forceP2p ||
+      !!torrentHash ||
+      (intent === "download" && shouldPreferP2pDownload(stream, debrids));
     const p2p =
       effectiveForceP2p ||
       (intent !== "download" &&
         !!stream.infoHash &&
         !stream.url &&
         engineP2pEligible(stream) &&
-        debrids.length === 0);
+        mayGoDirect(debrids));
     setResolving({ stream, p2p });
     void resolveAndOpen(stream, committed, effectiveForceP2p);
   };
@@ -578,11 +660,18 @@ export function usePickHandler({
     }
     abortResolve();
     autoPickRef.current = auto;
+    if (!auto || autoAttemptIdx === 0) autoStopRef.current = null;
     if (!stream.url && stream.externalUrl) {
       openUrl(stream.externalUrl);
       return;
     }
-    if (streamMode === "p2p" && committed && stream.infoHash && engineP2pEligible(stream)) {
+    if (
+      streamMode === "p2p" &&
+      mayGoDirect(debrids) &&
+      committed &&
+      stream.infoHash &&
+      engineP2pEligible(stream)
+    ) {
       startResolve(stream, committed, true);
       return;
     }
@@ -593,7 +682,7 @@ export function usePickHandler({
       !p2pAutoConsent &&
       !isCached(stream) &&
       engineP2pEligible(stream) &&
-      debrids.length === 0 &&
+      mayGoDirect(debrids) &&
       (hasUncachedMarker(stream) || !stream.url)
     ) {
       setP2pConfirm({ stream, forceP2p: true });
@@ -640,18 +729,15 @@ export function usePickHandler({
     }
   };
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
       resolveAcRef.current?.abort();
       if (retryTimerRef.current != null) window.clearTimeout(retryTimerRef.current);
-    },
-    [],
-  );
-
-  const resetDebridDown = () => {
-    debridFailStreakRef.current = 0;
-    setDebridDown(false);
-  };
+      if (askingRef.current) answerDebridStop("close");
+    };
+  }, []);
 
   const abortResolve = () => {
     resolveAcRef.current?.abort();
@@ -665,11 +751,10 @@ export function usePickHandler({
 
   return {
     onPlay,
+    nothingAutomatic,
     onCache,
     queuedHash,
     queuedDownloadKeys,
-    debridDown,
-    resetDebridDown,
     abortResolve,
     p2pConfirm,
     confirmP2p,

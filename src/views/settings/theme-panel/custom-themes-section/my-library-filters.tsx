@@ -31,7 +31,7 @@ export function MyLibraryFilters({
   const t = useT();
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <div className="flex h-11 items-center gap-2 rounded-md bg-canvas px-3.5">
+      <div data-search-box="" className="flex h-11 items-center gap-2 rounded-md bg-canvas px-3.5">
         <Search size={18} className="text-ink-subtle" />
         <input
           value={query}

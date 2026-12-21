@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { isPierWeb } from "@/lib/web/flag";
 import { fetch as tauriFetchImpl } from "@tauri-apps/plugin-http";
 import { TrackerBlockedError, isBlockedUrl, noteBlocked } from "./privacy/blocklist";
 import { bridgeOutcome, recordBridge } from "./fetch-bridge-stats";
@@ -206,7 +207,8 @@ function rewriteForWeb(url: string, init?: RequestInit): { url: string; init?: R
   const proxiable =
     PROXY_HOSTS.has(parsed.hostname) || PROXY_SUFFIXES.some((s) => parsed.hostname.endsWith(s));
   if (!proxiable) return { url, init };
-  const localDev = /^(?:localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+  // Pier in a browser is a plain static site: no dev server stands behind it to pass calls on.
+  const localDev = !isPierWeb() && /^(?:localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
   const isHarborStremio = /(^|\.)harborstremio\.com$/i.test(window.location.hostname);
   const isImdbGraphql =
     parsed.hostname === "api.graphql.imdb.com" || parsed.hostname === "graphql.imdb.com";

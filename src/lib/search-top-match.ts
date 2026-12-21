@@ -39,9 +39,14 @@ function animeYear(hit: AnimeHit): number {
   return Number.isFinite(year) && year > 0 ? year : Number.POSITIVE_INFINITY;
 }
 
-export function animeTopMatch(anime: AnimeHit[], query: string): SearchResults["topMatch"] {
+// Music videos, promos and ads share titles with real shows ("DUNE" is an anime music video), so
+// they never become the top match.
+const NOT_A_SHOW = new Set(["music", "pv", "cm", "music video"]);
+
+export function animeTopMatch(hits: AnimeHit[], query: string): SearchResults["topMatch"] {
   const wanted = titleKey(query);
   if (!wanted) return null;
+  const anime = hits.filter((a) => !NOT_A_SHOW.has((a.format ?? "").toLowerCase()));
   const exact = anime.find((a) => titleKey(a.name) === wanted);
   const prefix = anime.filter((a) => wanted.length >= 4 && titleKey(a.name).startsWith(wanted));
   // A franchise prefix like "rascal does not dream of" matches several entries;

@@ -6,20 +6,14 @@ import traktLogo from "@/assets/trakt.svg";
 import letterboxdLogo from "@/assets/addon-logos/letterboxd.png";
 import publicmetadbLogo from "@/assets/publicmetadb.svg";
 import refractLogo from "@/assets/refract.png";
-import nuvioLogo from "@/assets/nuvio.png";
-import stremioLogo from "@/assets/stremio.png";
 import type { SectionId } from "./shared";
 
 export type TabEntry = { id: string; label: string; icon: string; img?: string };
 
 export const SECTION_TABS: Partial<Record<SectionId, TabEntry[]>> = {
   account: [
-    { id: "you", label: "Your profile", icon: "UserRound" },
-    { id: "profiles", label: "Profiles", icon: "Users" },
-    { id: "harbor", label: "Pier account", icon: "Harbor" },
-    { id: "provider", label: "Account provider", icon: "RefreshCw" },
-    { id: "stremio", label: "Stremio", icon: "Play", img: stremioLogo },
-    { id: "nuvio", label: "Nuvio", icon: "Play", img: nuvioLogo },
+    { id: "profile", label: "Profile", icon: "UserRound" },
+    { id: "sync", label: "Sync & accounts", icon: "RefreshCw" },
   ],
   player: [
     { id: "play", label: "Play", icon: "PlayStart" },
@@ -59,6 +53,7 @@ export const SECTION_TABS: Partial<Record<SectionId, TabEntry[]>> = {
     { id: "sources", label: "Sources", icon: "Download" },
     { id: "sync", label: "Sync", icon: "Timer" },
     { id: "look", label: "Look", icon: "SubtitleStyle" },
+    { id: "subling", label: "Subling", icon: "Languages" },
   ],
   streaming: [
     { id: "services", label: "Services", icon: "Tv" },
@@ -147,4 +142,24 @@ export const SECTION_TABS: Partial<Record<SectionId, TabEntry[]>> = {
 
 export function tabsFor(section: SectionId): TabEntry[] {
   return (SECTION_TABS[section] ?? []).filter((tab) => !offOnServer(`${section}.${tab.id}`));
+}
+
+/** Account used to have six tabs. Old links and search entries name those, so they land on the
+ * merged tab that now holds them. */
+const TAB_ALIASES: Partial<Record<SectionId, Record<string, string>>> = {
+  account: {
+    you: "profile",
+    profiles: "profile",
+    harbor: "sync",
+    provider: "sync",
+    stremio: "sync",
+    nuvio: "sync",
+  },
+};
+
+export function canonicalTab(section: string, tab: string): string;
+export function canonicalTab(section: string, tab: string | undefined): string | undefined;
+export function canonicalTab(section: string, tab: string | undefined): string | undefined {
+  if (!tab) return tab;
+  return TAB_ALIASES[section as SectionId]?.[tab] ?? tab;
 }

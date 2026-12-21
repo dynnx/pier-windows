@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "Debrid çevrimdışı",
+  "Your video is paused and your place is saved.": "Videon duraklatıldı ve kaldığın yer kaydedildi.",
+  "Your debrid service isn't answering right now.": "Debrid hizmetin şu anda yanıt vermiyor.",
+  "Check your internet connection.": "İnternet bağlantını kontrol et.",
+  "Debrid doesn't have this one": "Debrid'de bu yok",
+  "Pick another source, or play it without debrid.": "Başka bir kaynak seç ya da debrid olmadan oynat.",
+  "Pick another source.": "Başka bir kaynak seç.",
+  "Check your debrid sign-in": "Debrid girişini kontrol et",
+  "Debrid couldn't open this one": "Debrid bunu açamadı",
+  "No debrid service linked": "Bağlı debrid hizmeti yok",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "“Debrid olmadan asla oynatma” açık. Ayarlar'dan bir debrid hizmeti bağla ya da torrentleri onsuz oynatmak için bunu kapat.",
+  "Debrid is back": "Debrid geri geldi",
+  "You're back online": "Yeniden çevrimiçisin",
+  "Your place is saved.": "Kaldığın yer kaydedildi.",
+  "You can play it now.": "Şimdi oynatabilirsin.",
+  "Trying again…": "Yeniden deneniyor…",
+  "Play without debrid": "Debrid olmadan oynat",
+  "Download without debrid": "Debrid olmadan indir",
+  "Playing without debrid lets other people sharing this file see your IP address.": "Debrid olmadan, bu dosyayı paylaşan diğer kişiler IP adresini görebilir.",
+  "Never play without debrid": "Debrid olmadan asla oynatma",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "Torrentler yalnızca debrid hizmetin üzerinden oynatılır, böylece dosyayı paylaşan kimse IP adresini görmez.",
+  "The key was rejected. Check that it was copied in full.": "Anahtar reddedildi. Tamamının kopyalandığını kontrol et.",
+  "This account has no active premium subscription.": "Bu hesabın etkin bir premium aboneliği yok.",
+  "This account has used up its traffic for now.": "Bu hesap şimdilik trafiğini tüketti.",
+  "The service is rate limiting requests. Try again in a moment.": "Hizmet istekleri sınırlıyor. Birazdan yeniden dene.",
+  "The service couldn't produce a download link for this file.": "Hizmet bu dosya için indirme bağlantısı oluşturamadı.",
+  "It sent an answer Pier couldn't read.": "Pier'in okuyamadığı bir yanıt gönderdi.",
+};
+
+export default debridStop;

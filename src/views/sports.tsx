@@ -4,7 +4,7 @@ import { SportsSelect } from "./sports/sports-select";
 import { SportsHotEventsSkeleton, SportsRailSkeleton } from "./sports/sports-skeletons";
 import { LeagueLogo } from "./sports/league-logo";
 import { lazy, Suspense, useMemo, useRef, useState, useEffect } from "react";
-import { ArrowUp, ArrowRight, CalendarDays, Star } from "lucide-react";
+import { ArrowUp, CalendarDays } from "lucide-react";
 import { SportsRefreshButton } from "./sports/refresh-button";
 import { useT, useUiLanguage } from "@/lib/i18n";
 import { useSettings } from "@/lib/settings";
@@ -16,17 +16,20 @@ import { getGroupLabel, getLeagueLabel, type SportsGame } from "@/lib/sports/esp
 import { involvesTeam, useFavourites } from "@/lib/sports/favourites";
 import { dayStamp, HUB_DEFAULTS, HUB_GROUPS, HUB_LEAGUES, hubLeague } from "@/lib/sports/hub-data";
 import { syncSportsReminders } from "@/lib/sports/reminders";
-import { diverseEvents, featuredEvents } from "@/lib/sports/hub-discovery";
+import { pickLead } from "@/lib/sports/front-page";
+import { diverseEvents } from "@/lib/sports/hub-discovery";
 import { currentLiveGames, liveDateRange, liveScoreboardKeys } from "@/lib/sports/live-schedule";
 import { eventCards, mergeSlices } from "@/lib/sports/hub-cache";
-import { HubRow } from "./sports/hub-cards";
-import { HubCarousel } from "./sports/hub-carousel";
+import { GameList, LeadGame, TeamLines, TodayTimeline, useNow } from "./sports/front-page";
+import { HideScoresButton } from "./sports/hide-scores-button";
 import { HubPitchSpotlight } from "./sports/hub-pitch-spotlight";
 import { HubSchedule } from "./sports/hub-schedule";
 import { SportsDateBar, buildDays } from "./sports/date-bar";
 import { useSportsHub } from "./sports/use-hub";
 import "./sports/hub.css";
 import "./sports/esports-hub.css";
+import "./sports/studio-look.css";
+import "./sports/studio-cards.css";
 import "./harbor-extras/studio-extras.css";
 import { useDragScroll } from "@/lib/use-drag-scroll";
 import { SportsExplorer } from "./sports/sports-explorer";
@@ -37,13 +40,14 @@ import {
   sportsSelectionScope,
   gamesInSportsSelection,
 } from "@/lib/sports/personalization";
+import { forgetAskedTeam, useAskedTeam } from "@/lib/sports/open-found";
+import { TeamProfileDialog } from "./sports/team-profile-link";
 import { SportsAccessGate } from "./sports/access-gate";
 import { SportsNoProviderNote } from "./sports/no-provider-note";
 import { SportsPersonalizeHint } from "./sports/personalize-hint";
 import { gamesOfTeams, showsHomeRow, showsOnlyMyTeams } from "@/lib/sports/home-rows";
 import { hasSportsSource } from "@/lib/sports/enabled";
 import { usePlaylists } from "@/lib/iptv/playlists-store";
-import { TeamCardsRow } from "./sports/team-cards-row";
 import { HighlightsRow } from "./sports/highlights-row";
 import { ChristmasRow, PlayoffRow } from "./sports/special-rows";
 
@@ -68,6 +72,10 @@ const LinkedEsportsMatch = lazy(() =>
 
 export function SportsView({ active = false }: { active?: boolean }) {
   const { sportsEvent } = useView();
+  // A team asked for from the jump bar is not kept for a later visit.
+  useEffect(() => {
+    if (!active) forgetAskedTeam();
+  }, [active]);
   return (
     <SportsAccessGate active={active}>
       {sportsEvent ? (
@@ -106,6 +114,7 @@ function SportsHubView({ active = false }: { active?: boolean }) {
   const { settings } = useSettings();
   const fav = useFavourites();
   const { openMatchDetail } = useView();
+  const askedTeam = useAskedTeam();
   const scrollRef = useRef<HTMLElement>(null);
   useScrollMemory("sports", scrollRef, active);
   const { ref: sportRail, handlers: sportHandlers } = useDragScroll<HTMLDivElement>();
@@ -206,7 +215,8 @@ function SportsHubView({ active = false }: { active?: boolean }) {
       : others;
   }, [leagues, group, scope.leagueFilter, tab]);
   const liveRange = useMemo(() => liveDateRange(today), [today]);
-  const boardDay = tab === "live" ? liveRange : day;
+  // The front page is always about today; another day belongs to Schedule.
+  const boardDay = tab === "live" ? liveRange : tab === "schedule" ? day : today;
   const boardFeed = useSportsHub(
     boardLeagues,
     boardDay,
@@ -272,7 +282,20 @@ function SportsHubView({ active = false }: { active?: boolean }) {
   const mine = (games: SportsGame[]) => (onlyMine ? gamesOfTeams(games, fav.teams) : games);
   const hasChannels = hasSportsSource(usePlaylists());
   const shownTeams = fav.teams.filter((team) => group === "all" || team.group === group);
-  const heroes = featuredEvents(mine(live), mine(group === "all" ? next : coming));
+  const now = useNow(active);
+  const lead = pickLead(mine(live), mine(group === "all" ? next : coming), fav.teams, now);
+  const timeline = useMemo(
+    () => (onlyMine ? gamesOfTeams(filtered, fav.teams) : filtered),
+    [all, group, onlyMine, fav.teams],
+  );
+  // Today is already in the list above, when that list is on.
+  const ahead = (games: SportsGame[]) =>
+    games.filter(
+      (game) =>
+        game.startMs > now &&
+        (!showsHomeRow(hiddenRows, "schedule") || dayStamp(new Date(game.startMs)) !== today),
+    );
+  const [multiviewTarget, setMultiviewTarget] = useState<HTMLElement | null>(null);
   const pitchGames = mine(board.games).filter((g) => hubLeague(g.league)?.group === "soccer");
   const pitchGame =
     pitchGames.find((g) => g.state === "in") || pitchGames.find((g) => g.state === "pre");
@@ -337,11 +360,27 @@ function SportsHubView({ active = false }: { active?: boolean }) {
     >
       <header className="sh-masthead">
         <div>
-          <span className="sh-eyebrow">PIER SPORTS</span>
-          <h1>{t("Every game. Your game.")}</h1>
+          <h1>{t("Sports")}</h1>
           <SportsTodayLine games={all} />
         </div>
-        <SportsPersonalizeHint active={active && !setup} onPersonalize={() => setSetup(true)} />
+        <div className="sh-head-actions">
+          {tab !== "hot" && (
+            <span
+              className={failures || statusStale ? "sh-update-status" : "sr-only"}
+              role="status"
+              title={brokenLeagues.length ? brokenLeagues.join(", ") : undefined}
+            >
+              {busy
+                ? t("Updating schedules…")
+                : failures || statusStale
+                  ? t("Some schedules are unavailable")
+                  : t("Up to date")}
+            </span>
+          )}
+          <HideScoresButton />
+          <SportsPersonalizeHint active={active && !setup} onPersonalize={() => setSetup(true)} />
+          <SportsRefreshButton busy={busy} onRefresh={() => setRefresh((n) => n + 1)} />
+        </div>
       </header>
       <nav className="sh-view-tabs" aria-label={t("Sports navigation")}>
         {[
@@ -366,36 +405,16 @@ function SportsHubView({ active = false }: { active?: boolean }) {
             {t(label)}
           </button>
         ))}
-        {tab !== "hot" && (
-          <span
-            className="sh-update-status"
-            role="status"
-            title={brokenLeagues.length ? brokenLeagues.join(", ") : undefined}
-          >
-            {busy
-              ? t("Updating schedules…")
-              : failures || statusStale
-                ? t("Some schedules are unavailable")
-                : t("Up to date")}
-          </span>
-        )}
-        <SportsRefreshButton busy={busy} onRefresh={() => setRefresh((n) => n + 1)} />
       </nav>
-      {tab === "home" && group !== "esports" && (
-        <HubCarousel
-          games={heroes}
-          active={active && !setup}
-          onOpen={open}
-          onCustomize={() => setSetup(true)}
-          loading={busy}
-          stale={board.stale || upcoming.stale}
-        />
-      )}
       {tab === "home" && group === "esports" && !browsing && (
         <div className="sh-carousel" ref={setEsportsHeroTarget} />
       )}
-      <div className="sh-body" ref={bodyRef}>
-        <SportsNoProviderNote />
+      <div
+        className="sh-body"
+        data-front={(tab === "home" && group !== "esports") || undefined}
+        ref={bodyRef}
+      >
+        {tab !== "home" && <SportsNoProviderNote />}
         {tab !== "explore" && tab !== "hot" && tab !== "live" && (
           <div
             ref={sportRail}
@@ -423,7 +442,6 @@ function SportsHubView({ active = false }: { active?: boolean }) {
                   setBrowsing(browsing && g.key === group && !scope.groups.has(g.key));
                 }}
               >
-                <SportIcon name={g.key} size={20} />
                 {getGroupLabel(g)}
               </button>
             ))}
@@ -434,11 +452,10 @@ function SportsHubView({ active = false }: { active?: boolean }) {
               }}
             >
               {t("All sports")}
-              <ArrowRight size={14} />
             </button>
           </div>
         )}
-        {tab !== "explore" && tab !== "hot" && tab !== "live" && group !== "esports" && (
+        {tab === "schedule" && group !== "esports" && (
           <>
             <div className="sh-date-dock">
               <button
@@ -527,50 +544,65 @@ function SportsHubView({ active = false }: { active?: boolean }) {
         )}
         {tab === "home" && group !== "esports" && (
           <>
-            {!fav.personalized && !settings.sportsLeagues.length && (
-              <button className="sh-personalize-banner" onClick={() => setSetup(true)}>
-                <span className="sh-banner-icon">
-                  <Star size={22} />
-                </span>
-                <span>
-                  <strong>{t("Less searching. More of your sport.")}</strong>
-                  <small>
-                    {t("Pick your sports, leagues and teams. We will bring them to the front.")}
-                  </small>
-                </span>
-                <span className="sh-banner-action">
-                  {t("Make it yours")}
-                  <ArrowRight size={18} />
-                </span>
-              </button>
-            )}
-            <HubRow
-              title={t(
-                live.some((game) => game.savedAt === undefined)
-                  ? "Live now"
-                  : "Latest saved scores",
-              )}
-              description={t("The action happening across your sports.")}
-              games={showsHomeRow(hiddenRows, "live") ? mine(live) : []}
+            <LeadGame
+              key={lead ? `${lead.league}:${lead.id}` : ""}
+              game={lead}
+              now={now}
+              loading={busy}
               onOpen={open}
-              stale={board.stale}
+              onCustomize={() => setSetup(true)}
+            />
+            {showsHomeRow(hiddenRows, "teamCards") && (
+              <TeamLines
+                teams={shownTeams}
+                board={all}
+                onOpen={open}
+                onCustomize={() => setSetup(true)}
+              />
+            )}
+            <TodayTimeline
+              games={timeline}
+              teams={fav.teams}
+              now={now}
+              showLive={showsHomeRow(hiddenRows, "live")}
+              showDay={showsHomeRow(hiddenRows, "schedule")}
+              loading={busy}
+              onOpen={open}
+              onSchedule={() => {
+                setDay(today);
+                setTab("schedule");
+                scrollRef.current?.scrollTo({ top: 0 });
+              }}
+              actionRef={setMultiviewTarget}
             />
             {hasChannels && showsHomeRow(hiddenRows, "watch") && (
               <Suspense fallback={null}>
-                <WatchNowRow games={mine(board.games)} active={active && !setup} />
+                <WatchNowRow
+                  games={mine(board.games)}
+                  active={active && !setup}
+                  multiviewTarget={multiviewTarget}
+                />
               </Suspense>
             )}
-            {showsHomeRow(hiddenRows, "teamCards") && (
-              <TeamCardsRow teams={shownTeams} board={all} onOpen={open} />
-            )}
-            <HubRow
-              title={t("Your teams")}
+            <GameList
+              title={t("Coming up for your teams")}
               games={
-                showsHomeRow(hiddenRows, "teams") ? following.filter((g) => g.state !== "post") : []
+                showsHomeRow(hiddenRows, "teams")
+                  ? ahead(following.filter((g) => g.state === "pre"))
+                  : []
               }
               onOpen={open}
-              stale={board.stale || upcoming.stale}
             />
+            <GameList
+              title={t("Coming up")}
+              games={showsHomeRow(hiddenRows, "coming") ? diverseEvents(ahead(mine(coming))) : []}
+              onOpen={open}
+            />
+            {(group === "all" || group === "combat" || group === "boxing") &&
+              !onlyMine &&
+              showsHomeRow(hiddenRows, "fights") && (
+                <GameList title={t("Fight nights")} games={fights} onOpen={open} />
+              )}
             {showsHomeRow(hiddenRows, "highlights") && (
               <HighlightsRow
                 leagueKeys={leagues}
@@ -592,34 +624,6 @@ function SportsHubView({ active = false }: { active?: boolean }) {
             {showsHomeRow(hiddenRows, "playoffs") && (
               <PlayoffRow leagueKeys={leagues} onOpen={open} active={active} refresh={refresh} />
             )}
-            {day !== today && showsHomeRow(hiddenRows, "schedule") && (
-              <HubSchedule
-                title={dateTitle}
-                games={mine(board.games)}
-                onOpen={open}
-                stale={board.stale}
-                loading={board.pending > 0}
-                failed={board.failed > 0}
-              />
-            )}
-            <HubRow
-              title={t("Coming up")}
-              description={t("Clear your calendar. These are worth a look.")}
-              games={showsHomeRow(hiddenRows, "coming") ? diverseEvents(mine(coming)) : []}
-              onOpen={open}
-              stale={upcoming.stale}
-            />
-            {(group === "all" || group === "combat" || group === "boxing") &&
-              !onlyMine &&
-              showsHomeRow(hiddenRows, "fights") && (
-                <HubRow
-                  title={t("Fight nights")}
-                  description={t("The headline events. The full card. The next big matchup.")}
-                  games={fights}
-                  onOpen={open}
-                  stale={upcoming.stale}
-                />
-              )}
             {pitchGame && showsHomeRow(hiddenRows, "spotlight") && (
               <HubPitchSpotlight game={pitchGame} active={active} onOpen={open} />
             )}
@@ -640,43 +644,16 @@ function SportsHubView({ active = false }: { active?: boolean }) {
                   />
                 </Suspense>
               )}
-            {day === today && showsHomeRow(hiddenRows, "schedule") && (
-              <HubSchedule
-                title={dateTitle}
-                games={mine(board.games)}
-                onOpen={open}
-                stale={board.stale}
-                loading={board.pending > 0}
-                failed={board.failed > 0}
-              />
-            )}
-            {!filtered.length && (
-              <div className="sh-empty">
-                <CalendarDays size={30} />
-                <h2>
-                  {t(
-                    busy
-                      ? "Your sports are on their way"
-                      : "No events available for this selection",
-                  )}
-                </h2>
-                <p>
-                  {t(
-                    busy
-                      ? "Browse sports or set up your favorites while schedules arrive."
-                      : "Try another sport or date. Saved schedules will appear here when a feed is unavailable.",
-                  )}
-                </p>
-                <button className="sh-button" onClick={() => setTab("explore")}>
-                  {t("Explore sports")}
-                  <ArrowRight size={16} />
-                </button>
-              </div>
-            )}
+            <SportsNoProviderNote />
           </>
         )}
         {tab === "live" && (
           <>
+            {hasChannels && (
+              <Suspense fallback={null}>
+                <WatchNowRow games={liveNow} active={active && !setup} onlyMultiview />
+              </Suspense>
+            )}
             <HubSchedule
               key="live-now"
               title={t("Live now")}
@@ -773,6 +750,15 @@ function SportsHubView({ active = false }: { active?: boolean }) {
       <Suspense fallback={null}>
         {setup && <Personalize selected={selected} onClose={() => setSetup(false)} />}{" "}
       </Suspense>
+      {active && askedTeam && (
+        <Suspense fallback={null}>
+          <TeamProfileDialog
+            key={`${askedTeam.league}:${askedTeam.id}`}
+            team={askedTeam}
+            onClose={forgetAskedTeam}
+          />
+        </Suspense>
+      )}
     </main>
   );
 }

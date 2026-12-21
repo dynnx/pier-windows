@@ -6,7 +6,8 @@ import { CatalogCustomizeBar } from "@/components/catalog/customize-bar";
 import { CinemaHero } from "@/components/cinema-hero";
 import { Row, ScrollRootContext } from "@/components/row";
 import { PickCard } from "@/components/pick-card";
-import { TmdbNudge } from "@/components/nudge";
+import { PageLoadFailed } from "@/components/page-load-failed";
+import { PageRowsLoading } from "@/components/page-rows-loading";
 import { blackAndWhitePage } from "@/lib/black-and-white";
 import { topMovies, type Meta } from "@/lib/cinemeta";
 import { useHideAnimeMetas, useHideAnimeRows } from "@/lib/anime-hide";
@@ -48,6 +49,9 @@ export function Movies({ active = true }: { active?: boolean }) {
   const [hero, setHero] = useState<Meta[]>([]);
   const [rows, setRows] = useState<MovieRow[]>([]);
   const [letterboxdRows, setLetterboxdRows] = useState<HomeRow[]>([]);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
   const rowsRef = useRef<MovieRow[]>([]);
   const loadingRef = useRef<Set<string>>(new Set());
   const scrollRef = useRef<HTMLElement>(null);
@@ -108,6 +112,7 @@ export function Movies({ active = true }: { active?: boolean }) {
     let cancelled = false;
     setHero([]);
     setRows([]);
+    setFailed(false);
     (async () => {
       const seen = recentlyPlayed();
       if (settings.tmdbKey) {
@@ -159,6 +164,7 @@ export function Movies({ active = true }: { active?: boolean }) {
         ),
       ]);
       if (cancelled) return;
+      setFailed(top.length === 0 && byGenre.every((list) => list.length === 0));
       setHero(
         rotateDaily(
           top.filter((m) => m.background),
@@ -201,7 +207,7 @@ export function Movies({ active = true }: { active?: boolean }) {
     return () => {
       cancelled = true;
     };
-  }, [settings.tmdbKey, settings.region]);
+  }, [settings.tmdbKey, settings.region, attempt]);
 
   const loadMore = useCallback((rowKey: string) => {
     if (loadingRef.current.has(rowKey)) return;
@@ -305,17 +311,24 @@ export function Movies({ active = true }: { active?: boolean }) {
   }, [top10, rows, allRestRows]);
 
   return (
-    <main ref={scrollCb} className="relative h-full overflow-y-auto overflow-x-hidden bg-canvas">
+    <main
+      ref={scrollCb}
+      data-art-page=""
+      className="relative h-full overflow-y-auto overflow-x-hidden bg-canvas"
+    >
       <ScrollRootContext.Provider value={scrollEl}>
-        <CinemaHero slides={shownHero} eyebrow={t("Featured tonight")} />
-        <div className="relative flex w-full flex-col gap-12 px-12 pb-32 pt-12">
+        {!failed && <CinemaHero slides={shownHero} eyebrow={t("Featured tonight")} />}
+        <div
+          data-page-rows={!failed && shownHero.length > 0 ? "under-art" : ""}
+          className={`studio-xt-px relative flex w-full flex-col gap-12 px-[var(--page-x,3rem)] pb-32 ${failed ? "pt-20" : "pt-12"}`}
+        >
+          {failed && <PageLoadFailed title={t("Couldn't load movies")} onRetry={retry} />}
           <CatalogCustomizeBar
             editMode={pageRows.editMode}
             hasChanges={hasPageRowChanges(pageRows.custom)}
             onToggleEdit={() => pageRows.setEditMode((v) => !v)}
             onReset={() => pageRows.persist(resetPageRows())}
           />
-          {!settings.tmdbKey && <TmdbNudge />}
           {shownLetterboxdRows.map((row, i) => {
             const catalogId = row.key.replace("letterboxd-", "");
             return (
@@ -354,6 +367,7 @@ export function Movies({ active = true }: { active?: boolean }) {
               </Row>
             );
           })}
+          {rows.length === 0 && !failed && <PageRowsLoading />}
           <CatalogRows
             rows={catalogRows}
             editMode={pageRows.editMode}

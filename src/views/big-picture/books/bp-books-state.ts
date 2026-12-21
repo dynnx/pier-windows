@@ -1,20 +1,27 @@
-import { useEffect, useState } from "react";
 import type { EBook } from "@/lib/ebook/api";
+import { useTabLocked } from "@/lib/parental";
+import { useActiveKid } from "@/lib/profiles";
 
-const SOURCES = "harbor.ebook.sources.v1";
-const HELD = "harbor.tv.books.on";
 const RECENT = "harbor.tv.books.recent.v1";
 const PREFS = "harbor.tv.books.prefs.v1";
 const RECENT_MAX = 30;
 
 export const BOOK_SIZES = [3.1, 3.6, 4.2, 5, 6];
 export const BOOK_PAPERS = [
-  { name: "Dark", className: "bg-[#0c0c0d] text-[#d9d6cf]" },
-  { name: "Sepia", className: "bg-[#231c13] text-[#e3d2b4]" },
-  { name: "Light", className: "bg-[#efeae0] text-[#22201c]" },
+  { name: "Dark", className: "bg-[#0c0c0d] text-[#d9d6cf]", spoken: "bg-white/[0.16]" },
+  { name: "Sepia", className: "bg-[#231c13] text-[#e3d2b4]", spoken: "bg-[#e3d2b4]/20" },
+  { name: "Light", className: "bg-[#efeae0] text-[#22201c]", spoken: "bg-black/[0.13]" },
 ];
 
-export type BookPrefs = { size: number; paper: number };
+export const BOOK_SPEEDS = [0.75, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2];
+
+/** `voices` holds the voice picked for reading aloud, for each language. */
+export type BookPrefs = {
+  size: number;
+  paper: number;
+  speed: number;
+  voices: Record<string, string>;
+};
 
 function parsed(key: string): unknown {
   try {
@@ -32,32 +39,22 @@ function keep(key: string, value: unknown): void {
   }
 }
 
-function listed(): boolean {
-  const value = parsed(SOURCES);
-  return Array.isArray(value) && value.length > 0;
+/**
+ * The free libraries need no setup, so Books is there for every grown-up. Nothing rates
+ * what a book holds, so a kid's profile does not have it, and it goes when a PIN keeps Manga
+ * closed, the nearest lock there is.
+ */
+export function useHasBooks(): boolean {
+  const locked = useTabLocked("manga");
+  return useActiveKid() === null && !locked;
 }
 
 /**
- * Books has a place in More only once there is something to read from. The
- * installed extensions are in a database, so the last answer is shown first.
+ * The free libraries and the extensions can hold anything, so a screen that stays open behind
+ * the Manga PIN, such as Extensions, leaves them out.
  */
-export function useHasBooks(): boolean {
-  const [has, setHas] = useState(() => listed() || parsed(HELD) === true);
-  useEffect(() => {
-    let gone = false;
-    void import("@/lib/ebook/extensions")
-      .then(async (extensions) => {
-        await extensions.loadEBookExtensions();
-        const held = extensions.installedEBookPlugins().length > 0;
-        keep(HELD, held);
-        if (!gone) setHas(held || listed());
-      })
-      .catch(() => {});
-    return () => {
-      gone = true;
-    };
-  }, []);
-  return has;
+export function useOpenBooksLocked(): boolean {
+  return useTabLocked("manga");
 }
 
 /** Books opened on this TV, the last one first. */
@@ -71,10 +68,18 @@ export function recentBooks(profile: string): EBook[] {
 }
 
 export function rememberBook(profile: string, book: EBook): void {
-  // Only what a tile needs. The rest is asked for again when it opens.
-  const small: EBook = { ...book, description: "", books: undefined };
-  const rest = recentBooks(profile).filter((one) => one.id !== book.id);
-  keep(`${RECENT}:${profile}`, [small, ...rest].slice(0, RECENT_MAX));
+  // Only what a tile needs, and the other copies in case this one stops working.
+  const small = (one: EBook): EBook => ({ ...one, description: "", genres: [], books: undefined });
+  const copies = (book.books ?? []).slice(0, 4).map(small);
+  const same = new Set([book.id, ...copies.map((one) => one.id)]);
+  const rest = recentBooks(profile).filter((one) => !same.has(one.id));
+  keep(
+    `${RECENT}:${profile}`,
+    [{ ...small(book), books: copies.length > 1 ? copies : undefined }, ...rest].slice(
+      0,
+      RECENT_MAX,
+    ),
+  );
 }
 
 export function bookPrefs(): BookPrefs {
@@ -84,6 +89,13 @@ export function bookPrefs(): BookPrefs {
   return {
     size: within(value?.size, BOOK_SIZES.length, 2),
     paper: within(value?.paper, BOOK_PAPERS.length, 0),
+    speed: within(value?.speed, BOOK_SPEEDS.length, BOOK_SPEEDS.indexOf(1)),
+    voices:
+      value?.voices && typeof value.voices === "object"
+        ? Object.fromEntries(
+            Object.entries(value.voices).filter(([, voice]) => typeof voice === "string"),
+          )
+        : {},
   };
 }
 

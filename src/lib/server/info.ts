@@ -1,5 +1,6 @@
 import type { ServerImages } from "./image";
 import type { PageRemote } from "./phone-remote";
+import { pageOffInBrowser, settingOffInBrowser } from "@/lib/web/unavailable";
 
 /** One call for an add-on. The server only lets it reach public addresses, at every redirect. */
 export type AddonRequest = {
@@ -63,7 +64,10 @@ export async function callServer<T>(path: string, body?: unknown, init?: Request
   const answer = await window.fetch(path, {
     method: body === undefined ? "GET" : "POST",
     ...init,
-    headers: { "x-harbor": "1", ...(body === undefined ? {} : { "content-type": "application/json" }) },
+    headers: {
+      "x-harbor": "1",
+      ...(body === undefined ? {} : { "content-type": "application/json" }),
+    },
     body: body === undefined ? undefined : JSON.stringify(body),
     cache: "no-store",
   });
@@ -105,15 +109,17 @@ const NEEDS_THE_APP = new Set([
 const ON_WITH_TORRENTS = new Set(["p2p", "p2p.engine", "p2p#Power tools & diagnostics"]);
 
 export function offOnServer(id: string): boolean {
+  if (settingOffInBrowser(id)) return true;
   // The server has its own torrent engine. Its cache and its folder are set where the server runs.
   if (harborServer() != null && id.startsWith("p2p"))
     return !(serverCan("torrents") && ON_WITH_TORRENTS.has(id));
   return harborServer() != null && NEEDS_THE_APP.has(id);
 }
 
-/** The same for a page in the menu. Its names are not those of the settings: "anime" is fine here.
+/** The same for a page in the menu (Pier in a browser leaves out more: src/lib/web/unavailable.ts). Its names are not those of the settings: "anime" is fine here.
  * Games and Music run on the computer itself, so the install features also leave them out. */
 export function pageOffOnServer(id: string): boolean {
+  if (pageOffInBrowser(id)) return true;
   if (id === "downloads" && (serverCan("saved") || serverCan("recordings"))) return false;
   return harborServer() != null && (id === "downloads" || id === "games" || id === "music");
 }

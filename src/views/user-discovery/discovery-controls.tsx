@@ -65,7 +65,10 @@ export function DiscoveryControls({
       className="mb-6 rounded-2xl bg-surface p-4 ring-1 ring-edge-soft"
     >
       <div className="flex flex-col gap-3 sm:flex-row">
-        <label className="flex min-w-0 flex-1 items-center gap-3 rounded-xl bg-canvas px-4 ring-1 ring-edge-soft focus-within:ring-edge">
+        <label
+          data-search-box=""
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-xl bg-canvas px-4 ring-1 ring-edge-soft focus-within:ring-edge"
+        >
           <Search size={17} className="text-ink-subtle" />
           <input
             aria-label={t("Search people")}

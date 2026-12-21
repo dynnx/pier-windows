@@ -3,18 +3,18 @@ import { involvesTeam, type FavouriteTeam } from "./favourites";
 
 /** Rows of the Sports home a viewer can switch off, in the order they appear. Titles go through t(). */
 export const SPORTS_HOME_ROWS = [
+  { id: "teamCards", title: "Your teams" },
   { id: "live", title: "Live now" },
+  { id: "schedule", title: "Today" },
   { id: "watch", title: "Watch now" },
-  { id: "teamCards", title: "Teams you follow" },
-  { id: "teams", title: "Your teams" },
+  { id: "teams", title: "Coming up for your teams" },
+  { id: "coming", title: "Coming up" },
+  { id: "fights", title: "Fight nights" },
   { id: "highlights", title: "Highlights for you" },
   { id: "christmas", title: "Christmas Day" },
   { id: "playoffs", title: "Playoff picture" },
-  { id: "coming", title: "Coming up" },
-  { id: "fights", title: "Fight nights" },
   { id: "spotlight", title: "Match in focus" },
   { id: "esports", title: "Esports" },
-  { id: "schedule", title: "Schedule" },
 ] as const;
 
 export type SportsHomeRow = (typeof SPORTS_HOME_ROWS)[number]["id"];

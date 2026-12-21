@@ -124,7 +124,7 @@ export function BpDetailHero({
 
       <div
         data-bp-hero-meta
-        className="mt-[clamp(12px,1.8vh,20px)] flex flex-wrap items-center gap-[clamp(6px,0.6vw,10px)] text-[clamp(13px,1.75vh,18px)] font-medium text-ink-muted"
+        className="mt-[clamp(12px,1.8vh,20px)] flex flex-wrap items-center gap-[clamp(6px,0.6vw,10px)] text-[clamp(12.5px,1.75vh,18px)] font-medium text-ink-muted"
       >
         {/* showDetailRatings and every per-provider detail flag are resolved
             inside useBpCardBadges, so an empty set here means the user turned

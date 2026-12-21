@@ -2,7 +2,8 @@ import { useCallback, type CSSProperties } from "react";
 import { ArrowUpRight, Check, Download } from "./icons";
 import { openUrl } from "@/lib/window";
 import { useT } from "@/lib/i18n";
-import { APP_VERSION } from "@/lib/build-info";
+import { RELEASE_VERSION } from "@/lib/build-info";
+import { PIER_SPONSOR_URL } from "@/lib/support-pier";
 import { Section } from "./shared";
 import { ROW_DESC } from "./kit";
 import { AssetDownloadFeedback, useAssetDownload, type AssetDownload } from "./asset-download";
@@ -263,7 +264,7 @@ function LicenseRow({
 const PARTNERS: Credit[] = [
   {
     name: "Crowdin",
-    blurb: "Provides the localisation platform Harbor is translated on, free of charge.",
+    blurb: "Provides the localisation platform Pier is translated on, free of charge.",
     url: "https://crowdin.com",
     logo: crowdinLogo,
     fill: true,
@@ -817,10 +818,20 @@ export function LicensesPanel() {
       <div className="hset-attr-hero">
         <span className="hset-attr-wordmark">
           <img src={harborWordmark} alt="Pier" draggable={false} />
-          <span className="hset-attr-version">{APP_VERSION}</span>
+          <span className="hset-attr-version">{RELEASE_VERSION}</span>
         </span>
         <p className="hset-attr-license">
           {t("Pier is free and open source software, released under the MIT License.")}
+        </p>
+        <p className="hset-attr-license">
+          {t("Pier is free and made by one person. If you enjoy it, you can support development.")}{" "}
+          <button
+            type="button"
+            onClick={() => openUrl(PIER_SPONSOR_URL)}
+            className="font-semibold text-ink underline underline-offset-2"
+          >
+            {t("Support Pier")}
+          </button>
         </p>
       </div>
 

@@ -208,7 +208,7 @@ export function CommunityCollectionPage({
         <div className="absolute inset-0 bg-gradient-to-b from-canvas/50 via-canvas/85 to-canvas" />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1400px] flex-col gap-9 px-5 pb-24 pt-24 sm:px-8 lg:px-12 lg:pt-28">
+      <div className="relative mx-auto flex w-full max-w-[1400px] flex-col gap-9 px-5 pb-24 pt-24 sm:px-8 lg:px-[var(--page-x,3rem)] lg:pt-28">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"

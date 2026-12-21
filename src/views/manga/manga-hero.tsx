@@ -113,7 +113,7 @@ export function MangaHero({
         />
       </div>
 
-      <div className="relative z-10 flex min-h-[480px] items-center gap-10 px-20 pt-42 pb-14">
+      <div className="relative z-10 flex min-h-[480px] items-center gap-10 px-[var(--page-hero-x,5rem)] pt-42 pb-14">
         {current && (
           <>
             <div className="flex max-w-[540px] flex-1 flex-col gap-5" style={fade}>

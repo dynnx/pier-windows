@@ -12,10 +12,31 @@ import { studioTopStyle, type StudioTopStyle } from "@/lib/theme";
 
 /** True inside the floating panel, where every button is a row with its name. Aero has a dock. */
 const RailOpenContext = createContext(false);
-export const RailOpenProvider = RailOpenContext.Provider;
+/** True while the panel is folded down to its icon rail, which shows counts as pills. */
+const IconRailContext = createContext(false);
+
+export function RailOpenProvider({
+  value,
+  iconRail = false,
+  children,
+}: {
+  value: boolean;
+  iconRail?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <RailOpenContext.Provider value={value}>
+      <IconRailContext.Provider value={iconRail}>{children}</IconRailContext.Provider>
+    </RailOpenContext.Provider>
+  );
+}
 
 export function useRailOpen(): boolean {
   return useContext(RailOpenContext);
+}
+
+export function useIconRail(): boolean {
+  return useContext(IconRailContext);
 }
 
 /** Aero turns the rail into a dock along the bottom, which has no wide form. */

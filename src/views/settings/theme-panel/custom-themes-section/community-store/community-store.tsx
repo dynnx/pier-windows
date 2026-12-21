@@ -76,6 +76,7 @@ export function CommunityStore({ initialTab = "discover" }: { initialTab?: Store
         {themeTab && (
           <div className="flex items-center gap-2.5">
             <div
+              data-search-box=""
               className={`flex h-11 items-center gap-2 rounded-full bg-elevated px-4 transition-opacity ${
                 interactive ? "" : "pointer-events-none opacity-40"
               }`}

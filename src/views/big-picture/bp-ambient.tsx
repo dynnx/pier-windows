@@ -72,11 +72,10 @@ export function BpAmbient({ pool, still }: { pool: Meta[]; still?: boolean }) {
       { url: art(preferredBackdrop), portrait: false },
       { url: art(detail?.backdrop), portrait: false },
       { url: art(meta?.background), portrait: false },
-      ...(anime ? pool.slice(0, 6).map((m) => ({ url: art(m.background), portrait: false })) : []),
       { url: meta?.poster, portrait: true },
     ];
     return bpHeroCandidates(meta ? own : fallback ? [fallback] : [], settings.heroFullQuality);
-  }, [anime, pool, detail?.backdrop, preferredBackdrop, meta, fallback, settings.heroFullQuality]);
+  }, [anime, detail?.backdrop, preferredBackdrop, meta, fallback, settings.heroFullQuality]);
 
   const { src: trailerSrc } = useBpTrailer(ownsTitle ? meta : null);
   const [trailerReady, setTrailerReady] = useState(false);
@@ -125,7 +124,19 @@ export function BpAmbient({ pool, still }: { pool: Meta[]; still?: boolean }) {
   // a deliberate state; blurry is an accident that looks like a bug.
   const tier = armed ? 1 : 2;
   useEffect(() => {
-    if (!ownsTitle || candidates.length === 0) return;
+    if (!ownsTitle) return;
+    // A title with no usable art must not stay under the last title's picture.
+    const giveUp = () => {
+      if (tier !== 1 || committedFor.current === metaId) return;
+      committedFor.current = "";
+      committedTier.current = 9;
+      committedList.current = null;
+      setLayers((prev) => (prev.length === 0 ? prev : []));
+    };
+    if (candidates.length === 0) {
+      if (metaId) giveUp();
+      return;
+    }
     // The grace timer flips tier 2 to 1 with no new art having arrived, and this
     // effect lists tier, so the identical list used to be walked twice: a second
     // Image, request and decode for a src already committed and on screen. List
@@ -149,6 +160,7 @@ export function BpAmbient({ pool, still }: { pool: Meta[]; still?: boolean }) {
       if (!alive) return;
       if (i >= candidates.length) {
         if (wide && tier === 1) walk(0, false);
+        else giveUp();
         return;
       }
       const candidate = candidates[i];

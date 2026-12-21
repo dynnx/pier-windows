@@ -11,15 +11,30 @@ use tauri::Manager;
 
 const STORAGE_FILE: &str = "subling-storage.json";
 const MAX_RESPONSE_BYTES: usize = 64 * 1024 * 1024;
+#[cfg(desktop)]
 const FRAME_TIMEOUT: Duration = Duration::from_secs(25);
+#[cfg(desktop)]
 const AUDIO_TIMEOUT: Duration = Duration::from_secs(40);
 
 // ---------------------------------------------------------------- storage
 
-fn storage_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+/// A profile that doesn't share the main words has a file of its own.
+fn storage_name(profile: Option<&str>) -> Result<String, String> {
+    let Some(id) = profile else {
+        return Ok(STORAGE_FILE.to_string());
+    };
+    let plain = |c: char| c.is_ascii_alphanumeric() || c == '-' || c == '_';
+    if id.is_empty() || id.len() > 80 || !id.chars().all(plain) {
+        return Err("not a profile".to_string());
+    }
+    Ok(format!("subling-storage.profile-{id}.json"))
+}
+
+fn storage_path(app: &tauri::AppHandle, profile: Option<&str>) -> Result<PathBuf, String> {
+    let name = storage_name(profile)?;
     let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    Ok(dir.join(STORAGE_FILE))
+    Ok(dir.join(name))
 }
 
 /// The Subling app for the Mac keeps the same file. Harbor starts from a copy of it, so the words,
@@ -64,14 +79,25 @@ fn read_storage(path: &Path, seed: Option<&Path>) -> Result<Option<String>, Stri
 }
 
 #[tauri::command]
-pub fn subling_storage_load(app: tauri::AppHandle) -> Result<Option<String>, String> {
-    read_storage(&storage_path(&app)?, subling_app_storage().as_deref())
+pub fn subling_storage_load(
+    app: tauri::AppHandle,
+    profile: Option<String>,
+) -> Result<Option<String>, String> {
+    let seed = match profile {
+        Some(_) => None,
+        None => subling_app_storage(),
+    };
+    read_storage(&storage_path(&app, profile.as_deref())?, seed.as_deref())
 }
 
 #[tauri::command]
-pub fn subling_storage_save(app: tauri::AppHandle, content: String) -> Result<(), String> {
+pub fn subling_storage_save(
+    app: tauri::AppHandle,
+    content: String,
+    profile: Option<String>,
+) -> Result<(), String> {
     serde_json::from_str::<Stored>(&content).map_err(|e| format!("not Subling data: {e}"))?;
-    crate::settings_store::write_atomic(&storage_path(&app)?, &content)
+    crate::settings_store::write_atomic(&storage_path(&app, profile.as_deref())?, &content)
 }
 
 // ---------------------------------------------------------------- fetch
@@ -366,6 +392,7 @@ pub async fn subling_detect_language(text: String) -> LanguageGuess {
 // ---------------------------------------------------------------- pictures and sound for cards
 
 /// The file behind a path or a file:// address. On Windows those read file:///C:/My%20Films/a.mkv.
+#[cfg(desktop)]
 fn file_path(source: &str) -> String {
     let local = source.get(..7).is_some_and(|s| s.eq_ignore_ascii_case("file://"));
     if !local {
@@ -379,6 +406,7 @@ fn file_path(source: &str) -> String {
     decoded.map_or_else(|| plain.to_string(), |path| path.to_string_lossy().into_owned())
 }
 
+#[cfg(desktop)]
 pub(crate) fn input_args(
     source: &str,
     headers: &Option<HashMap<String, String>>,
@@ -405,6 +433,7 @@ pub(crate) fn input_args(
     Ok(args)
 }
 
+#[cfg(desktop)]
 async fn cut(
     start: f64,
     input: Vec<String>,
@@ -433,6 +462,7 @@ async fn cut(
 }
 
 /// A JPEG of the picture at `time`, at most `max_w` wide, as base64.
+#[cfg(desktop)]
 #[tauri::command]
 pub async fn subling_frame(
     source: String,
@@ -460,6 +490,7 @@ pub async fn subling_frame(
 }
 
 /// The sound from `start` to `end` as Ogg Opus, base64. `audio_index` counts the audio tracks.
+#[cfg(desktop)]
 #[tauri::command]
 pub async fn subling_audio(
     source: String,
@@ -487,6 +518,7 @@ pub async fn subling_audio(
     Ok(base64::engine::general_purpose::STANDARD.encode(bytes))
 }
 
+#[cfg(desktop)]
 #[derive(Serialize)]
 pub struct EmbeddedLine {
     start: f64,
@@ -496,6 +528,7 @@ pub struct EmbeddedLine {
 
 /// Lines `from..from + length` seconds of a subtitle inside a remote MKV, read through the file's
 /// own index, so the video itself is not downloaded. Empty when the file has no usable index.
+#[cfg(desktop)]
 #[tauri::command]
 pub async fn subling_embedded_lines(
     source: String,
@@ -542,6 +575,15 @@ mod tests {
         assert!(read_storage(&own, Some(&seed)).unwrap().unwrap().contains("w:fr"));
         std::fs::write(&own, r#"{"local":{"w:es":"{}"}}"#).unwrap();
         assert!(read_storage(&own, Some(&seed)).unwrap().unwrap().contains("w:es"));
+    }
+
+    #[test]
+    fn each_profile_has_its_own_storage_file() {
+        assert_eq!(storage_name(None).unwrap(), STORAGE_FILE);
+        assert_ne!(storage_name(Some("a-1")).unwrap(), storage_name(Some("b_2")).unwrap());
+        for bad in ["", "../x", "a/b", "a.b"] {
+            assert!(storage_name(Some(bad)).is_err(), "{bad}");
+        }
     }
 
     #[test]

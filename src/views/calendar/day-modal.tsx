@@ -90,7 +90,13 @@ function DayModalRow({
     item.poster ?? undefined,
     item.type === "tv" ? "series" : "movie",
   );
-  const tag = item.isAnime ? t("Anime") : item.type === "movie" ? t("Movie") : t("TV");
+  const tag = item.kind
+    ? t(item.kind === "game" ? "Game" : "Manga")
+    : item.isAnime
+      ? t("Anime")
+      : item.type === "movie"
+        ? t("Movie")
+        : t("TV");
   const tagClass = item.isAnime
     ? "bg-rose-400/20 text-rose-200"
     : item.type === "movie"
@@ -128,7 +134,9 @@ function DayModalRow({
             </span>
           )}
         </div>
-        <p className="text-[14px] font-semibold leading-tight text-ink">{item.name}</p>
+        <p className="text-[14px] font-semibold leading-tight text-ink">
+          {item.detail ? `${item.name} · ${item.detail}` : item.name}
+        </p>
         {item.releaseTime && (
           <p className="text-[11px] font-medium text-ink-subtle">
             <Clock size={11} className="me-1 inline text-rose-300" />

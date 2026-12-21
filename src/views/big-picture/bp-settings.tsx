@@ -19,6 +19,13 @@ import { setBpFocus } from "./use-bp-focus";
 import { BpConnect } from "./bp-connect";
 import { BpDebrid, bpDebridConnected } from "./bp-debrid";
 import { BpLiveSetup } from "./bp-live-setup";
+import { BpUpdates } from "./bp-updates";
+import { BpSupport } from "./bp-support";
+import { BpBackup } from "./phone/bp-backup";
+import { BpCustomizeHome } from "./home-edit/bp-customize-home";
+import { BpMenuPane } from "./home-edit/bp-menu-pane";
+import { BpTilesPane } from "./home-edit/bp-tiles-pane";
+import { BpSublingSync, BpSublingWords } from "./subling/bp-subling-panes";
 import { useBpOnboardFacts } from "./onboarding/use-bp-onboard-facts";
 import {
   bpConnectedNames,
@@ -195,6 +202,22 @@ export function BpSettings() {
           <BpConnect onBack={done} />
         ) : view.pane === "debrid" ? (
           <BpDebrid onBack={done} />
+        ) : view.pane === "updates" ? (
+          <BpUpdates onBack={done} />
+        ) : view.pane === "support" ? (
+          <BpSupport onBack={done} />
+        ) : view.pane === "backup" ? (
+          <BpBackup onBack={done} />
+        ) : view.pane === "home-rows" ? (
+          <BpCustomizeHome onBack={done} />
+        ) : view.pane === "home-tiles" ? (
+          <BpTilesPane onBack={done} />
+        ) : view.pane === "menu" ? (
+          <BpMenuPane onBack={done} />
+        ) : view.pane === "subling-words" ? (
+          <BpSublingWords onBack={done} />
+        ) : view.pane === "subling-sync" ? (
+          <BpSublingSync onBack={done} />
         ) : (
           <BpLiveSetup onDone={done} onBack={done} />
         )}
@@ -333,7 +356,7 @@ export function BpSettings() {
                   title={item.label}
                   badge={
                     item.on && item.rank > 0 ? (
-                      <span className="flex h-[clamp(20px,2.8vh,30px)] min-w-[clamp(20px,2.8vh,30px)] shrink-0 items-center justify-center rounded-full bg-ink px-[6px] text-[clamp(13px,1.6vh,16px)] font-bold text-canvas group-data-[bp-focus=true]:bg-canvas group-data-[bp-focus=true]:text-ink">
+                      <span className="flex h-[clamp(20px,2.8vh,30px)] min-w-[clamp(20px,2.8vh,30px)] shrink-0 items-center justify-center rounded-full bg-ink px-[6px] text-[clamp(11px,1.6vh,16px)] font-bold text-canvas group-data-[bp-focus=true]:bg-canvas group-data-[bp-focus=true]:text-ink">
                         {item.rank}
                       </span>
                     ) : undefined

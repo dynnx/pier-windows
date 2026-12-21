@@ -86,6 +86,15 @@ export class SublingStorage {
     this.changed(area, changes);
   }
 
+  /** Saves what is left and starts over, with the store of another profile. */
+  async reopen(): Promise<void> {
+    await this.loadedOnce?.catch(() => {});
+    while (this.timer) await this.flush();
+    this.canSave = false;
+    this.loadedOnce = null;
+    this.areas.session.clear();
+  }
+
   protected changed(area: StorageArea, changes: StorageChanges): void {
     if (Object.keys(changes).length === 0) return;
     if (area !== "session") {
@@ -100,9 +109,13 @@ export class SublingStorage {
     clearTimeout(this.timer);
     this.timer = null;
     if (!this.canSave) return;
+    await this.io.save(this.text());
+  }
+
+  /** Everything as it is saved, without the named values. */
+  text(leaveOut: string[] = []): string {
     const { local, sync } = this.areas;
-    await this.io.save(
-      JSON.stringify({ local: Object.fromEntries(local), sync: Object.fromEntries(sync) }),
-    );
+    const kept = [...local].filter(([key]) => !leaveOut.includes(key));
+    return JSON.stringify({ local: Object.fromEntries(kept), sync: Object.fromEntries(sync) });
   }
 }

@@ -4,6 +4,7 @@ import { useProfiles } from "@/lib/profiles";
 import { askSite, siteAbilities } from "@/lib/video-sites/runtime";
 import { useVideoSites } from "@/lib/video-sites/sites";
 import { loadSites, type InstalledSite } from "@/lib/video-sites/store";
+import { waitingSites } from "@/lib/video-sites/waiting";
 import type { SitePageRef } from "@/views/video-sites/pages";
 import { useSiteList } from "@/views/video-sites/use-site-list";
 import { useBpT } from "../bp-i18n";
@@ -47,7 +48,8 @@ export function BpSites() {
   const sites = useVideoSites();
   const [ready, setReady] = useState(false);
   const [chosen, setChosen] = useState(lastSite);
-  const [managing, setManaging] = useState(false);
+  // What a phone sent is why someone opens this now.
+  const [managing, setManaging] = useState(() => waitingSites().length > 0);
 
   useEffect(() => {
     let gone = false;

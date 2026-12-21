@@ -40,7 +40,7 @@ export const BPD_CAPTION = "mt-[clamp(9px,1.3vh,14px)] flex w-full min-w-0 flex-
 export const BPD_NAME =
   "line-clamp-1 text-[clamp(13.5px,1.95vh,21px)] font-medium leading-[1.35] text-ink";
 export const BPD_SUB =
-  "line-clamp-1 text-[clamp(13px,1.75vh,19px)] leading-[1.4] tabular-nums text-ink-muted";
+  "line-clamp-1 text-[clamp(12.5px,1.75vh,19px)] leading-[1.4] tabular-nums text-ink-muted";
 
 export function bpShortDate(iso: string | undefined): string {
   if (!iso) return "";

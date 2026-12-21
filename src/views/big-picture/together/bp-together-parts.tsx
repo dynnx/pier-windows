@@ -3,7 +3,7 @@ import { SFX } from "@/lib/sfx";
 import { BODY, TITLE } from "../bp-connect-parts";
 
 export const HEADING =
-  "mt-[clamp(10px,1.8vh,24px)] text-[clamp(13px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle [[data-bp-studio]_&]:text-[clamp(16px,2.35vh,26px)] [[data-bp-studio]_&]:font-semibold [[data-bp-studio]_&]:normal-case [[data-bp-studio]_&]:tracking-normal [[data-bp-studio]_&]:text-ink";
+  "mt-[clamp(10px,1.8vh,24px)] text-[clamp(11px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle [[data-bp-studio]_&]:text-[clamp(16px,2.35vh,26px)] [[data-bp-studio]_&]:font-semibold [[data-bp-studio]_&]:normal-case [[data-bp-studio]_&]:tracking-normal [[data-bp-studio]_&]:text-ink";
 export const NOTE = "text-[clamp(13px,1.8vh,21px)] leading-snug text-ink-subtle";
 export const PROBLEM = "text-[clamp(14px,2vh,23px)] font-semibold leading-snug text-ink";
 export const ROW_FLUSH = { paddingInline: 0, marginInline: 0 } as const;
@@ -141,12 +141,12 @@ export function TogetherTile({
       {icon}
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
         <span className="truncate text-[clamp(16px,2.3vh,27px)] font-semibold">{title}</span>
-        <span className="line-clamp-2 text-[clamp(13px,1.7vh,20px)] text-ink-subtle group-data-[bp-focus=true]:text-ink">
+        <span className="line-clamp-2 text-[clamp(12.5px,1.7vh,20px)] text-ink-subtle group-data-[bp-focus=true]:text-ink">
           {note}
         </span>
       </span>
       {value && (
-        <span className="max-w-[40%] shrink-0 truncate text-[clamp(13px,1.78vh,20px)] font-semibold text-ink-muted group-data-[bp-focus=true]:text-ink">
+        <span className="max-w-[40%] shrink-0 truncate text-[clamp(12.5px,1.78vh,20px)] font-semibold text-ink-muted group-data-[bp-focus=true]:text-ink">
           {value}
         </span>
       )}

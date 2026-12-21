@@ -2,7 +2,7 @@ import { useState, useSyncExternalStore } from "react";
 import { copyText } from "@/lib/clipboard-text";
 import { canReachGitHub } from "@/lib/cloud/send";
 import { lockSeal, passphraseLongEnough, startSealOver, unlockSeal } from "@/lib/cloud/sealed";
-import { signOutOfGitHub } from "@/lib/cloud/session";
+import { pauseCloud, signOutOfGitHub } from "@/lib/cloud/session";
 import {
   cloudLine,
   KEYS_LOCKED,
@@ -14,6 +14,13 @@ import {
   useSealState,
 } from "@/lib/cloud/use-github-account";
 import { useT } from "@/lib/i18n";
+import {
+  sharedWithPier,
+  signOutOfBoth,
+  SUBLING_FAILED,
+  usePierWithSubling,
+  useSublingAccount,
+} from "@/lib/subling/account";
 import { setThemeFollows, subscribeThemeFollows, themeFollows } from "@/lib/tv-link/theme-host";
 import { openUrl } from "@/lib/window";
 import { syncWithGitHubNow } from "@/views/big-picture/phone/sync-host";
@@ -26,6 +33,7 @@ import {
   SettingsModal,
 } from "@/views/settings/kit";
 import { ToggleRow } from "@/views/settings/shared";
+import { SublingWords, TwoAccounts } from "./subling-words";
 
 const PASS_FIELD =
   "h-11 w-full max-w-[360px] min-w-0 rounded-[10px] border border-edge-soft bg-elevated px-4 text-[16.5px] text-ink outline-none placeholder:text-ink-subtle/55 focus-visible:border-edge focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -40,6 +48,7 @@ function SignedOut() {
   const t = useT();
   const { step, start, cancel } = useGitHubSignIn();
   const { user } = useCloudState();
+  const subling = useSublingAccount();
   const [copied, setCopied] = useState(false);
 
   if (step.kind === "code")
@@ -86,6 +95,11 @@ function SignedOut() {
           : t(
               "Sign in once on each device and your profiles, settings, themes, teams and lists stay the same on all of them.",
             )}
+        {!user &&
+          subling.follows &&
+          subling.mine &&
+          subling.login === null &&
+          ` ${t("It also syncs your Subling words.")}`}
       </p>
       <div className="flex flex-wrap items-center gap-3">
         <button
@@ -102,6 +116,26 @@ function SignedOut() {
           </button>
         )}
       </div>
+      {!user && subling.mine && subling.login && !subling.refused && (
+        <div className="flex flex-col items-start gap-3">
+          <p className="text-[16px] leading-[25px] text-ink-muted">
+            {t("Subling is signed in as {name}.", { name: subling.login })}
+          </p>
+          <button
+            type="button"
+            className={ROW_ACTION}
+            disabled={subling.working || !reachable}
+            onClick={() => void usePierWithSubling()}
+          >
+            {t("Use this account for Pier too")}
+          </button>
+          {subling.failed && (
+            <p role="alert" className="text-[15px] leading-[22px] text-danger">
+              {t(SUBLING_FAILED)}
+            </p>
+          )}
+        </div>
+      )}
       {step.kind === "failed" && (
         <p role="alert" className="text-[15px] leading-[22px] text-danger">
           {t(signInWords[step.why])}
@@ -120,8 +154,10 @@ function SignedIn() {
   const t = useT();
   const state = useCloudState();
   const follows = useSyncExternalStore(subscribeThemeFollows, themeFollows, themeFollows);
+  const subling = useSublingAccount();
   const [asking, setAsking] = useState(false);
   const user = state.user!;
+  const both = sharedWithPier(subling);
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center gap-4">
@@ -149,7 +185,7 @@ function SignedIn() {
         <button
           type="button"
           className={ROW_ACTION}
-          disabled={state.working}
+          disabled={state.working || state.paused}
           onClick={() => void syncWithGitHubNow()}
         >
           {state.working ? t("Syncing…") : t("Sync now")}
@@ -160,32 +196,57 @@ function SignedIn() {
       </div>
       <SettingGroup>
         <ToggleRow
-          label={t("Use the same theme on all devices")}
-          sub={t("Turn it off here to give this device a look of its own.")}
-          value={follows}
-          onChange={setThemeFollows}
+          label={t("Pier sync")}
+          sub={t("Profiles, settings, themes, teams and lists.")}
+          value={!state.paused}
+          onChange={(on) => pauseCloud(!on)}
         />
+        <SublingWords />
+        {!state.paused && (
+          <ToggleRow
+            label={t("Use the same theme on all devices")}
+            sub={t("Turn it off here to give this device a look of its own.")}
+            value={follows}
+            onChange={setThemeFollows}
+          />
+        )}
       </SettingGroup>
-      <SealSection />
+      <TwoAccounts pier={user.login} />
+      {!state.paused && <SealSection />}
       {asking && (
         <SettingsModal
           open
           onClose={() => setAsking(false)}
           title={t("Sign out of GitHub?")}
-          sub={t("Everything stays on this device. It just stops following your other ones.")}
+          sub={
+            both
+              ? t("Everything stays on this device, and your words stay on GitHub too.")
+              : t("Everything stays on this device. It just stops following your other ones.")
+          }
           actions={
             <div className="flex items-center gap-2">
               <ModalButton ghost onClick={() => setAsking(false)}>
                 {t("Cancel")}
               </ModalButton>
               <ModalButton
+                ghost={both}
                 onClick={() => {
                   setAsking(false);
                   signOutOfGitHub();
                 }}
               >
-                {t("Sign out")}
+                {both ? t("Pier only") : t("Sign out")}
               </ModalButton>
+              {both && (
+                <ModalButton
+                  onClick={() => {
+                    setAsking(false);
+                    void signOutOfBoth();
+                  }}
+                >
+                  {t("Pier and Subling")}
+                </ModalButton>
+              )}
             </div>
           }
         >

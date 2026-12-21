@@ -1,5 +1,6 @@
+import { isAndroidTv } from "@/lib/platform";
 import { safeFetchBytes } from "@/lib/safe-fetch";
-import { bookFetch } from "./book-fetch";
+import { MAX_BOOK_BYTES, bookFetch, withBookDeadline } from "./book-fetch";
 
 export const GUTENDEX_ID = "gutendex";
 export const GUTENDEX_NAME = "Project Gutenberg";
@@ -94,12 +95,9 @@ async function query(
 ): Promise<GutendexBook[]> {
   const fallback = () => gutenbergOpdsQuery(opdsPath, background, signal);
   if (Date.now() < gutendexDownUntil) return fallback();
-  const timeout = AbortSignal.timeout(GUTENDEX_WAIT_MS);
   try {
-    return await gutendexQuery(
-      path,
-      background,
-      signal ? AbortSignal.any([signal, timeout]) : timeout,
+    return await withBookDeadline(GUTENDEX_WAIT_MS, signal, (until) =>
+      gutendexQuery(path, background, until),
     );
   } catch (error) {
     if (signal?.aborted) throw error;
@@ -188,6 +186,54 @@ async function gutenbergOpdsQuery(
   return parseGutenbergOpdsSearch(await gutenbergOpds(path, background, signal));
 }
 
+/** Where a Gutenberg list goes on: a Gutendex page, or a place in gutenberg.org's own feed. */
+export type GutenbergCursor = { page: number } | { start: number };
+const OPDS_PAGE = 25;
+
+/**
+ * One page of the list or of a search, and where the next one starts. The two
+ * catalogues count differently, so the cursor remembers which one answered.
+ */
+export async function gutenbergBooksPage(
+  term: string,
+  cursor: GutenbergCursor | null,
+  signal?: AbortSignal,
+): Promise<{ books: GutendexBook[]; next: GutenbergCursor | null }> {
+  const trimmed = term.trim();
+  const find = encodeURIComponent(trimmed);
+  let start = cursor && "start" in cursor ? cursor.start : 1;
+  if (!(cursor && "start" in cursor) && Date.now() >= gutendexDownUntil) {
+    const page = cursor && "page" in cursor ? cursor.page : 1;
+    try {
+      const path = trimmed ? `search=${find}` : "languages=en";
+      const data = await withBookDeadline(GUTENDEX_WAIT_MS, signal, async (until) => {
+        const response = await fetchCatalog(
+          `${GUTENDEX_BASE}/books?${path}&page=${page}`,
+          false,
+          until,
+        );
+        if (!response.ok) throw new Error(`Gutendex ${response.status}`);
+        return (await response.json()) as { next?: string | null; results?: RawBook[] };
+      });
+      const books = (data.results ?? []).map(toBook).filter((b): b is GutendexBook => !!b?.epubUrl);
+      return { books, next: data.next ? { page: page + 1 } : null };
+    } catch (error) {
+      if (signal?.aborted) throw error;
+      gutendexDownUntil = Date.now() + GUTENDEX_RETRY_MS;
+      start = (page - 1) * GUTENDEX_PAGE_SIZE + 1;
+    }
+  } else if (cursor && "page" in cursor) {
+    start = (cursor.page - 1) * GUTENDEX_PAGE_SIZE + 1;
+  }
+  const path = trimmed ? `query=${find}` : "sort_order=downloads";
+  const books = await gutenbergOpdsQuery(
+    `/ebooks/search.opds/?${path}&start_index=${start}`,
+    false,
+    signal,
+  );
+  return { books, next: books.length ? { start: start + OPDS_PAGE } : null };
+}
+
 export function gutendexPage(offset: number): number {
   return Math.floor(offset / GUTENDEX_PAGE_SIZE) + 1;
 }
@@ -219,10 +265,8 @@ export async function gutendexSearch(
 export async function gutendexDetail(id: string, background = false): Promise<GutendexBook | null> {
   if (Date.now() >= gutendexDownUntil) {
     try {
-      const response = await fetchCatalog(
-        `${GUTENDEX_BASE}/books/${encodeURIComponent(id)}`,
-        background,
-        AbortSignal.timeout(GUTENDEX_WAIT_MS),
+      const response = await withBookDeadline(GUTENDEX_WAIT_MS, undefined, (until) =>
+        fetchCatalog(`${GUTENDEX_BASE}/books/${encodeURIComponent(id)}`, background, until),
       );
       if (response.ok) return toBook((await response.json()) as RawBook);
       if (response.status === 404) return null;
@@ -236,7 +280,13 @@ export async function gutendexDetail(id: string, background = false): Promise<Gu
 }
 
 export async function gutendexEpub(url: string): Promise<ArrayBuffer> {
-  const response = await safeFetchBytes(url, undefined, 60000);
+  const response = await safeFetchBytes(
+    url,
+    undefined,
+    60000,
+    // PARITY-DRIFT: only the Google TV app caps a book's size (its memory); Mac/Windows take any size.
+    isAndroidTv() ? MAX_BOOK_BYTES : undefined,
+  );
   if (!response.ok) throw new Error(`Gutenberg download ${response.status}`);
   return response.arrayBuffer();
 }

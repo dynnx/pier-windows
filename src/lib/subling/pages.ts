@@ -6,7 +6,6 @@ export const SUBLING_PAGES = [
   { id: "bookmarks", label: "Bookmarks", path: "library/library.html#bookmarks" },
   { id: "history", label: "History", path: "library/library.html#history" },
   { id: "reader", label: "Reader", path: "reader/reader.html" },
-  { id: "settings", label: "Settings", path: "options/options.html" },
 ] as const;
 
 export type SublingPageId = (typeof SUBLING_PAGES)[number]["id"];
@@ -14,9 +13,22 @@ export type SublingPageId = (typeof SUBLING_PAGES)[number]["id"];
 /** Opens the Subling section (App.tsx listens), at the page last asked for. */
 export const OPEN_SUBLING_EVENT = "harbor:open-subling";
 
+/** Subling's own settings page, shown in Settings, under Subtitles. */
+export const SUBLING_SETTINGS = "options/options.html";
+/** Opens it there (App.tsx listens). */
+export const OPEN_SUBLING_SETTINGS_EVENT = "harbor:open-subling-settings";
+
+export const isSublingSettings = (path: string): boolean => path.split("#")[0] === SUBLING_SETTINGS;
+
 let asked: string | null = null;
+let askedSettings: string | null = null;
 
 export function openSublingPage(path: string): void {
+  if (isSublingSettings(path)) {
+    askedSettings = path;
+    window.dispatchEvent(new Event(OPEN_SUBLING_SETTINGS_EVENT));
+    return;
+  }
   asked = path;
   window.dispatchEvent(new Event(OPEN_SUBLING_EVENT));
 }
@@ -25,6 +37,13 @@ export function openSublingPage(path: string): void {
 export function takeAskedPage(): string | null {
   const path = asked;
   asked = null;
+  return path;
+}
+
+/** The same, for a place in Subling's settings. */
+export function takeAskedSettings(): string | null {
+  const path = askedSettings;
+  askedSettings = null;
   return path;
 }
 

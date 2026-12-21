@@ -38,6 +38,7 @@ import { useEverPlayed } from "./player/hooks/use-ever-played";
 import { useDrawMode } from "./player/hooks/use-draw-mode";
 import { useChromeVisibility } from "./player/hooks/use-chrome-visibility";
 import { useAutoRetry } from "./player/hooks/use-auto-retry";
+import { useDebridStop } from "./player/hooks/use-debrid-stop";
 import { useWakeReconnect } from "./player/hooks/use-wake-reconnect";
 import { useEngineStats } from "./player/hooks/use-engine-stats";
 import { usePublishStreamStats } from "./player/stream-stats-store";
@@ -56,7 +57,7 @@ import {
   restartCastServer,
 } from "@/lib/stremio-server";
 import { playbackStartupProfile } from "@/lib/player/startup-profile";
-import { isMacDesktop, isWindowsDesktop, isWeb } from "@/lib/platform";
+import { isAndroidTv, isMacDesktop, isWindowsDesktop, isWeb } from "@/lib/platform";
 import { usePauseOnInactive } from "./player/hooks/use-pause-on-inactive";
 import { spoilerMaskFor } from "@/lib/spoilers";
 import { usePlayerWatched } from "./player/hooks/use-player-watched";
@@ -346,6 +347,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     onDetach: () => setPipDocked(true),
     onReattach: () => setPipDocked(false),
   });
+  const debridLinkDiedRef = useRef<() => boolean>(() => false);
   const { slowLoad, transcodedUrl, sourceError, clearSourceError } = useAutoRetry({
     bridgeRef,
     src,
@@ -362,6 +364,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     isP2pEngine,
     engineStats,
     activeUrlRef,
+    onLinkDied: () => debridLinkDiedRef.current(),
   });
 
   const onlySource = hasOneSource(src.meta.id);
@@ -549,6 +552,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     liveStreamRef,
     pickAnother,
     onSwitchStream,
+    onReopened,
   } = useStreamSwitcher({
     bridgeRef,
     src,
@@ -1017,6 +1021,19 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     activity: roomActivity,
   });
 
+  const debridStop = useDebridStop({
+    bridgeRef,
+    src: activeMediaSrc,
+    snap,
+    debrids,
+    active: !cast.castDevice,
+    canPick: !onlySource,
+    pickAnother,
+    captureExitSnapshot,
+    onReopened,
+  });
+  debridLinkDiedRef.current = debridStop.linkDied;
+
   const { rememberSubChoice, cycleSubtitles, playPauseToggle, seekStep, seekTo } =
     usePlaybackControls({
       bridgeRef,
@@ -1036,6 +1053,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
       controlLocked: roomSnapshot.syncState?.hostOnly === true,
       onControlLocked: activityNotice.showLockedOut,
       onRoomAction: noteLocalAction,
+      beforePlay: debridStop.beforePlay,
     });
 
   returnToPlayerRef.current = async (options = {}) => {
@@ -1200,6 +1218,12 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     }
     if (settings.playerAnime4kIndicator) return;
     showActionFeedback({ icon: "upscale", title: "Anime4K", value: on ? t("On") : t("Off") });
+  };
+  // PARITY-DRIFT: the Google TV app sends you to Settings while Anime4K can't run here; Mac/Windows fetch the shaders on the first pick.
+  const anime4kNotSetUp = (): boolean => {
+    if (!isAndroidTv() || anime4k.available) return false;
+    showSyncToast("error", t("Anime4K isn't set up yet. Turn it on in Settings under Anime."));
+    return true;
   };
   // Ctrl+=, Ctrl+- and Ctrl+0 scale the interface app-wide; the player confirms the new scale.
   const uiScaleSeen = useRef(settings.uiScale);
@@ -1402,12 +1426,14 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     ab,
     frameGrab,
     onToggleAnime4k: () => {
+      if (anime4kNotSetUp()) return;
       const turningOn = anime4k.mode === "off";
       if (turningOn) anime4k.turnOn();
       else anime4k.setMode("off");
       flashAnime4k(turningOn);
     },
     onAnime4kOn: () => {
+      if (anime4kNotSetUp()) return;
       anime4k.turnOn();
       flashAnime4k(true);
     },
@@ -1604,7 +1630,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     src.meta,
     src.queueItemId,
   ]);
-  const { variant: streamPillVariant, dismiss: dismissStreamPill } = useStreamPill({
+  const { variant: streamNote, dismiss: dismissStreamPill } = useStreamPill({
     srcUrl: src.url,
     snap,
     pipMode,
@@ -1614,6 +1640,7 @@ function NativePlayerView({ src }: { src: PlayerSrc }) {
     inRoom,
     streamCheckOpen,
   });
+  const streamPillVariant = debridStop.stopped ? null : streamNote;
 
   const playStreamRef = liveStreamRef ?? src.streamRef;
   const playUrl = liveUrl ?? src.url;

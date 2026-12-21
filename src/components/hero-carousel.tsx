@@ -6,6 +6,7 @@ import { useSettings } from "@/lib/settings";
 import { Hero } from "./hero";
 import { NavChevron } from "@/components/nav-arrow";
 import type { Meta } from "@/lib/cinemeta";
+import { useIsStudio } from "@/chrome/studio/use-studio";
 
 /** `rank` renders a "#N in … Today" trending pill; omit it where that framing
  * doesn't apply, such as the library hero. */
@@ -55,6 +56,13 @@ export function HeroCarousel({
   const t = useT();
   const rtl = isRtl(useUiLanguage());
   const reduce = useReducedMotion();
+  // Studio draws its corners and slide dots like the Home and title heroes.
+  const studio = useIsStudio();
+  const corner = full
+    ? "rounded-none"
+    : studio
+      ? "rounded-[var(--studio-radius-lg)]"
+      : "rounded-2xl";
 
   const viewportRef = useRef<HTMLDivElement>(null);
 
@@ -252,7 +260,7 @@ export function HeroCarousel({
         onPointerUp={billboard ? undefined : endDrag}
         onPointerCancel={billboard ? undefined : endDrag}
         onClickCapture={billboard ? undefined : onClickCapture}
-        className={`group relative overflow-hidden ${full ? "rounded-none" : "rounded-2xl"} ${
+        className={`group relative overflow-hidden ${corner} ${
           billboard ? "" : dragging ? "cursor-grabbing" : "cursor-grab"
         } select-none`}
         style={{ touchAction: "pan-y" }}
@@ -341,7 +349,7 @@ export function HeroCarousel({
       </div>
       {slides.length > 1 && (
         <div
-          className={`flex justify-center gap-2.5 ${full ? "absolute bottom-4 inset-x-0" : "pt-1"}`}
+          className={`flex justify-center ${studio ? "gap-1.5" : "gap-2.5"} ${full ? "absolute bottom-4 inset-x-0" : "pt-1"}`}
         >
           {slides.map((_, i) => (
             <button
@@ -350,9 +358,16 @@ export function HeroCarousel({
               data-tv-skip="true"
               onClick={() => setActive(i)}
               aria-label={t("Slide {n}", { n: i + 1 })}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === safeActive ? "w-12 bg-ink" : "w-6 bg-ink-muted/70 hover:bg-ink-muted"
-              }`}
+              data-active={i === safeActive ? "" : undefined}
+              className={
+                studio
+                  ? `h-1.5 rounded-full transition-all duration-300 ${
+                      i === safeActive ? "w-[18px] bg-ink" : "w-1.5 bg-ink/35 hover:bg-ink/60"
+                    }`
+                  : `h-1.5 rounded-full transition-all duration-300 ${
+                      i === safeActive ? "w-12 bg-ink" : "w-6 bg-ink-muted/70 hover:bg-ink-muted"
+                    }`
+              }
             />
           ))}
         </div>

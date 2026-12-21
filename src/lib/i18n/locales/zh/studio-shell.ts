@@ -10,6 +10,7 @@ const studioShell: Record<string, string> = {
   "Clear search": "清除搜索",
   "Jump to letter": "跳到字母",
   Progress: "进度",
+  "Pier setup": "设置 Pier",
 };
 
 export default studioShell;

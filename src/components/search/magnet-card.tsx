@@ -3,7 +3,18 @@ import { Play } from "@/components/icons/play-filled";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { parse } from "parse-torrent-title";
 import { awaitCastServerReady, remoteStreamServerUrl } from "@/lib/stremio-server";
-import { parseMagnet } from "@/lib/torrent/magnet";
+import { useDebridClients } from "@/lib/debrid/registry";
+import { offerAfterFailure } from "@/lib/debrid/stop-flow";
+import { proxyLink } from "@/lib/stream-proxy";
+import { resolveViaDebrids } from "@/lib/streams/resolve";
+import {
+  DEBRID_ONLY,
+  agreeToDirect,
+  directAllowedFor,
+  needsDirectYes,
+  videoKey,
+} from "@/lib/torrent/direct-gate";
+import { parseMagnet, serializeMagnet } from "@/lib/torrent/magnet";
 import {
   buildTorrentStreamUrl,
   createAndListFiles,
@@ -49,10 +60,13 @@ export function MagnetCard({ raw, onClose }: { raw: string; onClose: () => void 
   const [match, setMatch] = useState<MagnetMatch | null>(null);
   const matchRef = useRef<MagnetMatch | null>(null);
   const pendingEngineRef = useRef<string | null>(null);
+  const debrids = useDebridClients();
+  const debridAcRef = useRef<AbortController | null>(null);
   matchRef.current = match;
 
   useEffect(
     () => () => {
+      debridAcRef.current?.abort();
       const infoHash = pendingEngineRef.current;
       if (infoHash) scheduleAbandonedTorrentRemoval(infoHash, 0);
     },
@@ -85,10 +99,23 @@ export function MagnetCard({ raw, onClose }: { raw: string; onClose: () => void 
     );
   }
 
-  const startPlay = async (fileIdx: number | null, name?: string, engineOverride?: AddResult) => {
+  const playable = (): Meta =>
+    matchRef.current?.meta ?? { id: `magnet:${parsed.infoHash}`, type: "movie", name: label };
+
+  const startPlay = async (
+    fileIdx: number | null,
+    name?: string,
+    engineOverride?: AddResult,
+    debridUrl?: string,
+  ) => {
     let url: string;
+    // The title may have turned up since "Play without debrid" was pressed.
+    if (!debridUrl && directAllowedFor(parsed.infoHash))
+      agreeToDirect(videoKey(playable()), parsed.infoHash);
     const activeEngine = engineOverride ?? engine;
-    if (activeEngine) {
+    if (debridUrl) {
+      url = debridUrl;
+    } else if (activeEngine) {
       const idx = fileIdx ?? 0;
       await torrentEngineSelect(activeEngine.info_hash, idx);
       url = `${activeEngine.stream_base}/${activeEngine.info_hash.toLowerCase()}/${idx}`;
@@ -101,11 +128,7 @@ export function MagnetCard({ raw, onClose }: { raw: string; onClose: () => void 
       });
     }
     const m = matchRef.current;
-    const playMeta: Meta = m?.meta ?? {
-      id: `magnet:${parsed.infoHash}`,
-      type: "movie",
-      name: label,
-    };
+    const playMeta = playable();
     const src: PlayerSrc = {
       meta: playMeta,
       url,
@@ -122,9 +145,41 @@ export function MagnetCard({ raw, onClose }: { raw: string; onClose: () => void 
     openPlayer(src);
   };
 
+  /** With debrid linked a magnet goes there first, like any other torrent. True: carry on direct. */
+  const askDebridFirst = async (): Promise<boolean> => {
+    const ac = new AbortController();
+    debridAcRef.current?.abort();
+    debridAcRef.current = ac;
+    const r =
+      debrids.length > 0
+        ? await resolveViaDebrids(parsed.infoHash, undefined, {}, debrids, ac.signal, true)
+        : ({ ok: false, code: DEBRID_ONLY } as const);
+    if (ac.signal.aborted) return false;
+    if (r.ok) {
+      let url = r.data.url;
+      if (r.data.headers && Object.keys(r.data.headers).length > 0)
+        url = (await proxyLink(r.data).catch(() => null))?.url ?? url;
+      await startPlay(r.data.fileIdx ?? null, r.data.filename, undefined, url);
+      return false;
+    }
+    const next = await offerAfterFailure({
+      failure: r,
+      stream: { infoHash: parsed.infoHash },
+      debrids,
+      video: videoKey(playable()),
+      signal: ac.signal,
+      canPick: false,
+    });
+    if (next === "again") return askDebridFirst();
+    if (next === "direct") return true;
+    if (!ac.signal.aborted) setMode("idle");
+    return false;
+  };
+
   const onPlay = async () => {
     setMode("starting");
     setError(null);
+    if (needsDirectYes() && !(await askDebridFirst())) return;
 
     if (remoteStreamServerUrl()) {
       const ready = await awaitCastServerReady(8000);
@@ -174,7 +229,13 @@ export function MagnetCard({ raw, onClose }: { raw: string; onClose: () => void 
     }
 
     setEngine(null);
-    const added = await torrentEngineAdd(raw, parsed.trackers, undefined, "magnet-card");
+    // Written out again with the hex hash, which the debrid check reads (a pasted one may be base32).
+    const added = await torrentEngineAdd(
+      serializeMagnet(parsed),
+      parsed.trackers,
+      undefined,
+      "magnet-card",
+    );
     if (!added || added.files.length === 0) {
       setMode("error");
       const e = lastEngineAddError();

@@ -51,7 +51,7 @@ export function BpOnboardField({
     <div data-bp-row style={FIELD_SCOPE}>
       <div data-bp-scroll-x className="flex items-end gap-[clamp(9px,0.9vw,16px)]">
         <label className="flex min-w-0 flex-1 flex-col gap-[clamp(4px,0.6vh,9px)]">
-          <span className="bp-eyebrow text-[clamp(13px,1.45vh,17px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
+          <span className="bp-eyebrow text-[clamp(11px,1.45vh,17px)] font-bold uppercase tracking-[0.16em] text-ink-subtle">
             {label}
           </span>
           <span

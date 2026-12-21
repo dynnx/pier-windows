@@ -1,108 +1,98 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Bell, ChevronRight, LogOut, Settings, User, UserRound, UsersRound, type LucideIcon } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { Bell, ChevronRight, User } from "lucide-react";
 import { HarborMark } from "@/components/icons/harbor-mark";
-import { exitBigPicture } from "@/lib/big-picture";
 import { useHarborLogo } from "@/lib/harbor-logo";
 import { profileInitials, useActiveKid, useProfiles } from "@/lib/profiles";
-import { getUnreadCount, subscribeUnread } from "@/lib/social/unread-bridge";
 import { pushBpBack } from "./bp-back";
-import { setBpFocus } from "./bp-focus-core";
 import { useBpT } from "./bp-i18n";
-import { bpTvShell } from "./bp-logic";
+import { onBpMenuOpening } from "./bp-menu-side";
+import { RailBrand } from "./bp-side-rail";
 import { BpStatus } from "./bp-status";
 import { openBpNav, type BpNavEntry, type BpStudioMenu } from "./bp-studio-nav";
-import { BP_ACCOUNT_ROOMS, type BpMenuGroupId, type BpNavKind } from "./bp-studio-places";
+import type { BpMenuGroupId, BpNavKind } from "./bp-studio-places";
 import { useClock } from "./bp-top-bar";
 import { openBpWho } from "./bp-who-is-watching-layer";
 
-// The floating Studio menu, the same panel as in the Mac window and on both
-// televisions. It is always in the page and always laid out, only slid away and
-// see-through, so the ring can step onto it and opening moves one layer. Open
-// follows real focus, set straight on the panel so a key press never re-renders
-// the rows. Sizes and states are in bp-menu-side.ts.
+// Studio's left menu. Classic is the column bp-side-rail.tsx draws, always beside the
+// page; Floating is drawn like the Mac app's panel (looks and sizes of both are in
+// bp-studio-menu-css.ts, the page order in bp-studio-places.ts). The panel is out of sight
+// until the ring goes in: Left from the page's edge, Back at the top of a room, or
+// the Menu key. Open follows real focus, set straight on the panel so a key press
+// never draws the rows again. With Collapse menu off it stays beside the page, and
+// with it on the column shrinks to its icons.
 
-function Row({
-  kind,
-  icon: Icon,
-  face,
-  label,
-  name,
-  count,
+function MenuRow({
+  entry,
   on,
+  title,
   look,
-  unfolded,
-  onSelect,
+  gap,
 }: {
-  kind: string;
-  icon?: LucideIcon;
-  /** In place of the icon. */
-  face?: ReactNode;
-  label: string;
-  /** Read out instead of the label. */
-  name?: string;
-  count?: number;
-  on?: boolean;
+  entry: BpNavEntry;
+  on: boolean;
+  title: string;
   look?: "search" | "page";
-  /** Only for a group: whether its pages are showing. */
-  unfolded?: boolean;
-  onSelect: () => void;
+  gap?: boolean;
 }) {
+  const Icon = entry.icon;
   return (
     <button
       type="button"
       data-bp-focusable
-      data-bp-nav-item
-      data-bp-nav-look={look}
-      data-bp-tab={kind}
+      data-bp-menu-row={look ?? ""}
+      data-bp-menu-gap={gap ? "" : undefined}
+      data-bp-tab={entry.kind}
       data-bp-tab-on={on ? "true" : undefined}
-      onClick={onSelect}
-      aria-label={name}
-      aria-current={on && unfolded === undefined ? "page" : undefined}
-      aria-expanded={unfolded}
+      onClick={() => openBpNav(entry.kind)}
+      aria-current={on ? "page" : undefined}
     >
-      {face ??
-        (Icon && (
-          <span data-bp-nav-icon>
-            <Icon strokeWidth={on ? 2.2 : 1.8} aria-hidden />
-          </span>
-        ))}
-      <span data-bp-nav-name>{label}</span>
-      {unfolded !== undefined && <ChevronRight data-bp-nav-fold strokeWidth={2} aria-hidden />}
-      {count ? <span data-bp-nav-count>{count > 99 ? "99+" : count}</span> : null}
+      {look !== "page" && <Icon strokeWidth={on ? 2.2 : 1.9} aria-hidden />}
+      <span>{title}</span>
     </button>
   );
 }
 
-function ProfileFace() {
+function ProfileRow() {
+  const t = useBpT();
   const { activeProfile } = useProfiles();
-  const [broken, setBroken] = useState<string | null>(null);
   const avatar = activeProfile?.avatar ?? null;
   const name = activeProfile?.name ?? "";
-  if (avatar && broken !== avatar) {
-    return (
-      <span data-bp-nav-face>
-        <img src={avatar} alt="" draggable={false} onError={() => setBroken(avatar)} />
-      </span>
-    );
-  }
+  const [broken, setBroken] = useState<string | null>(null);
+  const image = avatar && avatar !== broken ? avatar : null;
   return (
-    <span
-      data-bp-nav-face
-      className="bg-raised text-ink"
-      style={activeProfile?.color ? { background: activeProfile.color, color: "#fff" } : undefined}
+    <button
+      type="button"
+      data-bp-focusable
+      data-bp-menu-row="profile"
+      onClick={openBpWho}
+      aria-label={name ? `${t("Switch profile")}: ${name}` : t("Switch profile")}
     >
-      {name ? profileInitials(name) : <User strokeWidth={1.9} className="h-[58%] w-[58%]" />}
-    </span>
+      <span
+        aria-hidden
+        data-bp-menu-face
+        style={{ background: image ? undefined : activeProfile?.color || "var(--color-ink-muted)" }}
+      >
+        {image ? (
+          <img src={image} alt="" draggable={false} onError={() => setBroken(image)} />
+        ) : name ? (
+          profileInitials(name)
+        ) : (
+          <User width="60%" strokeWidth={2} />
+        )}
+      </span>
+      <span>{name || t("Switch profile")}</span>
+    </button>
   );
 }
 
-function useUnread(): number {
-  const [count, setCount] = useState(getUnreadCount);
-  useEffect(() => subscribeUnread(setCount), []);
-  return count;
-}
+// The Notifications row at the foot of the menu, on every system (Tauri parity round).
+const NOTICES: BpNavEntry = { kind: "more-notices", label: "Notifications", icon: Bell };
 
-/** Scrolls the list just far enough to show a row, with the next one peeking in. */
+/** The second group of rooms: the classic column leaves a little space above it. */
+const EXPLORE: readonly BpNavKind[] = ["discover", "live", "sports"];
+
+/** Scrolls a list just far enough to show a row, with the next one peeking in. */
 function showRow(list: HTMLElement, row: Element): void {
   const a = list.getBoundingClientRect();
   const b = row.getBoundingClientRect();
@@ -111,108 +101,97 @@ function showRow(list: HTMLElement, row: Element): void {
   else if (b.bottom + more > a.bottom) list.scrollTop += b.bottom + more - a.bottom;
 }
 
-/** Fades the end of the list that has more rows behind it. */
 function markCut(list: HTMLElement | null): void {
   if (!list) return;
   const top = list.scrollTop > 2;
   const bottom = list.scrollTop + list.clientHeight < list.scrollHeight - 2;
   const cut = top && bottom ? "both" : top ? "top" : bottom ? "bottom" : "";
-  if ((list.getAttribute("data-bp-rail-cut") ?? "") === cut) return;
-  if (cut) list.setAttribute("data-bp-rail-cut", cut);
-  else list.removeAttribute("data-bp-rail-cut");
+  if ((list.getAttribute("data-bp-menu-cut") ?? "") === cut) return;
+  if (cut) list.setAttribute("data-bp-menu-cut", cut);
+  else list.removeAttribute("data-bp-menu-cut");
 }
 
 export function BpStudioRail({
   menu,
   active,
-  onOpen,
-  onClose,
+  floats,
+  hides,
+  onBack,
 }: {
   menu: BpStudioMenu;
   active: BpNavKind;
-  onOpen: () => void;
-  onClose: () => void;
+  /** The floating panel rather than the classic column. */
+  floats: boolean;
+  /** Collapse menu: the panel is out of sight, the column only icons, until the remote goes in. */
+  hides: boolean;
+  /** Back while the ring is in the menu. False hands the press on to the page and the shell. */
+  onBack: () => boolean;
 }) {
   const t = useBpT();
   const clock = useClock();
   const { mark } = useHarborLogo();
-  const { activeProfile } = useProfiles();
-  const kid = useActiveKid() !== null;
-  const unread = useUnread();
-  const ref = useRef<HTMLElement | null>(null);
-  const cornerRef = useRef<HTMLButtonElement | null>(null);
+  const notices = useActiveKid() === null;
+  const panelRef = useRef<HTMLElement | null>(null);
   const listRef = useRef<HTMLElement | null>(null);
-  const [account, setAccount] = useState(false);
-  const profileName = activeProfile?.name || t("Profile");
-
-  // The menu opens on the page's own row, so the group it is in has to be unfolded
-  // before the ring looks for it.
   const home = menu.groups.find((g) => g.entries.some((e) => e.kind === active))?.id ?? null;
   const [unfolded, setUnfolded] = useState<BpMenuGroupId | null>(home);
+  const homeRef = useRef(home);
+  homeRef.current = home;
+  const backRef = useRef(onBack);
+  backRef.current = onBack;
+  const releaseRef = useRef<(() => void) | null>(null);
+
+  // The menu always opens on the page's own row, so its group has to be unfolded
+  // before the ring looks for that row.
   useEffect(() => setUnfolded(home), [home]);
+  const icons = !floats && hides;
+  useEffect(
+    () =>
+      onBpMenuOpening(() => {
+        flushSync(() => setUnfolded(homeRef.current));
+        // Shrunk to icons, the column leaves out the pages of a group, and the ring may be on its way to one.
+        if (icons) panelRef.current?.toggleAttribute("data-bp-menu-open", true);
+      }),
+    [icons],
+  );
+
+  // Back belongs to the menu only while the ring is in it, and then it comes before
+  // whatever the page behind has asked for.
+  const setOpen = useCallback((open: boolean) => {
+    panelRef.current?.toggleAttribute("data-bp-menu-open", open);
+    if (open) releaseRef.current ??= pushBpBack(() => backRef.current());
+    else {
+      releaseRef.current?.();
+      releaseRef.current = null;
+    }
+  }, []);
+  useEffect(() => () => releaseRef.current?.(), []);
+
   useLayoutEffect(() => {
     const list = listRef.current;
-    const pages = list?.querySelector("[data-bp-nav-pages]");
+    const pages = list?.querySelector("[data-bp-menu-pages]");
     const group = pages?.previousElementSibling;
     if (list && pages?.lastElementChild && group) {
       showRow(list, pages.lastElementChild);
       showRow(list, group);
     }
     markCut(list);
-  }, [unfolded, account]);
+  }, [unfolded]);
 
-  const setOpen = useCallback((open: boolean) => {
-    ref.current?.toggleAttribute("data-bp-rail-open", open);
-    cornerRef.current?.toggleAttribute("data-bp-rail-open", open);
-  }, []);
-
-  // The ring starts on the first of the person's rows, and Back from there goes to
-  // the picture it came from.
-  useLayoutEffect(() => {
-    if (!account) return;
-    const first = listRef.current?.querySelector<HTMLElement>("[data-bp-focusable]");
-    if (first) setBpFocus(first);
-    return pushBpBack(() => {
-      setAccount(false);
-      if (!ref.current?.contains(document.activeElement)) return false;
-      const face = ref.current?.querySelector<HTMLElement>("[data-bp-tab='profile']");
-      if (face) setBpFocus(face);
-      return true;
-    });
-  }, [account]);
-
+  const explore = menu.pinned.find((e) => EXPLORE.includes(e.kind));
   const row = (entry: BpNavEntry, look?: "search" | "page") => (
-    <Row
+    <MenuRow
       key={entry.kind}
-      kind={entry.kind}
-      icon={look === "page" ? undefined : entry.icon}
+      entry={entry}
       look={look}
-      label={t(entry.label)}
+      gap={entry === explore}
       on={entry.kind === active}
-      onSelect={() => openBpNav(entry.kind)}
+      title={t(entry.label)}
     />
-  );
-
-  const brand = (
-    <>
-      {mark ? <img src={mark} alt="" draggable={false} /> : <HarborMark />}
-      <span data-bp-nav-name>Pier</span>
-    </>
   );
 
   return (
     <>
-      <button
-        type="button"
-        ref={cornerRef}
-        tabIndex={-1}
-        data-bp-menu-open
-        data-bp-nav-brand
-        aria-label={t("Menu")}
-        onClick={onOpen}
-      >
-        {brand}
-      </button>
       <div
         data-bp-page-status
         className="pointer-events-none absolute end-[var(--bp-gutter)] top-[calc(var(--bp-safe-y,0px)+2.4vh)] z-30 flex items-center gap-[clamp(9px,0.9vw,17px)] whitespace-nowrap"
@@ -223,120 +202,64 @@ export function BpStudioRail({
         </span>
       </div>
       <header
-        ref={ref}
+        ref={panelRef}
         data-bp-top-bar
-        data-bp-studio-rail
+        data-bp-studio-menu
+        data-bp-menu-col={floats ? undefined : ""}
+        data-bp-menu-icons={icons ? "" : undefined}
+        data-bp-menu-away={floats && hides ? "" : undefined}
         onFocus={(e) => {
           setOpen(true);
           const list = listRef.current;
           if (list?.contains(e.target)) showRow(list, e.target);
         }}
         onBlur={(e) => {
-          if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
-          setOpen(false);
-          // Not while a press swaps the rows: the old row leaves before the new one has the ring.
-          if (!e.relatedTarget) return;
-          setAccount(false);
-          setUnfolded(home);
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
         }}
       >
-        <div data-bp-nav-brand>{brand}</div>
-        {menu.search && !account && row(menu.search, "search")}
-        <nav
-          ref={listRef}
-          data-bp-scroll-y
-          onScroll={() => markCut(listRef.current)}
-          aria-label={account ? profileName : t("Menu")}>
-          {account ? (
-            <>
-              <div data-bp-nav-head>{profileName}</div>
-              <Row
-                kind="settings"
-                icon={Settings}
-                label={t("Settings")}
-                on={active === "settings"}
-                onSelect={() => openBpNav("settings")}
-              />
-              <Row kind="who" icon={UsersRound} label={t("Switch profile")} onSelect={openBpWho} />
-              <Row
-                kind="more-account"
-                icon={UserRound}
-                label={t("Account")}
-                on={active === "more-account"}
-                onSelect={() => openBpNav("more-account")}
-              />
-              <Row
-                kind="more-together"
-                icon={UsersRound}
-                label={t("Watch together")}
-                on={active === "more-together"}
-                onSelect={() => openBpNav("more-together")}
-              />
-              {/* On a television there is nothing behind Big Picture to go back to. */}
-              {!bpTvShell() && (
-                <Row
-                  kind="leave"
-                  icon={LogOut}
-                  label={t("Leave Big Picture")}
-                  onSelect={exitBigPicture}
-                />
-              )}
-            </>
-          ) : (
-            <>
-              {menu.pinned.map((entry) => row(entry))}
-              {menu.groups.map(({ id, label, icon, entries }) => {
-                const open = unfolded === id;
-                return (
-                  <Fragment key={id}>
-                    <Row
-                      kind={`group-${id}`}
-                      icon={icon}
-                      label={t(label)}
-                      on={!open && home === id}
-                      unfolded={open}
-                      onSelect={() => setUnfolded(open ? null : id)}
-                    />
-                    {open && (
-                      <div data-bp-nav-pages role="group" aria-label={t(label)}>
-                        {entries.map((entry) => row(entry, "page"))}
-                      </div>
-                    )}
-                  </Fragment>
-                );
-              })}
-            </>
-          )}
+        {floats ? (
+          <div data-bp-menu-brand>
+            {mark ? <img src={mark} alt="" draggable={false} /> : <HarborMark />}
+            Pier
+          </div>
+        ) : (
+          <RailBrand mark={mark} />
+        )}
+        {menu.search && row(menu.search, "search")}
+        <nav ref={listRef} data-bp-menu-list onScroll={() => markCut(listRef.current)}>
+          {menu.pinned.map((entry) => row(entry))}
+          {menu.groups.map(({ id, label, icon: Icon, entries }, i) => {
+            const open = unfolded === id;
+            return [
+              <button
+                key={id}
+                type="button"
+                data-bp-focusable
+                data-bp-menu-row=""
+                data-bp-menu-gap={i === 0 ? "" : undefined}
+                data-bp-menu-home={home === id ? "" : undefined}
+                data-bp-menu-lit={!open && home === id ? "" : undefined}
+                aria-expanded={open}
+                onClick={() => setUnfolded(open ? null : id)}
+              >
+                <Icon strokeWidth={1.9} aria-hidden />
+                <span>{t(label)}</span>
+                <ChevronRight data-bp-menu-fold strokeWidth={2} aria-hidden />
+              </button>,
+              open && (
+                <div key={`${id}-pages`} data-bp-menu-pages role="group" aria-label={t(label)}>
+                  {entries.map((entry) => row(entry, "page"))}
+                </div>
+              ),
+            ];
+          })}
         </nav>
-        <div data-bp-rail-foot>
-          {!kid && (
-            <Row
-              kind="more-notices"
-              icon={Bell}
-              label={t("Notifications")}
-              count={unread}
-              on={active === "more-notices"}
-              onSelect={() => openBpNav("more-notices")}
-            />
-          )}
-          <Row
-            kind="profile"
-            face={<ProfileFace />}
-            label={profileName}
-            on={!account && BP_ACCOUNT_ROOMS.includes(active)}
-            onSelect={kid ? openBpWho : () => setAccount((open) => !open)}
-          />
+        <div data-bp-menu-foot>
+          {notices && row(NOTICES)}
+          {menu.foot.map((entry) => row(entry))}
+          <ProfileRow />
         </div>
       </header>
-      <div
-        aria-hidden
-        data-bp-rail-shade
-        // Before the click takes the ring off the menu.
-        onMouseDown={(e) => {
-          e.preventDefault();
-          onClose();
-        }}
-      />
     </>
   );
 }

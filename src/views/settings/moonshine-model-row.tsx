@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
+import { isCodeError } from "@/lib/code-error";
 import { useSettings } from "@/lib/settings";
 import { Dropdown } from "@/components/dropdown";
 import { useT } from "@/lib/i18n";
@@ -87,7 +88,7 @@ export function MoonshineModelRow() {
     }
   }
 
-  let modelStatus = t("Checking Moonshine…");
+  let modelStatus = error ? "" : t("Checking Moonshine…");
   if (status?.supported === false) {
     modelStatus = t(
       "The experimental runtime needs Python 3. Native runtime bundling is not yet available in this build.",
@@ -135,7 +136,8 @@ export function MoonshineModelRow() {
             </span>
             {error && (
               <span role="alert" className="text-danger">
-                {t("Moonshine operation failed")}: {error}
+                {t("Moonshine operation failed")}
+                {isCodeError(error) ? "" : `: ${error}`}
               </span>
             )}
           </span>

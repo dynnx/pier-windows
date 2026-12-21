@@ -14,9 +14,11 @@ import {
   type CalendarFilter,
   type CalendarItem,
 } from "@/lib/calendar-core";
+import { kindOf, type ComingUpKind } from "@/lib/calendar-coming-up";
 import { CalendarSkeleton } from "./calendar/calendar-skeleton";
 import { CalendarConfigRail } from "./calendar/config/config-rail";
 import { buildActiveCount } from "./calendar/config/rail-sources";
+import { useComingUp } from "./calendar/use-coming-up";
 import { useCalendarData } from "./calendar/use-calendar-data";
 import { useAuth } from "@/lib/auth";
 import { library, type LibraryItem } from "@/lib/stremio";
@@ -63,6 +65,14 @@ import {
   normalizeName,
 } from "./calendar/utils";
 
+const KINDS: Array<{ id: ComingUpKind; label: string }> = [
+  { id: "episode", label: "Episodes" },
+  { id: "movie", label: "Movies" },
+  { id: "anime", label: "Anime" },
+  { id: "game", label: "Games" },
+  { id: "chapter", label: "Chapters" },
+];
+
 export function CalendarView({
   active = true,
   gamesAllowed = true,
@@ -75,12 +85,13 @@ export function CalendarView({
   const { settings, update } = useSettings();
   const { authKey } = useAuth();
   const [showAuth, setShowAuth] = useState(false);
-  const { openSettings, openMeta } = useView();
+  const { openSettings, openMeta, openManga, setView } = useView();
   const today = useMemo(() => new Date(), []);
   const [year, setYear] = useSessionState("calendar.year", today.getFullYear());
   const [month, setMonth] = useSessionState("calendar.month", today.getMonth());
   const [filter, setFilter] = useSessionState<CalendarFilter>("calendar.filter", "all");
   const [watchlistOnly, setWatchlistOnly] = useSessionState("calendar.watchlistOnly", false);
+  const [kind, setKind] = useSessionState<ComingUpKind | "all">("calendar.comingUpKind", "all");
   const [animeDub, setAnimeDub] = useSessionState("calendar.animeDub", false);
   const [studioMode, setStudioMode] = useSessionState<StudioCalendarMode>(
     "calendar.studioMode",
@@ -128,11 +139,20 @@ export function CalendarView({
   }, []);
 
   const source =
-    settings.calendarSource === "games" && !gamesAllowed ? "library" : settings.calendarSource;
+    (settings.calendarSource === "games" && !gamesAllowed) ||
+    (settings.calendarSource === "coming-up" && !studio)
+      ? "library"
+      : settings.calendarSource;
+  const comingUp = source === "coming-up";
   const { isConnected: traktConnected } = useTrakt();
   const { isConnected: simklConnected } = useSimkl();
 
-  const { items, loading, error, progress } = useCalendarData({
+  const {
+    items: loaded,
+    loading: loadingShows,
+    error,
+    progress,
+  } = useCalendarData({
     source,
     authKey,
     traktConnected,
@@ -142,6 +162,16 @@ export function CalendarView({
     month,
     animeDub,
   });
+  const followed = useComingUp({
+    enabled: comingUp,
+    active,
+    gamesAllowed,
+    items: loaded,
+    year,
+    month,
+  });
+  const items = followed.items;
+  const loading = loadingShows || followed.loading;
 
   useEffect(() => {
     if (!authKey || source !== "all") {
@@ -164,6 +194,9 @@ export function CalendarView({
   const filtered = useMemo(() => {
     const hideAnime = (list: CalendarItem[]) =>
       settings.hideContent.anime ? list.filter((i) => !i.isAnime) : list;
+    if (source === "coming-up") {
+      return hideAnime(items).filter((i) => kind === "all" || kindOf(i) === kind);
+    }
     if (source !== "all" && source !== "simkl-anticipated") return hideAnime(items);
     // All upcoming is exclusively movies and TV — anime lives in the dedicated Anime source.
     const f: CalendarFilter = source === "all" && filter === "anime" ? "all" : filter;
@@ -176,7 +209,7 @@ export function CalendarView({
       });
     }
     return out;
-  }, [source, items, filter, watchlistOnly, libraryNames, settings.hideContent.anime]);
+  }, [source, items, kind, filter, watchlistOnly, libraryNames, settings.hideContent.anime]);
 
   const grouped = useMemo(() => groupByDate(filtered), [filtered]);
   const cells = useMemo(
@@ -184,11 +217,14 @@ export function CalendarView({
     [year, month, settings.weekStartsMonday],
   );
 
+  const { openGame } = followed;
   const openItem = useCallback(
     (item: CalendarItem) => {
+      if (item.kind === "game" && item.refId) return openGame(item.refId);
+      if (item.kind === "chapter" && item.refId) return openManga(item.refId);
       openMeta(calendarToMeta(item), { episodeHint: calendarEpisodeHint(item) ?? undefined });
     },
-    [openMeta],
+    [openMeta, openManga, openGame],
   );
 
   const todayISO = todayLocalISO();
@@ -247,8 +283,17 @@ export function CalendarView({
       ? FILTERS.filter((f) => f.id !== "anime")
       : FILTERS;
 
+  const kinds = useMemo(
+    () => KINDS.filter((k) => k.id === kind || items.some((i) => kindOf(i) === k.id)),
+    [items, kind],
+  );
   const timeZone = useMemo(() => shortTimeZone(), []);
-  const sourceOptions = useSourceOptions({ traktConnected, simklConnected, gamesAllowed });
+  const sourceOptions = useSourceOptions({
+    traktConnected,
+    simklConnected,
+    gamesAllowed,
+    comingUp: studio,
+  });
   const loadingPill = loading && source !== "games" && !error && (
     <span
       role="status"
@@ -278,7 +323,7 @@ export function CalendarView({
     body = <NotSignedInState onSignIn={() => setShowAuth(true)} />;
   } else if (source === "all" && !settings.tmdbKey) {
     body = <NoKeyState onSetup={() => openSettings("library", "providers")} />;
-  } else if (error) {
+  } else if (error && filtered.length === 0) {
     body = <ErrorState message={error} />;
   } else if (loading && filtered.length === 0) {
     body = weekMode ? <StudioWeekSkeleton /> : <CalendarSkeleton />;
@@ -289,6 +334,8 @@ export function CalendarView({
         filter={filter}
         watchlistOnly={watchlistOnly}
         animeDub={animeDub}
+        onSignIn={comingUp && !authKey ? () => setShowAuth(true) : undefined}
+        onBrowse={() => setView("discover")}
       />
     );
   } else if (studio && studioMode === "week") {
@@ -379,13 +426,23 @@ export function CalendarView({
             label={t("Source")}
             tabs={sourceOptions.map((o) => ({
               id: o.id,
-              icon: o.icon(),
               label: <span title={t(o.hint)}>{t(o.label)}</span>,
             }))}
             value={source}
             onChange={(s) => update({ calendarSource: s })}
           />
           <div className="mt-5 flex flex-wrap items-center gap-2">
+            {comingUp && kinds.length > 1 && (
+              <FilterChips
+                label={t("Filters")}
+                value={kind}
+                onChange={(next) => setKind((next as ComingUpKind | null) ?? "all")}
+                chips={[{ id: "all", label: "All" }, ...kinds].map((k) => ({
+                  id: k.id,
+                  label: t(k.label),
+                }))}
+              />
+            )}
             {(showAllControls || showPremiereFilters) && (
               <FilterChips
                 label={t("Filters")}
@@ -468,7 +525,7 @@ export function CalendarView({
           </div>
         </PageHeader>
       ) : (
-        <header className="shrink-0 border-b border-edge-soft px-12 pb-5 pt-24">
+        <header className="shrink-0 border-b border-edge-soft px-[var(--page-x,3rem)] pb-5 pt-24">
           <div className="flex items-end justify-between gap-6">
             <div className="flex flex-col gap-1.5">
               <span className="text-[11px] font-bold uppercase tracking-[0.32em] text-ink-subtle">
@@ -717,7 +774,9 @@ export function CalendarView({
         <div
           ref={scrollRef}
           className={`calendar-body-scroll min-w-0 flex-1 overflow-y-auto ${
-            studio ? "overflow-x-auto px-[var(--studio-page-x)] pb-12 pt-4" : "px-12 py-8"
+            studio
+              ? "overflow-x-auto px-[var(--studio-page-x)] pb-12 pt-4"
+              : "px-[var(--page-x,3rem)] py-8"
           }`}
         >
           {body}

@@ -119,10 +119,10 @@ function ClassicDialog({ title, body, facts, actions, onBack }: DialogProps) {
 function ClassicFacts({ name, seeders, details }: StreamFacts) {
   return (
     <div className="flex flex-col gap-[clamp(6px,0.8vh,12px)] rounded-[var(--bp-r-sm)] border border-[var(--bp-edge)] bg-[var(--bp-panel-2)] px-[clamp(16px,1.4vw,28px)] py-[clamp(12px,1.5vh,20px)]">
-      <span className="line-clamp-2 font-mono text-[clamp(13px,1.7vh,19px)] text-ink [overflow-wrap:anywhere]">
+      <span className="line-clamp-2 font-mono text-[clamp(12.5px,1.7vh,19px)] text-ink [overflow-wrap:anywhere]">
         {name}
       </span>
-      <span className="flex flex-wrap items-center gap-x-[clamp(10px,1vw,18px)] gap-y-1 text-[clamp(13px,1.6vh,18px)] font-medium text-ink-subtle">
+      <span className="flex flex-wrap items-center gap-x-[clamp(10px,1vw,18px)] gap-y-1 text-[clamp(12px,1.6vh,18px)] font-medium text-ink-subtle">
         {seeders && (
           <span className="flex items-center gap-1.5">
             <Users size={15} strokeWidth={2.2} />
@@ -220,29 +220,6 @@ export function BpP2pDialog({
         { label: t("Always stream P2P"), onSelect: () => onConfirm(true) },
       ]}
       onBack={onCancel}
-    />
-  );
-}
-
-export function BpDebridDownDialog({
-  onTryAgain,
-  onBack,
-}: {
-  onTryAgain: () => void;
-  onBack: () => void;
-}) {
-  const t = useBpT();
-  return (
-    <BpStreamDialog
-      title={t("Your debrid service can't process this right now.")}
-      body={t(
-        "Real-Debrid, TorBox, AllDebrid and Premiumize all have brief outages where they stop returning links. Wait a few minutes and try again, or check the service's status page.",
-      )}
-      actions={[
-        { label: t("Try again"), loud: true, onSelect: onTryAgain },
-        { label: t("Back"), closes: true, onSelect: onBack },
-      ]}
-      onBack={onBack}
     />
   );
 }

@@ -196,7 +196,8 @@ export function useAutoCandidates(args: {
       if (seen.has(k)) return;
       if (!isCached(s) && !s.url && !isYoutubeRow(s)) {
         const onDebrid = debridMayHold(s, debrids);
-        if (!onDebrid && !engineP2pEligible(s)) return;
+        // With debrid linked nothing starts straight from the torrent by itself.
+        if (!onDebrid && (debrids.length > 0 || !engineP2pEligible(s))) return;
         // Every miss costs a few seconds, so a title debrid has nothing of ends in the list soon.
         if (onDebrid && ++askedDebrid > MAX_DEBRID_GUESSES) return;
       }

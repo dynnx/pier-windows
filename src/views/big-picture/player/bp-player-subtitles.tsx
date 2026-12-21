@@ -4,6 +4,7 @@ import {
   CaptionsOff,
   Check,
   FolderOpen,
+  GraduationCap,
   Languages,
   RotateCw,
   Search as SearchIcon,
@@ -29,6 +30,7 @@ import { setBpFocus } from "../bp-focus-core";
 import { useBpT } from "../bp-i18n";
 import { useBpStudio } from "../studio";
 import { S_CARD, S_SCRIM, S_TITLE } from "./bp-player-studio";
+import { BpSublingLane } from "./bp-subling-lane";
 import { BpSubtitleFind, type BpSubtitleTarget } from "./bp-subtitle-find";
 import {
   Chip,
@@ -45,7 +47,7 @@ import { BpSubtitleLook, BpSubtitleSync } from "./bp-subtitle-tune";
 
 export type BpPlayerSubtitlesProps = SubtitleMenuProps & { onClose: () => void };
 
-type Lane = "tracks" | "find" | "sync" | "style";
+type Lane = "tracks" | "subling" | "find" | "sync" | "style";
 
 const ALL = "__all__";
 
@@ -60,7 +62,6 @@ export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
   const t = useBpT();
   const studio = useBpStudio();
   const text = useBpSubText();
-  const NOTE = text.note;
   const { onClose, tracks, selectedId, onSelect, onDelay, onAddSubtitle, delaySec } = props;
   const claim = useCallback(() => {
     onClose();
@@ -177,6 +178,7 @@ export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
     : (props.metaTitle ?? "");
   const lanes: Array<[Lane, string, React.ReactNode]> = [
     ["tracks", t("Tracks"), <Captions key="a" size={21} strokeWidth={2.1} />],
+    ["subling", "Subling", <GraduationCap key="e" size={21} strokeWidth={2.1} />],
     ["find", t("Find more"), <SearchIcon key="b" size={21} strokeWidth={2.2} />],
     ["sync", t("Sync"), <Timer key="c" size={21} strokeWidth={2.1} />],
     ["style", t("Look"), <SlidersHorizontal key="d" size={21} strokeWidth={2.1} />],
@@ -237,7 +239,7 @@ export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
           {lane === "tracks" && (
             <>
               {externalMpv && (
-                <p className={NOTE}>
+                <p className={text.note}>
                   {t(
                     "Pier sends its subtitles to your mpv. Pick one in mpv's own subtitle menu.",
                   )}
@@ -388,6 +390,8 @@ export function BpPlayerSubtitles(props: BpPlayerSubtitlesProps) {
               )}
             </>
           )}
+
+          {lane === "subling" && <BpSublingLane />}
 
           {lane === "find" && (
             <BpSubtitleFind

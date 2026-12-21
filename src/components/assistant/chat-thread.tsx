@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Pencil, RotateCcw } from "lucide-react";
-import { Button, IconButton, Tooltip } from "@/components/studio";
+import { Button, IconButton, prefersReducedMotion, Tooltip } from "@/components/studio";
 import type { Meta } from "@/lib/cinemeta";
 import { useT } from "@/lib/i18n";
 import type { PlayEpisode } from "@/lib/view";
@@ -301,10 +301,15 @@ export function ChatThread({
     return () => scroller.removeEventListener("scroll", onScroll);
   }, []);
 
+  // A new message glides into view; text arriving in a reply follows at once so it never lags.
+  const seen = useRef({ id: chat.id, count: chat.messages.length });
   useLayoutEffect(() => {
+    const grew = seen.current.id === chat.id && chat.messages.length > seen.current.count;
+    seen.current = { id: chat.id, count: chat.messages.length };
     if (!stick.current) return;
-    endRef.current?.scrollIntoView({ block: "end" });
-  }, [fingerprint]);
+    const smooth = grew && !prefersReducedMotion();
+    endRef.current?.scrollIntoView({ block: "end", behavior: smooth ? "smooth" : "auto" });
+  }, [fingerprint, chat.id, chat.messages.length]);
 
   let lastUserId: string | null = null;
   return (

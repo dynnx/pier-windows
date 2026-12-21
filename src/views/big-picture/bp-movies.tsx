@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { Clapperboard } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import { goBigPictureTab } from "@/lib/big-picture";
 import { SFX } from "@/lib/sfx";
@@ -120,7 +119,6 @@ function BpMoviesMessage({
     return (
       <div className="flex h-full flex-col pt-[var(--bp-page-top)]">
         <BpsEmptyState
-          icon={<Clapperboard size={26} strokeWidth={1.75} />}
           title={title}
           description={body}
           action={

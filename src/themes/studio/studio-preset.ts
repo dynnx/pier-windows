@@ -5,6 +5,8 @@
 import "./studio.css";
 import "./studio-top.css";
 import "./studio-type.css";
+import "./polish.css";
+import "./kit.css";
 import { t } from "@/lib/i18n";
 import type { ThemePreset, ThemePresetId } from "@/lib/theme";
 
@@ -17,12 +19,12 @@ export const STUDIO_PRESET: ThemePreset = {
   get blurb() {
     return t("Near black and quiet. Pier's default look.");
   },
-  swatch: ["#0c0d10", "#1d1f25", "#f5f6f8"],
+  swatch: ["#16171a", "#26282d", "#f5f6f8"],
   tokens: {
-    "--color-canvas": "#0c0d10",
-    "--color-surface": "#14161a",
-    "--color-elevated": "#1d1f25",
-    "--color-raised": "#282b32",
+    "--color-canvas": "#16171a",
+    "--color-surface": "#1d1f23",
+    "--color-elevated": "#26282d",
+    "--color-raised": "#313339",
     "--color-ink": "#f5f6f8",
     "--color-ink-muted": "#abafb9",
     "--color-ink-subtle": "#9094a0",

@@ -5,8 +5,10 @@ import { declineSportsConsent, resetSportsConsent } from "@/lib/sports/consent";
 import { setAskWhoInterval } from "@/lib/settings/ask-who";
 import type { Settings } from "@/lib/settings/types";
 import { SFX } from "@/lib/sfx";
-import { type ActiveThemeId, getThemeById } from "@/lib/theme";
+import { sublingTvPatch } from "@/lib/subling/tv/config";
+import { type ActiveThemeId, fontPairForTheme, getThemeById, TOP_BAR_STYLES } from "@/lib/theme";
 import { nextBackgroundImage } from "@/lib/theme-background";
+import { bpMenuCollapsePatch } from "./bp-menu-side";
 import { bpOverscan, setBpOverscan } from "./bp-safe-area";
 import { useBpStudio } from "./studio";
 
@@ -55,6 +57,10 @@ export function useBpSettingsWriter(): BpSettingsWriter {
       if (id === "uiLanguage") {
         setUiLanguage(value as UiLanguage);
         update({ uiLanguage: value as UiLanguage });
+        return;
+      }
+      if (id.startsWith("subling:")) {
+        update({ sublingTv: sublingTvPatch(settings, id.slice(8), value) });
         return;
       }
       if (id === "subSize") {
@@ -114,6 +120,22 @@ export function useBpSettingsWriter(): BpSettingsWriter {
         update({ autoPlayNextEpisode: on });
         return;
       }
+      if (id === "torrents") {
+        update({ torrentsDisabled: !on });
+        return;
+      }
+      if (id === "torrentsDirect") {
+        update({ directTorrentStream: on });
+        return;
+      }
+      if (id === "neverWithoutDebrid") {
+        update({ neverWithoutDebrid: on });
+        return;
+      }
+      if (id === "pipOnHome") {
+        update({ pipOnHome: on });
+        return;
+      }
       if (id === "instantPlay") {
         update({ instantPlay: on });
         return;
@@ -130,6 +152,7 @@ export function useBpSettingsWriter(): BpSettingsWriter {
           theme: {
             ...theme,
             preset,
+            fontPair: fontPairForTheme(preset, theme.fontPair),
             backgroundImage: nextBackgroundImage(
               theme.backgroundImage,
               getThemeById(theme.preset),
@@ -143,6 +166,36 @@ export function useBpSettingsWriter(): BpSettingsWriter {
         update({
           theme: { ...settings.theme, menuPosition: value === "top" ? "top" : "left" },
         });
+        return;
+      }
+      if (id === "topBarStyle") {
+        const style = TOP_BAR_STYLES.find((name) => name === value);
+        if (style) update({ theme: { ...settings.theme, topBarStyle: style } });
+        return;
+      }
+      if (id === "menuStyle") {
+        update({ studioMenuStyle: value === "floating" ? "floating" : "classic" });
+        return;
+      }
+      if (id === "festiveCountdown") {
+        update({ festiveCountdown: on });
+        return;
+      }
+      if (id === "festiveSnow") {
+        update({ festiveSnow: on });
+        return;
+      }
+      if (id === "festivePalette") {
+        update({ festivePalette: on });
+        return;
+      }
+      if (id === "christmasBanner") {
+        const was = settings.christmasBanner;
+        update({ christmasBanner: !on ? "disabled" : was && was !== "disabled" ? was : "small" });
+        return;
+      }
+      if (id === "menuCollapse") {
+        update(bpMenuCollapsePatch(settings, studio, on));
         return;
       }
       if (id === "cardLabels") {
@@ -174,6 +227,10 @@ export function useBpSettingsWriter(): BpSettingsWriter {
       if (id === "sportsTab") {
         if (on) resetSportsConsent();
         else declineSportsConsent();
+        return;
+      }
+      if (id === "sportsTeamReminders" || id === "sportsScoreAlerts") {
+        update({ [id]: on });
         return;
       }
       if (id === "controller") {

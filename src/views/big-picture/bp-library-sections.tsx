@@ -96,7 +96,7 @@ export function BpLibrarySections({
               className={
                 studio
                   ? "flex items-baseline gap-[10px] pt-[clamp(6px,1vh,14px)] text-[clamp(17px,2.4vh,27px)] font-semibold text-ink"
-                  : "pt-[clamp(8px,1vh,16px)] text-[clamp(13px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle"
+                  : "pt-[clamp(8px,1vh,16px)] text-[clamp(11px,1.5vh,17px)] font-bold uppercase tracking-[0.18em] text-ink-subtle"
               }
             >
               {t(section.label)}

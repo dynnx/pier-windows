@@ -4,6 +4,8 @@ import { normalizeSportsSearch } from "./search-text";
 const DB = "https://www.thesportsdb.com/api/v1/json/123";
 const TIMEOUT_MS = 9000;
 
+type DbRow = Record<string, string | null | undefined>;
+
 export type SportsEventHit = {
   id: string;
   name: string;
@@ -12,9 +14,9 @@ export type SportsEventHit = {
   poster?: string;
   thumb?: string;
   badge?: string;
+  /** The event as it was published, to open its page from a search. */
+  row?: DbRow;
 };
-
-type DbRow = Record<string, string | null | undefined>;
 
 async function rows(url: string, field: string, signal?: AbortSignal): Promise<DbRow[]> {
   if (signal?.aborted) return [];
@@ -61,6 +63,7 @@ function toHit(row: DbRow, badge?: string): SportsEventHit | null {
     poster: row.strPoster || undefined,
     thumb: row.strThumb || undefined,
     badge,
+    row,
   };
 }
 

@@ -3,10 +3,10 @@ import type { StreamingService } from "@/lib/settings";
 
 /**
  * How Studio's Home draws a catalog row: "posters" for most of them, "big" with the first
- * title as one wide picture, "episodes" as wide pictures with the newest episode under them,
- * and "days" as small posters beside the day they come out.
+ * title as one wide picture, "wide" with every title as one, "episodes" as wide pictures with the
+ * newest episode under them, and "days" as small posters beside the day they come out.
  */
-export type BpRowMix = "posters" | "big" | "episodes" | "days";
+export type BpRowMix = "posters" | "big" | "wide" | "episodes" | "days";
 
 const MIX: ReadonlyMap<string, BpRowMix> = new Map([
   ["tmdb-popular-movies", "big"],

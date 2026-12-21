@@ -1,5 +1,6 @@
 import { useEffect, type RefObject } from "react";
 import type { SubTabReg } from "./sub-tabs";
+import { canonicalTab } from "./tab-registry";
 
 export type SettingsAnchorRequest = { anchor: string; tab?: string };
 export type SettingsTabRequest = { section: string; tab: string };
@@ -11,8 +12,9 @@ export function applySettingsTabRequest(
   request: SettingsTabRequest | null,
 ): boolean {
   if (!request || !reg || reg.section !== request.section) return false;
-  if (reg.tabs.some((tab) => tab.id === request.tab) && reg.value !== request.tab) {
-    reg.onChange(request.tab);
+  const want = canonicalTab(request.section, request.tab);
+  if (reg.tabs.some((tab) => tab.id === want) && reg.value !== want) {
+    reg.onChange(want);
   }
   return true;
 }

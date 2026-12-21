@@ -13,7 +13,7 @@ import type { HomeRow } from "../home-types";
 const FEWEST = 6;
 const LOADED = new Map<string, Promise<Meta[]>>();
 
-function similarTo(seed: Meta, tmdbKey: string): Promise<Meta[]> {
+export function similarTo(seed: Meta, tmdbKey: string): Promise<Meta[]> {
   const at = `${seed.id}|${tmdbKey ? "tmdb" : ""}`;
   const known = LOADED.get(at);
   if (known) return known;

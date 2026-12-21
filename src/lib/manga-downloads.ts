@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { roomInside } from "@/lib/download/tv-room";
 import { chapterPages } from "@/lib/manga/api";
 import {
   isSuwayomiServerUrl,
@@ -831,6 +832,11 @@ async function runChapterDownload(
   };
 
   try {
+    // A television must never be filled to the brim.
+    if (!(await roomInside())) {
+      setRec({ status: "error", ...groupInfo });
+      return false;
+    }
     setRec({
       status: batchControl?.paused ? "paused" : "downloading",
       done: priorFiles.length,

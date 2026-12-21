@@ -1,3 +1,4 @@
+import { useLivingArt } from "@/lib/living-color";
 import { useEffect, useRef, useState } from "react";
 import { Check, Info, Pause, Play, Plus, Square, Loader2 } from "lucide-react";
 import { Button, IconButton, MenuItem, SplitButton, useReducedMotion } from "@/components/studio";
@@ -12,7 +13,6 @@ import { useViewActions } from "@/lib/view";
 import { observe, usePageVisible } from "@/lib/visibility";
 import { toggleWatchlist, useInWatchlist } from "@/lib/watchlist";
 import { DetailHeroTrailer } from "@/views/detail/detail-hero-trailer";
-import { metaSourceLabel } from "./studio-shelf";
 
 const ROTATE_MS = 9000;
 const CROSSFADE_MS = 700;
@@ -21,8 +21,8 @@ const LANE_LABEL: Record<LaneSource, string> = {
   similar: "Picked for you",
   seed: "Picked for you",
   streaming: "New on streaming",
-  imdb: "Popular on IMDb",
-  tmdb: "Popular on TMDB",
+  imdb: "Popular right now",
+  tmdb: "Popular right now",
   trending: "Trending now",
   acclaimed: "Critically acclaimed",
   awards: "Award winners",
@@ -65,6 +65,7 @@ export function StudioHero({
   const count = items.length;
   const safe = count ? Math.min(active, count - 1) : 0;
   const current = count ? items[safe] : undefined;
+  useLivingArt(current?.background ?? current?.poster, inView && visible);
   const trailerOn = !!trailer && trailer.id === current?.id && trailer.status === "playing";
   const running = !userPaused && !trailerOn && inView && visible && !focusWithin && count > 1;
 
@@ -265,7 +266,6 @@ function HeroText({
   const { openMeta } = useViewActions();
   const overview = useLocalizedOverview(meta);
   const inLibrary = useInWatchlist(meta.id, [meta.imdb_id]);
-  const provider = metaSourceLabel(meta);
   const year = (meta.releaseInfo ?? "").match(/\d{4}/)?.[0];
   const kind =
     meta.type === "series" ? t("Series") : meta.type === "movie" ? t("Movie") : undefined;
@@ -295,16 +295,11 @@ function HeroText({
     <div className="studio-anim-fade-up min-w-0 max-w-[600px] text-white">
       <div className="mb-2 flex items-center gap-2 text-[12.5px] font-medium text-white/70">
         <span>{kicker}</span>
-        {provider && (
-          <>
-            <span aria-hidden className="text-white/35">
-              /
-            </span>
-            <span>{provider}</span>
-          </>
-        )}
       </div>
-      <h2 className="line-clamp-2 text-[clamp(32px,4.2vw,52px)] font-bold leading-[1.05] tracking-[-0.02em]">
+      <h2
+        data-studio-heading
+        className="line-clamp-2 text-[clamp(32px,4.2vw,52px)] font-bold leading-[1.05] tracking-[-0.02em]"
+      >
         <button
           type="button"
           onClick={() => openMeta(meta)}

@@ -14,6 +14,7 @@ import {
   type RememberedSub,
 } from "@/lib/subtitles/subtitle-memory";
 import { playbackSourceKey, readActualPlaybackFor } from "@/lib/playback-history";
+import { isLearning, learningLanguage, withSublingLanguages } from "@/lib/subling/languages";
 import { selectPlaybackAudio } from "./audio-choice";
 import { expandOriginalAudioLang } from "./audio-language";
 
@@ -71,8 +72,11 @@ export function trackPreferences(src: PlayerSrc, settings: Settings, prefs: PerS
     expandedAudio.length > 0
       ? expandedAudio
       : stripJaForNonAnime(resolveLangPreference(undefined, settings.preferredLanguages));
-  const baseSub = stripJaForNonAnime(
-    resolveLangPreference(settings.preferredSubLangs, settings.preferredLanguages),
+  const baseSub = withSublingLanguages(
+    stripJaForNonAnime(
+      resolveLangPreference(settings.preferredSubLangs, settings.preferredLanguages),
+    ),
+    settings,
   );
   const audioLangs = prefs?.audioLang
     ? [prefs.audioLang, ...baseAudio.filter((l) => l !== prefs.audioLang)]
@@ -111,6 +115,21 @@ export function pickRememberedEmbedded(
   );
 }
 
+/** Only signs and foreign lines, because the sound is already in one of the person's languages.
+ * Not when it is the language being learned: those lines are what Subling is for. */
+export function wantsForcedOnly(
+  audio: { lang?: string } | null | undefined,
+  langs: string[],
+  settings: Settings,
+): boolean {
+  return (
+    settings.forcedSubsWhenNativeAudio &&
+    audio != null &&
+    !isLearning(audio.lang, learningLanguage(settings)) &&
+    langScore(audio.lang ?? "", langs) >= 0
+  );
+}
+
 export function pickAutomaticSubtitle(
   tracks: TrackInfo[],
   audio: TrackInfo | null,
@@ -118,13 +137,16 @@ export function pickAutomaticSubtitle(
   settings: Settings,
   allow: (tracks: TrackInfo[]) => TrackInfo[],
 ) {
-  const nativeAudio =
-    settings.forcedSubsWhenNativeAudio && audio != null && langScore(audio.lang ?? "", langs) >= 0;
-  return nativeAudio
+  return wantsForcedOnly(audio, langs, settings)
     ? (tracks
         .filter((t) => isForcedTrack(t) && isAutoSelectableSubtitleTrack(t))
         .sort((a, b) => langScore(b.lang ?? "", langs) - langScore(a.lang ?? "", langs))[0] ?? null)
-    : pickDesiredSubtitleTrack(allow(tracks), langs, settings.preferEmbeddedSubs);
+    : pickDesiredSubtitleTrack(
+        allow(tracks),
+        langs,
+        settings.preferEmbeddedSubs,
+        learningLanguage(settings) !== null,
+      );
 }
 
 export function pickPreferredAudio(tracks: TrackInfo[], languages: string[]) {

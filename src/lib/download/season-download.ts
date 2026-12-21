@@ -10,7 +10,7 @@ import { matchEpisodeFileIndex } from "@/lib/streams/episode-file";
 import type { ScoredStream } from "@/lib/streams/types";
 import type { PlayEpisode } from "@/lib/view";
 import { isVideoFile } from "@/lib/local-library";
-import { localTorrentAllowed, mayGoDirect, trackersFromSources } from "@/lib/torrent/stremio-stream";
+import { localTorrentAllowed, trackersFromSources } from "@/lib/torrent/stremio-stream";
 import {
   torrentEngineAdd,
   torrentEngineSelectSet,
@@ -234,6 +234,7 @@ export async function downloadSeasonFromPack({
             streamLabel,
             url: resolved.data.url,
             headers: resolved.data.headers ?? null,
+            via: resolved.via,
           });
           result.queued += 1;
         } catch {
@@ -242,20 +243,6 @@ export async function downloadSeasonFromPack({
       }),
     ),
   );
-  // Nothing on debrid: the whole pack straight from the torrent, if that was agreed to.
-  if (
-    stream.infoHash &&
-    debrids.length > 0 &&
-    result.queued === 0 &&
-    !signal.aborted &&
-    mayGoDirect(debrids) &&
-    localTorrentAllowed()
-  ) {
-    const viaEngine = await downloadPackViaEngine(meta, targets, stream, streamLabel, signal).catch(
-      () => null,
-    );
-    if (viaEngine) return viaEngine;
-  }
   return result;
 }
 

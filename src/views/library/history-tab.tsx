@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react";
+import { EmptyState } from "@/components/studio";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { library, type LibraryItem } from "@/lib/stremio";
@@ -168,13 +168,12 @@ export function HistoryTab() {
 
   if (!authKey && !traktConnected) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-edge-soft bg-canvas/30 px-8 py-16 text-center">
-        <Clock size={28} strokeWidth={1.6} className="text-ink-subtle" />
-        <h2 className="text-[16px] font-semibold text-ink">{t("No history yet")}</h2>
-        <p className="max-w-md text-[13px] leading-relaxed text-ink-muted">
-          {t("Sign in to Stremio or connect Trakt to see what you've been watching here.")}
-        </p>
-      </div>
+      <EmptyState
+        title={t("No history yet")}
+        description={t(
+          "Sign in to Stremio or connect Trakt to see what you've been watching here.",
+        )}
+      />
     );
   }
 
@@ -214,17 +213,12 @@ export function HistoryTab() {
       {(stremioLoading || traktStatus === "loading") && merged.length === 0 ? (
         <HistorySkeleton />
       ) : merged.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-edge-soft bg-canvas/30 px-8 py-16 text-center">
-          <Clock size={28} strokeWidth={1.6} className="text-ink-subtle" />
-          <h2 className="text-[16px] font-semibold text-ink">{t("Nothing watched yet")}</h2>
-          <p className="max-w-md text-[13px] leading-relaxed text-ink-muted">
-            {t("Press play on something. It'll show up here once you start watching.")}
-          </p>
-        </div>
+        <EmptyState
+          title={t("Nothing watched yet")}
+          description={t("Press play on something. It'll show up here once you start watching.")}
+        />
       ) : visible.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-edge-soft bg-canvas/30 px-6 py-10 text-center text-[13px] text-ink-muted">
-          {t("No matches for these filters.")}
-        </p>
+        <EmptyState title={t("No matches for these filters.")} />
       ) : (
         <div key={view} className="harbor-hist-in">
           {view === "episodes" ? (

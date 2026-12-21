@@ -224,6 +224,7 @@ export function AvatarCatalogModal({
               className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-ink-subtle"
             />
             <input
+              data-search-box=""
               value={q}
               onChange={(e) => setQ(e.target.value)}
               autoFocus

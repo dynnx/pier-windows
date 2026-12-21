@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { serverCan } from "@/lib/server/info";
+import { directAllowedFor } from "./direct-gate";
 import { stopFullDownload } from "./full-download";
 import { parseServerTorrentUrl, serverTorrents } from "./server-engine";
 
@@ -103,6 +104,10 @@ export async function torrentEngineAdd(
   /** Who asked for this add; appears in engine diagnostics. */
   origin?: string,
 ): Promise<AddResult | null> {
+  if (!directAllowedFor(/[0-9a-f]{40}/i.exec(magnet)?.[0])) {
+    lastAddError = "This torrent may only play through debrid.";
+    return null;
+  }
   if (onServer()) {
     lastAddError = null;
     return serverTorrents.add(magnet, trackers, fileIdx).catch((error: Error) => {

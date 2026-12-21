@@ -163,7 +163,7 @@ export async function buildCinemetaRows() {
     hasMore: false,
   });
   const rows: HomeRow[] = [
-    make("cm-top-movies", "movie", "Top 10 on Stremio", movies.slice(0, 10)),
+    make("cm-top-movies", "movie", "Top 10 today", movies.slice(0, 10)),
     make("cm-popular", "movie", "Popular Movies", movies.slice(10, 40)),
     make("cm-drama", "movie", "Top 10 Drama", mDrama.slice(0, 10)),
     make("cm-trending-tv", "series", "Trending Series", series.slice(0, 30)),

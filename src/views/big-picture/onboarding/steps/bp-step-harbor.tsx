@@ -10,7 +10,7 @@ import { useBpOnboardFacts } from "../use-bp-onboard-facts";
  * The only step with no TV typing path, on purpose. The ecosystem session has a
  * five year sliding TTL and no revoke route, so relaying that password over a
  * cleartext LAN surface is worse than not offering it here at all. The frame
- * parks the ring on Later for this screen; the phone screen is the way in.
+ * parks the ring on Continue for this screen; the phone screen is the way in.
  */
 export function BpStepHarbor({ setSatisfied }: BpOnboardStepProps) {
   const t = useBpT();

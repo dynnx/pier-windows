@@ -23,6 +23,7 @@ import { HarborMark } from "@/components/icons/harbor-mark";
 import { useHarborLogo } from "@/lib/harbor-logo";
 import { goBigPictureTab, type BigPictureTabKind } from "@/lib/big-picture";
 import type { NavItemId } from "@/chrome/nav-items";
+import { pageOffInBrowser } from "@/lib/web/unavailable";
 
 export function useClock(): string {
   const [now, setNow] = useState(() => new Date());
@@ -48,7 +49,8 @@ export type BpTab = {
   alwaysShown?: boolean;
 };
 
-// Default order matches the desktop navigation: Movies and Shows before Anime.
+// Default order matches the desktop menu's sections (src/chrome/navigation-policy.ts):
+// Home, Anime, Manga; then Watch, Library, Explore; More and Settings last.
 const TABS: BpTab[] = [
   {
     kind: "home",
@@ -56,26 +58,6 @@ const TABS: BpTab[] = [
     icon: (a) => <HomeIcon active={a} />,
     navId: "home",
     alwaysShown: true,
-  },
-  {
-    kind: "discover",
-    label: "Discover",
-    icon: () => <NavGlyph name="explore" className="h-[26px] w-[26px] p-[2px]" />,
-    navId: "discover",
-  },
-  {
-    kind: "movies",
-    label: "Movies",
-    icon: (a) => <MoviesIcon active={a} />,
-    parentalKey: "movies",
-    navId: "movies",
-  },
-  {
-    kind: "shows",
-    label: "Shows",
-    icon: (a) => <TvIcon active={a} />,
-    parentalKey: "shows",
-    navId: "shows",
   },
   {
     kind: "anime",
@@ -92,14 +74,19 @@ const TABS: BpTab[] = [
     parentalKey: "manga",
     navId: "manga",
   },
-  // Deliberately not gated on hasLive. A TV-only viewer has never seen the
-  // desktop app, so hiding the tab until a playlist exists hid the only route to
-  // adding one. Live TV owns its own setup screen when there is nothing yet.
   {
-    kind: "live",
-    label: "Live TV",
-    icon: () => <NavGlyph name="livetv" className="h-[26px] w-[26px] p-[2px]" />,
-    navId: "live",
+    kind: "movies",
+    label: "Movies",
+    icon: (a) => <MoviesIcon active={a} />,
+    parentalKey: "movies",
+    navId: "movies",
+  },
+  {
+    kind: "shows",
+    label: "Shows",
+    icon: (a) => <TvIcon active={a} />,
+    parentalKey: "shows",
+    navId: "shows",
   },
   {
     kind: "sports",
@@ -108,11 +95,14 @@ const TABS: BpTab[] = [
     parentalKey: "sports",
     navId: "sports",
   },
+  // Deliberately not gated on hasLive. A TV-only viewer has never seen the
+  // desktop app, so hiding the tab until a playlist exists hid the only route to
+  // adding one. Live TV owns its own setup screen when there is nothing yet.
   {
-    kind: "search",
-    label: "Search",
-    icon: () => <NavGlyph name="search" className="h-[26px] w-[26px] p-[2px]" />,
-    alwaysShown: true,
+    kind: "live",
+    label: "Live TV",
+    icon: () => <NavGlyph name="livetv" className="h-[26px] w-[26px] p-[2px]" />,
+    navId: "live",
   },
   {
     kind: "library",
@@ -128,6 +118,18 @@ const TABS: BpTab[] = [
     label: "Collections",
     icon: () => <NavGlyph name="collections" className="h-[26px] w-[26px] p-[2px]" />,
     navId: "collections",
+  },
+  {
+    kind: "discover",
+    label: "Discover",
+    icon: () => <NavGlyph name="explore" className="h-[26px] w-[26px] p-[2px]" />,
+    navId: "discover",
+  },
+  {
+    kind: "search",
+    label: "Search",
+    icon: () => <NavGlyph name="search" className="h-[26px] w-[26px] p-[2px]" />,
+    alwaysShown: true,
   },
   {
     kind: "more",
@@ -174,13 +176,33 @@ export function useBpTabGate(): BpTabGate {
   );
 }
 
+// The desktop menu's sections, top to bottom, as on every Harbor: main (Home, Anime,
+// Manga), Watch, Library, Explore, then More and Settings. A saved order only moves a
+// tab inside its section, the same as the desktop sidebar.
+export const TAB_SECTION: Partial<Record<BigPictureTabKind, number>> = {
+  home: 0,
+  anime: 0,
+  manga: 0,
+  movies: 1,
+  shows: 1,
+  sports: 1,
+  live: 1,
+  library: 2,
+  collections: 2,
+  discover: 3,
+  search: 3,
+  more: 4,
+  settings: 5,
+};
+
 // Position of a tab in the desktop order. Search has no desktop item and sits
-// just before Library. A tab the saved order does not list keeps its default
+// just after Discover. A tab the saved order does not list keeps its default
 // place after the listed ones, so an old or partial order never loses a tab.
 function orderRank(tab: BpTab, order: readonly string[], fallback: number): number {
-  const at = order.indexOf(tab.kind === "search" ? "library" : (tab.navId ?? ""));
-  if (at < 0) return order.length + fallback;
-  return tab.kind === "search" ? at - 0.5 : at;
+  const section = (TAB_SECTION[tab.kind] ?? 4) * 10000;
+  const at = order.indexOf(tab.kind === "search" ? "discover" : (tab.navId ?? ""));
+  if (at < 0) return section + order.length + fallback;
+  return section + (tab.kind === "search" ? at + 0.5 : at);
 }
 
 // A kid profile has one room, the same as on the Apple TV: every other tab shows
@@ -199,11 +221,11 @@ export function visibleTabs(gate: BpTabGate): BpTab[] {
   const shown = TABS.filter((tab) => {
     if (tab.hiddenByAnime && gate.animeHidden) return false;
     if (tab.kind === "sports" && gate.sportsDeclined) return false;
+    if (pageOffInBrowser(tab.kind)) return false;
     if (gate.locked && tab.parentalKey && gate.hiddenTabs[tab.parentalKey]) return false;
     if (tab.navId && !tab.alwaysShown && gate.navHidden.includes(tab.navId)) return false;
     return true;
   });
-  if (gate.navOrder.length === 0) return shown;
   return shown
     .map((tab, i) => ({ tab, rank: orderRank(tab, gate.navOrder, i) }))
     .sort((a, b) => a.rank - b.rank)
@@ -321,7 +343,15 @@ function BpShoulderHint({ label }: { label: string }) {
   );
 }
 
-export function BpTopBar({ active }: { active: BigPictureTabKind }) {
+// `compact` is Settings → Appearance → Collapse menu: every tab is its icon, the
+// open one included, with the name in the hint above it.
+export function BpTopBar({
+  active,
+  compact = false,
+}: {
+  active: BigPictureTabKind;
+  compact?: boolean;
+}) {
   const t = useBpT();
   const clock = useClock();
   const { mark: customMark, wordmark: customWordmark } = useHarborLogo();
@@ -424,6 +454,7 @@ export function BpTopBar({ active }: { active: BigPictureTabKind }) {
               key={tab.kind}
               tab={tab}
               on={tab.kind === active}
+              compact={compact}
               title={t(tab.label)}
               onHint={onHint}
             />

@@ -10,6 +10,7 @@ const studioShell: Record<string, string> = {
   "Clear search": "Hapus pencarian",
   "Jump to letter": "Lompat ke huruf",
   Progress: "Progres",
+  "Pier setup": "Penyiapan Pier",
 };
 
 export default studioShell;

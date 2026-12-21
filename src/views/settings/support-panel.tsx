@@ -1,6 +1,5 @@
-import { ArrowUpRight } from "./icons";
-import type { ReactNode } from "react";
-import stremioLogo from "@/assets/stremio.png";
+import { ArrowUpRight, Heart } from "./icons";
+import type { ReactNode, SyntheticEvent } from "react";
 import amfIcon from "@/assets/support/amf.png";
 import charityNavigatorIcon from "@/assets/support/charity-navigator.png";
 import effIcon from "@/assets/support/eff.png";
@@ -9,13 +8,12 @@ import msfIcon from "@/assets/support/msf.png";
 import nationalPcfIcon from "@/assets/support/nationalpcf.png";
 import stJudeIcon from "@/assets/support/stjude.png";
 import { useT } from "@/lib/i18n";
+import { PIER_SPONSOR_SHORT, PIER_SPONSOR_URL } from "@/lib/support-pier";
 import { openUrl } from "@/lib/window";
 import { badgeIconUrl } from "@/views/profile/badge-catalog";
 import { SettingRow } from "./kit";
 import { ROW_DESC, Section } from "./shared";
 import { SButton, SRow } from "./ui";
-
-const STREMIO_DONATE = "https://www.stremio.com/donate";
 
 const CHARITY_NAVIGATOR = "https://www.charitynavigator.org/";
 
@@ -86,19 +84,30 @@ function Prose({ children }: { children: ReactNode }) {
   return <p className={`max-w-[70ch] ${ROW_DESC}`}>{children}</p>;
 }
 
-function Callout({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return (
-    <div className="flex items-start gap-2.5 rounded-[10px] bg-elevated px-4 py-3">
-      {icon}
-      <p className={`max-w-[66ch] ${ROW_DESC}`}>{children}</p>
-    </div>
-  );
+/** A picture that cannot load leaves no broken frame behind. */
+function hideBroken(e: SyntheticEvent<HTMLImageElement>) {
+  e.currentTarget.style.visibility = "hidden";
 }
 
 export function SupportPanel() {
   const t = useT();
   return (
     <>
+      <Section
+        title={t("Support Pier")}
+        subtitle={t(
+          "Pier is free and made by one person. If you enjoy it, you can support development.",
+        )}
+      >
+        <SettingRow
+          icon={<Heart size={20} strokeWidth={2.2} className="shrink-0 text-ink" />}
+          label={t("Support Pier")}
+          desc={t("Opens {site} in your browser.", { site: PIER_SPONSOR_SHORT })}
+        >
+          <OpenButton label={t("Donate")} url={PIER_SPONSOR_URL} primary />
+        </SettingRow>
+      </Section>
+
       <Section
         title={t("Built on Stremio")}
         subtitle={t(
@@ -107,57 +116,37 @@ export function SupportPanel() {
       >
         <Prose>
           {t(
-            "Pier speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Stremio is funded by its community, and supporters who chip in get early access to experimental features. If you have it to spare, send some their way too.",
-          )}
-        </Prose>
-        <Callout
-          icon={
-            <img
-              src={badgeIconUrl("stremio_supporter")}
-              alt=""
-              draggable={false}
-              className="mt-[1px] h-5 w-5 shrink-0 object-contain"
-            />
-          }
-        >
-          {t("Stremio Supporters get a special badge on their profile.")}
-        </Callout>
-        <SettingRow
-          icon={<img src={stremioLogo} alt="" draggable={false} className={LEAD_IMG} />}
-          label={t("Support Stremio")}
-          desc={t("Opens Stremio's donation page in your browser.")}
-        >
-          <OpenButton label={t("Donate")} url={STREMIO_DONATE} primary />
-        </SettingRow>
-      </Section>
-
-      <Section
-        title={t("Donating to Pier")}
-        subtitle={t("Short version: don't. Pier takes no donations.")}
-      >
-        <Prose>
-          {t(
-            "If you were going to send something, send it to Stremio above, or to one of the charities below. They all do more good with it.",
+            "Pier speaks Stremio's addon protocol, and the whole ecosystem of addons grows out of their work. Thank you to everyone who builds it.",
           )}
         </Prose>
       </Section>
 
       <Section
         title={t("Badges for giving")}
-        subtitle={t(
-          "Support Stremio, or give to any charity below, and the badge lands on your profile.",
-        )}
+        subtitle={t("Give to any charity below, and the badge lands on your profile.")}
       >
         <SRow
           leading={
-            <img src={badgeIconUrl("donator")} alt="" draggable={false} className={LEAD_IMG} />
+            <img
+              src={badgeIconUrl("donator")}
+              alt=""
+              draggable={false}
+              onError={hideBroken}
+              className={LEAD_IMG}
+            />
           }
           title={t("Charity")}
           description={t("For donating to a charity.")}
         />
         <SRow
           leading={
-            <img src={badgeIconUrl("top_donator")} alt="" draggable={false} className={LEAD_IMG} />
+            <img
+              src={badgeIconUrl("top_donator")}
+              alt=""
+              draggable={false}
+              onError={hideBroken}
+              className={LEAD_IMG}
+            />
           }
           title={t("Charity $100+")}
           description={t("For giving more than $100 to charity.")}
@@ -167,13 +156,21 @@ export function SupportPanel() {
       <Section
         title={t("If you would rather give it away")}
         subtitle={t(
-          "No affiliation, no referral links, and Pier gets nothing from these. They are just places where money goes further than it does here.",
+          "No affiliation, no referral links, and Pier gets nothing from these. They are good places for money to do some good.",
         )}
       >
         {CHARITIES.map((c) => (
           <SRow
             key={c.url}
-            leading={<img src={c.icon} alt="" draggable={false} className={CHARITY_IMG} />}
+            leading={
+              <img
+                src={c.icon}
+                alt=""
+                draggable={false}
+                onError={hideBroken}
+                className={CHARITY_IMG}
+              />
+            }
             leadSize="lg"
             title={c.name}
             description={t(c.blurb)}
@@ -183,7 +180,13 @@ export function SupportPanel() {
         ))}
         <SRow
           leading={
-            <img src={charityNavigatorIcon} alt="" draggable={false} className={CHARITY_IMG} />
+            <img
+              src={charityNavigatorIcon}
+              alt=""
+              draggable={false}
+              onError={hideBroken}
+              className={CHARITY_IMG}
+            />
           }
           leadSize="lg"
           title={t("Charity Navigator")}

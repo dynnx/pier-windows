@@ -7,6 +7,7 @@ import { createRoot } from "react-dom/client";
 import * as jsxRuntime from "react/jsx-runtime";
 import ts from "typescript";
 import { Dropdown } from "../src/components/dropdown.tsx";
+import { isCodeError } from "../src/lib/code-error.ts";
 import {
   MOONSHINE_LANGUAGES,
   isMoonshineLanguage,
@@ -36,6 +37,7 @@ function loadRow(invoke: (command: string, args?: { language?: string }) => Prom
         update: () => {},
       }),
     },
+    "@/lib/code-error": { isCodeError },
     "@/lib/i18n": { useT: () => (key: string) => key },
     "./kit": {
       SettingRow: ({ label, desc, children }: { label: string; desc: React.ReactNode; children: React.ReactNode }) =>

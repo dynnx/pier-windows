@@ -8,6 +8,8 @@ import { readResumeMs } from "@/lib/resume";
 import { SHORT_PLAYBACK_SEC } from "@/lib/dead-streams";
 import { savePlayback } from "@/lib/playback-history";
 import { resolveStream } from "@/lib/streams/resolve";
+import { offerAfterFailure } from "@/lib/debrid/stop-flow";
+import { videoKey } from "@/lib/torrent/direct-gate";
 import type { ScoredStream } from "@/lib/streams/types";
 import { proxyLink, unregisterStreamProxy } from "@/lib/stream-proxy";
 import { playbackStartupProfile } from "@/lib/player/startup-profile";
@@ -89,7 +91,7 @@ export function useStreamSwitcher(params: {
   }, []);
 
   const onSwitchStream = useCallback(
-    async (stream: ScoredStream) => {
+    async function swap(stream: ScoredStream, direct = false): Promise<void> {
       const src = srcRef.current;
       const key = stream.infoHash ?? stream.url ?? `${stream.addonId}:${stream.title ?? ""}`;
       setSwapResolvingKey(key);
@@ -105,7 +107,7 @@ export function useStreamSwitcher(params: {
         debrids,
         ac.signal,
         true,
-        false,
+        direct,
         hint,
         undefined,
         true,
@@ -118,6 +120,16 @@ export function useStreamSwitcher(params: {
       if (!r.ok) {
         console.warn(`[player] stream swap failed: ${r.code}`);
         setSwapResolvingKey(null);
+        if (direct) return;
+        // What is playing now plays on behind the dialog.
+        const next = await offerAfterFailure({
+          failure: r,
+          stream,
+          debrids,
+          video: videoKey(src.meta, src.episode),
+          signal: ac.signal,
+        });
+        if (next === "again" || next === "direct") return swap(stream, next === "direct");
         return;
       }
       let playUrl = r.data.url;
@@ -248,7 +260,14 @@ export function useStreamSwitcher(params: {
     [],
   );
 
+  /** The same source plays on from a fresh address. */
+  const onReopened = useCallback((playUrl: string, historyUrl: string) => {
+    setLiveUrl(playUrl);
+    setLiveHistoryUrl(historyUrl);
+  }, []);
+
   return {
+    onReopened,
     streamCheckOpen,
     setStreamCheckOpen,
     switcherOpen,

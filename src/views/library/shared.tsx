@@ -1,4 +1,5 @@
-import { Bookmark, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
+import { EmptyState } from "@/components/studio";
 import { memo, useCallback, type RefObject } from "react";
 import { type Meta } from "@/lib/cinemeta";
 import { useSettings } from "@/lib/settings";
@@ -107,6 +108,7 @@ export function FilterBar({
         </div>
       )}
       <input
+        data-search-box=""
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -360,18 +362,19 @@ const GroupedWatchlistCard = memo(function GroupedWatchlistCard({
 export function EmptyWatchlist({ connected }: { connected: boolean }) {
   const t = useT();
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-edge-soft bg-canvas/30 px-8 py-16 text-center">
-      <Bookmark size={28} strokeWidth={1.6} className="text-ink-subtle" />
-      <h2 className="text-[16px] font-semibold text-ink">{t("Your watchlist is empty")}</h2>
-      <p className="max-w-md text-[13px] leading-relaxed text-ink-muted">
-        {t(
-          'Right-click any title in Pier or hit "Save to library" on its detail page to add it here.',
-        )}
-        {connected
-          ? t(" Anything you save also syncs to your Trakt account.")
-          : t(" Connect Trakt in Settings to sync this list across devices.")}
-      </p>
-    </div>
+    <EmptyState
+      title={t("Your watchlist is empty")}
+      description={
+        <>
+          {t(
+            'Right-click any title in Pier or hit "Save to library" on its detail page to add it here.',
+          )}
+          {connected
+            ? t(" Anything you save also syncs to your Trakt account.")
+            : t(" Connect Trakt in Settings to sync this list across devices.")}
+        </>
+      }
+    />
   );
 }
 

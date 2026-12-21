@@ -21,6 +21,7 @@ import { setMdblistBatchKey } from "@/lib/providers/mdblist-batch";
 import { setUiLanguage } from "@/lib/i18n";
 import { makeSafeTauriUnlisten } from "@/lib/tauri-unlisten";
 import { noteNotify } from "./render-cause";
+import { DEFAULT } from "./settings/defaults";
 import { readSettingsFile, writeSettingsFile } from "./settings/file-store";
 import { torrentEngineSetEnabled } from "./torrent/local-engine";
 import { loadFontData, saveFontData } from "./font-storage";
@@ -342,8 +343,11 @@ export function SettingsProvider({
   }, [settings.theme, festiveColors]);
 
   useEffect(() => {
-    document.documentElement.style.setProperty("--poster-radius", `${settings.posterRadius}px`);
-  }, [settings.posterRadius]);
+    // Studio draws every picture with the same small corner until someone picks their own size.
+    const untouched = settings.posterRadius === DEFAULT.posterRadius;
+    const radius = untouched && settings.theme.preset === "studio" ? 6 : settings.posterRadius;
+    document.documentElement.style.setProperty("--poster-radius", `${radius}px`);
+  }, [settings.posterRadius, settings.theme.preset]);
 
   useEffect(() => {
     const scale = settings.uiScale > 0 ? settings.uiScale : 1;

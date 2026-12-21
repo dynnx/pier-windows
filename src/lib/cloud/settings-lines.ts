@@ -11,7 +11,7 @@ const PREFIX = "set|web|";
  * device. What the iPhone and Apple TV understand too has a line of its own in sync-lines.ts.
  */
 const NAMES =
-  `festiveSnow festiveCountdown festivePalette soundTheme blurComments blurEpisodes
+  `festiveSnow festiveCountdown festivePalette seasonPick livingColor soundTheme blurComments blurEpisodes
   region preferredLanguages requirePreferredLanguage tmdbLanguage tmdbImageLangs uiLanguage
   translateTitles translateDescriptions animeTitleLanguage feedLocaleBias weekStartsMonday
   tvCardOptions showImdbBadge showSubtitleIndicator showTmdbBadge showRtBadge showMalBadge
@@ -65,11 +65,16 @@ const NAMES =
   pauseListStatusOnPause animeFavoriteGenres animeExcludeOrigins animeHideWatchedPicks
   animeAnilistRowsHidden animeMalRowsHidden calendarSource calendarPosterSize customCalendar
   sportsShowOdds sportsMainSports sportsHideScores sportsTeamReminders
+  sportsScoreAlerts
+  sportsCloseGameAlerts sportsScoreStrip
   mangaEnabled mangaChapterAlerts gameAgeRatingAgency gameArtworkSelection gameArtworkScreenshots
   gameArtworkCoverIcon songCardStyle songCardDetails musicSeekThumb musicSeekThumbHover
   musicSpeedPresets togetherShareCursors togetherGuestsPick togetherHostOnlyControls
   togetherDropPolicy bigPictureMosaic bigPictureBackdropZoom screensaver screensaverDelayMin
-  wrappedButton navIconAnimations`.split(/\s+/) as Array<keyof Settings>;
+  wrappedButton navIconAnimations`
+    .split(/\s+/)
+    // Every app syncs both cwLiveTv and sportsScoreAlerts (Tauri parity round, 2026-12-20).
+    .filter(Boolean) as Array<keyof Settings>;
 
 export const SHARED_SETTINGS: readonly (keyof Settings)[] = NAMES;
 

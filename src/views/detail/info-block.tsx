@@ -179,7 +179,10 @@ export function InfoBlock({ detail, isAnime = false }: { detail: TmdbDetail; isA
       ? {
           label: t("Rating"),
           kind: "text",
-          value: `${detail.rating} · ${t("{n} votes", { n: detail.voteCount.toLocaleString() })}`,
+          value:
+            detail.voteCount > 0
+              ? `${detail.rating} · ${t("{n} votes", { n: detail.voteCount.toLocaleString() })}`
+              : detail.rating,
         }
       : null,
   ];

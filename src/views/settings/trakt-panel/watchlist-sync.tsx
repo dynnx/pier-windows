@@ -71,7 +71,7 @@ export function WatchlistSync() {
 
   const signIn = isNuvio
     ? t("Sign in to Nuvio first so Pier knows which watchlist to sync.")
-    : t("Sign in to Stremio first so Pier knows which watchlist to sync.");
+    : t("This copies a Stremio watchlist to and from Trakt. Connect a Stremio account to use it.");
   const locked = isNuvio ? !isNuvioConnected : !authKey;
   const busy = phase.kind !== "idle" && phase.kind !== "result";
 

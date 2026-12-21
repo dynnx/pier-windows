@@ -3,7 +3,7 @@ import { isNuvioProviderActive } from "@/lib/active-profile-id";
 import { isCorruptAnimeEntry } from "@/lib/anime-cw-repair";
 import { useAuth } from "@/lib/auth";
 import { useInstallFeatures, useInstallFeaturesReady } from "@/lib/features/install";
-import { isRowHidden } from "@/lib/home-customization";
+import { isRowHidden, type HomeRowCustomization } from "@/lib/home-customization";
 import type { MangaListing } from "@/lib/manga/directory";
 import { continueReading } from "@/lib/manga/reading-links";
 import {
@@ -94,9 +94,13 @@ export function useBpOwnRows(
   enabled: boolean,
   cwItems: LibraryItem[],
   catalog: readonly HomeRow[],
+  layout?: HomeRowCustomization,
 ): BpOwnRow[] {
   const { settings } = useSettings();
-  const custom = useMemo(() => safeHomeRows(settings.homeRows), [settings.homeRows]);
+  const custom = useMemo(
+    () => layout ?? safeHomeRows(settings.homeRows),
+    [layout, settings.homeRows],
+  );
   const wantsEpisodes =
     enabled && !(isRowHidden(custom, "new-episodes") && isRowHidden(custom, "coming-up"));
   const library = useStremioLibrary(wantsEpisodes);

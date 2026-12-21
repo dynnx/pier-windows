@@ -33,9 +33,12 @@ import { BpLocked } from "./bp-locked";
 import { BpExitConfirm } from "./bp-exit-confirm";
 import { BpPhoneTyping } from "./bp-phone-typing";
 import { BpTopBar, bpTabKinds, useBpTabGate } from "./bp-top-bar";
-import { bpMenuIsLeft, syncBpMenu } from "./bp-menu-side";
-import { openBpNav, useBpNavGroups, useBpStudioMenu } from "./bp-studio-nav";
-import { BP_ACCOUNT_ROOMS, bpNavActive, type BpNavKind } from "./bp-studio-places";
+import { BpSideRail } from "./bp-side-rail";
+import { bpMenuCollapsed, bpMenuFloats, bpMenuIsLeft, syncBpMenu } from "./bp-menu-side";
+import { BpBar } from "./bp-bar";
+import { bpBarStyle } from "./bp-bar-style";
+import { openBpNav, useBpBarMenu, useBpNavGroups, useBpStudioMenu } from "./bp-studio-nav";
+import { bpNavActive } from "./bp-studio-places";
 import { BpStudioBar } from "./bp-studio-bar";
 import { BpStudioRail } from "./bp-studio-rail";
 import { useBpStudio } from "./studio/use-bp-studio";
@@ -54,6 +57,7 @@ import {
   BpLive,
   BpManga,
   BpMangaSearch,
+  BpMangaLists,
   BpMangaSources,
   BpMangaTitle,
   BpMore,
@@ -66,6 +70,8 @@ import {
   BpSites,
   BpAudiobooks,
   BpBooks,
+  BpDownloads,
+  BpOfflineSwitch,
   BpPhone,
   BpNotices,
   BpMovies,
@@ -134,6 +140,7 @@ const HINTS: Record<string, BpAction[]> = {
   manga: ["select", "back", "tabs"],
   "manga-search": ["select", "back"],
   "manga-sources": ["select", "back"],
+  "manga-lists": ["select", "back"],
   "manga-title": ["select", "back"],
   more: ["select", "back", "tabs"],
   "more-kids": ["select", "back"],
@@ -146,11 +153,12 @@ const HINTS: Record<string, BpAction[]> = {
   "more-extensions": ["select", "back"],
   "more-sites": ["select", "back"],
   "more-audiobooks": ["select", "back"],
+  "more-downloads": ["select", "back"],
   "more-books": ["select", "back"],
   settings: ["select", "back", "tabs"],
 };
 
-// The Studio Home also names the quick panel.
+// Back on the Studio Home goes to the menu, not out of Harbor.
 const STUDIO_HOME_HINTS: BpAction[] = ["select", "back", "quick", "tabs"];
 const SOURCES_HINTS: BpAction[] = ["select", "back"];
 // Last, because the bar is right aligned and this hint sits physically under
@@ -179,11 +187,15 @@ const AUTO_SOURCE_LIMIT = 5;
 
 export function BigPictureShell() {
   const t = useT();
-  // Settings → Appearance → Menu position (bp-menu-side.ts). Written for the focus engine before anything below renders or handles a key.
+  // Settings → Appearance → Menu and Collapse menu (bp-menu-side.ts). Written
+  // for the focus engine before anything below renders or handles a key.
   const { settings: menuSettings } = useSettings();
+  const menuLeft = bpMenuIsLeft(menuSettings.theme.menuPosition);
   const studio = useBpStudio();
-  const menuLeft = bpMenuIsLeft(menuSettings.theme.menuPosition, studio);
-  syncBpMenu(menuLeft);
+  const menuMini = bpMenuCollapsed(menuSettings, studio);
+  const menuFloats = bpMenuFloats(menuSettings, studio);
+  syncBpMenu(menuLeft, studio);
+  const barStyle = studio && !menuLeft ? bpBarStyle(menuSettings) : "full";
   const { active, stack } = useBigPicture();
   const { picker, player, exitPlayback } = useView();
   const route = stack[stack.length - 1] ?? { kind: "home" as const };
@@ -205,17 +217,24 @@ export function BigPictureShell() {
   const tabOrder = useMemo(() => bpTabKinds(tabGate), [tabGate]);
   const navGroups = useBpNavGroups(tabGate);
   const navMenu = useBpStudioMenu(tabGate);
+  const barMenu = useBpBarMenu(navMenu, tabGate);
   const navKinds = useMemo(
-    () => (menuLeft ? navMenu.kinds : navGroups.flatMap((g) => g.entries.map((e) => e.kind))),
-    [menuLeft, navMenu, navGroups],
+    () =>
+      menuLeft
+        ? navMenu.kinds
+        : barStyle === "full"
+          ? navGroups.flatMap((g) => g.entries.map((e) => e.kind))
+          : barMenu.kinds,
+    [menuLeft, navMenu, navGroups, barStyle, barMenu],
   );
-  const navActive = useMemo(() => {
-    const own: BpNavKind[] = menuLeft ? [...navKinds, ...BP_ACCOUNT_ROOMS, "more-notices"] : navKinds;
-    return bpNavActive(
-      stack.map((r) => r.kind),
-      own,
-    );
-  }, [stack, navKinds, menuLeft]);
+  const navActive = useMemo(
+    () =>
+      bpNavActive(
+        stack.map((r) => r.kind),
+        navKinds,
+      ),
+    [stack, navKinds],
+  );
   const { rows, loading } = useBpCatalog();
   const mosaicPool = useMemo(() => rows.flatMap((r) => r.metas).slice(0, 90), [rows]);
   // Pass 2 for the addons row, done here because the shell already holds rows.
@@ -320,7 +339,7 @@ export function BigPictureShell() {
   // keyboard but never from the remote: MainActivity read false off every plain
   // route and called leave(). Measured on the stick, one Back on the search page
   // and pidof app.harbor came back empty.
-  const closeMenuRef = useRef<() => boolean>(() => false);
+  const toMenuRef = useRef<() => boolean>(() => false);
   const fallback = useCallback((): boolean => {
     // First, above every other layer. canClose is false while no profile is active,
     // which swallows Back and makes the chooser genuinely modal in the one case where
@@ -345,8 +364,18 @@ export function BigPictureShell() {
       setSources(null);
       return true;
     }
-    // Back shuts the floating menu before it leaves the page under it.
-    if (studio && !playing && !onboardingOpenRef.current && closeMenuRef.current()) return true;
+    // Studio: Back from a room the menu opened goes to the menu first. The panel
+    // answers the next Back itself (leaveMenu); from the top bar it goes on below.
+    if (
+      studio &&
+      !playing &&
+      !onboardingOpenRef.current &&
+      stack.length <= 2 &&
+      route.kind === navActive &&
+      toMenuRef.current()
+    ) {
+      return true;
+    }
     if (popBigPicture()) return true;
     // At the true root the two platforms want opposite things. On a television
     // Big Picture IS the app and Back at the root belongs to the launcher, so
@@ -363,6 +392,9 @@ export function BigPictureShell() {
     who,
     studio,
     playing,
+    stack,
+    route.kind,
+    navActive,
   ]);
 
   // Registered once, read through a ref. Re-registering on every dep change
@@ -431,7 +463,7 @@ export function BigPictureShell() {
               ? ":onboard"
               : "";
 
-  const { toMenu, closeMenu } = useBpFocusRoot({
+  const { toMenu, leaveMenu } = useBpFocusRoot({
     rootRef,
     onBack,
     onOptions,
@@ -440,7 +472,7 @@ export function BigPictureShell() {
     enabled: chrome.navigationEnabled && !introUp,
     routeKey: `${routeKey(route)}${layer}`,
   });
-  closeMenuRef.current = closeMenu;
+  toMenuRef.current = toMenu;
 
   const openDetail = useCallback((m: Meta) => {
     forceBpMeta(m);
@@ -518,6 +550,9 @@ export function BigPictureShell() {
           // key press, so the one subtree invalidation lands on that pick
           // (bp-menu-side.ts).
           data-bp-menu={menuLeft ? "left" : undefined}
+          data-bp-bar-style={barStyle === "full" ? undefined : barStyle}
+          data-bp-menu-floats={menuFloats ? "" : undefined}
+          data-bp-menu-mini={menuLeft && menuMini ? "" : undefined}
           role="application"
           aria-label={t("Big Picture")}
           aria-hidden={playing || undefined}
@@ -540,14 +575,25 @@ export function BigPictureShell() {
               <BpStudioRail
                 menu={navMenu}
                 active={navActive}
-                onOpen={toMenu}
-                onClose={closeMenu}
+                floats={menuFloats}
+                hides={menuMini}
+                onBack={() => leaveMenu(stack.length <= 1)}
+              />
+            ) : barStyle !== "full" ? (
+              <BpBar
+                look={barStyle}
+                menu={barMenu}
+                active={navActive}
+                covered={layer !== ""}
+                page={routeId}
               />
             ) : (
-              <BpStudioBar groups={navGroups} active={navActive} icons={false} />
+              <BpStudioBar groups={navGroups} active={navActive} icons={menuMini} />
             )
+          ) : menuLeft ? (
+            <BpSideRail active={activeTab} mini={menuMini} />
           ) : (
-            <BpTopBar active={activeTab} />
+            <BpTopBar active={activeTab} compact={menuMini} />
           )}
           <main
             key={routeId}
@@ -565,11 +611,17 @@ export function BigPictureShell() {
             // HasCurrentOpacityAnimation set and held the surface promoted for
             // the rest of the session. bp-enter's `to` is transform: none, which
             // satisfies that; a keyframe ending anywhere else reintroduces it.
-            className={`absolute inset-0 [animation:bp-enter_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]`}
+            className={`absolute ${menuLeft ? "inset-y-0 end-0 start-[var(--bp-rail-w)]" : "inset-0"} [animation:bp-enter_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]`}
           >
             <Suspense fallback={<BpRouteFallback />}>
               {route.kind === "home" &&
-                (kid ? <BpKids onSelect={openDetail} /> : <BpHome onSelect={openDetail} />)}
+                (kid ? (
+                  <BpKids onSelect={openDetail} />
+                ) : (
+                  <BpOfflineSwitch first="video">
+                    <BpHome onSelect={openDetail} />
+                  </BpOfflineSwitch>
+                ))}
               {route.kind === "anime" && <BpAnime onSelect={openDetail} />}
               {route.kind === "shows" && <BpShows onSelect={openDetail} />}
               {route.kind === "movies" && <BpMovies onSelect={openDetail} />}
@@ -631,9 +683,14 @@ export function BigPictureShell() {
               )}
               {route.kind.startsWith("manga") && (
                 <BpLocked tab="manga">
-                  {route.kind === "manga" && <BpManga />}
+                  {route.kind === "manga" && (
+                    <BpOfflineSwitch first="manga">
+                      <BpManga />
+                    </BpOfflineSwitch>
+                  )}
                   {route.kind === "manga-search" && <BpMangaSearch />}
                   {route.kind === "manga-sources" && <BpMangaSources />}
+                  {route.kind === "manga-lists" && <BpMangaLists />}
                   {route.kind === "manga-title" && (
                     <BpMangaTitle listing={route.listing} resume={route.resume} />
                   )}
@@ -650,7 +707,14 @@ export function BigPictureShell() {
               {route.kind === "more-extensions" && <BpExtensions />}
               {route.kind === "more-sites" && <BpSites />}
               {route.kind === "more-audiobooks" && <BpAudiobooks />}
-              {route.kind === "more-books" && <BpBooks />}
+              {route.kind === "more-downloads" && <BpDownloads />}
+              {route.kind === "more-books" && (
+                <BpLocked tab="manga">
+                  <BpOfflineSwitch first="book">
+                    <BpBooks />
+                  </BpOfflineSwitch>
+                </BpLocked>
+              )}
               {route.kind === "settings" && (
                 <BpLocked tab="settings">
                   <BpSettings />

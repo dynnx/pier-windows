@@ -77,6 +77,8 @@ export const serverTorrents = {
       ...(/^https?:/i.test(source)
         ? { torrentUrl: source }
         : { magnet: magnetWithTrackers(source, trackers) }),
+      // torrentEngineAdd has checked the debrid rules. The server takes no torrent without this.
+      direct: true,
       idx: typeof fileIdx === "number" && fileIdx >= 0 ? fileIdx : undefined,
       full: wholeFile() || undefined,
     });

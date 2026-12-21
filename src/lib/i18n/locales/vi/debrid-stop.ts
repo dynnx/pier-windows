@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "Debrid đang ngoại tuyến",
+  "Your video is paused and your place is saved.": "Video đã tạm dừng và vị trí của bạn đã được lưu.",
+  "Your debrid service isn't answering right now.": "Dịch vụ debrid của bạn hiện không phản hồi.",
+  "Check your internet connection.": "Hãy kiểm tra kết nối internet.",
+  "Debrid doesn't have this one": "Debrid không có nội dung này",
+  "Pick another source, or play it without debrid.": "Chọn nguồn khác hoặc phát mà không dùng debrid.",
+  "Pick another source.": "Chọn nguồn khác.",
+  "Check your debrid sign-in": "Kiểm tra đăng nhập debrid",
+  "Debrid couldn't open this one": "Debrid không mở được nội dung này",
+  "No debrid service linked": "Chưa liên kết dịch vụ debrid",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "“Không bao giờ phát khi không có debrid” đang bật. Hãy liên kết một dịch vụ debrid trong Cài đặt, hoặc tắt mục này để phát torrent mà không cần dịch vụ.",
+  "Debrid is back": "Debrid đã hoạt động lại",
+  "You're back online": "Bạn đã có mạng trở lại",
+  "Your place is saved.": "Vị trí của bạn đã được lưu.",
+  "You can play it now.": "Bạn có thể phát ngay bây giờ.",
+  "Trying again…": "Đang thử lại…",
+  "Play without debrid": "Phát không qua debrid",
+  "Download without debrid": "Tải xuống không qua debrid",
+  "Playing without debrid lets other people sharing this file see your IP address.": "Khi không dùng debrid, những người khác đang chia sẻ tệp này có thể thấy địa chỉ IP của bạn.",
+  "Never play without debrid": "Không bao giờ phát khi không có debrid",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "Torrent chỉ phát qua dịch vụ debrid của bạn, nên không ai chia sẻ tệp thấy được địa chỉ IP của bạn.",
+  "The key was rejected. Check that it was copied in full.": "Khóa bị từ chối. Hãy kiểm tra xem đã sao chép đầy đủ chưa.",
+  "This account has no active premium subscription.": "Tài khoản này không có gói premium đang hoạt động.",
+  "This account has used up its traffic for now.": "Tài khoản này tạm thời đã dùng hết lưu lượng.",
+  "The service is rate limiting requests. Try again in a moment.": "Dịch vụ đang giới hạn yêu cầu. Hãy thử lại sau giây lát.",
+  "The service couldn't produce a download link for this file.": "Dịch vụ không tạo được liên kết tải xuống cho tệp này.",
+  "It sent an answer Pier couldn't read.": "Pier không đọc được phản hồi của dịch vụ.",
+};
+
+export default debridStop;

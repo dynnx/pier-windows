@@ -322,7 +322,7 @@ export const RowSkeletonCard = memo(function RowSkeletonCard({ shape }: { shape:
     <div className="flex w-full min-w-0 flex-col gap-2.5">
       <div className={`${aspect} bg-elevated/40`} style={{ borderRadius: radius }} />
       {!hideText && (
-        <div className="flex flex-col gap-1.5 h-9">
+        <div data-skeleton-caption className="flex flex-col gap-1.5 h-9">
           <div className="h-3 w-3/5 rounded bg-elevated/35" />
           <div className="h-3 w-2/5 rounded bg-elevated/25" />
         </div>
@@ -346,7 +346,7 @@ export function Row({
   children,
   onEndReached,
   onViewAll,
-  viewAllLabel = "View all",
+  viewAllLabel = "See all",
   viewAllClassName = "text-ink-subtle hover:text-ink",
   headerRight,
   titleClassName = "text-ink",
@@ -1140,6 +1140,7 @@ export function Row({
             }}
             onClickCapture={onClickCapture}
             onDragStart={(e) => e.preventDefault()}
+            data-more={canPrev && canNext ? "both" : canNext ? "end" : canPrev ? "start" : undefined}
             className={`harbor-row-track items-start gap-5 overflow-x-auto overflow-y-hidden ${trackPad} [scroll-snap-type:x_mandatory] [&>*]:[scroll-snap-align:start] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] [overflow-anchor:none] [overscroll-behavior-x:contain] [&_img]:select-none [&_img]:[-webkit-user-drag:none] ${
               expandingCards
                 ? "harbor-expanding-card-scope harbor-expanding-row flex flex-nowrap"

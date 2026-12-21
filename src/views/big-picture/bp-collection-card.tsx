@@ -116,10 +116,10 @@ export function BpCollectionCard({
         </>
       ) : (
         <span className="relative flex w-full flex-col gap-[clamp(3px,0.5vh,7px)] p-[clamp(10px,0.9vw,18px)]">
-          <span className="truncate text-[clamp(13px,1.6vh,18px)] font-bold uppercase tracking-[0.1em] text-ink-subtle">
+          <span className="truncate text-[clamp(12px,1.6vh,18px)] font-bold uppercase tracking-[0.1em] text-ink-subtle">
             {metaLine(entry, t)}
           </span>
-          <span className="line-clamp-2 text-[clamp(13px,1.7vh,20px)] font-semibold leading-tight text-ink">
+          <span className="line-clamp-2 text-[clamp(12.5px,1.7vh,20px)] font-semibold leading-tight text-ink">
             {entry.name}
           </span>
         </span>
@@ -147,7 +147,7 @@ export function BpCollectionMoreCard({ label, onOpen }: { label: string; onOpen:
         className={`px-[clamp(10px,0.9vw,18px)] text-center font-semibold leading-tight ${
           studio
             ? "text-[clamp(15px,2.1vh,23px)] text-ink"
-            : "text-[clamp(13px,1.7vh,20px)] text-ink-muted"
+            : "text-[clamp(12.5px,1.7vh,20px)] text-ink-muted"
         }`}
       >
         {label}

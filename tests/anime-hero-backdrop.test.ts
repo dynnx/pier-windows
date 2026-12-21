@@ -67,10 +67,10 @@ test("the anime home hero uses the measured shared hero backdrop", () => {
   assert.match(SHARED_HERO, /onUnavailable=\{\(\) => advance\(layer\.url\)\}/);
 });
 
-test("Big Picture anime filters unreliable cached art and has pool fallbacks", () => {
+test("Big Picture anime filters unreliable cached art and never shows another title's picture", () => {
   assert.match(BP_AMBIENT, /route\.kind === "anime"/);
   assert.match(BP_AMBIENT, /reusableAnimeBackdrop\(url\)/);
-  assert.match(BP_AMBIENT, /\.slice\(0, 6\)/);
+  assert.doesNotMatch(BP_AMBIENT, /pool\.slice/);
   assert.match(BP_AMBIENT, /bpHeroCandidates\(meta \? own : fallback/);
 });
 

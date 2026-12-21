@@ -5,6 +5,7 @@ import { MIN_CELL_PX, type GuideMetrics } from "./bp-guide-geometry";
 import type { BpGuideCell } from "./bp-guide-lane";
 import { bpSameText } from "./bp-guide-title";
 import { subscribeBpTick } from "./bp-live-tick";
+import { BpPlannedDot } from "./bp-planned-dot";
 import { useBpStudio } from "./studio";
 
 const NARROW_PX = 44;
@@ -92,6 +93,7 @@ export function BpGuideBlock({
   focused,
   title,
   channelName,
+  plan,
   onPlay,
 }: {
   cell: BpGuideCell;
@@ -102,6 +104,8 @@ export function BpGuideBlock({
   focused: boolean;
   title: string;
   channelName: string;
+  /** Names the show among those to be recorded. */
+  plan?: string;
   onPlay: () => void;
 }) {
   const studio = useBpStudio();
@@ -171,13 +175,14 @@ export function BpGuideBlock({
                 className="shrink-0 text-ink-subtle"
               />
             )}
+            {plan && <BpPlannedDot id={plan} />}
             {titled && (
               <span
                 dir="auto"
                 className={`line-clamp-1 min-w-0 flex-1 leading-[1.2] ${
                   studio ? "font-medium" : "font-semibold"
                 } ${studio && !airing ? "text-ink-muted" : "text-ink"} ${
-                  narrow ? "text-[clamp(13px,1.3vh,15px)]" : "text-[clamp(16px,1.85vh,23px)]"
+                  narrow ? "text-[clamp(12px,1.3vh,15px)]" : "text-[clamp(16px,1.85vh,23px)]"
                 }`}
               >
                 {title}

@@ -4,6 +4,7 @@ import { Poster, usePosterChain } from "@/components/poster";
 import { IconButton } from "@/components/studio";
 import { useContextMenu } from "@/lib/context-menu";
 import { downloadCapabilities, type DownloadItem } from "@/lib/download/downloads-store";
+import { debridServiceName } from "@/lib/debrid/stopped";
 import { useT } from "@/lib/i18n";
 import { isSavedUrl } from "@/lib/server/saved";
 import { useSettings } from "@/lib/settings";
@@ -11,6 +12,9 @@ import { useDownloadItemActions } from "../download-actions";
 import { fmtBytes, fmtEta, fmtSpeed } from "../downloads-format";
 import { DownloadSelectionCheck } from "../selection-check";
 import { folderName } from "./format";
+
+const DEBRID_SLUGS = new Set(["rd", "tb", "ad", "pm", "dl"]);
+const isDebridSlug = (via: string): boolean => DEBRID_SLUGS.has(via);
 
 /** The name a transfer is shown by: its file name, else its title. */
 export function transferName(d: DownloadItem): string {
@@ -20,8 +24,9 @@ export function transferName(d: DownloadItem): string {
 
 export function useTransferClient(d: DownloadItem): string {
   const t = useT();
-  if (d.kind === "ebook") return t("eBook");
-  if (d.torrentInfoHash) return t("Built-in torrent client");
+  if (d.kind === "ebook") return t("Book");
+  if (d.via && isDebridSlug(d.via)) return debridServiceName(d.via);
+  if (d.torrentInfoHash || d.via === "p2p") return t("Built-in torrent client");
   return t("Direct download");
 }
 

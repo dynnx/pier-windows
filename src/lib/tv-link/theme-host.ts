@@ -5,10 +5,11 @@ import {
   saveCustomTheme,
   subscribeCustomThemes,
 } from "@/lib/custom-themes";
+import { isAndroidTv } from "@/lib/platform";
 import type { Settings } from "@/lib/settings";
 import { safeFetch } from "@/lib/safe-fetch";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
-import { DEFAULT_THEME, getThemeById, type ActiveThemeId } from "@/lib/theme";
+import { DEFAULT_THEME, fontPairForTheme, getThemeById, type ActiveThemeId } from "@/lib/theme";
 import { nextBackgroundImage } from "@/lib/theme-background";
 import { canonical } from "./sync";
 import { pictureStamp, themeLines } from "./theme-lines";
@@ -93,7 +94,9 @@ function noteShown(settings: Settings, festive: boolean): void {
   if (!theme?.css || festive) return;
   const style = getComputedStyle(document.body);
   const colors = portableColors(
-    Object.fromEntries(Object.keys(theme.tokens).map((name) => [name, style.getPropertyValue(name)])),
+    Object.fromEntries(
+      Object.keys(theme.tokens).map((name) => [name, style.getPropertyValue(name)]),
+    ),
     painted,
   );
   if (!colors) return;
@@ -167,7 +170,9 @@ export function createThemeHost(live: {
     const before = theme.preset === "custom" ? null : getThemeById(theme.preset);
     const after = preset === "custom" ? null : getThemeById(preset);
     const backgroundImage = nextBackgroundImage(theme.backgroundImage, before, after);
-    live.update({ theme: { ...theme, preset, backgroundImage } });
+    // PARITY-DRIFT: the Google TV app also swaps the font pair for the new theme; Mac/Windows keep it.
+    const fontPair = isAndroidTv() ? fontPairForTheme(preset, theme.fontPair) : theme.fontPair;
+    live.update({ theme: { ...theme, preset, fontPair, backgroundImage } });
   };
 
   const stores: ThemeStores = {
@@ -176,7 +181,8 @@ export function createThemeHost(live: {
     save: (theme) => {
       const held = getCustomThemes().find(({ id }) => id === theme.id);
       const { theme: current } = live.settings();
-      const wears = current.preset === theme.id && current.backgroundImage === held?.background?.image;
+      const wears =
+        current.preset === theme.id && current.backgroundImage === held?.background?.image;
       saveCustomTheme(theme);
       if (wears && current.backgroundImage !== (theme.background?.image ?? null))
         live.update({ theme: { ...current, backgroundImage: theme.background?.image ?? null } });
@@ -195,7 +201,12 @@ export function createThemeHost(live: {
       const { theme } = live.settings();
       if (!theme.customColors) return null;
       const image = theme.preset === "custom" ? theme.backgroundImage : null;
-      return { colors: theme.customColors, fontPair: theme.fontPair, image, dim: theme.backgroundDim };
+      return {
+        colors: theme.customColors,
+        fontPair: theme.fontPair,
+        image,
+        dim: theme.backgroundDim,
+      };
     },
     jpeg: (id) => jpegs.get(id)?.jpeg ?? undefined,
     active: () => live.settings().theme.preset,

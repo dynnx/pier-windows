@@ -2,6 +2,13 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { pushBigPicture } from "@/lib/big-picture";
 import {
+  addFreeLibrary,
+  ensureFreeLibraries,
+  FREE_LIBRARIES,
+  isFreeLibrary,
+  removeFreeLibrary,
+} from "@/lib/ebook/free-libraries";
+import {
   isOwnServerSource,
   listEBookSources,
   removeEBookSource,
@@ -20,8 +27,9 @@ import { BpCommunityRoom } from "../addons/bp-community";
 import { BpActionRow } from "../bp-action-row";
 import { BpConfirm } from "../bp-confirm";
 import { useBpT } from "../bp-i18n";
-import { BpRoom, bpRootElement, HEADING } from "../extensions/bp-room";
+import { BpRoom, bpRootElement, HEADING, NOTE } from "../extensions/bp-room";
 import { BpServerForm } from "../extensions/bp-server-form";
+import { useOpenBooksLocked } from "./bp-books-state";
 
 const OWN: { kind: OwnServerKind; name: string; note: string }[] = [
   { kind: "komga", name: "Komga", note: "Books from your own Komga server." },
@@ -31,7 +39,11 @@ const OWN: { kind: OwnServerKind; name: string; note: string }[] = [
 
 export function useBookSources(): EBookSource[] {
   const [sources, setSources] = useState(listEBookSources);
-  useEffect(() => subscribeEBookSources(() => setSources(listEBookSources())), []);
+  useEffect(() => {
+    const off = subscribeEBookSources(() => setSources(listEBookSources()));
+    ensureFreeLibraries();
+    return off;
+  }, []);
   return sources;
 }
 
@@ -49,7 +61,10 @@ export function BpBookSources({
   fromExtensions?: boolean;
 }) {
   const t = useBpT();
-  const sources = useBookSources();
+  const all = useBookSources();
+  const sources = all.filter((source) => !isFreeLibrary(source.kind));
+  const held = new Set<string>(all.map((source) => source.kind));
+  const locked = useOpenBooksLocked();
   const [form, setForm] = useState<{ kind: OwnServerKind; edit?: OwnServer } | null>(null);
   const [acting, setActing] = useState<EBookSource | null>(null);
   const [removing, setRemoving] = useState<EBookSource | null>(null);
@@ -65,14 +80,39 @@ export function BpBookSources({
       <BpRoom
         title={t("Where books come from")}
         note={
-          note ??
-          t("Read books from your own server, or add a list of book websites as an extension.")
+          note ?? t("Free libraries, your own server, and book websites you add as an extension.")
         }
         status={message}
         hidden={!!form || community}
         returnKey={returnKey}
         onBack={onBack}
       >
+        <h2 className={HEADING}>{t("Free libraries")}</h2>
+        {locked ? (
+          <p className={NOTE}>
+            {t(
+              "Free libraries and extensions are off while parental controls lock Manga, because Pier can't check what they hold.",
+            )}
+          </p>
+        ) : (
+          FREE_LIBRARIES.map(({ kind, name, note: what }) => (
+            <BpActionRow
+              index={rows++}
+              key={kind}
+              restoreKey={`book-free:${kind}`}
+              name={name}
+              note={t(what)}
+              action={held.has(kind) ? t("Remove") : t("Add")}
+              onPress={() => {
+                if (held.has(kind)) {
+                  removeFreeLibrary(kind);
+                  setMessage(t("{name} was removed.", { name }));
+                } else if (addFreeLibrary(kind)) setMessage(t("{name} was added.", { name }));
+              }}
+            />
+          ))
+        )}
+        {sources.length > 0 && <h2 className={HEADING}>{t("Your sources")}</h2>}
         {sources.map((source) => (
           <BpActionRow
             index={rows++}
@@ -84,7 +124,7 @@ export function BpBookSources({
             onPress={() => setActing(source)}
           />
         ))}
-        {sources.length > 0 && <h2 className={HEADING}>{t("Add more")}</h2>}
+        <h2 className={HEADING}>{t("Add more")}</h2>
         {OWN.map((own) => (
           <BpActionRow
             index={rows++}
@@ -96,7 +136,7 @@ export function BpBookSources({
             onPress={() => setForm({ kind: own.kind })}
           />
         ))}
-        {!fromExtensions && (
+        {!fromExtensions && !locked && (
           <BpActionRow
             index={rows++}
             restoreKey="book-community"

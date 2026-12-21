@@ -207,8 +207,12 @@ pub fn cf_invalidate(host: &str) {
     cf_cache().lock().unwrap().remove(host);
 }
 
+/// The "checking source" window never shows (the user found it annoying, 1.6.0). The check still
+/// runs in a hidden window; a site that needs a click or a sign-in counts as unavailable.
+const SHOW_SOLVER_WINDOW: bool = false;
+
 fn solver_starts_visible(label: &str) -> bool {
-    label != IMAGE_SOLVER_LABEL
+    SHOW_SOLVER_WINDOW && label != IMAGE_SOLVER_LABEL
 }
 
 /// Must already be on the main thread. Topmost is set before the window is shown
@@ -1176,7 +1180,8 @@ async fn source_session(
             }
             _ = tokio::time::sleep(Duration::from_millis(800)) => {}
         }
-        if image_referrer.is_some()
+        if SHOW_SOLVER_WINDOW
+            && image_referrer.is_some()
             && !image_window_raised
             && start.elapsed() >= Duration::from_secs(20)
         {
@@ -1187,7 +1192,7 @@ async fn source_session(
         }
         match probe_page(&window).await {
             Ok(Some(probe)) => {
-                if image_referrer.is_some() && probe.authentication_required && !image_window_raised {
+                if SHOW_SOLVER_WINDOW && image_referrer.is_some() && probe.authentication_required && !image_window_raised {
                     let window_to_show = window.clone();
                     if app.run_on_main_thread(move || raise_window(&window_to_show)).is_ok() {
                         image_window_raised = true;
@@ -1319,9 +1324,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn chapter_image_solver_starts_hidden_but_other_sources_remain_visible() {
+    fn checking_source_window_never_shows() {
         assert!(!solver_starts_visible(IMAGE_SOLVER_LABEL));
-        assert!(solver_starts_visible(SOLVER_LABEL));
+        assert!(!solver_starts_visible(SOLVER_LABEL));
     }
 
     #[test]

@@ -1,5 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
-import { Clapperboard, EyeOff, KeyRound, WifiOff } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { GENRE_PALETTE } from "@/components/genre-tiles";
 import { pushBigPicture } from "@/lib/big-picture";
 import type { Meta } from "@/lib/cinemeta";
@@ -150,8 +149,6 @@ export function BpGenreGrid({
   );
 }
 
-const GLYPH = { size: 26, strokeWidth: 1.75 } as const;
-
 function BpGenreStudioNotice({
   status,
   genre,
@@ -165,14 +162,12 @@ function BpGenreStudioNotice({
 }) {
   const t = useBpT();
   const notice = (
-    icon: ReactNode,
     title: string,
     description: string | undefined,
     action: string,
     onAction: () => void,
   ) => (
     <BpsEmptyState
-      icon={icon}
       title={title}
       description={description}
       action={
@@ -184,7 +179,6 @@ function BpGenreStudioNotice({
   );
   if (status === "no-key")
     return notice(
-      <KeyRound {...GLYPH} />,
       t("This page needs a TMDB key"),
       t("Genre shelves are built from TMDB. Add a key in Setup to fill this one."),
       t("Open Setup"),
@@ -192,7 +186,6 @@ function BpGenreStudioNotice({
     );
   if (status === "failed")
     return notice(
-      <WifiOff {...GLYPH} />,
       t("Couldn't reach TMDB for {genre} titles.", { genre }),
       undefined,
       t("Try again"),
@@ -200,7 +193,6 @@ function BpGenreStudioNotice({
     );
   if (status === "filtered")
     return notice(
-      <EyeOff {...GLYPH} />,
       t("Everything on this page of {genre} is hidden by your anime filter.", { genre }),
       undefined,
       t("Show more"),
@@ -208,7 +200,6 @@ function BpGenreStudioNotice({
     );
   if (status === "empty")
     return notice(
-      <Clapperboard {...GLYPH} />,
       t("Nothing in {genre} right now.", { genre }),
       undefined,
       t("Try again"),

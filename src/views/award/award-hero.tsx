@@ -112,7 +112,7 @@ export function AwardHero({
         }}
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1180px] items-end justify-between gap-12 px-12">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1180px] items-end justify-between gap-12 px-[var(--page-x,3rem)]">
         <div className="flex max-w-2xl flex-col gap-5">
           <span className="text-[11px] font-bold uppercase tracking-[0.36em] text-ink-subtle">
             {meta.shorthand}

@@ -69,20 +69,27 @@ function BpHeroLogo({ title, logo }: { title: string; logo?: string }) {
     );
   }
   return (
-    <img
-      ref={imgRef}
-      src={logo}
-      alt={title}
-      decoding="async"
-      onLoad={() => setLoaded(true)}
-      onError={() => setFailed(true)}
-      style={{
-        opacity: loaded ? 1 : 0,
-        filter: tone === "dark" || tone === "mixed" ? LOGO_FILTER[tone] : undefined,
-      }}
-      data-bp-anime-logo
-      className={`block w-auto object-contain object-left drop-shadow-[0_5px_22px_color-mix(in_oklab,var(--bp-void)_72%,transparent)] transition-opacity duration-[var(--bp-dur-slow)] ease-[var(--bp-ease)] motion-reduce:transition-none rtl:object-right ${LOGO_BOX}`}
-    />
+    <>
+      <img
+        ref={imgRef}
+        src={logo}
+        alt={title}
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+        style={{
+          opacity: loaded ? 1 : 0,
+          filter: tone === "dark" || tone === "mixed" ? LOGO_FILTER[tone] : undefined,
+        }}
+        data-bp-anime-logo
+        className={`block w-auto object-contain object-left drop-shadow-[0_5px_22px_color-mix(in_oklab,var(--bp-void)_72%,transparent)] transition-opacity duration-[var(--bp-dur-slow)] ease-[var(--bp-ease)] motion-reduce:transition-none rtl:object-right ${LOGO_BOX}`}
+      />
+      {title && (
+        <p data-bp-hero-short aria-hidden>
+          {title}
+        </p>
+      )}
+    </>
   );
 }
 

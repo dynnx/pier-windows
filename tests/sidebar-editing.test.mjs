@@ -23,6 +23,7 @@ function load(file, mocks = {}, globals = {}) {
 // Games show only in the Mac and Windows app; these tests stand on a Mac.
 const onMac = { isMacDesktop: () => true, isWindowsDesktop: () => false };
 const nav = load("src/chrome/nav-items.tsx", {
+  "@/lib/platform": onMac,
   "@/lib/features/install": {
     useInstallFeatures: () => ({
       plugins: true,
@@ -40,6 +41,7 @@ const nav = load("src/chrome/nav-items.tsx", {
   "@/lib/streams/plugins/available": { usePluginCataloguesAvailable: () => false },
 });
 const navWithPlugins = load("src/chrome/nav-items.tsx", {
+  "@/lib/platform": onMac,
   "@/lib/features/install": {
     useInstallFeatures: () => ({
       plugins: true,
@@ -60,6 +62,7 @@ const cfg = () => ({ order: [], hidden: [], renamed: {} });
 
 test("navigation destinations respect the current installation's available features", () => {
   const limited = load("src/chrome/nav-items.tsx", {
+  "@/lib/platform": onMac,
     "@/lib/features/install": {
       useInstallFeatures: () => ({
         plugins: false,

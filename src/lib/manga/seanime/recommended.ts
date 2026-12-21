@@ -3,14 +3,9 @@ const CATALOGUE =
 
 export type RecommendedExtension = { id: string; name: string; pitch: string; url: string };
 
-/** Offered, never added on their own. Atsumaru is left out on purpose: it serves pages out of order. */
+/** Offered, never added on their own. Atsumaru is left out on purpose: it serves pages out of order. So is
+ * MangaFire, which stopped answering on 2026-12-17. */
 export const RECOMMENDED_EXTENSIONS: RecommendedExtension[] = [
-  {
-    id: "sx-dipland-mangafire",
-    name: "MangaFire",
-    pitch: "The largest catalogue, in several languages.",
-    url: `${CATALOGUE}/mangafire/manifest.json`,
-  },
   {
     id: "sx-chikari",
     name: "Chikari",

@@ -215,6 +215,7 @@ export function MusicMast({
       )}
 
       <form
+        data-search-box=""
         ref={formRef}
         role="search"
         onSubmit={submit}

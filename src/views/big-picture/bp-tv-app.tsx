@@ -1,5 +1,13 @@
-import { Suspense, lazy, useEffect, type ComponentType, type ReactNode } from "react";
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useLayoutEffect,
+  type ComponentType,
+  type ReactNode,
+} from "react";
 import { CurfewGuard } from "@/components/curfew-guard";
+import { DebridStopModal } from "@/components/debrid-stop-modal";
 import { GamepadRunner } from "@/components/gamepad-runner";
 import { TogetherLeaveForLiveModal } from "@/components/together-leave-for-live-modal";
 import { HarborAvatarSync } from "@/components/harbor-avatar-sync";
@@ -24,11 +32,12 @@ import { MangaTrackingRunner } from "@/lib/manga-tracking";
 import { MediaFavoritesProvider } from "@/lib/media-favorites";
 import { OnboardingProvider } from "@/lib/onboarding";
 import { ParentalProvider } from "@/lib/parental";
-import { ProfilesProvider } from "@/lib/profiles";
+import { ProfilesProvider, useActiveKid } from "@/lib/profiles";
 import { RankingsProvider } from "@/lib/rankings";
 import { SearchProvider } from "@/lib/search-context";
 import { SettingsProvider, useSettings } from "@/lib/settings";
 import { SFX } from "@/lib/sfx";
+import { setKidLook } from "@/lib/theme";
 import { SimklProvider } from "@/lib/simkl/provider";
 import { PublicMetaDbProvider } from "@/lib/publicmetadb/provider";
 import { LetterboxdProvider } from "@/lib/stremboxd/provider";
@@ -37,7 +46,12 @@ import { TopRankModalProvider } from "@/lib/top-rank-modal";
 import { TraktProvider } from "@/lib/trakt/provider";
 import { ViewProvider, useView } from "@/lib/view";
 import { PhoneLink } from "./phone/bp-phone-link";
+import { BpUpdateWatch } from "./bp-update-watch";
+import { BpSeasonAsk } from "./bp-season-ask";
+import { BpSportsAlerts } from "./sports/bp-sports-alerts";
+import { BpTvKeeper } from "./bp-tv-keeper";
 import { SyncHost } from "./phone/sync-host";
+import { SublingTvEngine } from "./subling/subling-tv-engine";
 import { BpErrorBoundary } from "./bp-error-boundary";
 import { setBpTvShell } from "./bp-logic";
 import { setBpOverscanDefault, TEN_FOOT_OVERSCAN } from "./bp-safe-area";
@@ -98,6 +112,12 @@ function BpTvSound() {
   return null;
 }
 
+function BpTvKidLook() {
+  const kid = useActiveKid() !== null;
+  useLayoutEffect(() => setKidLook(kid), [kid]);
+  return null;
+}
+
 function BpTvRoot() {
   const { active } = useBigPicture();
   const { player } = useView();
@@ -112,6 +132,7 @@ function BpTvRoot() {
   return (
     <>
       <BpTvSound />
+      <BpTvKidLook />
       <GamepadRunner />
       {/* Mounted here, not on desktop only. Without these a profile switch on the
           television changed the avatar and nothing else: settings did not reload,
@@ -128,6 +149,11 @@ function BpTvRoot() {
       <RemoteOpenBridge />
       <SyncHost />
       <PhoneLink />
+      <SublingTvEngine />
+      <BpUpdateWatch />
+      <BpSeasonAsk />
+      <BpSportsAlerts />
+      <BpTvKeeper playing={!!player} />
       {player && (
         <Suspense fallback={null}>
           <PlayerView
@@ -141,6 +167,7 @@ function BpTvRoot() {
           <BigPictureShell />
         </Suspense>
       </BpErrorBoundary>
+      <DebridStopModal />
       <TogetherLeaveForLiveModal />
       <CurfewGuard />
     </>

@@ -11,8 +11,13 @@ export function isWeb(): boolean {
 
 export type OsClass = "linux" | "macos" | "windows" | "android" | "web";
 
-function detectOs(): OsClass {
+// Null (read as "web", and not cached) before there is a window or while the OS plugin has not been
+// injected (a bare Tauri bridge, as in tests), so shared code can ask at any time without throwing
+// or fixing an answer too early.
+function detectOs(): OsClass | null {
+  if (typeof window === "undefined") return null;
   if (!isTauri()) return "web";
+  if (!(window as { __TAURI_OS_PLUGIN_INTERNALS__?: unknown }).__TAURI_OS_PLUGIN_INTERNALS__) return null;
   const platform = nativePlatform();
   if (platform === "linux") return "linux";
   if (platform === "macos") return "macos";
@@ -25,7 +30,7 @@ let cachedOs: OsClass | null = null;
 
 export function osClass(): OsClass {
   if (cachedOs === null) cachedOs = detectOs();
-  return cachedOs;
+  return cachedOs ?? "web";
 }
 
 export function applyOsDataset(): void {
@@ -76,7 +81,7 @@ let cachedTv: boolean | null = null;
 export function isAndroidTv(): boolean {
   if (cachedTv !== null) return cachedTv;
   if (!isAndroid() || typeof navigator === "undefined") {
-    cachedTv = false;
+    if (cachedOs !== null) cachedTv = false;
     return false;
   }
   const ua = (navigator.userAgent || "").toLowerCase();

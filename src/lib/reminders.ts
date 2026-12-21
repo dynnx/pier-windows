@@ -200,7 +200,7 @@ export async function ensureNotifyPermission(): Promise<boolean> {
 
 export function fireReminderNotification(entry: ReminderEntry, title: string, body: string): void {
   playTone(entry.tone);
-  recordNotice({ kind: "reminder", title, body, action: "calendar" });
+  recordNotice({ kind: "reminder", title, body, image: entry.poster, action: "calendar" });
   if (harborServer()) {
     showPageNotice({ title, body, image: entry.poster });
     if (document.hasFocus()) return;

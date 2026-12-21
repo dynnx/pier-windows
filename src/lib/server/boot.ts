@@ -2,6 +2,7 @@
 // the server, puts the storage and the network of the server in place, and then starts the app.
 import { clipboardForHttp } from "./clipboard";
 import { serverFetch } from "./fetch";
+import { nameFrames } from "./frames";
 import { idsForHttp } from "./ids";
 import { serverImages } from "./image";
 import { callServer, type ServerCan } from "./info";
@@ -34,17 +35,6 @@ function tell(text: string | null): void {
     document.body.append(note);
   }
   note.textContent = text;
-}
-
-/** YouTube refuses to play in a page that does not say where it is. */
-function nameFrames(): void {
-  const create = Document.prototype.createElement;
-  Document.prototype.createElement = function (this: Document, name: string, options?: unknown) {
-    const element = create.call(this, name, options as ElementCreationOptions);
-    if (element instanceof HTMLIFrameElement)
-      element.referrerPolicy = "strict-origin-when-cross-origin";
-    return element;
-  } as typeof create;
 }
 
 async function start(): Promise<void> {

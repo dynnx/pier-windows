@@ -104,7 +104,7 @@ function Card({
             {title}
           </div>
           {subtitle && (
-            <div className="truncate text-[clamp(13px,1.75vh,19px)] leading-[1.35] text-ink-muted">
+            <div className="truncate text-[clamp(12.5px,1.75vh,19px)] leading-[1.35] text-ink-muted">
               {subtitle}
             </div>
           )}

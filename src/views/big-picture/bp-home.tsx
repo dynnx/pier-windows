@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { WifiOff } from "lucide-react";
 import type { Meta } from "@/lib/cinemeta";
 import type { LibraryItem } from "@/lib/stremio";
 import type { HomeRow } from "@/views/home/home-types";
 import { goBigPictureTab, pushBigPicture } from "@/lib/big-picture";
+import { readHomeCarry } from "@/lib/cloud/home-layout";
+import { isRowHidden } from "@/lib/home-customization";
 import { isAndroidTv } from "@/lib/platform";
+import { useProfiles } from "@/lib/profiles";
 import { useSettings, type StreamingService } from "@/lib/settings";
 import { useMobileCw, useMobileCwReady } from "@/views/mobile/mobile-cw-row";
 import { useBpCwAdvance } from "./use-bp-cw";
@@ -13,11 +15,16 @@ import { BpSpotlight } from "./bp-spotlight";
 import { useBpHeroCycle } from "./use-bp-hero-cycle";
 import { BpCwRow, cwMeta } from "./bp-cw-row";
 import { seedBpMeta, unpinBpMeta } from "./bp-focus-meta";
-import { BpRail, bpHeroMode, type BpRailEntry } from "./bp-rail";
+import { BP_PAGE_TOP, BpRail, bpHeroMode, type BpRailEntry } from "./bp-rail";
 import { useBpPagePhase } from "./bp-catalog-page";
+import { BpFestive } from "./bp-festive";
+import { BpTileHome } from "./bp-tile-home";
 import { useBpRail } from "./use-bp-rail";
 import type { BpCollectionTarget } from "./use-bp-collections";
-import { BpRow, bpRowShape, useBpNumerals } from "./bp-row";
+import { useBpNumerals } from "./bp-row";
+import { BpRowGrid, useBpRowGrid } from "./bp-row-grid";
+import { BpBannerRow, useBpBannerTitles } from "./bp-home-banner";
+import { BpHomeCatalogRow } from "./bp-home-row";
 import { BpOwnHomeRow } from "./bp-home-own-rows";
 import { BpBandIdentity } from "./bp-section";
 import { BpCollectionsRow } from "./bp-collections-row";
@@ -25,8 +32,8 @@ import { BpLiveRow } from "./bp-live-row";
 import { BpServiceRow } from "./bp-service-row";
 import { BpStreamingRow } from "./bp-streaming-row";
 import { BpFeastRow, useBpChristmas } from "./bp-feast-row";
-import { bpChristmasPlace, bpRowMix, CHRISTMAS_ROW } from "./bp-home-mix";
-import { safeHomeRows } from "./bp-home-rows";
+import { CHRISTMAS_ROW } from "./bp-home-mix";
+import { bpHomeSlots, safeHomeRows } from "./bp-home-rows";
 import { useBpCatalog } from "./use-bp-catalog";
 import { bpOwnRowShown, useBpOwnRows } from "./use-bp-own-rows";
 import {
@@ -37,7 +44,6 @@ import {
 } from "./use-bp-row-layout";
 import { useBpT } from "./bp-i18n";
 import { forgetBpPosition, forgetBpRowPosition } from "./bp-restore";
-import type { BpRowLead } from "./bp-row-header";
 import { BAND_SETTLE_MS, publishBpBand, useBpBandState } from "./use-bp-sections";
 import { BpsButton, BpsEmptyState, useBpStudio } from "./studio";
 
@@ -56,10 +62,17 @@ const openCollection = (c: BpCollectionTarget) =>
   });
 
 export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
-  const { rows, loading, failed } = useBpCatalog();
+  const studio = useBpStudio();
+  const { settings } = useSettings();
+  const tiles = studio && settings.homeMode !== "classic" && settings.homeRows?.tilesOn === true;
+  return tiles ? <BpTileHome onSelect={onSelect} /> : <BpRowsHome onSelect={onSelect} />;
+}
+
+function BpRowsHome({ onSelect }: { onSelect: (m: Meta) => void }) {
+  const { rows, all, hero, loading, failed } = useBpCatalog();
   const cwAll = useBpCwAdvance(useMobileCw(40, true));
   const cwReady = useMobileCwReady();
-  const { cwHidden, collectionsHidden } = useBpPinnedRows();
+  const { cwHidden, heroHidden, collectionsHidden } = useBpPinnedRows();
   const cw = useMemo(
     () => (cwReady && !cwHidden ? cwAll.slice(0, 16) : NO_CW),
     [cwAll, cwReady, cwHidden],
@@ -86,19 +99,38 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
   // Harbor's own rows, Studio only. They never join `rows`: the hero, the Top 10 and the
   // first ring all read its first entry.
   const ownRows = useBpOwnRows(studio, cwAll, rows);
-  const christmasOn = useBpChristmas() && studio;
   const layout = useMemo(() => safeHomeRows(settings.homeRows), [settings.homeRows]);
-  const christmas = christmasOn
-    ? bpChristmasPlace(
+  const christmas = useBpChristmas() && studio && !isRowHidden(layout, CHRISTMAS_ROW);
+  const slots = useMemo(
+    () =>
+      bpHomeSlots(
         layout,
         rows.map((row) => row.key),
-      )
-    : null;
+        christmas,
+      ),
+    [layout, rows, christmas],
+  );
+  // The banner follows the ring until somebody picks what stands in it. Kids' Home and the
+  // classic look have no way to pick.
+  const chosen = studio && !heroHidden ? layout.heroSource : null;
+  const banner = useBpBannerTitles(chosen, { all, hero, ready: !loading }, cwReady ? cwAll : null);
+  const bannerShown = chosen !== null && banner?.length !== 0;
+  const grid = useBpRowGrid();
+  const { activeId } = useProfiles();
+  const plain = useMemo(
+    () => new Set(studio ? readHomeCarry(activeId ?? "default").plain : []),
+    // A change to it always saves the layout too.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [studio, activeId, layout],
+  );
   const homeSignature = bpHomeSignature(cwShown, showServices, showCollections, rows);
   const signature = bpRailSignature([
     homeSignature,
-    ...ownRows.filter(bpOwnRowShown).map((row) => `${row.key}<${row.after ?? ""}`),
-    ...(christmas ? [`${CHRISTMAS_ROW}<${christmas.after ?? ""}`] : []),
+    bannerShown ? "banner" : "",
+    grid.target ? "grid" : "",
+    ...slots
+      .filter(({ key }) => ownRows.find((row) => row.key === key && !bpOwnRowShown(row)) == null)
+      .map(({ key, after }) => `${key}<${after ?? ""}`),
   ]);
   const pageRef = useRef<HTMLDivElement | null>(null);
   const phase = useBpPagePhase(pageRef);
@@ -110,10 +142,12 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
   const tail = rows.slice(SERVICES_SLOT, VISIBLE_ROWS);
 
   const seedItem = cw[0];
-  const seedMeta = rows[0]?.metas[0];
+  // A row somebody added brings its titles later, so the first one may have none yet.
+  const firstFull = rows.find((row) => row.metas.length > 0);
+  const seedMeta = firstFull?.metas[0];
   const seed = useMemo(() => (seedItem ? cwMeta(seedItem) : seedMeta), [seedItem, seedMeta]);
 
-  const heroPool = useMemo(() => (rows[0]?.metas ?? []).slice(0, 8), [rows]);
+  const heroPool = useMemo(() => (firstFull?.metas ?? []).slice(0, 8), [firstFull]);
   useBpHeroCycle(heroPool, heroPool.length > 1 && !isAndroidTv());
 
   // Continue watching and the catalogs resolve at different moments. Emitting a
@@ -122,12 +156,13 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
   // Live only ever holds the seed provisionally: BpLiveRow renders nothing
   // without playlists, so latching it would leave the view with no autofocus at
   // all and park the ring in the top bar.
-  const seedRowRef = useRef<"cw" | "catalog" | null>(null);
-  if (seedRowRef.current === null && cwReady && !loading) {
-    if (cw.length > 0) seedRowRef.current = "cw";
-    else if (rows.length > 0) seedRowRef.current = "catalog";
+  const seedRowRef = useRef<"banner" | "cw" | "catalog" | null>(null);
+  if (seedRowRef.current === null && cwReady && !loading && banner !== null) {
+    if (bannerShown) seedRowRef.current = "banner";
+    else if (cw.length > 0) seedRowRef.current = "cw";
+    else if (firstFull) seedRowRef.current = "catalog";
   }
-  const seedRow: "cw" | "catalog" | "live" = seedRowRef.current ?? "live";
+  const seedRow: "banner" | "cw" | "catalog" | "live" = seedRowRef.current ?? "live";
 
   // Continue watching reorders by recency, so a remembered card points at a
   // different title on the way back. Home always opens on the first one, and
@@ -152,17 +187,7 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
     setIdentityUp(band?.owns === "band");
   }, [band]);
 
-  // Every row declares the tab it belongs to, and that is the whole link-out
-  // now: Left at the start of the row lands the ring on that tab rather than on
-  // whichever tab is active, so a movies row reaches Movies in two presses where
-  // the lead tile took three. The header prints the destination while the row
-  // holds the ring, so the binding is taught rather than hidden.
-  const catalogLead = (row: HomeRow): BpRowLead => ({
-    rowKey: row.key,
-    title: row.name,
-    action: row.type === "series" ? t("All shows") : t("All movies"),
-    tab: row.type === "series" ? "shows" : "movies",
-  });
+  if (grid.target) return <BpRowGrid target={grid.target} onSelect={onSelect} />;
 
   if (loading && rows.length === 0 && cw.length === 0)
     return <BpPageSkeleton topClass="pt-[var(--bp-page-top)]" />;
@@ -172,7 +197,6 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
       return (
         <BpsEmptyState
           className="h-full"
-          icon={<WifiOff size={28} strokeWidth={1.8} />}
           title={t("Couldn't load your catalogs")}
           description={t(
             "Pier couldn't reach the catalog servers. Check the connection and reopen Big Picture.",
@@ -202,34 +226,51 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
   // data-bp-rail-row is what breaks vertical navigation outright.
   const entries: BpRailEntry[] = [];
   // Pushed even when empty, as every other row here, so none of them renumbers the rest.
-  const pushOwnRows = (after: string | null, band: BpRailEntry["band"]) => {
-    for (const row of ownRows) {
-      if (row.after !== after) continue;
+  const pushSlots = (those: typeof slots, band: BpRailEntry["band"]) => {
+    for (const { key } of those) {
+      if (key === CHRISTMAS_ROW) {
+        entries.push({
+          key,
+          band,
+          node: (
+            <BpFeastRow title={layout.renamed[key] ?? t("Christmas Picks")} onSelect={onSelect} />
+          ),
+        });
+        continue;
+      }
+      const row = ownRows.find((own) => own.key === key);
+      if (!row) continue;
       entries.push({
-        key: row.key,
-        band: row.key === "home-manga" ? "reading" : band,
+        key,
+        band: key === "home-manga" ? "reading" : band,
         node: <BpOwnHomeRow row={row} />,
       });
     }
   };
-
-  const pushChristmas = (after: string | null, band: BpRailEntry["band"]) => {
-    if (!christmas || christmas.after !== after) return;
-    entries.push({
-      key: CHRISTMAS_ROW,
+  const pushAfter = (row: HomeRow, band: BpRailEntry["band"]) =>
+    pushSlots(
+      slots.filter((slot) => slot.after === row.key),
       band,
+    );
+  // Above the first catalog row: Christmas Picks, and whatever was put under it, stands below
+  // Streaming, and Harbor's own rows above it.
+  const opening = slots.filter((slot) => slot.after === null);
+  const feast = opening.findIndex((slot) => slot.key === CHRISTMAS_ROW);
+  const split = feast < 0 ? opening.length : feast;
+
+  if (chosen !== null)
+    entries.push({
+      key: "hero",
+      band: "resume",
       node: (
-        <BpFeastRow
-          title={layout.renamed[CHRISTMAS_ROW] ?? t("Christmas Picks")}
+        <BpBannerRow
+          rowKey="hero"
+          metas={banner}
           onSelect={onSelect}
+          autofocusFirst={seedRow === "banner"}
         />
       ),
     });
-  };
-  const pushAfter = (row: HomeRow, band: BpRailEntry["band"]) => {
-    pushOwnRows(row.key, band);
-    pushChristmas(row.key, band);
-  };
 
   // Pushed UNCONDITIONALLY, so a hidden row keeps its index (BpCwRow returns null and
   // empty:hidden collapses the wrapper) instead of renumbering every row below it.
@@ -256,7 +297,7 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
     });
   }
 
-  pushOwnRows(null, "resume");
+  pushSlots(opening.slice(0, split), "resume");
 
   entries.push({
     key: "services",
@@ -287,7 +328,7 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
       />
     ),
   });
-  pushChristmas(null, "catalog");
+  pushSlots(opening.slice(split), "catalog");
 
   // Pushed unconditionally: BpLiveRow renders nothing without playlists, and the
   // empty wrapper collapses via empty:hidden, so rail indices stay contiguous
@@ -310,7 +351,9 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
 
   // Desktop home.tsx draws the first catalog row as a numbered Top 10 unless
   // Home is in classic mode, titled "Top 10 …" when its name has no "top".
-  const topFirst = settings.homeMode !== "classic" && (rows[0]?.metas.length ?? 0) >= 10;
+  // "Show as a normal row" on that one is kept beside the layout (lib/cloud/home-layout).
+  const topFirst =
+    settings.homeMode !== "classic" && (rows[0]?.metas.length ?? 0) >= 10 && !plain.has(rows[0].key);
   head.forEach((row, i) => {
     const top = topFirst && i === 0;
     const title = !top
@@ -322,15 +365,14 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
       key: row.key,
       band: "catalog",
       node: (
-        <BpRow
+        <BpHomeCatalogRow
           title={title}
-          metas={row.metas}
           row={row}
-          shape={top ? "rank" : bpRowShape(row, numerals)}
+          ranked={top || undefined}
+          numerals={numerals}
           onSelect={onSelect}
-          autofocusFirst={seedRow === "catalog" && i === 0}
-          lead={catalogLead(row)}
-          mix={studio ? bpRowMix(row.key) : undefined}
+          onGrid={grid.open}
+          autofocusFirst={seedRow === "catalog" && row === firstFull}
         />
       ),
     });
@@ -358,14 +400,13 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
       key: row.key,
       band: "more",
       node: (
-        <BpRow
+        <BpHomeCatalogRow
           title={row.name}
-          metas={row.metas}
           row={row}
-          shape={bpRowShape(row, numerals)}
+          numerals={numerals}
           onSelect={onSelect}
-          lead={catalogLead(row)}
-          mix={studio ? bpRowMix(row.key) : undefined}
+          onGrid={grid.open}
+          autofocusFirst={seedRow === "catalog" && row === firstFull}
         />
       ),
     });
@@ -375,27 +416,35 @@ export function BpHome({ onSelect }: { onSelect: (m: Meta) => void }) {
 
   return (
     <div ref={pageRef} className="relative flex h-full flex-col">
+      {!(heroHidden || bannerShown) && <BpFestive over away={railShift > 0} />}
       {/* The attributes stay on this wrapper rather than on the spotlight, so
           bp-tokens sizes the hero from outside and nothing in the rail's own
           parent chain is touched. */}
-      <div
-        data-bp-home-hero
-        data-bp-hero-mode={bpHeroMode(railShift)}
-        className="relative z-20 shrink-0 pt-[var(--bp-page-top)]"
-      >
-        <div className="relative">
-          <div
-            className={`motion-reduce:transition-none ${
-              identityUp
-                ? "opacity-0 transition-opacity duration-[180ms] ease-[var(--bp-ease-in)]"
-                : "opacity-100 transition-opacity duration-[300ms] delay-[140ms] ease-[var(--bp-ease)]"
-            }`}
-          >
-            <BpSpotlight phase={phase} />
+      {heroHidden || bannerShown ? (
+        <>
+          <div className={`shrink-0 ${BP_PAGE_TOP}`} />
+          <BpFestive />
+        </>
+      ) : (
+        <div
+          data-bp-home-hero
+          data-bp-hero-mode={bpHeroMode(railShift)}
+          className="relative z-20 shrink-0 pt-[var(--bp-page-top)]"
+        >
+          <div className="relative">
+            <div
+              className={`motion-reduce:transition-none ${
+                identityUp
+                  ? "opacity-0 transition-opacity duration-[180ms] ease-[var(--bp-ease-in)]"
+                  : "opacity-100 transition-opacity duration-[300ms] delay-[140ms] ease-[var(--bp-ease)]"
+              }`}
+            >
+              <BpSpotlight phase={phase} />
+            </div>
+            <BpBandIdentity band={band} art={bandArt} up={identityUp} />
           </div>
-          <BpBandIdentity band={band} art={bandArt} up={identityUp} />
         </div>
-      </div>
+      )}
       <BpRail railRef={railRef} entries={entries} activeRow={activeRow} railShift={railShift} />
     </div>
   );

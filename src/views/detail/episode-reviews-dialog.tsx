@@ -419,6 +419,7 @@ export function EpisodeReviewsButton({
   episode,
   episodeTitle,
   compact = false,
+  hoverOnly = false,
 }: {
   meta: Meta;
   seriesImdbId?: string | null;
@@ -426,13 +427,23 @@ export function EpisodeReviewsButton({
   episode: number;
   episodeTitle?: string;
   compact?: boolean;
+  /** Shown only while the row (a `group`) is hovered or holds focus. */
+  hoverOnly?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const imdbId = seriesImdbId ?? /^tt\d+/.exec(meta.id)?.[0] ?? null;
   if (!imdbId) return null;
   return (
     <>
-      <EpisodeReviewsIconButton onClick={() => setOpen(true)} compact={compact} />
+      <EpisodeReviewsIconButton
+        onClick={() => setOpen(true)}
+        compact={compact}
+        className={
+          hoverOnly
+            ? "shrink-0 self-center opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100"
+            : undefined
+        }
+      />
       {open && (
         <EpisodeReviewsDialog
           seriesImdbId={imdbId}

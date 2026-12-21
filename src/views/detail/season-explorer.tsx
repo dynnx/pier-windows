@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { CalendarDays, ChevronLeft, ChevronRight, Film } from "lucide-react";
+import { ArrowDown, CalendarDays, ChevronLeft, ChevronRight, Film } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { isGenericSeasonName } from "@/lib/season-name";
@@ -121,21 +121,23 @@ function SeasonPoster({
   );
 }
 
+// The season's own art, blurred into a soft wash behind the panel, so the colour matches the
+// poster beside it instead of showing a different picture.
 function SeasonBackdrop({ sources }: { sources: (string | undefined)[] }) {
   const [failed, setFailed] = useState<string[]>([]);
   const src = sources.find((source) => source && !failed.includes(source));
+  const cachedSrc = useProxiedImageSrc(src, { forceProxy: true, persistent: true });
   return src ? (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       <img
-        src={src}
+        src={cachedSrc}
         alt=""
         loading="lazy"
         decoding="async"
         onError={() => setFailed((previous) => [...previous, src])}
-        className="absolute inset-y-0 right-0 h-full w-3/4 object-cover opacity-60"
+        className="season-explorer-wash absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-canvas)_10%,color-mix(in_srgb,var(--color-canvas)_95%,transparent)_40%,color-mix(in_srgb,var(--color-canvas)_30%,transparent)_100%)]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-canvas/60 to-transparent" />
+      <div className="absolute inset-0 bg-[linear-gradient(100deg,color-mix(in_srgb,var(--color-canvas)_82%,transparent)_0%,color-mix(in_srgb,var(--color-canvas)_62%,transparent)_55%,color-mix(in_srgb,var(--color-canvas)_40%,transparent)_100%)]" />
     </div>
   ) : null;
 }
@@ -213,9 +215,10 @@ const SeasonCard = memo(function SeasonCard({
       onClick={() => onSelect(item.key)}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      className={`season-explorer-card flex w-[136px] shrink-0 snap-start flex-col items-stretch rounded-xl p-1 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-[164px] ${selected ? "bg-accent/10 text-ink ring-1 ring-accent" : "text-ink-muted hover:bg-ink/5 hover:text-ink"}`}
+      data-selected={selected || undefined}
+      className={`season-explorer-card group/season flex w-[128px] shrink-0 snap-start flex-col items-stretch rounded-xl text-start focus-visible:outline-none sm:w-[148px] ${selected ? "text-ink" : "text-ink-muted hover:text-ink"}`}
     >
-      <div className="aspect-[2/3] w-full shrink-0 overflow-hidden rounded-lg">
+      <div className="season-explorer-poster aspect-[2/3] w-full shrink-0 overflow-hidden rounded-xl bg-raised">
         <SeasonPoster
           src={poster}
           name={item.name}
@@ -233,7 +236,8 @@ const SeasonCard = memo(function SeasonCard({
           <span className={SEASON_LABEL_CLASS}>{label}</span>
         </div>
       )}
-      <p className="mt-1.5 truncate text-center text-[11.5px] leading-4 text-ink-subtle">{count}</p>
+      <p className="mt-1 truncate text-center text-[11.5px] leading-4 text-ink-subtle">{count}</p>
+      <span aria-hidden className="season-explorer-bar mx-auto mt-2 h-[3px] w-6 rounded-full bg-accent" />
     </button>
   );
 });
@@ -248,6 +252,7 @@ const SelectedSeasonPanel = memo(function SelectedSeasonPanel({
   panelId,
   direction,
   onPosterError,
+  showOverview,
 }: {
   active: PickerItem;
   detail?: TvdbSeasonDetails;
@@ -258,6 +263,8 @@ const SelectedSeasonPanel = memo(function SelectedSeasonPanel({
   panelId: string;
   direction: number;
   onPosterError: PosterError;
+  /** The show's own synopsis, shown when the season has none of its own. */
+  showOverview?: string;
 }) {
   const t = useT();
   const activeKey = active.key;
@@ -277,12 +284,12 @@ const SelectedSeasonPanel = memo(function SelectedSeasonPanel({
       id={panelId}
       aria-live="polite"
       aria-busy={loading}
-      className="relative min-w-0 overflow-hidden rounded-2xl border border-edge bg-canvas shadow-[0_12px_40px_-24px_rgba(0,0,0,0.5)]"
+      className="relative min-w-0 overflow-hidden rounded-2xl border border-edge-soft bg-canvas xl:flex-1 shadow-[0_24px_60px_-32px_rgba(0,0,0,0.7)]"
     >
       <div key={activeKey} className="season-explorer-transition" data-direction={direction}>
-        <SeasonBackdrop sources={[artwork?.background, background]} />
-        <div className="relative flex min-h-[260px] items-start gap-4 p-5 sm:min-h-[316px] sm:gap-5 sm:p-6">
-          <div className="aspect-[2/3] w-[104px] shrink-0 overflow-hidden rounded-xl shadow-lg sm:w-[164px]">
+        <SeasonBackdrop sources={[artwork?.background, poster, background]} />
+        <div className="relative flex min-h-[248px] items-start gap-4 p-5 sm:min-h-[280px] sm:gap-6 sm:p-6">
+          <div className="aspect-[2/3] w-[104px] shrink-0 overflow-hidden rounded-xl shadow-[0_16px_36px_-14px_rgba(0,0,0,0.75)] sm:w-[150px]">
             <SeasonPoster src={poster} name={active.name} onError={rejectPoster} />
           </div>
           <div className="min-w-0 flex-1 py-1">
@@ -315,11 +322,29 @@ const SelectedSeasonPanel = memo(function SelectedSeasonPanel({
                 <div className="h-2.5 w-full rounded bg-ink/10" />
                 <div className="h-2.5 w-3/4 rounded bg-ink/10" />
               </div>
-            ) : (
-              <p className="mt-3 text-[13px] leading-relaxed text-ink-subtle">
-                {t("No season synopsis available.")}
+            ) : showOverview ? (
+              <p className="mt-4 line-clamp-4 text-[14px] leading-relaxed text-ink-muted">
+                {showOverview}
               </p>
-            )}
+            ) : null}
+            <button
+              type="button"
+              onClick={(e) =>
+                e.currentTarget
+                  .closest("[data-episodes], [data-anime-episodes]")
+                  ?.querySelector('[data-scroll-anchor="detail-episodes"]')
+                  ?.scrollIntoView({
+                    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                      ? "auto"
+                      : "smooth",
+                    block: "start",
+                  })
+              }
+              className="mt-5 inline-flex h-9 items-center gap-2 rounded-full bg-[var(--studio-primary-bg,var(--color-ink))] px-4 text-[13px] font-semibold text-[var(--studio-primary-ink,var(--color-canvas))] transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]"
+            >
+              {t("See {label} episodes", { label: labelFor(active) ?? active.name })}
+              <ArrowDown size={14} strokeWidth={2.4} aria-hidden />
+            </button>
           </div>
         </div>
       </div>
@@ -332,11 +357,14 @@ export function SeasonExplorer({
   activeKey,
   onSelect,
   background,
+  overview,
 }: {
   data: ReturnType<typeof useSeasonExplorerView>;
   activeKey: string;
   onSelect: (key: string) => void;
   background?: string;
+  /** The show's synopsis, for seasons that have none of their own. */
+  overview?: string;
 }) {
   const t = useT();
   const titleId = useId();
@@ -538,16 +566,19 @@ export function SeasonExplorer({
       <h3 id={titleId} className="text-[22px] font-medium tracking-tight text-ink">
         {t("Seasons")}
       </h3>
-      <div
-        className={`grid min-w-0 grid-cols-1 items-start gap-5 ${active ? "xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]" : ""}`}
-      >
-        <div className="relative min-w-0" data-tauri-drag-region="false">
+      {/* The rail takes only the width its cards need (up to about half the row), so with a few
+          seasons the panel sits right beside them instead of across a wide gap. */}
+      <div className="flex min-w-0 flex-col items-stretch gap-5 xl:flex-row xl:items-start xl:gap-6">
+        <div
+          className="season-explorer-rail-wrap relative min-w-0 xl:max-w-[min(56%,820px)] xl:flex-none"
+          data-tauri-drag-region="false"
+        >
           <div
             id={titleId + "-rail"}
             ref={dragScroll.ref}
             onScroll={syncEdges}
             {...dragScroll.handlers}
-            className="season-explorer-rail flex min-w-0 cursor-grab select-none items-start snap-x snap-proximity gap-4 overflow-x-auto px-1 pb-3 pt-1 active:cursor-grabbing"
+            className="season-explorer-rail -mx-3 flex min-w-0 cursor-grab select-none items-start snap-x snap-proximity scroll-px-3 gap-4 overflow-x-auto px-3 pb-4 pt-3 active:cursor-grabbing"
             role="group"
             aria-labelledby={titleId}
           >
@@ -603,6 +634,7 @@ export function SeasonExplorer({
             panelId={panelId}
             direction={transition.direction}
             onPosterError={onPosterError}
+            showOverview={overview}
           />
         )}
       </div>

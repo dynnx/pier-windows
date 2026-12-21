@@ -903,10 +903,11 @@ export function AnimeView({ active = true }: { active?: boolean }) {
   return (
     <main
       ref={scrollCb}
-      className="studio-xt-top flex-1 overflow-y-auto overflow-x-hidden px-12 pt-28 pb-14"
+      data-art-page=""
+      className="studio-xt-top flex-1 overflow-y-auto overflow-x-hidden px-[var(--page-x,3rem)] pt-28 pb-14"
     >
       <ScrollRootContext.Provider value={scrollEl}>
-        <div {...contentDrag} className="flex flex-col gap-12">
+        <div {...contentDrag} data-page-rows="" className="flex flex-col gap-12">
           {announcement ? (
             <AnnouncementHero
               announcement={announcement}
@@ -926,7 +927,7 @@ export function AnimeView({ active = true }: { active?: boolean }) {
                 title={t("Tune anime")}
                 aria-label={t("Tune anime")}
                 style={{ top: "min(22%, 200px)" }}
-                className="group absolute end-[-3rem] z-20 flex flex-col items-center gap-2.5 rounded-s-xl border border-e-0 border-edge-soft/40 bg-canvas/55 py-4 pe-2 ps-2 text-ink-subtle opacity-45 backdrop-blur-md transition-all duration-300 hover:bg-canvas/85 hover:text-ink hover:opacity-100 hover:ps-3"
+                className="group absolute end-[calc(var(--page-x,3rem)*-1)] z-20 flex flex-col items-center gap-2.5 rounded-s-xl border border-e-0 border-edge-soft/40 bg-canvas/55 py-4 pe-2 ps-2 text-ink-subtle opacity-45 backdrop-blur-md transition-all duration-300 hover:bg-canvas/85 hover:text-ink hover:opacity-100 hover:ps-3"
               >
                 <SlidersHorizontal
                   size={15}
@@ -952,7 +953,7 @@ export function AnimeView({ active = true }: { active?: boolean }) {
             {editMode && animeHasCustomization(settings.animeRows) && (
               <button
                 onClick={() => update({ animeRows: { order: [], hidden: [], renamed: {} } })}
-                className="flex h-8 items-center gap-1.5 rounded-md border border-edge-soft/40 bg-canvas/80 px-2.5 text-[12px] font-medium text-ink-muted backdrop-blur-md transition-colors hover:bg-canvas hover:text-ink"
+                className="flex h-8 items-center gap-1.5 rounded-md border border-white/15 bg-black/60 px-2.5 text-[12px] font-medium text-white/90 shadow-[0_2px_12px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors hover:bg-black/75 hover:text-white"
               >
                 <RotateCcw size={12} strokeWidth={2.2} />
                 {t("Reset")}
@@ -963,7 +964,7 @@ export function AnimeView({ active = true }: { active?: boolean }) {
               className={`flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[12px] font-medium backdrop-blur-md transition-colors ${
                 editMode
                   ? "border-ink bg-ink text-canvas hover:opacity-90"
-                  : "border-edge-soft/40 bg-canvas/80 text-ink-muted hover:bg-canvas hover:text-ink"
+                  : "border-white/15 bg-black/60 text-white/90 shadow-[0_2px_12px_rgba(0,0,0,0.35)] hover:bg-black/75 hover:text-white"
               }`}
             >
               <PencilOutlineIcon size={12} />

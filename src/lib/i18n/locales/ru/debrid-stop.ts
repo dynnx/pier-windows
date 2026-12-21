@@ -1,0 +1,32 @@
+// The dialog for a torrent debrid can't play, and the switch that keeps torrents on debrid.
+const debridStop: Record<string, string> = {
+  "Debrid is offline": "Debrid не работает",
+  "Your video is paused and your place is saved.": "Видео на паузе, место сохранено.",
+  "Your debrid service isn't answering right now.": "Ваш debrid-сервис сейчас не отвечает.",
+  "Check your internet connection.": "Проверьте подключение к интернету.",
+  "Debrid doesn't have this one": "В debrid этого нет",
+  "Pick another source, or play it without debrid.": "Выберите другой источник или смотрите без debrid.",
+  "Pick another source.": "Выберите другой источник.",
+  "Check your debrid sign-in": "Проверьте вход в debrid",
+  "Debrid couldn't open this one": "Debrid не смог это открыть",
+  "No debrid service linked": "Debrid-сервис не подключён",
+  "\"Never play without debrid\" is on. Link a debrid service in Settings, or turn it off to play torrents without one.": "Включено «Никогда не воспроизводить без debrid». Подключите debrid-сервис в настройках или выключите этот пункт, чтобы смотреть торренты без него.",
+  "Debrid is back": "Debrid снова работает",
+  "You're back online": "Вы снова в сети",
+  "Your place is saved.": "Место сохранено.",
+  "You can play it now.": "Теперь можно смотреть.",
+  "Trying again…": "Повторная попытка…",
+  "Play without debrid": "Смотреть без debrid",
+  "Download without debrid": "Скачать без debrid",
+  "Playing without debrid lets other people sharing this file see your IP address.": "Без debrid другие люди, раздающие этот файл, видят ваш IP-адрес.",
+  "Never play without debrid": "Никогда не воспроизводить без debrid",
+  "Torrents only play through your debrid service, so nobody sharing the file sees your IP address.": "Торренты идут только через ваш debrid-сервис, поэтому никто из раздающих файл не видит ваш IP-адрес.",
+  "The key was rejected. Check that it was copied in full.": "Ключ отклонён. Проверьте, что он скопирован полностью.",
+  "This account has no active premium subscription.": "У этого аккаунта нет активной премиум-подписки.",
+  "This account has used up its traffic for now.": "Этот аккаунт пока исчерпал свой трафик.",
+  "The service is rate limiting requests. Try again in a moment.": "Сервис ограничивает число запросов. Попробуйте ещё раз чуть позже.",
+  "The service couldn't produce a download link for this file.": "Сервис не смог создать ссылку для скачивания этого файла.",
+  "It sent an answer Pier couldn't read.": "Pier не смог прочитать его ответ.",
+};
+
+export default debridStop;

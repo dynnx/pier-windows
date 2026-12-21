@@ -1,7 +1,9 @@
 import { AvatarImage } from "@/components/avatar-image";
 import { useCloudState } from "@/lib/cloud/use-github-account";
 import { useT } from "@/lib/i18n";
-import { type Profile } from "@/lib/profiles";
+import { isNuvioProviderActive } from "@/lib/nuvio/nuvio-client";
+import { isPlaceholderName, type Profile } from "@/lib/profiles";
+import { useSettings } from "@/lib/settings";
 import type { User } from "@/lib/stremio";
 
 export function ProfileAvatar({
@@ -47,4 +49,33 @@ export function SubtitleText() {
   const t = useT();
   const { user } = useCloudState();
   return <>{user ? t("Synced as {name}", { name: user.login }) : t("Not synced")}</>;
+}
+
+/**
+ * Whose profile is on: the name and picture the profile row shows, and the profile menu's header
+ * with it. A Nuvio account has its own pictures, so the Stremio account's are left out there.
+ */
+export function useAccountIdentity(user: User | null, activeProfile: Profile | null) {
+  const t = useT();
+  const { settings } = useSettings();
+  const isNuvio =
+    settings.accountProvider === "nuvio" ||
+    (typeof isNuvioProviderActive === "function" ? isNuvioProviderActive() : false);
+  const harborAvatar = settings.harborAvatar?.startsWith("/kids/avatars/")
+    ? null
+    : settings.harborAvatar;
+  const isPlaceholder =
+    typeof isPlaceholderName === "function" ? isPlaceholderName(activeProfile?.name) : false;
+  const fromAccount = user?.fullname ?? user?.email?.split("@")[0];
+  const name = isNuvio
+    ? activeProfile?.name || t("profile.fallback")
+    : isPlaceholder
+      ? (fromAccount ?? activeProfile?.name ?? t("profile.fallback"))
+      : (activeProfile?.name ?? fromAccount ?? t("profile.fallback"));
+  return {
+    name,
+    isNuvio,
+    avatarUser: isNuvio ? null : user,
+    fallbackAvatar: isNuvio ? null : harborAvatar,
+  };
 }

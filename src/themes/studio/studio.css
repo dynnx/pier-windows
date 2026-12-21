@@ -101,10 +101,10 @@
   --studio-active: color-mix(in srgb, #fff 14%, var(--color-canvas));
   --studio-primary-bg: #fff;
   --studio-panel-bg: rgb(34 36 43 / 0.66);
-  --studio-night: #0c0d10;
-  --studio-night-surface: #14161a;
-  --studio-night-card: #1d1f25;
-  --studio-night-raised: #282b32;
+  --studio-night: #16171a;
+  --studio-night-surface: #1d1f23;
+  --studio-night-card: #26282d;
+  --studio-night-raised: #313339;
 }
 
 /* ───────────────────────── Keyframes ───────────────────────── */
@@ -374,6 +374,28 @@
   }
 }
 
+/* The panel folded down to icons: 40px buttons 6px apart with 10px corners, the name in a
+   tooltip to the right. Before the arranging sizes below, which win while the menu is arranged. */
+[data-icon-rail] {
+  --studio-rail-row: 40px;
+  --studio-rail-item-w: 40px;
+  --studio-rail-gap: 6px;
+  --studio-rail-top: 14px;
+}
+@media (max-height: 760px) {
+  [data-icon-rail] {
+    --studio-rail-row: 36px;
+    --studio-rail-gap: 4px;
+    --studio-rail-top: 10px;
+  }
+}
+[data-icon-rail] .studio-rail-item:not(.rounded-full) {
+  border-radius: 10px;
+}
+[data-icon-rail] [data-rail-foot] {
+  row-gap: 6px;
+}
+
 /* While the menu is being arranged it shows every page, so the rows get small. */
 [data-rail-editing] {
   --studio-rail-row: 30px;
@@ -388,17 +410,13 @@
 
 /* Watch Together opens beside the rail's own button. Aero's dock and the player (no menu on
    screen) keep it in the top corner. */
-:root:not([data-theme-preset="studio-aero"]):not([data-chrome-hidden="true"])[data-theme-layout="studio"]
+:root:not([data-theme-preset="studio-aero"]):not(
+    [data-chrome-hidden="true"]
+  )[data-theme-layout="studio"]
   [data-together-shell] {
   top: auto;
   bottom: 16px;
   inset-inline: calc(var(--studio-rail-w) + 8px) auto;
-}
-
-/* A group's pages under its name, while the rail shows names. */
-.studio-rail-sub {
-  height: 34px;
-  font-size: 14px;
 }
 
 /* An open title in the rail, while it is the one on screen. */
@@ -416,7 +434,7 @@
 }
 :root[data-studio-panel] {
   --studio-rail-w: 228px;
-  --studio-page-x: 24px;
+  --studio-page-x: 32px;
   --studio-rail-row: 38px;
   --studio-rail-gap: 2px;
   --studio-rail-top: 0px;
@@ -485,8 +503,7 @@
    again on every scrolled frame and jumps. The same colours, but solid. */
 :root[data-in-browser] [data-panel-glass],
 :root[data-in-browser] [data-rail-show] {
-  background:
-    linear-gradient(var(--studio-panel-bg), var(--studio-panel-bg)), var(--color-canvas);
+  background: linear-gradient(var(--studio-panel-bg), var(--studio-panel-bg)), var(--color-canvas);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -542,29 +559,8 @@
   mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
 }
 
-/* Library and More fold open in place. */
-.studio-rail-fold {
-  display: grid;
-  grid-template-rows: 0fr;
-  flex-shrink: 0;
-  transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.studio-rail-fold[data-open] {
-  grid-template-rows: 1fr;
-}
-.studio-rail-fold > div {
-  overflow: hidden;
-  min-height: 0;
-}
-[data-studio-menu-panel] .studio-rail-sub,
-[data-studio-menu-panel] .studio-rail-fold button {
-  height: 34px;
-  padding-inline-start: 42px;
-  font-size: 15px;
-}
 @media (prefers-reduced-motion: reduce) {
-  .studio-rail-mark,
-  .studio-rail-fold {
+  .studio-rail-mark {
     transition: none;
   }
 }
@@ -603,6 +599,38 @@
   backdrop-filter: none;
   box-shadow: none;
 }
+/* The artwork's colors run on behind the open menu. Pulled out over a page it stays solid. */
+:root[data-living-color][data-studio-panel="shown"]
+  [data-studio-menu-panel="classic"]
+  > [data-panel-glass] {
+  background: rgb(0 0 0 / 0.34);
+}
+/* Pages that paint their own black let the color through instead. */
+:root[data-living-color] .harbor-layer-active main:is(.bg-canvas, .media-start-scroll),
+:root[data-living-color] .harbor-layer-active .harbor-settings-shell,
+:root[data-living-color] .harbor-layer-active > .h-full.bg-canvas,
+:root[data-living-color] .harbor-layer-active main > .harbor-bleed-stremio.bg-canvas {
+  background-color: transparent;
+}
+/* Their banners end in that black, so the picture and its shade fade out instead. */
+:root[data-living-color] .living-fade,
+:root[data-living-color]
+  .harbor-layer-active
+  .harbor-bleed-stremio
+  > :is(img, [class*="from-canvas"], [class*="to-canvas"]) {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+/* The bar a scrolled page slides under starts beside the menu and lets the color through. */
+:root[data-living-color][data-studio-panel="shown"][data-studio-menu="classic"]
+  [data-studio-topbar-fill] {
+  inset-inline-start: var(--studio-rail-w);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-canvas) 92%, transparent) 55%,
+    transparent
+  );
+}
 [data-studio-menu-panel="classic"][data-away] {
   translate: -250px 0;
 }
@@ -622,7 +650,9 @@
   font-size: 16px;
 }
 /* The old menu's small gaps between its groups. */
-[data-studio-menu-panel="classic"]:not([data-rail-editing]) .studio-rail-list :is([data-harbor-nav="discover"], [data-rail-group="library"]) {
+[data-studio-menu-panel="classic"]:not([data-rail-editing])
+  .studio-rail-list
+  :is([data-harbor-nav="discover"], [data-rail-group="library"]) {
   margin-top: 12px;
 }
 [data-studio-menu-panel="classic"] .studio-rail-mark {
@@ -632,10 +662,6 @@
 }
 [data-studio-menu-panel="classic"] [data-harbor-search] {
   background: color-mix(in srgb, var(--color-ink) 6%, transparent);
-}
-[data-studio-menu-panel="classic"] .studio-rail-sub,
-[data-studio-menu-panel="classic"] .studio-rail-fold button {
-  padding-inline-start: 50px;
 }
 
 /* Home's banner runs on under the panel; its rows keep their place beside it. Home is the one page
@@ -651,17 +677,204 @@
 :root[data-studio-panel] [data-studio-hero] > .absolute.bottom-0 {
   padding-inline-start: calc(var(--studio-rail-w) + var(--studio-home-x));
 }
-/* The classic menu is solid, so the banner starts beside it. */
-:root[data-studio-menu="classic"][data-studio-panel="shown"] main[style*="--studio-home-x"] {
+/* Without the colour blend the classic menu is solid, so the banner starts beside it. */
+:root:not([data-living-color])[data-studio-menu="classic"][data-studio-panel="shown"]
+  main[style*="--studio-home-x"] {
   margin-inline-start: 0;
   padding-inline-start: var(--studio-home-x);
 }
-:root[data-studio-menu="classic"][data-studio-panel="shown"] [data-studio-hero] {
+:root:not([data-living-color])[data-studio-menu="classic"][data-studio-panel="shown"]
+  [data-studio-hero] {
   width: 100%;
   margin-inline-start: 0;
 }
-:root[data-studio-menu="classic"][data-studio-panel="shown"] [data-studio-hero] > .absolute.bottom-0 {
+:root:not([data-living-color])[data-studio-menu="classic"][data-studio-panel="shown"]
+  [data-studio-hero]
+  > .absolute.bottom-0 {
   padding-inline-start: var(--studio-home-x);
+}
+
+/* ───────────────────────── Menus ─────────────────────────
+   The lists beside the rail, the profile menu and Studio's other pop-up menus share one look: a
+   rounded sheet that grows out of the button that opened it, rows with a quiet icon in front. */
+@keyframes studio-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.studio-menu {
+  border-radius: 14px;
+  animation: studio-menu-in 180ms var(--studio-ease) both;
+}
+.studio-menu .studio-menu-row {
+  border-radius: 9px;
+}
+.studio-menu-row .studio-menu-icon {
+  color: var(--color-ink-muted);
+  transition: color 100ms;
+}
+.studio-menu-row:is(:hover, :focus-visible, [aria-current="page"]) .studio-menu-icon {
+  color: var(--color-ink);
+}
+
+/* The sheet under the lists beside the rail, the profile menu and the bell's card: tinted from the
+   page's own black rather than a bluer grey, with white text and grey icons and no coloured accent.
+   With Transparency on it frosts what it covers without boosting its colours, so a red poster under
+   it does not turn it red. */
+/* Worked out once on the page's root: some menus redefine the canvas colour inside them. */
+:root {
+  --studio-sheet: color-mix(in srgb, #fff 5%, var(--color-canvas));
+}
+:root[data-theme-mode="light"] {
+  --studio-sheet: color-mix(in srgb, #fff 70%, var(--color-canvas));
+}
+.studio-sheet,
+html:root[data-theme-layout="studio"]
+  :is(.context-menu-surface, .harbor-profile-dropdown, .harbor-status-picker) {
+  --studio-line: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  --studio-hover: color-mix(in srgb, var(--color-ink) 7%, transparent);
+  --studio-on: color-mix(in srgb, var(--color-ink) 11%, transparent);
+  color: var(--color-ink);
+  background: var(--studio-sheet);
+  border-color: transparent;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 0 0 1px var(--studio-line),
+    0 24px 60px -18px rgb(0 0 0 / 0.75);
+}
+/* A light theme's sheet is its own white, lifted by the shadow alone. */
+html:root[data-theme-mode="light"]
+  :is(
+    .studio-sheet,
+    [data-theme-layout="studio"] .context-menu-surface,
+    [data-theme-layout="studio"] .harbor-profile-dropdown,
+    [data-theme-layout="studio"] .harbor-status-picker
+  ) {
+  box-shadow:
+    0 0 0 1px var(--studio-line),
+    0 18px 50px -18px rgb(0 0 0 / 0.3);
+}
+.studio-sheet .studio-menu-line {
+  background: var(--studio-line);
+}
+:root[data-living-color] .studio-sheet,
+html:root[data-living-color][data-theme-layout="studio"]
+  :is(.context-menu-surface, .harbor-profile-dropdown, .harbor-status-picker) {
+  background: color-mix(in srgb, var(--studio-sheet) 84%, transparent);
+  -webkit-backdrop-filter: blur(40px) saturate(1.15);
+  backdrop-filter: blur(40px) saturate(1.15);
+}
+/* A normal browser draws no blur (index.css), so the sheet stays nearly solid there. */
+:root[data-in-browser][data-living-color] .studio-sheet,
+html:root[data-in-browser][data-living-color][data-theme-layout="studio"]
+  :is(.context-menu-surface, .harbor-profile-dropdown, .harbor-status-picker) {
+  background: color-mix(in srgb, var(--studio-sheet) 96%, transparent);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-living-color] .studio-sheet,
+  html:root[data-living-color][data-theme-layout="studio"]
+    :is(.context-menu-surface, .harbor-profile-dropdown, .harbor-status-picker) {
+    background: var(--studio-sheet);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* A row gives a little under the pointer, so a click is felt before the menu goes. */
+.studio-menu-row,
+.studio-press {
+  transition-property: background-color, color, transform;
+}
+.studio-menu-row:active,
+.studio-press:active {
+  transform: scale(0.98);
+}
+.studio-menu-row:active {
+  background-color: var(--studio-on);
+}
+@keyframes studio-menu-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.studio-menu[data-closing] {
+  animation: studio-menu-out 110ms ease-in both;
+  pointer-events: none;
+}
+
+/* Music in a list, while a song plays: three bars that rise and fall out of step. */
+.studio-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  flex: none;
+}
+.studio-eq > span {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--color-ink-muted);
+  transform-origin: bottom;
+  animation: studio-eq 900ms ease-in-out infinite alternate;
+}
+.studio-eq > span:nth-child(2) {
+  animation-delay: -300ms;
+}
+.studio-eq > span:nth-child(3) {
+  animation-delay: -600ms;
+}
+@keyframes studio-eq {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* The icon rail's Search lines up with the open panel's, and so do the pages under it. */
+[data-studio-rail][data-icon-rail] [data-harbor-search] {
+  margin-block: -4px 14px;
+}
+
+/* ───────────────────────── Transparency ─────────────────────────
+   With Transparency on, the colour behind the pages runs on behind the menus, lists and drawers
+   too: they turn to frosted glass instead of a solid sheet. The rail lets it through as well. */
+:root[data-living-color] :is(.studio-glass, .harbor-profile-dropdown, .context-menu-surface) {
+  background: var(--studio-panel-bg);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+}
+:root[data-living-color] [data-studio-rail][data-icon-rail] {
+  background: rgb(0 0 0 / 0.34);
+}
+/* Pulled out over a page, the hidden menu frosts what it covers instead of turning solid. */
+:root[data-living-color][data-studio-panel="hidden"]
+  [data-studio-menu-panel="classic"]
+  > [data-panel-glass] {
+  background: var(--studio-panel-bg);
+  -webkit-backdrop-filter: blur(34px) saturate(1.7);
+  backdrop-filter: blur(34px) saturate(1.7);
+}
+/* A normal browser draws no blur (index.css), so the tint carries the contrast there on its own. */
+:root[data-in-browser][data-living-color]
+  :is(.studio-glass, .harbor-profile-dropdown, .context-menu-surface) {
+  background: color-mix(in srgb, var(--color-elevated) 90%, transparent);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-living-color] :is(.studio-glass, .harbor-profile-dropdown, .context-menu-surface) {
+    background: var(--color-elevated);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 /* ───────────────────────── Chrome under the Studio layout ───────────────────────── */
@@ -685,6 +898,9 @@
   .studio-anim-fade-in,
   .studio-anim-fade-up,
   .studio-anim-pop,
+  .studio-menu,
+  .studio-menu[data-closing],
+  .studio-eq > span,
   .studio-anim-panel,
   .studio-anim-panel-out,
   .studio-anim-drawer,
@@ -717,4 +933,20 @@
 /* Set by useWindowButtonsOver while a drawer or the music player starts at the rail. */
 :root[data-window-buttons-over] [data-studio-mac-dots] {
   z-index: 121;
+}
+
+/* ───────────────────────── Empty pages ───────────────────────── */
+
+/* Older pages draw "nothing here" as a dashed box with an icon tile. Studio shows only the words. */
+[data-theme-layout="studio"] .border-dashed.text-center {
+  border-color: transparent;
+  background: none;
+}
+[data-theme-layout="studio"] .border-dashed.text-center > svg:first-child,
+[data-theme-layout="studio"] .border-dashed.text-center > span:first-child:has(> svg:only-child),
+[data-theme-layout="studio"] .border-dashed.text-center > div:first-child:has(> svg:only-child) {
+  display: none;
+}
+[data-theme-layout="studio"] .studio-xt-wide {
+  max-width: none;
 }

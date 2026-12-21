@@ -4,6 +4,7 @@ import type { TmdbDetail } from "@/lib/providers/tmdb/tmdb-details";
 import type { MediaServerConnection } from "@/lib/media-server/types";
 import { useProxiedImageSrc } from "@/lib/remote-image-proxy";
 import { MetaAwardsCorner } from "@/components/meta-awards-corner";
+import { useBpTitleAwards } from "./bp-awards-row";
 import { MovieReleaseCountdowns } from "@/views/detail/movie-release-countdowns";
 import { bpBoxCss, bpBoxPx, bpCardArt, type BpArtBox } from "../bp-art";
 import { BpArt } from "../bp-art-img";
@@ -70,6 +71,8 @@ export function BpStudioHero({
 }) {
   const t = useBpT();
   const [badLogo, setBadLogo] = useState<string | null>(null);
+  // The same awards have a row of their own further down the page.
+  const awardsBelow = useBpTitleAwards(meta, imdbId).length > 0;
   const anime = meta.type === "anime" || meta.id.startsWith("kitsu:") || meta.id.startsWith("mal:");
   const kind = anime ? t("Anime") : meta.type === "movie" ? t("Movie") : t("Series");
   const facts = [kind, ...bpFacts(meta, detail)].join(" · ");
@@ -128,9 +131,11 @@ export function BpStudioHero({
             {showKeyNote && <BpTmdbKeyNote />}
           </div>
           {/* The corner is made to float over a page. Here it stands beside the text instead. */}
-          <div className="pointer-events-none max-w-[min(26vw,360px)] shrink-0 [&>div:not(:empty)]:ps-[clamp(20px,2.4vw,44px)] [&>div]:static [&>div]:max-w-none">
-            <MetaAwardsCorner meta={meta} imdbId={imdbId} />
-          </div>
+          {!awardsBelow && (
+            <div className="pointer-events-none max-w-[min(26vw,360px)] shrink-0 [&>div:not(:empty)]:ps-[clamp(20px,2.4vw,44px)] [&>div]:static [&>div]:max-w-none">
+              <MetaAwardsCorner meta={meta} imdbId={imdbId} />
+            </div>
+          )}
         </div>
       </div>
     </div>

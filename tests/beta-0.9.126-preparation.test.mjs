@@ -39,6 +39,8 @@ test("beta 0.9.126 notes load offline without substituting stable notes", async 
       },
     },
     "./bundled-release-notes.json": { default: notes },
+    // Bundled notes are for builds that are not Harbor Plus (the Google TV app among them).
+    "./plus-build": { IS_HARBOR_PLUS: false },
   };
   const { outputText } = ts.transpileModule(read("src/lib/updater/release-notes.ts"), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },

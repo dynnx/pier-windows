@@ -13,11 +13,11 @@ import { useSettings } from "@/lib/settings";
 import { useViewActions } from "@/lib/view";
 import { MIX_FOCUS, MIX_RADIUS } from "./wide-card";
 
-// Two digits are as high as they can be while the 0 still shows past the poster.
-const ONE = { fontSize: "58.4cqw", insetInlineStart: 0, width: "41cqw" };
-const TWO = { fontSize: "46cqw", insetInlineStart: "-3cqw", width: "46cqw" };
+// The number's last stroke tucks under the poster's edge; two digits run smaller so the 0 still shows.
+const ONE = { fontSize: "58cqw", insetInlineStart: 0, width: "35cqw" };
+const TWO = { fontSize: "44cqw", insetInlineStart: "-5cqw", width: "41cqw" };
 
-/** Top 10: a solid quiet number, partly behind its poster. */
+/** Top 10: an outlined white number, partly behind its poster, so the posters sit close. */
 export const MixRankCard = memo(function MixRankCard({ meta, rank }: { meta: Meta; rank: number }) {
   const { openMeta } = useViewActions();
   const { open } = useContextMenu();
@@ -38,7 +38,7 @@ export const MixRankCard = memo(function MixRankCard({ meta, rank }: { meta: Met
       aria-label={`${rank}. ${meta.name}`}
       title={meta.name}
       data-no-card-ring
-      className={`mix-card relative block w-full min-w-0 ps-[30.7%] ${MIX_RADIUS} ${MIX_FOCUS}`}
+      className={`mix-card relative block w-full min-w-0 ps-[22%] ${MIX_RADIUS} ${MIX_FOCUS}`}
       style={{ containerType: "inline-size" }}
     >
       <span

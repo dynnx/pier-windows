@@ -36,14 +36,8 @@ export function LibraryRepairRow() {
     }
   };
 
-  if (!authKey) {
-    return (
-      <ActionRow
-        label={t("Repair library")}
-        sub={t("Sign in to Stremio first. The repair scans only the active profile's library.")}
-      />
-    );
-  }
+  // Repairs a Stremio library, so it shows only once a Stremio account is connected.
+  if (!authKey) return null;
 
   const statusLine = (() => {
     if (error) return t("Failed: {error}", { error });
@@ -138,14 +132,7 @@ export function AnimeRepairRow() {
     }
   };
 
-  if (!authKey) {
-    return (
-      <ActionRow
-        label={t("Repair anime library")}
-        sub={t("Sign in to Stremio first. This scans the active profile's library.")}
-      />
-    );
-  }
+  if (!authKey) return null;
 
   const names =
     found

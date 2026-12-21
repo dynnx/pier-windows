@@ -71,6 +71,7 @@ export type HotkeyId =
   | "globalSearchFocus"
   | "globalSettingsOpen"
   | "globalSearchOverlay"
+  | "globalJump"
   | "globalRoomNext"
   | "globalRoomPrev"
   | "globalRoomDigits"
@@ -91,6 +92,9 @@ export type HotkeyDef = {
   defaultBinding: string;
   group?: string;
 };
+
+// The keyboard in front of the person, so a browser on a Mac counts too.
+const ON_MAC = typeof navigator !== "undefined" && /^Mac/i.test(navigator.platform ?? "");
 
 export const HOTKEYS: HotkeyDef[] = [
   {
@@ -115,7 +119,16 @@ export const HOTKEYS: HotkeyDef[] = [
     group: "Navigation",
     label: "Open search",
     description: "Open or close the search overlay.",
-    defaultBinding: "ctrl+k",
+    // Cmd+K and Ctrl+K belong to the jump bar. A Mac keeps Ctrl+K for search, where they differ.
+    defaultBinding: ON_MAC ? "ctrl+k" : "ctrl+shift+k",
+  },
+  {
+    id: "globalJump",
+    scope: "Global",
+    group: "Navigation",
+    label: "Jump to",
+    description: "Find a page, setting, title, channel or team from anywhere. Off in the player.",
+    defaultBinding: ON_MAC ? "meta+k" : "ctrl+k",
   },
   {
     id: "globalRoomNext",

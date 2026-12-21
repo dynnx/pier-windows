@@ -19,3 +19,34 @@ export function bookFetch(
 ): Promise<Response> {
   return safeFetchBytes(url, init, timeoutMs, MAX_PAGE_BYTES);
 }
+
+/** The biggest book that is opened. A scan full of pictures would use up a TV's memory. */
+export const MAX_BOOK_BYTES = 24 * 1024 * 1024;
+
+/**
+ * Stops after `ms`, or as soon as `signal` does. The TV's browser is too old for
+ * AbortSignal.timeout and AbortSignal.any.
+ */
+export async function withBookDeadline<T>(
+  ms: number,
+  signal: AbortSignal | undefined,
+  run: (signal: AbortSignal) => Promise<T>,
+): Promise<T> {
+  const control = new AbortController();
+  const stop = () => control.abort();
+  if (signal?.aborted) stop();
+  signal?.addEventListener("abort", stop);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      stop();
+      reject(new Error("The site took too long to answer."));
+    }, ms);
+  });
+  try {
+    return await Promise.race([run(control.signal), late]);
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", stop);
+  }
+}

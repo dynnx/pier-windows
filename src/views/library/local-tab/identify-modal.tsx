@@ -195,7 +195,10 @@ export function IdentifyModal({
           ))}
         </div>
 
-        <div className="flex items-center gap-2.5 rounded-2xl border border-edge-soft bg-canvas/50 px-3.5">
+        <div
+          data-search-box=""
+          className="flex items-center gap-2.5 rounded-2xl border border-edge-soft bg-canvas/50 px-3.5"
+        >
           <Search size={16} className="shrink-0 text-ink-subtle" />
           <input
             value={query}

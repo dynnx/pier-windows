@@ -36,7 +36,7 @@ export function ServiceView({ service }: { service: StreamingService }) {
 
   return (
     <main ref={scrollRef} className="absolute inset-0 overflow-y-auto pb-14">
-      <div className="studio-xt-top studio-xt-px relative px-12 pt-28 pb-6">
+      <div className="studio-xt-top studio-xt-px relative px-[var(--page-x,3rem)] pt-28 pb-6">
         <div
           aria-hidden
           className="harbor-service-glow harbor-bleed-stremio pointer-events-none absolute inset-0"
@@ -65,7 +65,7 @@ export function ServiceView({ service }: { service: StreamingService }) {
       <CategoryPills active={category} onChange={setCategory} />
       <CategoryFab active={category} onChange={setCategory} />
 
-      <div className="px-12 pt-10">
+      <div className="px-[var(--page-x,3rem)] pt-10">
         {loading && (
           <div
             className="grid gap-x-5 gap-y-9"
@@ -225,7 +225,7 @@ function CategoryPills({
   };
 
   return (
-    <div className="px-12 pt-4">
+    <div className="px-[var(--page-x,3rem)] pt-4">
       <div className="group/pills relative">
         <div
           ref={trackRef}

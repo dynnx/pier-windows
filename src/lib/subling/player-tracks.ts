@@ -1,4 +1,5 @@
 import type { TrackInfo } from "@/lib/player/bridge";
+import { isImageSubTrack } from "@/lib/player/sub-format";
 
 /** "fr", "fre", "fra", "fr-FR" → "fr". */
 export function baseLanguage(code: string | undefined): string {
@@ -18,7 +19,8 @@ export function trackAddress(track: TrackInfo): string | null {
 /**
  * The subtitles Subling gets: the one chosen in Harbor, and the first readable one in the
  * language being learned and in the person's own, for the line underneath. None when subtitles
- * are off in Harbor.
+ * are off in Harbor. One made of pictures has no words to read, so it only stands in while there
+ * is nothing else.
  */
 export function tracksForSubling(
   tracks: TrackInfo[],
@@ -26,7 +28,7 @@ export function tracksForSubling(
 ): TrackInfo[] {
   const chosen = tracks.find((track) => track.selected);
   if (!chosen) return [];
-  const list = [chosen];
+  const list = isImageSubTrack(chosen) ? [] : [chosen];
   for (const wanted of [languages.learning, languages.native]) {
     const language = baseLanguage(wanted);
     if (!language || list.some((track) => baseLanguage(track.lang) === language)) continue;
@@ -34,12 +36,13 @@ export function tracksForSubling(
       (track) =>
         !track.secondary &&
         !track.forced &&
+        !isImageSubTrack(track) &&
         baseLanguage(track.lang) === language &&
         trackAddress(track) !== null,
     );
     if (other) list.push(other);
   }
-  return list;
+  return list.length > 0 ? list : [chosen];
 }
 
 /** The picture inside a player of this size, as the video is fitted into it. */

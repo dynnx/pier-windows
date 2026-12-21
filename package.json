@@ -1,6 +1,6 @@
 {
   "name": "harbor",
-  "version": "1.1.0",
+  "version": "1.6.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -8,6 +8,7 @@
     "check": "vp check",
     "dev": "node scripts/pdfjs-assets.mjs && node scripts/capstan-stage.mjs --dev && vite --config vite.config.ts",
     "build": "node scripts/pdfjs-assets.mjs && tsc -b && vite build",
+    "build:web": "node scripts/pdfjs-assets.mjs && tsc -b && vite build --mode web",
     "build:desktop": "node scripts/pdfjs-assets.mjs && node scripts/capstan-stage.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "check:settings": "node scripts/check-settings.mjs",

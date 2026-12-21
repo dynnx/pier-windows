@@ -41,8 +41,11 @@ export function useHideAnimeRows<T extends { metas: Meta[] }>(rows: T[]): T[] {
   }, [on, rows]);
   return useMemo(() => {
     if (!on) return rows;
+    // A row that came in empty loads its own titles later, so it is not emptied by this.
     return rows
-      .map((r) => ({ ...r, metas: r.metas.filter((m) => !metaLooksAnime(m)) }))
-      .filter((r) => r.metas.length > 0);
+      .map((r) =>
+        r.metas.length === 0 ? r : { ...r, metas: r.metas.filter((m) => !metaLooksAnime(m)) },
+      )
+      .filter((r, i) => r.metas.length > 0 || rows[i].metas.length === 0);
   }, [on, rows, version]);
 }

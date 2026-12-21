@@ -82,5 +82,8 @@ export function registerEBookSyncSection(): void {
   // Dirty hooks. Both fire during sync's own apply path too; the engine's sent-hash
   // suppresses the re-push because the value it reads back matches what just landed.
   subscribeEBookSources(() => markSectionDirty("ebook"));
-  window.addEventListener("harbor:ebook-resume", () => markSectionDirty("ebook"));
+  // Registered when sync-runner is imported, which code without a window (tests) can reach too.
+  if (typeof window !== "undefined") {
+    window.addEventListener("harbor:ebook-resume", () => markSectionDirty("ebook"));
+  }
 }

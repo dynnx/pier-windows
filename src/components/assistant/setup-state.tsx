@@ -1,4 +1,4 @@
-import { KeyRound, Sparkles } from "lucide-react";
+import { KeyRound } from "lucide-react";
 import { Button } from "@/components/studio";
 import { useT } from "@/lib/i18n";
 
@@ -17,11 +17,11 @@ export function SetupState({
         compact ? "max-w-[300px] gap-3 py-10" : "max-w-[420px] gap-4 py-16"
       }`}
     >
-      <div className="grid h-12 w-12 place-items-center rounded-[var(--studio-radius-lg)] bg-elevated text-ink">
-        <Sparkles size={22} strokeWidth={1.75} />
-      </div>
       <div className="flex flex-col gap-1.5">
-        <h2 className="text-[length:var(--studio-text-section)] font-semibold text-ink">
+        <h2
+          data-studio-heading
+          className="text-[length:var(--studio-text-section)] font-semibold text-ink"
+        >
           {t("Set up the assistant")}
         </h2>
         <p className="text-[13.5px] leading-[1.55] text-ink-muted">

@@ -15,6 +15,7 @@ import {
   LibraryBig,
   Lock,
   PanelLeft,
+  PanelLeftOpen,
   Search,
   type LucideIcon,
 } from "lucide-react";
@@ -37,9 +38,11 @@ import { useSearchActions, useSearchOpen } from "@/lib/search-context";
 import { useSettings } from "@/lib/settings";
 import { useView, useViewActions, type View } from "@/lib/view";
 import { useSidebarNavigation } from "../context-page-navigation";
+import { openJump } from "@/lib/jump/jump-store";
 import { RAIL_ICON_WEIGHT, railIcon } from "./rail-icons";
+import { useMusicNowPlaying } from "@/lib/music/use-now-playing";
 import { useStudioRailActions, type StudioRailAction } from "./rail-actions";
-import { FlyoutRow, RailFlyout, flyoutRowClass } from "./rail-flyout";
+import { FlyoutRow, FlyoutSeparator, RailFlyout, flyoutRowClass } from "./rail-flyout";
 import { RailFoot, type OpenFlyout } from "./rail-foot";
 import { groupRailEntries, type RailGroupId } from "./rail-groups";
 import {
@@ -50,6 +53,7 @@ import {
   railItemClass,
   studioMenuStyle,
   studioRailCanOpen,
+  useIconRail,
   useMenuHidden,
   useRailOpen,
   usePanelAttribute,
@@ -66,7 +70,14 @@ const GROUP_BUTTONS: Record<RailGroupId, { label: string; icon: LucideIcon }> = 
 
 /** The icon of a row in the panel. */
 const ROW_ICON = 20;
-const ICON = { size: 22, strokeWidth: RAIL_ICON_WEIGHT, className: "shrink-0", "aria-hidden": true } as const;
+/** The icon of a page in a group's list, a little smaller than its group's. */
+const FOLD_ICON = 18;
+const ICON = {
+  size: 22,
+  strokeWidth: RAIL_ICON_WEIGHT,
+  className: "shrink-0",
+  "aria-hidden": true,
+} as const;
 
 /**
  * The Studio rail: the main pages, Search, then the groups Library and More, and at
@@ -80,11 +91,13 @@ export function StudioRail() {
   const { locked, unlock } = useParental();
   const { settings } = useSettings();
   const canOpen = studioRailCanOpen(settings.theme.preset);
-  const open = canOpen;
   const menu = useMenuHidden();
-  const hidden = open && menu.hidden;
-  // On a phone the panel lies over the page, so the page keeps its full width.
+  // Collapsing folds the panel down to its icon rail. On a phone the panel lies over the page
+  // instead, so there it still hides and the page keeps its full width.
   const style = studioMenuStyle(settings.studioMenuStyle);
+  const iconRail = canOpen && menu.hidden && !menu.phone;
+  const open = canOpen && !iconRail;
+  const hidden = open && menu.hidden;
   usePanelAttribute(open ? (hidden || menu.phone ? "hidden" : "shown") : null, style);
   const { phone, setHidden } = menu;
   const hideOnPhone = useRef(() => {});
@@ -113,12 +126,11 @@ export function StudioRail() {
   const away = hidden && !peek.out;
   const { pinned, groups, account } = groupRailEntries(entries);
   const assistant = extras.filter(
-    (a) => a.slot === "bottom" && !(a.id === "assistant" && settings.studioRailHidden.includes("assistant")),
+    (a) =>
+      a.slot === "bottom" &&
+      !(a.id === "assistant" && settings.studioRailHidden.includes("assistant")),
   );
   const here = groups.find((g) => g.entries.some((entry) => entry.item.view === view))?.id ?? null;
-  // In the panel one group at a time is unfolded.
-  const [unfolded, setUnfolded] = useState<RailGroupId | null>(null);
-
   const go = (target: View, gated?: boolean) => {
     closeFlyout();
     if (gated) setPendingPinView(target);
@@ -140,17 +152,21 @@ export function StudioRail() {
       onSelect={() => go(entry.item.view, entry.gated)}
     />
   );
-  const pagesOf = (id: RailGroupId, look: PageLook) => {
+  /** `apart`: a line sets the actions (Assistant) off from the pages, as the list beside the rail does. */
+  const pagesOf = (id: RailGroupId, look: PageLook, apart = false) => {
     const actions = id === "more" ? assistant : [];
+    const pages = groups.find((g) => g.id === id)?.entries ?? [];
     return (
       <>
-        {(groups.find((g) => g.id === id)?.entries ?? []).map((entry) => page(entry, look))}
+        {pages.map((entry) => page(entry, look))}
+        {apart && pages.length > 0 && actions.length > 0 && <FlyoutSeparator />}
         {actions.map((action) => (
           <FlyoutRow
             key={action.id}
             label={t(action.label)}
             active={action.active}
             hint={<RowCount count={action.badge ?? 0} />}
+            icon={action.icon(!!action.active)}
             onSelect={() => {
               closeFlyout();
               action.onSelect();
@@ -160,12 +176,17 @@ export function StudioRail() {
       </>
     );
   };
-  // One button is lit at a time: the list that is open, else the page on screen.
+  // One button is lit at a time: the list that is open, else the page on screen. In the open panel
+  // the profile menu leaves the page lit: its own row is right under it.
   const lit = (id: string, onPage: boolean) =>
-    flyout && !open ? flyout.id === id : searching ? id === "search" : onPage;
+    flyout && (!open || flyout.id !== "account")
+      ? flyout.id === id
+      : searching
+        ? id === "search"
+        : onPage;
 
   return (
-    <RailOpenProvider value={open}>
+    <RailOpenProvider value={open} iconRail={iconRail}>
       {open && (
         <>
           {/* The panel floats, so this keeps its place beside the page. */}
@@ -206,6 +227,7 @@ export function StudioRail() {
         onPointerEnter={open ? peek.enter : undefined}
         onPointerLeave={open ? peek.leave : undefined}
         data-harbor-sidebar="studio"
+        data-icon-rail={iconRail || undefined}
         data-rail-editing={editing || undefined}
         data-tv-focus-scope={editing || undefined}
         aria-hidden={chromeHidden}
@@ -216,15 +238,15 @@ export function StudioRail() {
             : "relative z-[60] w-[var(--studio-rail-w)] shrink-0 items-center bg-canvas pb-4 transition-[opacity,translate] duration-300"
         } ${chromeHidden ? "pointer-events-none opacity-0" : "opacity-100"}`}
       >
-        {open && <div aria-hidden data-panel-glass className="absolute inset-0 -z-10 rounded-[inherit]" />}
+        {open && (
+          <div aria-hidden data-panel-glass className="absolute inset-0 -z-10 rounded-[inherit]" />
+        )}
         {open ? (
           <>
             <RailHead onContextMenu={openEmptyMenu} />
             <RailBrand
               classic={style === "classic"}
-              onSelect={() =>
-                go("home", entries.find((entry) => entry.item.id === "home")?.gated)
-              }
+              onSelect={() => go("home", entries.find((entry) => entry.item.id === "home")?.gated)}
             />
             <div className="shrink-0 px-2.5 pb-3">
               <RailSearch lit={lit("search", false)} />
@@ -237,7 +259,7 @@ export function StudioRail() {
               className="flex h-[var(--studio-bar-h)] w-full shrink-0"
               onContextMenu={openEmptyMenu}
             />
-            <RailMark />
+            {iconRail ? <RailUnfold /> : <RailMark />}
           </>
         )}
 
@@ -246,10 +268,12 @@ export function StudioRail() {
             <EveryPage entries={entries} page={(entry) => page(entry, "arrange")} />
           ) : (
             <>
+              {/* Folded to icons, Search keeps the place it has in the open panel, above the pages. */}
+              {iconRail && <RailSearch lit={lit("search", false)} />}
               {pinned.map((entry) =>
                 page(entry, open ? "word" : "icon", lit(entry.item.id, view === entry.item.view)),
               )}
-              {!open && <RailSearch lit={lit("search", false)} />}
+              {!open && !iconRail && <RailSearch lit={lit("search", false)} />}
               {groups.map(({ id, entries: pages }) => {
                 const extra = id === "more" ? assistant.length : 0;
                 if (pages.length + extra === 0) return null;
@@ -258,40 +282,31 @@ export function StudioRail() {
                   return page(pages[0], open ? "word" : "icon", lit(id, here === id));
                 const { label, icon: Icon } = GROUP_BUTTONS[id];
                 const name = t(label);
-                const shown = open && unfolded === id;
                 return (
-                  <Fragment key={id}>
-                    <RailTip label={name} disabled={flyout?.id === id}>
-                      <button
-                        type="button"
-                        data-rail-group={id}
-                        aria-label={name}
-                        aria-haspopup={open ? undefined : "menu"}
-                        aria-expanded={open ? shown : flyout?.id === id}
-                        data-active={lit(id, here === id && !shown) ? "" : undefined}
-                        onClick={
-                          open ? () => setUnfolded(shown ? null : id) : toggleFlyout(id)
-                        }
-                        onContextMenu={open ? openEmptyMenu : undefined}
-                        className={railItemClass(open)}
-                      >
-                        <Icon {...ICON} size={open ? ROW_ICON : ICON.size} />
-                        <RailLabel>{name}</RailLabel>
-                        {open && (
-                          <ChevronRight
-                            size={15}
-                            aria-hidden
-                            className={`dir-icon shrink-0 text-ink-subtle transition-[rotate] duration-200 motion-reduce:transition-none ${shown ? "rotate-90" : ""}`}
-                          />
-                        )}
-                      </button>
-                    </RailTip>
-                    {open && (
-                      <div className="studio-rail-fold" data-open={shown || undefined} inert={!shown}>
-                        <div className="flex flex-col gap-0.5">{pagesOf(id, "row")}</div>
-                      </div>
-                    )}
-                  </Fragment>
+                  <RailTip key={id} label={name} disabled={flyout?.id === id}>
+                    <button
+                      type="button"
+                      data-rail-group={id}
+                      aria-label={name}
+                      aria-haspopup="menu"
+                      aria-expanded={flyout?.id === id}
+                      data-active={lit(id, here === id) ? "" : undefined}
+                      // Open or folded, a group's pages come up in the list beside the rail.
+                      onClick={toggleFlyout(id)}
+                      onContextMenu={open ? openEmptyMenu : undefined}
+                      className={railItemClass(open)}
+                    >
+                      <Icon {...ICON} size={open || iconRail ? ROW_ICON : ICON.size} />
+                      <RailLabel>{name}</RailLabel>
+                      {open && (
+                        <ChevronRight
+                          size={15}
+                          aria-hidden
+                          className="dir-icon shrink-0 text-ink-subtle"
+                        />
+                      )}
+                    </button>
+                  </RailTip>
                 );
               })}
               {extras
@@ -333,7 +348,7 @@ export function StudioRail() {
           label={t(GROUP_BUTTONS[flyout.id].label)}
           onClose={closeFlyout}
         >
-          {pagesOf(flyout.id, "row")}
+          {pagesOf(flyout.id, "row", true)}
         </RailFlyout>
       )}
       {pendingPinView && (
@@ -351,6 +366,33 @@ export function StudioRail() {
         />
       )}
     </RailOpenProvider>
+  );
+}
+
+/** The folded rail's top: Pier's mark on its own, which unfolds the panel. */
+function RailUnfold() {
+  const t = useT();
+  const { setHidden } = useMenuHidden();
+  return (
+    <RailTip label={t("Expand sidebar")} shortcut={TOGGLE_KEYS}>
+      <button
+        type="button"
+        data-rail-brand
+        data-harbor-sidebar-toggle
+        aria-label={t("Expand sidebar")}
+        aria-expanded={false}
+        onClick={() => setHidden(false)}
+        className="group relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
+      >
+        <Mark className="h-7 w-7 transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0" />
+        <PanelLeftOpen
+          size={20}
+          strokeWidth={1.8}
+          aria-hidden
+          className="dir-icon absolute opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+        />
+      </button>
+    </RailTip>
   );
 }
 
@@ -510,7 +552,13 @@ function usePeek(aside: RefObject<HTMLElement | null>, hidden: boolean, menuOpen
   toggle.current = () => menu.setHidden(!menu.hidden);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.code !== "Backslash" && e.key !== "\\") || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+      if (
+        (e.code !== "Backslash" && e.key !== "\\") ||
+        !(e.metaKey || e.ctrlKey) ||
+        e.altKey ||
+        e.shiftKey
+      )
+        return;
       if (!aside.current || aside.current.getAttribute("aria-hidden") === "true") return;
       e.preventDefault();
       toggle.current();
@@ -544,9 +592,7 @@ function GlidingMark() {
     const el = bar?.parentElement;
     if (!el || !bar) return;
     const place = () => {
-      const row = [...el.querySelectorAll<HTMLElement>("[data-active]")].find(
-        (x) => !x.closest(".studio-rail-fold[inert]"),
-      );
+      const row = el.querySelector<HTMLElement>("[data-active]");
       if (!row) {
         bar.style.opacity = "0";
         placed.current = false;
@@ -747,6 +793,7 @@ export function RailNavItem({
   const drag = useNavDrag(id, "vertical");
   const { open: openContextMenu } = useContextMenu();
   const open = useRailOpen();
+  const iconRail = useIconRail();
   const inList = look === "row";
   const button = (
     <button
@@ -764,18 +811,30 @@ export function RailNavItem({
       onKeyDown={drag.onKeyDown}
       data-nav-drop-id={id}
       className={
-        inList
-          ? `${flyoutRowClass} ${open ? "studio-rail-sub" : ""}`
-          : `${railItemClass(open)} ${drag.over ? "ring-2 ring-accent" : ""}`
+        inList ? flyoutRowClass : `${railItemClass(open)} ${drag.over ? "ring-2 ring-accent" : ""}`
       }
     >
-      {look !== "row" && (
-        <span className={gated ? "shrink-0 opacity-70" : "shrink-0"}>
-          {railIcon(id, active, look === "icon" ? ICON.size : look === "word" ? ROW_ICON : undefined)}
-        </span>
-      )}
+      {/* Every page shows its icon, in the rail and in the lists beside it alike. */}
+      <span className={`studio-menu-icon shrink-0 ${gated ? "opacity-70" : ""}`}>
+        {railIcon(
+          id,
+          active,
+          look === "icon"
+            ? iconRail
+              ? ROW_ICON
+              : ICON.size
+            : look === "word"
+              ? ROW_ICON
+              : look === "row"
+                ? FOLD_ICON
+                : undefined,
+        )}
+      </span>
       {inList ? (
-        <span className="min-w-0 flex-1 truncate">{text}</span>
+        <>
+          <span className="min-w-0 flex-1 truncate">{text}</span>
+          {id === "music" && <MusicPlayingMark />}
+        </>
       ) : look === "arrange" && open ? (
         <span className="min-w-0 flex-1 truncate text-start text-[14px] font-medium">{text}</span>
       ) : (
@@ -801,17 +860,32 @@ export function RailNavItem({
   );
 }
 
+/** Three small bars beside Music in a list while a song plays. */
+function MusicPlayingMark() {
+  const t = useT();
+  const { phase } = useMusicNowPlaying();
+  if (phase !== "playing") return null;
+  return (
+    <span role="img" aria-label={t("music.queue.nowPlaying")} className="studio-eq">
+      <span />
+      <span />
+      <span />
+    </span>
+  );
+}
+
 function RailSearch({ lit }: { lit: boolean }) {
   const t = useT();
   const { settings } = useSettings();
   const { setOpen } = useSearchActions();
   const searching = useSearchOpen();
   const open = useRailOpen();
+  const iconRail = useIconRail();
   const kid = useActiveKid();
   if (kid) return null;
   const binding = effectiveBinding("globalSearchFocus", settings.hotkeys ?? {});
   const shortcut = isBindingSet(binding) ? formatBindingForDisplay(binding) : undefined;
-  return (
+  const row = (
     <RailTip label={t("common.search")} shortcut={shortcut}>
       <button
         type="button"
@@ -822,10 +896,25 @@ function RailSearch({ lit }: { lit: boolean }) {
         onClick={() => setOpen(true)}
         className={railItemClass(open)}
       >
-        <Search {...ICON} size={open ? ROW_ICON : ICON.size} />
+        <Search {...ICON} size={open || iconRail ? ROW_ICON : ICON.size} />
         <RailLabel>{t("common.search")}</RailLabel>
       </button>
     </RailTip>
+  );
+  const jump = effectiveBinding("globalJump", settings.hotkeys ?? {});
+  if (!open || !isBindingSet(jump)) return row;
+  return (
+    <div className="relative">
+      {row}
+      <button
+        type="button"
+        aria-label={t("Jump to")}
+        onClick={openJump}
+        className="absolute end-1.5 top-1/2 -translate-y-1/2 rounded-md px-1.5 py-1 text-[11px] leading-none text-ink-subtle transition-colors hover:text-ink"
+      >
+        {formatBindingForDisplay(jump).replace("⌘ + ", "⌘")}
+      </button>
+    </div>
   );
 }
 

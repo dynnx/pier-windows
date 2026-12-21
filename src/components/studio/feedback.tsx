@@ -55,11 +55,10 @@ export function SkeletonText({
 }
 
 /**
- * The centered "nothing here" block: a small rounded icon tile, a title, a grey line and an
- * optional small action.
+ * The "nothing here" block, the same on every page: a title, at most one grey line and one small
+ * action. `icon` is only kept so older calls still fit; it is not drawn.
  */
 export function EmptyState({
-  icon,
   title,
   description,
   action,
@@ -75,14 +74,9 @@ export function EmptyState({
     <div
       className={`studio-anim-fade-in flex flex-col items-center justify-center px-6 py-16 text-center ${className}`}
     >
-      {icon && (
-        <div className="mb-4 grid h-11 w-11 place-items-center rounded-[var(--studio-radius-lg)] bg-raised text-ink-muted">
-          {icon}
-        </div>
-      )}
       <h3 className="text-[16px] font-medium leading-6 text-ink">{title}</h3>
       {description && (
-        <p className="mt-1 max-w-[380px] text-[13px] leading-5 text-ink-muted">{description}</p>
+        <p className="mt-2 max-w-[380px] text-[14px] leading-[1.5] text-ink-muted">{description}</p>
       )}
       {action && <div className="mt-5">{action}</div>}
     </div>

@@ -28,7 +28,13 @@ export function CalendarChip({
   );
   const [hovered, setHovered] = useState(false);
   const ref = useRef<HTMLButtonElement>(null);
-  const tag = item.isAnime ? t("Anime") : item.type === "movie" ? t("Movie") : t("TV");
+  const tag = item.kind
+    ? t(item.kind === "game" ? "Game" : "Manga")
+    : item.isAnime
+      ? t("Anime")
+      : item.type === "movie"
+        ? t("Movie")
+        : t("TV");
   const tagClass = item.isAnime
     ? "bg-rose-400/20 text-rose-200"
     : item.type === "movie"
@@ -120,7 +126,13 @@ function ChipTooltip({
     setPos({ left, top, ready: true });
   }, [anchorRef, item.id]);
 
-  const tag = item.isAnime ? t("Anime") : item.type === "movie" ? t("Movie") : t("TV");
+  const tag = item.kind
+    ? t(item.kind === "game" ? "Game" : "Manga")
+    : item.isAnime
+      ? t("Anime")
+      : item.type === "movie"
+        ? t("Movie")
+        : t("TV");
   const dateLabel = formatDateLong(item.releaseDate);
   const isLarge = tier === "large";
   const panelWidthClass = isLarge ? "w-[380px]" : "w-[320px]";
@@ -151,7 +163,9 @@ function ChipTooltip({
               {tag}
             </span>
           )}
-          <p className="text-[14px] font-semibold leading-tight text-ink">{item.name}</p>
+          <p className="text-[14px] font-semibold leading-tight text-ink">
+            {item.detail ? `${item.name} · ${item.detail}` : item.name}
+          </p>
           <p className="text-[12px] text-ink-muted">
             {dateLabel}
             {item.releaseTime ? ` · ${item.releaseTime}` : ""}

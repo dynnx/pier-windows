@@ -32,7 +32,9 @@ export function communityNote(
   const spoken = addon.languages.filter((code) => code !== "multi");
   return [
     addon.family,
-    spoken.length > 2 ? t("{n} languages", { n: spoken.length }) : spoken.map(languageName).join(", "),
+    spoken.length > 2
+      ? t("{n} languages", { n: spoken.length })
+      : spoken.map(languageName).join(", "),
     addon.adult ? "18+" : "",
   ]
     .filter(Boolean)
@@ -40,7 +42,7 @@ export function communityNote(
 }
 
 /** A site's name without the parts nobody reads. */
-const siteName = (site: string): string =>
+export const siteName = (site: string): string =>
   /^https?:\/\//i.test(site) ? site.replace(/^https?:\/\/(?:www\.)?/i, "").split("/")[0] : site;
 
 /** The second line: what it covers, and whose it is. */
@@ -58,5 +60,7 @@ export function communityErrorText(t: T, error: unknown): string {
   if (error instanceof InstallError) return installErrorText(t, error);
   if (error instanceof Error && error.message.startsWith("That extension isn't at its address"))
     return t("That extension isn't at its address any more.");
-  return pluginErrorCode(error) || !(error instanceof Error) ? errorText(t, error) : t(error.message);
+  return pluginErrorCode(error) || !(error instanceof Error)
+    ? errorText(t, error)
+    : t(error.message);
 }

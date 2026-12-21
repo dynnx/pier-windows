@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { mergeComingUp } from "@/lib/calendar-coming-up";
 import { monthRangeISO, type CalendarItem } from "@/lib/calendar-core";
 import type { Settings } from "@/lib/settings";
 import { t } from "@/lib/i18n";
@@ -78,6 +79,44 @@ export function useCalendarData({
               onCount,
             }),
           ),
+        );
+      }
+      if (source === "coming-up") {
+        const lists: CalendarItem[][] = [];
+        const jobs: Promise<void>[] = [];
+        const add = (at: number, load: () => Promise<CalendarItem[]>) =>
+          jobs.push(
+            load().then((rows) => {
+              lists[at] = rows;
+              onProgress(mergeComingUp(lists.filter(Boolean)));
+            }),
+          );
+        if (authKey)
+          add(0, async () =>
+            (await import("@/lib/calendar-library")).fetchLibraryCalendar(authKey, year, month, {
+              tmdbKey: settings.tmdbKey,
+              includeTrakt: traktConnected,
+              onCount,
+            }),
+          );
+        if (traktConnected)
+          add(1, async () =>
+            (await import("@/lib/calendar-sources")).fetchTraktCalendar(year, month),
+          );
+        if (simklConnected)
+          add(2, async () =>
+            (await import("@/lib/calendar-sources")).fetchSimklCalendar(year, month, {
+              tmdbKey: settings.tmdbKey,
+            }),
+          );
+        if (jobs.length === 0) return stop();
+        return run(
+          Promise.allSettled(jobs).then((done) => {
+            // One list being down is fine; all of them down is worth saying.
+            const failed = done.filter((job) => job.status === "rejected");
+            if (failed.length === done.length) throw failed[0].reason;
+            return mergeComingUp(lists.filter(Boolean));
+          }),
         );
       }
       if (source === "trakt") {

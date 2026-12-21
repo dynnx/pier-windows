@@ -16,6 +16,8 @@ import {
 import traktLogo from "@/assets/trakt.png";
 import type { Meta } from "@/lib/cinemeta";
 import { activeDownloadFor, cancelDownload, useDownloads } from "@/lib/download/downloads-store";
+import { pushBigPicture } from "@/lib/big-picture";
+import { isAndroidTv } from "@/lib/platform";
 import type { LibraryItem } from "@/lib/stremio";
 import { useSettings } from "@/lib/settings";
 import { useInWatchlist, toggleWatchlist } from "@/lib/watchlist";
@@ -53,6 +55,8 @@ export function useBpDetailActions(params: {
   poster?: string;
   imdbId: string | null;
   isSeries: boolean;
+  /** The next episode pressed is saved, not played. */
+  savingEpisodes?: boolean;
   trailerYtId?: string | null;
   libraryItem?: LibraryItem | null;
   onSources: () => void;
@@ -253,7 +257,23 @@ export function useBpDetailActions(params: {
     const done = dl?.status === "done";
     const failed = dl?.status === "error";
     const pct = Math.round((dl?.ratio ?? 0) * 100);
-    out.push({
+    // On a TV the Downloads page holds everything that can be done with it.
+    const held = isAndroidTv() && dl && (downloading || done || dl.status === "paused");
+    if (held)
+      out.push({
+        key: "download",
+        label: done
+          ? t("Saved offline")
+          : !downloading
+            ? t("Paused")
+            : dl.waiting
+              ? t("Queued")
+              : `${t("Downloading")} ${pct}%`,
+        icon: done ? Check : ArrowDownToLine,
+        active: done,
+        onPress: () => pushBigPicture({ kind: "more-downloads" }),
+      });
+    else out.push({
       key: "download",
       label: downloading
         ? t("Downloading {pct}% · cancel", { pct })
@@ -268,6 +288,14 @@ export function useBpDetailActions(params: {
         if (downloading && dl) cancelDownload(dl.id);
         else params.onDownload();
       },
+    });
+  } else if (isAndroidTv()) {
+    out.push({
+      key: "download",
+      label: t("Download for offline"),
+      icon: ArrowDownToLine,
+      active: params.savingEpisodes,
+      onPress: params.onDownload,
     });
   }
 

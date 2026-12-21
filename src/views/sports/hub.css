@@ -1681,7 +1681,7 @@
 }
 .sh-fixture-match {
   display: grid;
-  grid-template-columns: 1fr 76px 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(76px, auto) minmax(0, 1fr);
   align-items: center;
   gap: 16px;
   flex: 1;
@@ -1710,6 +1710,8 @@
   display: flex;
   justify-content: space-evenly;
   align-items: center;
+  gap: 4px;
+  white-space: nowrap;
   font-size: 20px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;

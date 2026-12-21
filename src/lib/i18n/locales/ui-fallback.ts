@@ -1,5 +1,10 @@
 // Newly introduced UI copy remains usable until each locale provides an override.
 const uiFallback: Record<string, string> = {
+  "{n} win": "{n} win",
+  "{n} nomination": "{n} nomination",
+  "{n} result": "{n} result",
+  "Hold to reach Continue": "Hold to reach Continue",
+  "Hold to reach the buttons": "Hold to reach the buttons",
   // Sports
   "Your events": "Your events",
   "From your sports": "From your sports",
@@ -117,14 +122,12 @@ const uiFallback: Record<string, string> = {
   "Learn from what you watch: translations, word look-ups and flashcards.":
     "Learn from what you watch: translations, word look-ups and flashcards.",
   "Subling in the player": "Subling in the player",
-  "Draws the subtitles itself, so you can point at a word to look it up. Its own settings are on the Subling page.":
-    "Draws the subtitles itself, so you can point at a word to look it up. Its own settings are on the Subling page.",
+  "Subling settings": "Subling settings",
+  "Draws the subtitles itself, so you can point at a word to look it up.":
+    "Draws the subtitles itself, so you can point at a word to look it up.",
   "Subling's line keys come first": "Subling's line keys come first",
   "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Pier.":
     "While Subling shows subtitles: A previous line, S replay, D next line, Q make a card, B bookmark, and 1 to 4 over a word. Off, these keys do what they do in Pier.",
-  "Falling snow": "Falling snow",
-  "Drifts over Pier until 6 January. Never over a video or a book.":
-    "Drifts over Pier until 6 January. Never over a video or a book.",
   "Days until Christmas": "Days until Christmas",
   "A countdown on Home.": "A countdown on Home.",
   "Christmas colors": "Christmas colors",
@@ -4410,6 +4413,8 @@ const uiFallback: Record<string, string> = {
     "Type a relay address (wss://…) or an invite link.",
   "Rooms run on a small relay. Use the public one, or the relay you deployed from Pier on your computer.":
     "Rooms run on a small relay. Use the public one, or the relay you deployed from Pier on your computer.",
+  "Connect this TV to your Wi-Fi first, or set it up with the remote.":
+    "Connect this TV to your Wi-Fi first, or set it up with the remote.",
   "Shared by everyone. It passes on play, pause and chat, never video.":
     "Shared by everyone. It passes on play, pause and chat, never video.",
   "In use": "In use",
@@ -4847,6 +4852,12 @@ const uiFallback: Record<string, string> = {
     "A browser can't look for other Pier apps on your Wi-Fi. To play on an Apple TV or Google TV Pier, send it from the Pier app on your iPhone or computer.",
   "Google TV can't cast to other TVs. Use Play on another Pier.":
     "Google TV can't cast to other TVs. Use Play on another Pier.",
+  "On Google TV, Chromecast, Roku and DLNA TVs are in the TV player's menu, under Cast to another screen.":
+    "On Google TV, Chromecast, Roku and DLNA TVs are in the TV player's menu, under Cast to another screen.",
+  "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here. Use Screen Mirroring in Control Center, or pick the built-in player in Settings, Player to get the AirPlay picker.":
+    "Apple TVs and AirPlay 2 TVs that ask for a code aren't listed here. Use Screen Mirroring in Control Center, or pick the built-in player in Settings, Player to get the AirPlay picker.",
+  "On Google TV, use Cast to another screen in the TV player's menu.":
+    "On Google TV, use Cast to another screen in the TV player's menu.",
   "This browser can't cast. Use Safari for AirPlay or Chrome for Google Cast.":
     "This browser can't cast. Use Safari for AirPlay or Chrome for Google Cast.",
   "No Google Cast device answered. Make sure it's on and on the same Wi-Fi.":
@@ -4881,6 +4892,224 @@ const uiFallback: Record<string, string> = {
     "The TV plays without subtitles: that subtitle could not be read.",
   "This kind of TV can't show the subtitles inside a file. Add a subtitle from a site instead.":
     "This kind of TV can't show the subtitles inside a file. Add a subtitle from a site instead.",
+  "This TV has Pier {version}.": "This TV has Pier {version}.",
+  "Beta gets new things first, and they may have bugs.":
+    "Beta gets new things first, and they may have bugs.",
+  "Pier also checks by itself when it opens.": "Pier also checks by itself when it opens.",
+  "Install {version}": "Install {version}",
+  "Downloads in the background. Android asks you to confirm.":
+    "Downloads in the background. Android asks you to confirm.",
+  "Updates install only in the TV app.": "Updates install only in the TV app.",
+  "Beta update available": "Beta update available",
+  "Pier {version} is ready. You have {current}.": "Pier {version} is ready. You have {current}.",
+  "Keep going in the background": "Keep going in the background",
+  "Downloading… {pct}%": "Downloading… {pct}%",
+  "Ready. It installs when playback stops.": "Ready. It installs when playback stops.",
+  "Allow Pier to install apps on the screen that opened, then come back.":
+    "Allow Pier to install apps on the screen that opened, then come back.",
+  "Getting the update ready to install…": "Getting the update ready to install…",
+  "Confirm the update on the screen Android shows.":
+    "Confirm the update on the screen Android shows.",
+  "This release has no file for this TV.": "This release has no file for this TV.",
+  "This update is signed with a different key. Install it by hand from GitHub.":
+    "This update is signed with a different key. Install it by hand from GitHub.",
+  "Not enough free space on this TV.": "Not enough free space on this TV.",
+  "The download was damaged. Try again.": "The download was damaged. Try again.",
+  "Update cancelled.": "Update cancelled.",
+  "The download failed. Check the connection and try again.":
+    "The download failed. Check the connection and try again.",
+  "The update did not install. Try again.": "The update did not install. Try again.",
+  "Checking for updates…": "Checking for updates…",
+  "Could not reach GitHub. Try again later.": "Could not reach GitHub. Try again later.",
+  "Pier is up to date.": "Pier is up to date.",
+  "Beta {version} is available.": "Beta {version} is available.",
+  "Pier {version} is available.": "Pier {version} is available.",
+  "Public or Beta, and check for a new version": "Public or Beta, and check for a new version",
+  "This TV has no browser. Type the address on your phone.":
+    "This TV has no browser. Type the address on your phone.",
+  "{name} takes no orders from other apps. On the Roku, open Settings, System, Advanced system settings, Control by mobile apps, and set Network access to Default.":
+    "{name} takes no orders from other apps. On the Roku, open Settings, System, Advanced system settings, Control by mobile apps, and set Network access to Default.",
+  "{name} refused this (answer {code}).": "{name} refused this (answer {code}).",
+  "{name} needs the free Media Assistant channel for this. Add it from the Roku Channel Store, then try again.":
+    "{name} needs the free Media Assistant channel for this. Add it from the Roku Channel Store, then try again.",
+  "Play": "Play",
+  "{name} refused the connection. Try restarting it.":
+    "{name} refused the connection. Try restarting it.",
+  "Couldn't reach {name}. Check that it's on and on the same Wi-Fi.":
+    "Couldn't reach {name}. Check that it's on and on the same Wi-Fi.",
+  "{name} didn't accept a secure connection. Update its software if this keeps happening.":
+    "{name} didn't accept a secure connection. Update its software if this keeps happening.",
+  "{name} stopped answering. It may have gone to sleep or left the Wi-Fi.":
+    "{name} stopped answering. It may have gone to sleep or left the Wi-Fi.",
+  "{name} ended the connection. Another app or phone may have taken it over.":
+    "{name} ended the connection. Another app or phone may have taken it over.",
+  "{name} dropped the connection. Wake its screen and try again.":
+    "{name} dropped the connection. Wake its screen and try again.",
+  "This source wants a sign-in that another TV can't send. Pick another source.":
+    "This source wants a sign-in that another TV can't send. Pick another source.",
+  "This source doesn't let another TV open it. The link may have run out. Pick another source.":
+    "This source doesn't let another TV open it. The link may have run out. Pick another source.",
+  "Lost contact with {name}. It may be off or not on the Wi-Fi.":
+    "Lost contact with {name}. It may be off or not on the Wi-Fi.",
+  "{name} took the stream but never started it. Try another source.":
+    "{name} took the stream but never started it. Try another source.",
+  "{name} couldn't play this source. Try another one.":
+    "{name} couldn't play this source. Try another one.",
+  "{name} couldn't start its player. It may be busy with another app.":
+    "{name} couldn't start its player. It may be busy with another app.",
+  "{name} stopped loading this. Another app may have taken it over.":
+    "{name} stopped loading this. Another app may have taken it over.",
+  "{name} can't play this source. MKV, HEVC, AC3 and DTS often fail on a Chromecast; an MP4 or HLS source usually works.":
+    "{name} can't play this source. MKV, HEVC, AC3 and DTS often fail on a Chromecast; an MP4 or HLS source usually works.",
+  "{name} can't do that right now.": "{name} can't do that right now.",
+  "{name} is busy with another app.": "{name} is busy with another app.",
+  "{name} can't jump around in this stream.": "{name} can't jump around in this stream.",
+  "{name} can't play this kind of file. Try another source.":
+    "{name} can't play this kind of file. Try another source.",
+  "{name} couldn't fetch this stream. Try another source.":
+    "{name} couldn't fetch this stream. Try another source.",
+  "Stop": "Stop",
+  "Pause": "Pause",
+  "Picture and sound come separately here, and a TV takes only one address.":
+    "Picture and sound come separately here, and a TV takes only one address.",
+  "Only streams with a web address can be cast.": "Only streams with a web address can be cast.",
+  "This is a file on this TV, and another TV can't open it.":
+    "This is a file on this TV, and another TV can't open it.",
+  "Pier on this TV is fetching this stream itself, so another TV can't open it. Pick a debrid or direct source.":
+    "Pier on this TV is fetching this stream itself, so another TV can't open it. Pick a debrid or direct source.",
+  "Cast to another screen": "Cast to another screen",
+  "Pier apps": "Pier apps",
+  "TVs and speakers": "TVs and speakers",
+  "Subtitles don't go along to these.": "Subtitles don't go along to these.",
+  "Looking for TVs…": "Looking for TVs…",
+  "No TV found. Check that it's on and on the same Wi-Fi.":
+    "No TV found. Check that it's on and on the same Wi-Fi.",
+  "Scan again": "Scan again",
+  "Sound only": "Sound only",
+  "Connecting…": "Connecting…",
+  "Starting…": "Starting…",
+  "Live": "Live",
+  "Playing on {name}": "Playing on {name}",
+  "Back 10 seconds": "Back 10 seconds",
+  "Forward 30 seconds": "Forward 30 seconds",
+  "Volume down": "Volume down",
+  "Volume up": "Volume up",
+  "Stop and watch here": "Stop and watch here",
+  "Sign in with GitHub": "Sign in with GitHub",
+  "My words and cards": "My words and cards",
+  "Subling did not answer. Go back and try again.":
+    "Subling did not answer. Go back and try again.",
+  "{language}: {total} words, {known} known and {learning} learning":
+    "{language}: {total} words, {known} known and {learning} learning",
+  "Review {language} cards": "Review {language} cards",
+  "{count} cards": "{count} cards",
+  "{count} due": "{count} due",
+  "Done for today": "Done for today",
+  "Saved cards": "Saved cards",
+  "Words you looked up": "Words you looked up",
+  "Lines you kept": "Lines you kept",
+  "While you watch, press Up on a subtitle line, then OK on a word. Lines and words you open are sent to the translators and dictionaries Subling uses: Google Translate, Microsoft Translator, MyMemory, Wiktionary, Tatoeba and Jisho.":
+    "While you watch, press Up on a subtitle line, then OK on a word. Lines and words you open are sent to the translators and dictionaries Subling uses: Google Translate, Microsoft Translator, MyMemory, Wiktionary, Tatoeba and Jisho.",
+  "Press again to remove": "Press again to remove",
+  "Done for today.": "Done for today.",
+  "Again": "Again",
+  "Hard": "Hard",
+  "Hear it": "Hear it",
+  "Show the answer": "Show the answer",
+  "Learn from subtitles": "Learn from subtitles",
+  "Language to learn": "Language to learn",
+  "My language": "My language",
+  "Very large": "Very large",
+  "Translation under the line": "Translation under the line",
+  "Meaning under each word": "Meaning under each word",
+  "Words I don't know": "Words I don't know",
+  "Every word": "Every word",
+  "Kana over the words": "Kana over the words",
+  "Pinyin over the words": "Pinyin over the words",
+  "Underline new words": "Underline new words",
+  "Review cards, words you looked up and lines you kept":
+    "Review cards, words you looked up and lines you kept",
+  "Through your own GitHub account": "Through your own GitHub account",
+  "Open {address} on your phone and type this code.":
+    "Open {address} on your phone and type this code.",
+  "This page goes on by itself when you are done.":
+    "This page goes on by itself when you are done.",
+  "Signed in to GitHub as {name}. Last synced: {when}":
+    "Signed in to GitHub as {name}. Last synced: {when}",
+  "Your words, cards and languages, the same on every device where you use Subling.":
+    "Your words, cards and languages, the same on every device where you use Subling.",
+  "Disconnect GitHub": "Disconnect GitHub",
+  "Your words stay on this TV.": "Your words stay on this TV.",
+  "Getting a code…": "Getting a code…",
+  "Pier shows a code that you type on your phone.":
+    "Pier shows a code that you type on your phone.",
+  "Very common, number {rank}": "Very common, number {rank}",
+  "Common": "Common",
+  "Less common": "Less common",
+  "Rare": "Rare",
+  "A form of {word}": "A form of {word}",
+  "Learning": "Learning",
+  "Known": "Known",
+  "Ignore": "Ignore",
+  "Couldn't get the meaning.": "Couldn't get the meaning.",
+  "No translation found": "No translation found",
+  "Not saved. Try again": "Not saved. Try again",
+  "Save word": "Save word",
+  "Hear word": "Hear word",
+  "Hear line": "Hear line",
+  "Play line again": "Play line again",
+  "Line kept": "Line kept",
+  "Keep line": "Keep line",
+  "Dictionary": "Dictionary",
+  "Examples": "Examples",
+  "Two lines: the language you are learning and your own. Press Up on a line to go through its words.":
+    "Two lines: the language you are learning and your own. Press Up on a line to go through its words.",
+  "Getting {language} subtitles…": "Getting {language} subtitles…",
+  "These subtitles are pictures, so Subling can't read them.":
+    "These subtitles are pictures, so Subling can't read them.",
+  "There are no {language} subtitles for this video.":
+    "There are no {language} subtitles for this video.",
+  "Left and Right: next word · OK: meaning · Up: hear it · Down: keep watching":
+    "Left and Right: next word · OK: meaning · Up: hear it · Down: keep watching",
+  "Snow and the Midwinter card, for the holidays?":
+    "Snow and the Midwinter card, for the holidays?",
+  "Halloween colors and the Spooktober card?": "Halloween colors and the Spooktober card?",
+  "Turn on": "Turn on",
+  "Warm summer colors on Home?": "Warm summer colors on Home?",
+  "You can change it any time in Settings.": "You can change it any time in Settings.",
+  // Add-ons sections
+  "Read": "Read",
+  "Other": "Other",
+  // Add-ons: lists from every family
+  "Add-ons in them": "Add-ons in them",
+  "Check every list": "Check every list",
+  "Checked {count} lists": "Checked {count} lists",
+  "Lists need the Pier app or Pier Server": "Lists need the Pier app or Pier Server",
+  "Lists other people keep. Pier did not make them and has not checked them, so only add one you trust.":
+    "Lists other people keep. Pier did not make them and has not checked them, so only add one you trust.",
+  "Lists to start from": "Lists to start from",
+  "Many languages": "Many languages",
+  "Add one above, or start from a list below.": "Add one above, or start from a list below.",
+  "Add-ons from these lists run on your own device. Stremio add-ons work everywhere.":
+    "Add-ons from these lists run on your own device. Stremio add-ons work everywhere.",
+  "Paste the link of a list or repository from any add-on family below. Nothing installs until you pick from it.":
+    "Paste the link of a list or repository from any add-on family below. Nothing installs until you pick from it.",
+  "Search lists and add-ons": "Search lists and add-ons",
+  "Stremio add-ons come one link each, not in lists. You have {count}, in the order Stremio asks them.":
+    "Stremio add-ons come one link each, not in lists. You have {count}, in the order Stremio asks them.",
+  "Update everything": "Update everything",
+  "{count} add-on": "{count} add-on",
+  "{count} add-ons": "{count} add-ons",
+  // Add-ons: Browse
+  "Community lists": "Community lists",
+  "Everywhere": "Everywhere",
+  "From the public Stremio add-on directory.": "From the public Stremio add-on directory.",
+  "Lists you added": "Lists you added",
+  "Stremio directory": "Stremio directory",
+  // Add-ons: Repositories
+  "Hide add-ons": "Hide add-ons",
+  "Show add-ons": "Show add-ons",
+  "Your lists": "Your lists",
 };
 
 export default uiFallback;

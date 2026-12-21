@@ -36,11 +36,11 @@ export function BpMangaHeader({ title }: { title: string }) {
             <h1 className="line-clamp-2 font-display text-[clamp(22px,4vh,54px)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
               {listing.title}
             </h1>
-            <p className="truncate text-[clamp(13px,1.7vh,20px)] font-semibold text-ink-muted [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)] [[data-bp-studio]_&]:font-medium">
+            <p className="truncate text-[clamp(12px,1.7vh,20px)] font-semibold text-ink-muted [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)] [[data-bp-studio]_&]:font-medium">
               {bpMangaFacts(listing, t)}
             </p>
             {listing.synopsis && (
-              <p className="line-clamp-3 text-[clamp(13px,1.7vh,20px)] leading-[1.45] text-ink-subtle [[data-bp-studio]_&]:line-clamp-2 [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)] [[data-bp-studio]_&]:text-ink-muted">
+              <p className="line-clamp-3 text-[clamp(12px,1.7vh,20px)] leading-[1.45] text-ink-subtle [[data-bp-studio]_&]:line-clamp-2 [[data-bp-studio]_&]:text-[clamp(13.5px,1.95vh,21px)] [[data-bp-studio]_&]:text-ink-muted">
                 {listing.synopsis}
               </p>
             )}

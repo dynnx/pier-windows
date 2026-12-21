@@ -87,6 +87,7 @@ import contextActionsFallback from "./context-actions-fallback";
 
 import ebookSources from "./it/ebook-sources";
 import settingsRefinements from "./it/settings-refinements";
+import bpSettingsLook from "./it/bp-settings-look";
 import catalog01 from "./it/catalog-01";
 import catalog02 from "./it/catalog-02";
 import catalog03 from "./it/catalog-03";
@@ -304,6 +305,7 @@ const it: Record<string, string> = {
   ...coverage,
   ...subtitles,
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...plugins,
   ...brands,
   ...sportsHub,
@@ -450,6 +452,10 @@ const it: Record<string, string> = {
   ...ownServers,
   ...videoSites,
   ...readerPlugins,
+  ...googleTvLink,
+  ...googleTvOffline,
+  ...homeOnTv,
+  ...googleTvBooks,
   ...googleTvStudio,
   ...googleTvAddons,
   ...togetherSimple,
@@ -481,6 +487,17 @@ const it: Record<string, string> = {
   ...worksWith,
   ...community,
   ...youtubePlayer,
+  ...debridStop,
+  ...firstRun,
+  ...downloadsHub,
+  ...downloadSettings,
+  ...web,
+  ...jumpSwipe,
+  ...livingColor,
+  ...sportsFront,
+  ...sublingAccount,
+  ...supportPier,
+  ...homeGetStarted,
 };
 
 export default it;
@@ -492,6 +509,10 @@ import ownServers from "./it/own-servers";
 import videoSites from "./it/video-sites";
 import readerPlugins from "./it/reader-plugins";
 import menuPosition from "./it/menu-position";
+import googleTvLink from "./it/google-tv-link";
+import googleTvOffline from "./it/google-tv-offline";
+import homeOnTv from "./it/home-on-tv";
+import googleTvBooks from "./it/google-tv-books";
 import studioShell from "./it/studio-shell";
 import studioMenu from "./it/studio-menu";
 import studioHome from "./it/studio-home";
@@ -518,7 +539,17 @@ import googleTvStudio from "./it/google-tv-studio";
 import googleTvAddons from "./it/google-tv-addons";
 import togetherSimple from "./it/together-simple";
 import mangaImport from "./it/manga-import";
-import bpSettingsLook from "./it/bp-settings-look";
 import worksWith from "./it/works-with";
 import community from "./it/community";
 import youtubePlayer from "./it/youtube-player";
+import debridStop from "./it/debrid-stop";
+import firstRun from "./it/first-run";
+import downloadsHub from "./it/downloads-hub";
+import downloadSettings from "./it/download-settings";
+import web from "./it/web";
+import livingColor from "./it/living-color";
+import jumpSwipe from "./it/jump-swipe";
+import sportsFront from "./it/sports-front";
+import sublingAccount from "./it/subling-account";
+import supportPier from "./it/support-pier";
+import homeGetStarted from "./it/home-get-started";

@@ -116,7 +116,7 @@ export function BpAddon({
             {loading
               ? t("Loading...")
               : metas.length > 0
-                ? t("{n} results", { n: metas.length })
+                ? t(metas.length === 1 ? "{n} result" : "{n} results", { n: metas.length })
                 : ""}
           </span>
         </div>

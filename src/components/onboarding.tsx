@@ -1,5 +1,6 @@
 import { ArrowRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { FirstRun } from "@/components/first-run/first-run";
 import { DoneStep } from "@/components/onboarding/done-step";
 import { Dots } from "@/components/onboarding/dots";
 import { LanguageStep } from "@/components/onboarding/language-step";
@@ -10,17 +11,18 @@ import { StremioStep } from "@/components/onboarding/stremio-step";
 import { SubtitlesStep } from "@/components/onboarding/subtitles-step";
 import { TasteStep, TASTE_MAX } from "@/components/onboarding/taste-step";
 import { TmdbStep } from "@/components/onboarding/tmdb-step";
-import { WelcomeStep } from "@/components/onboarding/welcome-step";
 import { useBigPicture } from "@/lib/big-picture";
 import type { Meta } from "@/lib/cinemeta";
 import { setVote } from "@/lib/feed/preferences";
 import { useT } from "@/lib/i18n";
-import { useOnboarding } from "@/lib/onboarding";
+import { useOnboarding, welcomeGate } from "@/lib/onboarding";
+import { useActiveKid } from "@/lib/profiles";
+import { useSettings } from "@/lib/settings";
+import { CLASSIC_THEME_ID } from "@/lib/theme";
 
 type StepId =
   | "splash"
   | "language"
-  | "welcome"
   | "layout"
   | "tmdb"
   | "stremio"
@@ -31,7 +33,6 @@ type StepId =
 const STEPS: StepId[] = [
   "splash",
   "language",
-  "welcome",
   "layout",
   "tmdb",
   "stremio",
@@ -41,7 +42,24 @@ const STEPS: StepId[] = [
   "done",
 ];
 
+/**
+ * The first run. Pier classic and kids profiles keep the original setup, which follows the old
+ * `onboarded` flag. Everyone else gets the full-screen welcome, which starts by watching a film.
+ * The welcome has its own versioned marker, so an install over Harbor or an older Pier (whose
+ * settings already say onboarded) still sees it once; it keeps and starts from what is there.
+ */
 export function OnboardingModal() {
+  const { onboarded, welcomed, finishWelcome } = useOnboarding();
+  const bigPicture = useBigPicture().active;
+  const kid = !!useActiveKid();
+  const classic = useSettings().settings.theme.preset === CLASSIC_THEME_ID;
+  const gate = welcomeGate({ onboarded, welcomed, kid, classic, bigPicture });
+  if (gate === "classic") return <ClassicOnboarding />;
+  if (gate === "welcome") return <FirstRun onDone={finishWelcome} />;
+  return null;
+}
+
+function ClassicOnboarding() {
   const { onboarded, finishOnboarding } = useOnboarding();
   const bigPicture = useBigPicture().active;
   const t = useT();
@@ -86,14 +104,15 @@ export function OnboardingModal() {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-canvas/85 backdrop-blur-md ${
+      className={`fixed inset-0 z-[110] flex items-center justify-center bg-canvas/85 backdrop-blur-md ${
         closing ? "opacity-0 transition-opacity duration-300" : "animate-fade-in"
       }`}
     >
       <div
-        className={`relative flex flex-col overflow-hidden rounded-2xl border border-edge-soft bg-elevated/95 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)] ${
-          isTaste ? "w-[min(93vw,640px)]" : "w-[min(92vw,580px)]"
-        } transition-[width] duration-300 ${closing ? "scale-[0.97] opacity-0 !transition-all !duration-300" : "animate-modal-in"}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("Pier setup")}
+        className={`relative flex max-h-[calc(100dvh-32px)] w-[min(93vw,660px)] flex-col overflow-hidden rounded-2xl border border-edge-soft bg-elevated/95 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)] ${closing ? "scale-[0.97] opacity-0 !transition-all !duration-300" : "animate-modal-in"}`}
       >
         {!isSplash && (
           <button
@@ -109,12 +128,14 @@ export function OnboardingModal() {
           <SplashStep onAdvance={next} />
         ) : (
           <>
+            {/* Only this part scrolls, so the buttons below are on screen at every window size. */}
             <div
-              className={`flex min-h-[440px] flex-col ${isTaste ? "px-8 pt-9 pb-3" : "justify-center px-12 py-10"}`}
+              key={step}
+              data-onboarding-body=""
+              className="flex h-[576px] min-h-0 shrink flex-col overflow-y-auto overscroll-contain px-10 py-8"
             >
-              <div key={step} className="animate-step-in">
+              <div className="animate-step-in my-auto">
                 {step === "language" && <LanguageStep />}
-                {step === "welcome" && <WelcomeStep />}
                 {step === "layout" && <LayoutStep />}
                 {step === "tmdb" && <TmdbStep />}
                 {step === "stremio" && <StremioStep />}
@@ -125,7 +146,7 @@ export function OnboardingModal() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-edge-soft bg-canvas/40 px-8 py-5">
+            <div className="flex shrink-0 items-center justify-between border-t border-edge-soft bg-canvas/40 px-8 py-4">
               <Dots
                 count={STEPS.length - 1}
                 active={Math.max(stepIdx - 1, 0)}
@@ -158,7 +179,7 @@ export function OnboardingModal() {
                     onClick={next}
                     className="flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[14px] font-semibold text-canvas transition-transform hover:scale-[1.03] active:scale-[0.97]"
                   >
-                    {step === "welcome" ? t("Get Started") : t("Continue")}
+                    {t("Continue")}
                     <ArrowRight size={15} strokeWidth={2.4} className="dir-icon" />
                   </button>
                 ) : (

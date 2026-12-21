@@ -17,11 +17,14 @@ const KEYBOARD_PAN_PIXELS = 40;
 
 export function ContextImageViewer({
   image,
+  preview,
   onClose,
   returnFocus,
   showZoomCursor = true,
 }: {
   image: ContextImage;
+  /** Shown at once, filling the height, until the full picture is here. It stays when that fails. */
+  preview?: string;
   onClose: () => void;
   returnFocus?: HTMLElement | null;
   showZoomCursor?: boolean;
@@ -32,6 +35,8 @@ export function ContextImageViewer({
   close.current = onClose;
   const [url, setUrl] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [previewFailed, setPreviewFailed] = useState(false);
+  const shown = url ?? (previewFailed ? null : (preview ?? null));
   const [saving, setSaving] = useState(false);
   const [copying, setCopying] = useState(false);
   const [notice, setNotice] = useState("");
@@ -198,7 +203,7 @@ export function ContextImageViewer({
           <button
             className={buttonClass}
             aria-label={t("Zoom out")}
-            disabled={!url || scale <= 1}
+            disabled={!shown || scale <= 1}
             onClick={() => zoom(0.8)}
           >
             <Minus size={18} />
@@ -209,7 +214,7 @@ export function ContextImageViewer({
           <button
             className={buttonClass}
             aria-label={t("Zoom in")}
-            disabled={!url || scale >= 8}
+            disabled={!shown || scale >= 8}
             onClick={() => zoom(1.25)}
           >
             <Plus size={18} />
@@ -217,7 +222,7 @@ export function ContextImageViewer({
           <button
             className={buttonClass}
             aria-label={t("Reset zoom")}
-            disabled={!url}
+            disabled={!shown}
             onClick={reset}
           >
             <RotateCcw size={18} />
@@ -272,16 +277,18 @@ export function ContextImageViewer({
       </div>
       <div
         ref={viewport}
-        className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-16 py-24"
+        className={`flex min-h-0 flex-1 items-center justify-center overflow-hidden ${
+          preview ? "p-6 max-md:px-4 max-md:py-24" : "px-16 py-24"
+        }`}
         onClick={(event) => {
           if (event.target === event.currentTarget) onClose();
         }}
       >
-        {error ? (
+        {error && (url || !shown) ? (
           <p role="alert" className="max-w-md rounded-2xl bg-canvas p-6 text-center">
             {error}
           </p>
-        ) : !url ? (
+        ) : !shown ? (
           <p role="status">{t("Loading image…")}</p>
         ) : (
           <img
@@ -289,15 +296,19 @@ export function ContextImageViewer({
               imageElement.current = node;
               imageTarget(node);
             }}
-            src={url}
+            src={shown}
             alt={image.label || ""}
             draggable={false}
-            className="max-h-full max-w-full touch-none select-none rounded-xl object-contain shadow-2xl"
+            className={`max-w-full touch-none select-none rounded-xl object-contain shadow-2xl ${
+              preview ? "h-full w-auto max-md:h-auto max-md:max-h-full max-md:w-full" : "max-h-full"
+            }`}
             style={{
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})`,
               cursor: scale > 1 ? "grab" : showZoomCursor ? "zoom-in" : "default",
             }}
-            onError={() => setError(t("This image could not be decoded."))}
+            onError={() =>
+              url ? setError(t("This image could not be decoded.")) : setPreviewFailed(true)
+            }
             onDoubleClick={reset}
             onPointerDown={(event) => {
               if (event.button !== 0 || scale <= 1) return;

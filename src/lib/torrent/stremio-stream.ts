@@ -6,6 +6,7 @@ import {
   isBundledEngineUrl,
   remoteStreamServerUrl,
 } from "@/lib/stremio-server";
+import { directAllowedFor, needsDirectYes } from "@/lib/torrent/direct-gate";
 
 export type TorrentFile = {
   idx: number;
@@ -73,6 +74,37 @@ export function isHostedTorrentServerUrl(url: string | null | undefined): boolea
   return parsed.port === String(DEFAULT_BUNDLED_PORT);
 }
 
+const HASH_RX = /[0-9a-f]{40}/i;
+
+/**
+ * The torrent behind a link that a torrent engine or streaming server plays, or null. Opening such
+ * a link joins the torrent, so it counts as playing without debrid.
+ */
+export function torrentHashInUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  const hash = HASH_RX.exec(url)?.[0].toLowerCase() ?? null;
+  if (!hash) return null;
+  if (/^(?:magnet|torrent):/i.test(url)) return hash;
+  const parsed = parsedUrlOrNull(url);
+  if (!parsed) return null;
+  if (isHostedTorrentServerUrl(url)) return hash;
+  const path = parsed.pathname;
+  const remote = remoteStreamServerUrl();
+  if (HOSTED_TORRENT_PATH_RX.test(path)) {
+    if (isBundledEngineUrl(url) || (remote && url.startsWith(remote))) return hash;
+  }
+  // Pier's own engine.
+  if (
+    /^(?:127\.0\.0\.1|localhost|\[::1\])$/i.test(parsed.hostname) &&
+    /\/stream\/[0-9a-f]{40}(?:\/|$)/i.test(path)
+  )
+    return hash;
+  // TorrServer: /stream/<name>?link=<hash or magnet>&index=1&play
+  const link = parsed.searchParams.get("link");
+  if (link && /\/stream(?:\/|$)/i.test(path)) return HASH_RX.exec(link)?.[0].toLowerCase() ?? null;
+  return null;
+}
+
 export function isVideoFileName(name: string): boolean {
   return VIDEO_EXT.test(name);
 }
@@ -91,6 +123,7 @@ export async function createAndListFiles(
   base?: string,
 ): Promise<CreatedTorrent | null> {
   const hash = infoHash.toLowerCase();
+  if (!directAllowedFor(hash)) return null;
   const ctrl = new AbortController();
   const timer = window.setTimeout(() => ctrl.abort(), timeoutMs);
   const guessFileIdx =
@@ -164,8 +197,12 @@ export function torrentsDisabled(): boolean {
   }
 }
 
-/** Somebody said yes, for good, to connecting straight to the other people in a torrent. */
+/**
+ * Somebody said yes, for good, to connecting straight to the other people in a torrent. That only
+ * counts without a debrid account: with one, every video needs its own yes (see direct-gate.ts).
+ */
 export function directTorrentAgreed(): boolean {
+  if (needsDirectYes()) return false;
   try {
     const raw = readActiveSettingsRaw();
     if (!raw) return false;
@@ -176,9 +213,9 @@ export function directTorrentAgreed(): boolean {
   }
 }
 
-/** With a debrid account, what debrid can't play goes to a direct connection only after a yes. */
+/** With a debrid account, or the "Never play without debrid" switch on, nothing goes direct by itself. */
 export function mayGoDirect(debrids: readonly unknown[]): boolean {
-  return debrids.length === 0 || directTorrentAgreed();
+  return debrids.length === 0 && !needsDirectYes();
 }
 
 export function directTorrentEnabled(): boolean {

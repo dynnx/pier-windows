@@ -27,6 +27,7 @@ export type BigPictureRoute =
   | { kind: "manga" }
   | { kind: "manga-search" }
   | { kind: "manga-sources" }
+  | { kind: "manga-lists" }
   // resume opens the reader at the saved place as soon as its source answers.
   | { kind: "manga-title"; listing: MangaListing; resume?: boolean }
   // More holds the rooms that have no place of their own in the top bar.
@@ -42,6 +43,7 @@ export type BigPictureRoute =
   | { kind: "more-audiobooks" }
   | { kind: "more-books" }
   | { kind: "more-notices" }
+  | { kind: "more-downloads" }
   | { kind: "settings" };
 
 type State = {

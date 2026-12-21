@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { CheckSquare2, CloudDownload, Ellipsis, Search, WifiOff, X } from "lucide-react";
+import { CheckSquare2, CloudDownload, Ellipsis, WifiOff, X } from "lucide-react";
 import {
   Badge,
   Button,
@@ -22,23 +22,36 @@ import { fmtBytes, fmtSpeed } from "../downloads-format";
 import { matchesDownloadFilter, type DownloadsFilter } from "../downloads-visibility";
 import { Recordings } from "../recordings";
 import { selectedVisibleIds, toggleDownloadSelection } from "../selection";
+import {
+  DOWNLOADS_DEMO,
+  DemoControlsContext,
+  demoControls,
+  demoPeers,
+  useDemoTransfers,
+} from "./demo-transfers";
+import { TransferHub } from "./transfer-hub";
 import { TransferRow } from "./transfer-row";
+import { useTorrentPeers } from "./use-torrent-peers";
 
 function statusRank(s: DownloadItem["status"]): number {
   return s === "downloading" || s === "paused" ? 0 : s === "error" || s === "interrupted" ? 1 : 2;
 }
 
-/** The Transfers tab: every download with Active / Needs attention / Completed / All. */
+/** The Transfers tab: Downloading, Up next, Needs attention and Finished as sections, or one
+ * filtered list while several are being selected. */
 export function TransfersTab({
   onOpen,
-  onSearch,
+  active,
 }: {
   onOpen: (id: string) => void;
-  /** Opens the release search; the empty state offers it. */
-  onSearch?: () => void;
+  active: boolean;
 }) {
   const t = useT();
-  const items = useDownloads();
+  const stored = useDownloads();
+  const demoItems = useDemoTransfers();
+  const items = DOWNLOADS_DEMO ? demoItems : stored;
+  const enginePeers = useTorrentPeers(items, active && !DOWNLOADS_DEMO);
+  const peers = DOWNLOADS_DEMO ? demoPeers(items) : enginePeers;
   const offline = useOfflineByChoice();
   const contextMenu = useContextMenu();
   const { batchActions } = useDownloadActions();
@@ -115,6 +128,42 @@ export function TransfersTab({
     );
   };
 
+  const selectButton = items.length > 0 && (
+    <Button
+      variant="ghost"
+      size="sm"
+      aria-pressed={selectionMode}
+      icon={selectionMode ? <X size={14} aria-hidden /> : <CheckSquare2 size={14} aria-hidden />}
+      onClick={() => {
+        setSelectionMode((v) => !v);
+        setSelectedIds(new Set());
+      }}
+    >
+      {selectionMode ? t("Done selecting") : t("Select multiple")}
+    </Button>
+  );
+
+  if (!selectionMode)
+    return (
+      <DemoControlsContext.Provider value={DOWNLOADS_DEMO ? demoControls : null}>
+        <div className="flex flex-col gap-5">
+          {(offline || items.length > 0) && (
+            <div className="flex items-center justify-end gap-3">
+              {offline && (
+                <Badge tone="outline">
+                  <WifiOff size={11} aria-hidden />
+                  {t("Offline mode")}
+                </Badge>
+              )}
+              {selectButton}
+            </div>
+          )}
+          <TransferHub items={items} peers={peers} onOpen={onOpen} />
+          <Recordings />
+        </div>
+      </DemoControlsContext.Provider>
+    );
+
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center gap-3">
@@ -133,22 +182,7 @@ export function TransfersTab({
           )}
           {totalBps > 0 && <span>↓ {fmtSpeed(totalBps)}</span>}
           {savedBytes > 0 && <span>{t("{size} saved", { size: fmtBytes(savedBytes) })}</span>}
-          {items.length > 0 && (
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-pressed={selectionMode}
-              icon={
-                selectionMode ? <X size={14} aria-hidden /> : <CheckSquare2 size={14} aria-hidden />
-              }
-              onClick={() => {
-                setSelectionMode((v) => !v);
-                setSelectedIds(new Set());
-              }}
-            >
-              {selectionMode ? t("Done selecting") : t("Select multiple")}
-            </Button>
-          )}
+          {selectButton}
         </div>
       </div>
 
@@ -200,18 +234,6 @@ export function TransfersTab({
             effective === "issues"
               ? t("Failed and interrupted downloads appear here.")
               : t("Search releases to download what your library is missing.")
-          }
-          action={
-            effective !== "issues" && onSearch ? (
-              <Button
-                variant="primary"
-                size="sm"
-                icon={<Search size={15} aria-hidden />}
-                onClick={onSearch}
-              >
-                {t("Search releases")}
-              </Button>
-            ) : undefined
           }
         />
       ) : (

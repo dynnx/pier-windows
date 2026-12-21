@@ -207,8 +207,13 @@ export function EpisodeRow({
         season={ep.seasonNumber}
         episode={ep.episodeNumber}
         episodeTitle={ep.name || undefined}
+        hoverOnly
       />
-      <HoverTooltip label={t("Episode details")} align="center" className="shrink-0 self-center">
+      <HoverTooltip
+        label={t("Episode details")}
+        align="center"
+        className="shrink-0 self-center opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100"
+      >
         <button
           type="button"
           onClick={() => openEpisodeDetail(meta.id, ep.seasonNumber, ep.episodeNumber, meta)}

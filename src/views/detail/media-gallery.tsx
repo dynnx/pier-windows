@@ -162,9 +162,14 @@ export function MediaGallery({
   if (tabs.length === 0) return null;
 
   return (
-    <section className="flex flex-col gap-5 ps-[9px]">
+    <section data-media-gallery="" className="flex flex-col gap-5 ps-[9px]">
       <div className="flex items-center gap-2.5 pe-1">
-        <h3 className="text-[17px] font-medium tracking-tight text-ink">{t("Media")}</h3>
+        <h3
+          data-studio-heading="section"
+          className="text-[17px] font-medium tracking-tight text-ink"
+        >
+          {t("Media")}
+        </h3>
         <div className="flex flex-wrap items-center gap-1.5">
           {tabs.map((tab) => (
             <button

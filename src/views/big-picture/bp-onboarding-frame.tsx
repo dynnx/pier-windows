@@ -48,6 +48,8 @@ export type BpOnboardGuard = () => boolean | Promise<boolean>;
 // because nothing here is natively disabled.
 const DECISION =
   "[data-bp-onboard-decision] [data-bp-focusable]:not([data-bp-onboard-pager]):not([data-bp-disabled='true'])";
+// These fill the left side down to the bottom, where the mark would sit on their words.
+const FULL_ASIDE = new Set<BpOnboardStepId>(["tmdb", "taste"]);
 const PRIMARY = "[data-bp-onboard-primary]";
 const SKIP = "[data-bp-onboard-skip]";
 const RING = "[data-bp-focus='true']";
@@ -213,7 +215,8 @@ export function BpOnboardFrame({
           was drawn under its scrim on all ten screens. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute bottom-[calc(var(--bp-hint-h)+clamp(10px,1.4vh,22px))] start-[var(--bp-gutter)] z-10 flex items-center gap-[clamp(10px,1vw,18px)] opacity-40"
+        hidden={FULL_ASIDE.has(step.id)}
+        className="pointer-events-none absolute bottom-[calc(var(--bp-hint-h)+clamp(10px,1.4vh,22px))] start-[var(--bp-gutter)] z-10 flex items-center gap-[clamp(10px,1vw,18px)] opacity-40 [&[hidden]]:hidden"
       >
         <HarborMark className="h-[clamp(32px,3.9vh,52px)] w-[clamp(32px,3.9vh,52px)] shrink-0 text-ink" />
         <span
@@ -229,7 +232,7 @@ export function BpOnboardFrame({
         <BpOnboardProgress at={at} total={BP_ONBOARD_STEPS.length} />
         <span
           key={step.id}
-          className="bp-eyebrow text-[clamp(13px,1.4vh,16px)] font-semibold uppercase tracking-[0.2em] text-ink-muted [animation:bp-step-in_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
+          className="bp-eyebrow text-[clamp(10.5px,1.4vh,16px)] font-semibold uppercase tracking-[0.2em] text-ink-muted [animation:bp-step-in_var(--bp-dur)_var(--bp-ease)_both] motion-reduce:[animation:none]"
         >
           {t(step.eyebrow)}
         </span>

@@ -3,6 +3,10 @@ const googleTvStudio: Record<string, string> = {
   "Pier classic": "Классический Pier",
   "Quiet and dark, with a slim icon rail. Pier's default look.":
     "Спокойная тёмная тема с узкой панелью значков. Стандартный вид Pier.",
+  "Near black and quiet. Pier's default look.":
+    "Почти чёрный и спокойный. Стандартный вид Pier.",
+  "Studio grey": "Studio серый",
+  "The softer grey Studio had at first.": "Более мягкий серый, который был у Studio вначале.",
   "Pier's original look.": "Первоначальный вид Pier.",
   "Studio's typeface. One quiet sans everywhere.":
     "Шрифт Studio. Один спокойный шрифт без засечек везде.",

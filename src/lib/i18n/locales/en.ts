@@ -1,3 +1,4 @@
+import googleTvAddons from "./en/google-tv-addons";
 import foreignAddons from "./en/foreign-addons";
 import readerPlugins from "./en/reader-plugins";
 import readerTools from "./en/reader-tools";
@@ -82,6 +83,7 @@ import contextActionsFallback from "./context-actions-fallback";
 import uiFallback from "./ui-fallback";
 
 import settingsRefinements from "./en/settings-refinements";
+import bpSettingsLook from "./en/bp-settings-look";
 
 import nytTv from "./en/nyt-tv";
 import curatedLists from "./en/curated-lists";
@@ -92,6 +94,7 @@ import adaptation from "./en/adaptation";
 import production from "./en/production";
 import criticism from "./en/criticism";
 import soundtrack from "./en/soundtrack";
+import names from "./en/names";
 
 const en: Record<string, string> = {
   // First, so every English entry below wins; other languages reach these through the en fallback.
@@ -466,6 +469,7 @@ const en: Record<string, string> = {
   "update.of": "{downloaded} of {total}",
   "mpv.conf": "mpv.conf",
   ...settingsRefinements,
+  ...bpSettingsLook,
   ...nytTv,
   ...curatedLists,
   ...filmRegistry,
@@ -521,6 +525,8 @@ const en: Record<string, string> = {
   ...foreignAddons,
   ...readerPlugins,
   ...ownServers,
+  ...googleTvLink,
+  ...googleTvOffline,
   ...googleTvStudio,
   ...bpSettingsLook,
   ...googleTvAddons,
@@ -550,12 +556,26 @@ const en: Record<string, string> = {
   ...studioGames,
   ...worksWith,
   ...youtubePlayer,
+  ...debridStop,
+  ...firstRun,
+  ...downloadsHub,
+  ...downloadSettings,
+  ...web,
+  ...names,
+  ...jumpSwipe,
+  ...livingColor,
+  ...sportsFront,
+  ...sublingAccount,
+  ...supportPier,
+  ...homeGetStarted,
 };
 
 export default en;
 import videoCast from "./en/video-cast";
 import ownServers from "./en/own-servers";
 import menuPosition from "./en/menu-position";
+import googleTvLink from "./en/google-tv-link";
+import googleTvOffline from "./en/google-tv-offline";
 import studioShell from "./en/studio-shell";
 import studioMenu from "./en/studio-menu";
 import studioHome from "./en/studio-home";
@@ -577,10 +597,19 @@ import studioSettings from "./en/studio-settings";
 import studioHarborExtras from "./en/studio-harbor-extras";
 import studioGames from "./en/studio-games";
 import googleTvStudio from "./en/google-tv-studio";
-import bpSettingsLook from "./en/bp-settings-look";
-import googleTvAddons from "./en/google-tv-addons";
 import togetherSimple from "./en/together-simple";
 import homeTiles from "./en/home-tiles";
 import mangaImport from "./en/manga-import";
 import worksWith from "./en/works-with";
 import youtubePlayer from "./en/youtube-player";
+import debridStop from "./en/debrid-stop";
+import firstRun from "./en/first-run";
+import downloadsHub from "./en/downloads-hub";
+import downloadSettings from "./en/download-settings";
+import web from "./en/web";
+import livingColor from "./en/living-color";
+import jumpSwipe from "./en/jump-swipe";
+import sportsFront from "./en/sports-front";
+import sublingAccount from "./en/subling-account";
+import supportPier from "./en/support-pier";
+import homeGetStarted from "./en/home-get-started";

@@ -20,6 +20,7 @@ import { StreamLoadingBar } from "./stream-loading-bar";
 import { useP2pPreparingStatus } from "./use-p2p-preparing-status";
 import { useMedia } from "@/components/hover-preview/scene";
 import { useIsStudio } from "@/chrome/studio/use-studio";
+import { isAndroidTv } from "@/lib/platform";
 import { isLivePlaybackSrc } from "@/lib/player/live-src";
 import { StudioPlayerLoader } from "./studio-loader";
 
@@ -53,7 +54,8 @@ export function CinematicPlayerLoader({
 }) {
   const t = useT();
   const kid = useActiveKid();
-  const studio = useIsStudio();
+  // PARITY-DRIFT: the Google TV app never had the Studio version of this screen.
+  const studio = useIsStudio() && !isAndroidTv();
   const { settings } = useSettings();
   const pinnedLogo = useTitleLogo(src.meta.id);
   const [localizedLogo, setLocalizedLogo] = useState<string | undefined>();

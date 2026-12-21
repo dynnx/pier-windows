@@ -206,6 +206,7 @@ export function parseStoredSettings(raw: string | null): {
   }
   try {
     const parsed = JSON.parse(raw) as Partial<Settings> & {
+      _transparencyOptInV1?: boolean;
       topbarGlassControls?: boolean;
       _subStyleV2?: boolean;
       _subAssForceV1?: boolean;
@@ -324,6 +325,13 @@ export function parseStoredSettings(raw: string | null): {
     parsed.sportsOnlyMyTeams = parsed.sportsOnlyMyTeams === true;
     parsed.sportsHideScores = parsed.sportsHideScores === true;
     parsed.sportsTeamReminders = parsed.sportsTeamReminders === true;
+    parsed.sportsScoreAlerts = parsed.sportsScoreAlerts !== false;
+    // Whoever already asked for game reminders gets this one too, until they say otherwise.
+    parsed.sportsCloseGameAlerts =
+      typeof parsed.sportsCloseGameAlerts === "boolean"
+        ? parsed.sportsCloseGameAlerts
+        : parsed.sportsTeamReminders;
+    parsed.sportsScoreStrip = parsed.sportsScoreStrip === true;
     if (
       typeof parsed.songIdAiModel === "string" &&
       RETIRED_GEMINI.has(parsed.songIdAiModel.trim())
@@ -387,6 +395,21 @@ export function parseStoredSettings(raw: string | null): {
         };
       }
       parsed._studioDefaultV1 = true;
+    }
+    // The seasonal look became opt-in: Pier offers it when a season comes round. Switch it off
+    // once; whatever the viewer turns on afterwards stays on.
+    if (parsed._seasonalOptInV1 !== true) {
+      parsed.festiveSnow = false;
+      parsed.festiveCountdown = false;
+      parsed.christmasBanner = "disabled";
+      parsed.spooktoberBanner = "disabled";
+      parsed._seasonalOptInV1 = true;
+    }
+    // Transparency (the background taking the artwork's colors) is on by default. A build that
+    // never shipped switched it off once and left this flag behind: those installs get it back.
+    if (parsed._transparencyOptInV1 === true) {
+      parsed.livingColor = true;
+      delete parsed._transparencyOptInV1;
     }
     if (!parsed._anime4kIndicatorOffV1) {
       parsed.playerAnime4kIndicator = false;
@@ -525,13 +548,17 @@ export function parseStoredSettings(raw: string | null): {
       libraryGroupSections: normalizeLibraryGroupSections(parsed.libraryGroupSections),
       spooktoberBanner: ["disabled", "small", "below-hero"].includes(parsed.spooktoberBanner ?? "")
         ? parsed.spooktoberBanner
-        : undefined,
+        : "disabled",
       christmasBanner: ["disabled", "small", "below-hero"].includes(parsed.christmasBanner ?? "")
         ? parsed.christmasBanner
-        : undefined,
-      festiveSnow: parsed.festiveSnow !== false,
-      festiveCountdown: parsed.festiveCountdown !== false,
+        : "disabled",
+      festiveSnow: parsed.festiveSnow === true,
+      festiveCountdown: parsed.festiveCountdown === true,
       festivePalette: parsed.festivePalette === true,
+      seasonPick: ["winter", "halloween", "summer"].includes(parsed.seasonPick ?? "")
+        ? parsed.seasonPick!
+        : "auto",
+      livingColor: parsed.livingColor !== false,
       togetherRelayUrl: migratePublicRelayUrl(
         typeof parsed.togetherRelayUrl === "string"
           ? parsed.togetherRelayUrl

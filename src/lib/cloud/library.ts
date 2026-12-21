@@ -20,6 +20,8 @@ import { momentsOf, type CloudFile } from "./document";
 export const LIBRARY_MAX = 6000;
 
 const LISTS = ["f", "r"] as const;
+/** The shared key families: what is followed ("f|") and read ("r|"), as in CloudLibrary.swift. */
+const FAMILY: Record<MangaList, string> = { f: "f|", r: "r|" };
 
 /**
  * Adds up the followed manga and reading places kept on GitHub with the ones here, and
@@ -34,7 +36,7 @@ export function mergeLibrary(
   const live: Record<MangaList, Array<{ key: string; manga: LinkManga }>> = { f: [], r: [] };
   for (const list of LISTS)
     for (const [key, item] of Object.entries(readItems(files[list].items, now, LIBRARY_MAX))) {
-      if (!key.startsWith(`${list}|`)) continue;
+      if (!key.startsWith(FAMILY[list])) continue;
       if (item.v === null) {
         const name = removalName(key);
         removals[name] = Math.max(removals[name] ?? 0, item.at);

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
-import { Film, User } from "lucide-react";
+import { User } from "lucide-react";
 import { AWARD_CATALOG } from "@/lib/awards-catalog";
 import { pushBigPicture } from "@/lib/big-picture";
 import type { Meta } from "@/lib/cinemeta";
@@ -95,7 +95,7 @@ function BpPersonAwards({ awards }: { awards: BpPersonAward[] }) {
                 className={`tabular-nums text-ink ${
                   studio
                     ? "text-[clamp(13px,1.85vh,20px)] font-semibold"
-                    : "text-[clamp(13px,1.6vh,18px)] font-bold"
+                    : "text-[clamp(11.5px,1.6vh,18px)] font-bold"
                 }`}
               >
                 {headline}
@@ -117,7 +117,7 @@ function BpPersonAwards({ awards }: { awards: BpPersonAward[] }) {
               <span
                 className={
                   studio
-                    ? "text-[clamp(13px,1.65vh,18px)] text-ink-muted"
+                    ? "text-[clamp(12px,1.65vh,18px)] text-ink-muted"
                     : "text-[clamp(9px,1.2vh,13px)] font-semibold uppercase tracking-[0.15em] text-ink-subtle"
                 }
               >
@@ -294,7 +294,6 @@ export function BpPerson({
       key: "empty",
       node: studio ? (
         <BpsEmptyState
-          icon={<Film size={26} strokeWidth={1.75} />}
           title={total > 0 ? t("No titles clear that rating.") : t("No filmography on record.")}
           description={
             total === 0 && !hasKey
@@ -432,7 +431,7 @@ export function BpPerson({
                     {person?.knownForDepartment && (
                       <span
                         data-bp-eyebrow
-                        className="text-[clamp(13px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle"
+                        className="text-[clamp(11px,1.5vh,17px)] font-semibold uppercase tracking-[0.16em] text-ink-subtle"
                       >
                         {departmentLabel}
                       </span>
@@ -441,7 +440,7 @@ export function BpPerson({
                     and there is no Top 100 route on this shell to open. It reads
                     from contrast and placement, not colour, and never focuses. */}
                     {deptRank != null && (
-                      <span className="rounded-full bg-[var(--bp-void)]/85 px-[clamp(9px,0.85vw,16px)] py-[clamp(2px,0.3vh,5px)] text-[clamp(13px,1.4vh,16px)] font-bold uppercase tracking-[0.14em] tabular-nums text-ink ring-1 ring-[var(--bp-edge-2)]">
+                      <span className="rounded-full bg-[var(--bp-void)]/85 px-[clamp(9px,0.85vw,16px)] py-[clamp(2px,0.3vh,5px)] text-[clamp(10.5px,1.4vh,16px)] font-bold uppercase tracking-[0.14em] tabular-nums text-ink ring-1 ring-[var(--bp-edge-2)]">
                         {t("Top {n}", { n: deptRank })}
                       </span>
                     )}
@@ -456,7 +455,7 @@ export function BpPerson({
                 {facts.length > 0 && (
                   <div
                     data-bp-person-facts
-                    className="flex flex-wrap items-center gap-x-[clamp(9px,1vw,18px)] gap-y-1 text-[clamp(13px,1.7vh,20px)] font-semibold text-ink-muted"
+                    className="flex flex-wrap items-center gap-x-[clamp(9px,1vw,18px)] gap-y-1 text-[clamp(12px,1.7vh,20px)] font-semibold text-ink-muted"
                   >
                     {facts.map((f, i) => (
                       <span key={f} className="flex items-center gap-[clamp(9px,1vw,18px)]">
@@ -501,7 +500,7 @@ export function BpPerson({
                       SFX.click();
                       setExpanded((v) => !v);
                     }}
-                    className="h-[clamp(44px,4.8vh,58px)] shrink-0 rounded-full border border-[var(--bp-edge)] px-[clamp(14px,1.2vw,22px)] text-[clamp(13px,1.78vh,20px)] font-semibold text-ink-subtle transition-colors duration-[var(--bp-dur-fast)]"
+                    className="h-[clamp(44px,4.8vh,58px)] shrink-0 rounded-full border border-[var(--bp-edge)] px-[clamp(14px,1.2vw,22px)] text-[clamp(12.5px,1.78vh,20px)] font-semibold text-ink-subtle transition-colors duration-[var(--bp-dur-fast)]"
                   >
                     {expanded ? t("Show less") : t("Read more")}
                   </button>

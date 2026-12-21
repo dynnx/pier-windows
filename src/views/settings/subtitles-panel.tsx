@@ -5,10 +5,11 @@ import { Section } from "./shared";
 import { SubtitleStylePanel } from "./player-panel";
 import { SubtitleOffsetSettings } from "./player-panel/subtitle-offset-settings";
 import { SubtitlesLanguageTab } from "./language-panel/subtitles-tab";
+import { SublingTab } from "./language-panel/subling-tab";
 import { SubSourcesPanel } from "./sub-sources-panel";
 import { AutoSyncPanel } from "./autosync-panel";
 
-type Tab = "languages" | "sources" | "sync" | "look";
+type Tab = "languages" | "sources" | "sync" | "look" | "subling";
 
 export function SubtitlesPanel() {
   const t = useT();
@@ -18,6 +19,7 @@ export function SubtitlesPanel() {
     { id: "sources" as const, label: t("Sources") },
     { id: "sync" as const, label: t("Sync") },
     { id: "look" as const, label: t("Look") },
+    { id: "subling" as const, label: t("Subling") },
   ];
   useSubTabs(tabs, tab, (id) => setTab(id as Tab));
   return (
@@ -26,6 +28,7 @@ export function SubtitlesPanel() {
       {tab === "sources" && <SubSourcesPanel />}
       {tab === "sync" && <AutoSyncPanel />}
       {tab === "look" && <LookTab />}
+      {tab === "subling" && <SublingTab />}
     </div>
   );
 }

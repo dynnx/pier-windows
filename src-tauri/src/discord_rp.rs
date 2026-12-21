@@ -10,10 +10,10 @@ use serde::Deserialize;
 use tauri::{AppHandle, Manager};
 
 const APP_ID: &str = "1510339683215736892";
-/// The Harbor mark is uploaded to the Discord application, so it renders even when no
-/// external artwork is available. It is the large image when nothing else fills that spot,
-/// and the small badge over a real poster otherwise.
-const LOGO_ASSET: &str = "harbor_logo";
+/// The Pier mark, served by the Pier website. A link rather than an asset uploaded to the Discord
+/// application, so it shows the Pier icon whichever application APP_ID names. It is the large
+/// image when nothing else fills that spot, and the small badge over a real poster otherwise.
+const LOGO_ASSET: &str = "https://dynnx.github.io/pier/assets/favicon-192.png";
 /// Discord rate-limits activity updates; a short gap merges a burst of changes without
 /// making a normal change feel delayed.
 const MIN_SEND_GAP: Duration = Duration::from_millis(400);

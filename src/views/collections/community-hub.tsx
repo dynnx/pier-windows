@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { UiIcon } from "@/components/ui-icon";
+import { useIsStudio } from "@/chrome/studio/use-studio";
 import { useT } from "@/lib/i18n";
 import { useScrollMemory, useView } from "@/lib/view";
 import { BackToTop } from "@/components/back-to-top";
@@ -153,7 +154,7 @@ function HubGrid({
     <main
       ref={scrollRef}
       style={active ? undefined : { display: "none" }}
-      className="flex-1 overflow-y-auto px-5 pt-24 pb-20 sm:px-8 lg:px-12 lg:pt-28"
+      className="studio-xt-top studio-xt-px flex-1 overflow-y-auto px-5 pt-24 pb-20 sm:px-8 lg:px-[var(--page-x,3rem)] lg:pt-28"
     >
       <div
         data-context-page-background
@@ -161,27 +162,33 @@ function HubGrid({
       >
         <header className="flex flex-wrap items-end justify-between gap-5">
           <div className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-ink-subtle">
+            <span
+              data-page-eyebrow
+              className="studio-xt-eyebrow text-[11px] font-bold uppercase tracking-[0.28em] text-ink-subtle"
+            >
               {t("Showcase")}
             </span>
-            <h1 className="font-display text-[44px] font-medium leading-[1.02] tracking-tight text-ink">
+            <h1 className="studio-xt-title font-display text-[44px] font-medium leading-[1.02] tracking-tight text-ink">
               {t("Collections")}
             </h1>
-            <p className="max-w-xl text-[14px] leading-snug text-ink-muted">
+            <p className="studio-xt-eyebrow max-w-xl text-[14px] leading-snug text-ink-muted">
               {t(
                 "Curated, themed sets you can make beautiful and share by link. A Studio Ghibli shelf, the best heist movies, a marathon for a rainy weekend.",
               )}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={create}
-            disabled={atMax}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13px] font-semibold text-canvas transition-opacity duration-200 ease-out hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Plus size={17} strokeWidth={2.4} />
-            {t("New collection")}
-          </button>
+          {/* With no collections yet, the empty page below has this button. */}
+          {collections.length > 0 && (
+            <button
+              type="button"
+              onClick={create}
+              disabled={atMax}
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13px] font-semibold text-canvas transition-opacity duration-200 ease-out hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Plus size={17} strokeWidth={2.4} />
+              {t("New collection")}
+            </button>
+          )}
         </header>
 
         <section data-context-page-background className="flex flex-col gap-5">
@@ -299,6 +306,8 @@ function HubGrid({
 
 function EmptyCollections({ onCreate }: { onCreate: () => void }) {
   const t = useT();
+  const studio = useIsStudio();
+  if (studio) return <StudioEmptyCollections />;
   return (
     <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-edge-soft bg-canvas/30 px-8 py-20 text-center">
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-elevated/60 text-ink-subtle ring-1 ring-edge-soft/60">
@@ -322,6 +331,26 @@ function EmptyCollections({ onCreate }: { onCreate: () => void }) {
         <Plus size={17} strokeWidth={2.2} />
         {t("New collection")}
       </button>
+    </div>
+  );
+}
+
+/** The page already has its New collection button at the top, so this only says what goes here. */
+function StudioEmptyCollections() {
+  const t = useT();
+  return (
+    <div className="flex flex-col items-center gap-4 px-8 py-16 text-center">
+      <GalleryVerticalEnd size={22} strokeWidth={1.6} className="text-ink-subtle" aria-hidden />
+      <div className="flex flex-col gap-1.5">
+        <h3 className="font-display text-[20px] font-medium text-ink">
+          {t("Make your first collection")}
+        </h3>
+        <p className="max-w-sm text-[13px] leading-relaxed text-ink-muted">
+          {t(
+            "Give it a cover, a background, and the titles you want to show off. Then share the link.",
+          )}
+        </p>
+      </div>
     </div>
   );
 }
@@ -578,7 +607,7 @@ function CommunityDetail({
         <div className="absolute inset-0 bg-gradient-to-b from-canvas/50 via-canvas/85 to-canvas" />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1400px] flex-col gap-9 px-5 pb-24 pt-24 sm:px-8 lg:px-12 lg:pt-28">
+      <div className="relative mx-auto flex w-full max-w-[1400px] flex-col gap-9 px-5 pb-24 pt-24 sm:px-8 lg:px-[var(--page-x,3rem)] lg:pt-28">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"

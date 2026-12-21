@@ -2,8 +2,11 @@ import type { ReactNode } from "react";
 import {
   Blocks,
   BookOpen,
+  Download,
+  Gamepad2,
   Headphones,
   LogOut,
+  Music,
   Puzzle,
   Smartphone,
   Smile,
@@ -14,8 +17,11 @@ import {
 } from "lucide-react";
 import { NavGlyph } from "@/components/icons/nav-glyph";
 import { exitBigPicture, pushBigPicture, type BigPictureRoute } from "@/lib/big-picture";
+import { isAndroidTv } from "@/lib/platform";
 import { useActiveKid } from "@/lib/profiles";
+import { pageOffOnServer } from "@/lib/server/info";
 import { SFX } from "@/lib/sfx";
+import { useView } from "@/lib/view";
 import { useHasBooks } from "../books/bp-books-state";
 import { useBpT } from "../bp-i18n";
 import { bpTvShell } from "../bp-logic";
@@ -25,7 +31,15 @@ import { BpsPageHeader, bpsFocus, useBpStudio } from "../studio";
 
 const GLYPH = "h-[clamp(34px,5vh,58px)] w-[clamp(34px,5vh,58px)]";
 
-type Room = { route: BigPictureRoute; name: string; about: string; icon: ReactNode };
+// PARITY-DRIFT: tvAbout and tvOnly keep the Google TV wording and its Downloads room (saved on the TV's own storage) off the Mac, whose More page opens the desktop Downloads page instead.
+type Room = {
+  route: BigPictureRoute;
+  name: string;
+  about: string;
+  tvAbout?: string;
+  tvOnly?: boolean;
+  icon: ReactNode;
+};
 
 const ROOMS: Room[] = [
   {
@@ -74,7 +88,15 @@ const ROOMS: Room[] = [
     route: { kind: "more-books" },
     name: "Books",
     about: "Read from your own server or the book lists you added",
+    tvAbout: "Thousands of free books, and your own",
     icon: <BookOpen className={GLYPH} strokeWidth={1.8} />,
+  },
+  {
+    route: { kind: "more-downloads" },
+    name: "Downloads",
+    about: "Videos and recordings saved on this TV",
+    tvOnly: true,
+    icon: <Download className={GLYPH} strokeWidth={1.8} />,
   },
   {
     route: { kind: "more-phone" },
@@ -97,6 +119,7 @@ const NOT_FOR_KIDS = new Set([
   "more-sites",
   "more-audiobooks",
   "more-books",
+  "more-downloads",
 ]);
 
 const STUDIO_ICONS: Partial<Record<BigPictureRoute["kind"], LucideIcon>> = {
@@ -104,17 +127,46 @@ const STUDIO_ICONS: Partial<Record<BigPictureRoute["kind"], LucideIcon>> = {
   "more-together": UsersRound,
   "more-extensions": Puzzle,
   "more-audiobooks": Headphones,
+  "more-downloads": Download,
   "more-phone": Smartphone,
   "more-account": UserRound,
 };
 
 type StudioRoom = { key: string; name: string; icon: LucideIcon; open: () => void };
 
-/** Every page without a row of its own in the menu, and the way out. */
-function BpMoreStudio({ rooms, collections }: { rooms: Room[]; collections: boolean }) {
+/** Pages only the desktop app has. Big Picture has no ten-foot copy of them yet, so their tiles
+ *  leave it and open the page itself. */
+const DESKTOP_PAGES: Array<{
+  id: "games" | "music" | "downloads";
+  name: string;
+  icon: LucideIcon;
+}> = [
+  { id: "games", name: "Games", icon: Gamepad2 },
+  { id: "music", name: "Music", icon: Music },
+  { id: "downloads", name: "Downloads", icon: Download },
+];
+
+/**
+ * Every page without a row of its own in the menu: the same grid on the television and the
+ * desktop. The desktop adds its own pages and the way out.
+ */
+function BpMoreStudio({
+  rooms,
+  collections,
+  tv,
+  navHidden,
+}: {
+  rooms: Room[];
+  collections: boolean;
+  tv: boolean;
+  navHidden: readonly string[];
+}) {
   const t = useBpT();
+  const { setView } = useView();
   const tiles: StudioRoom[] = [
-    ...(collections ? [{ route: { kind: "collections" } as BigPictureRoute, name: "Collections" }] : []),
+    ...(collections
+      ? [{ route: { kind: "collections" } as BigPictureRoute, name: "Collections" }]
+      : []),
     ...rooms,
     { route: { kind: "settings" } as BigPictureRoute, name: "Settings" },
   ].map(({ route, name }) => ({
@@ -124,6 +176,20 @@ function BpMoreStudio({ rooms, collections }: { rooms: Room[]; collections: bool
     icon: STUDIO_ICONS[route.kind] ?? bpNavIcon(route.kind as BpNavKind),
     open: () => pushBigPicture(route),
   }));
+  if (!tv) {
+    for (const page of DESKTOP_PAGES) {
+      if (pageOffOnServer(page.id) || navHidden.includes(page.id)) continue;
+      tiles.push({
+        key: `page-${page.id}`,
+        name: page.name,
+        icon: page.icon,
+        open: () => {
+          exitBigPicture();
+          setView(page.id);
+        },
+      });
+    }
+  }
   if (!bpTvShell()) {
     tiles.push({ key: "leave", name: "Leave Big Picture", icon: LogOut, open: exitBigPicture });
   }
@@ -135,21 +201,21 @@ function BpMoreStudio({ rooms, collections }: { rooms: Room[]; collections: bool
       <BpsPageHeader title={t("More")} />
       <div
         data-bp-grid
-        className="mt-[clamp(18px,3vh,36px)] grid grid-cols-4 gap-[clamp(12px,1.2vw,24px)]"
+        className={`mt-[clamp(18px,3vh,36px)] grid gap-[clamp(14px,1.4vw,26px)] ${tiles.length > 9 ? "grid-cols-4" : "grid-cols-3"}`}
       >
         {tiles.map(({ key, name, icon: Icon, open }, i) => (
           <button
             key={key}
             {...bpsFocus({ onSelect: open, autofocus: i === 0, restoreKey: key })}
             data-bp-tile="wide"
-            className="flex h-[clamp(84px,15vh,180px)] flex-col justify-between bg-elevated p-[clamp(14px,2.2vh,28px)] text-start text-ink"
+            className="flex min-h-[clamp(104px,16vh,200px)] flex-col items-start justify-between gap-[clamp(8px,1.4vh,18px)] bg-elevated p-[clamp(14px,2.2vh,28px)] text-start"
           >
             <Icon
               aria-hidden
-              strokeWidth={1.8}
-              className="h-[clamp(22px,3.5vh,40px)] w-[clamp(22px,3.5vh,40px)]"
+              strokeWidth={1.75}
+              className="h-[clamp(22px,3.5vh,40px)] w-[clamp(22px,3.5vh,40px)] text-ink"
             />
-            <span className="max-w-full truncate text-[clamp(16px,2.5vh,28px)] font-semibold leading-[1.3]">
+            <span className="max-w-full truncate text-[clamp(16px,2.4vh,28px)] font-semibold leading-[1.3] text-ink">
               {t(name)}
             </span>
           </button>
@@ -165,11 +231,22 @@ export function BpMore() {
   const kid = useActiveKid() !== null;
   const books = useHasBooks();
   const gate = useBpTabGate();
+  const tv = isAndroidTv();
   const rooms = ROOMS.filter(
     (room) =>
-      (!kid || !NOT_FOR_KIDS.has(room.route.kind)) && (books || room.route.kind !== "more-books"),
-  );
-  if (studio) return <BpMoreStudio rooms={rooms} collections={bpTabKinds(gate).includes("collections")} />;
+      (!kid || !NOT_FOR_KIDS.has(room.route.kind)) &&
+      (books || room.route.kind !== "more-books") &&
+      (tv || !room.tvOnly),
+  ).map((room) => (tv && room.tvAbout ? { ...room, about: room.tvAbout } : room));
+  if (studio)
+    return (
+      <BpMoreStudio
+        rooms={rooms}
+        collections={bpTabKinds(gate).includes("collections")}
+        tv={tv}
+        navHidden={gate.navHidden}
+      />
+    );
   return (
     <div className="flex h-full flex-col justify-center px-[var(--bp-gutter)] pb-[var(--bp-hint-h)] pt-[var(--bp-page-top)]">
       <div

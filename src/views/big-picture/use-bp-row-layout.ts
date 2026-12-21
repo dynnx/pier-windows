@@ -4,14 +4,11 @@ import { readBpRowPosition, restoreKeyOf, rowKeyOf } from "./bp-restore";
 import { revealBpRows } from "./bp-focus-core";
 import { bpFocusables, bpOverlayOpen, recoverBpFocus, setBpFocus } from "./use-bp-focus";
 
-export type BpPinnedRows = { cwHidden: boolean; collectionsHidden: boolean };
+export type BpPinnedRows = { cwHidden: boolean; heroHidden: boolean; collectionsHidden: boolean };
 
 // Desktop keeps four home blocks out of homeRows.order and gates them by key in
-// homeRows.hidden instead: cw, hero, top10, collections. Only two of those are
-// Big Picture bands. `hero` is the spotlight, which is the whole backdrop
-// system rather than a row, and `top10` has no band here at all, so neither is
-// mapped. A TV has no customize page, so honouring a key whose surface Big
-// Picture cannot offer back would blank a band with no way to restore it.
+// homeRows.hidden instead: cw, hero, top10, collections. `top10` has no band here
+// at all, so it is not mapped. The other three are switches in Settings, Home.
 export function useBpPinnedRows(): BpPinnedRows {
   const { settings } = useSettings();
   const raw = settings.homeRows?.hidden;
@@ -25,6 +22,7 @@ export function useBpPinnedRows(): BpPinnedRows {
     const hidden = Array.isArray(raw) ? raw : [];
     return {
       cwHidden: hidden.includes("cw"),
+      heroHidden: hidden.includes("hero"),
       collectionsHidden: hidden.includes("collections"),
     };
   }, [raw]);

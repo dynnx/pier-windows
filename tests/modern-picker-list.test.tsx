@@ -61,7 +61,7 @@ const update = (view: Rendered, streams: ScoredStream[]) =>
 test("the list opens in the page's order and says which one that is", async () => {
   for (const [orderName, says, back] of [
     ["harbor", "In Pier ranking order.", "Back to Pier ranking"],
-    ["addon", "In addon order.", "Back to addon order"],
+    ["addon", "In add-on order.", "Back to add-on order"],
     [
       "together",
       "In Watch Together order, the host's source first.",

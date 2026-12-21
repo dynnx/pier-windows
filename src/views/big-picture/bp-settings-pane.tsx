@@ -61,7 +61,7 @@ function PicturePreview({ overscan, t }: { overscan: number; t: BpT }) {
         style={{ inset }}
       />
       <span className="absolute inset-x-0 bottom-0 flex items-center justify-center pb-[6%]">
-        <span className="rounded-full bg-[var(--bp-void)]/80 px-[clamp(10px,1vw,18px)] py-[clamp(3px,0.5vh,7px)] text-[clamp(13px,1.5vh,16px)] font-bold text-ink">
+        <span className="rounded-full bg-[var(--bp-void)]/80 px-[clamp(10px,1vw,18px)] py-[clamp(3px,0.5vh,7px)] text-[clamp(11px,1.5vh,16px)] font-bold text-ink">
           {bpOverscanLabel(t, overscan)}
         </span>
       </span>
@@ -187,7 +187,7 @@ export function BpSettingsPreview({
   if (cat === "home") return <HomePreview mode={s.homeMode} />;
   if (cat === "interface" && version) {
     return (
-      <p className="text-[clamp(13px,1.8vh,18px)] text-ink-subtle">
+      <p className="text-[clamp(12px,1.8vh,18px)] text-ink-subtle">
         {t("Version")} {version}
       </p>
     );

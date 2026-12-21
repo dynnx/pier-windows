@@ -11,6 +11,8 @@ import { usePlaylists } from "@/lib/iptv/playlists-store";
 import { SportsAccessGate } from "@/views/sports/access-gate";
 import { SportsEventSkeleton } from "@/views/sports/sports-skeletons";
 import { SportsReminderLoop } from "@/components/sports-reminder-loop";
+import { ScoreStrip } from "@/components/score-strip";
+import { readCloseGames } from "@/lib/sports/close-game";
 import {
   Component,
   memo,
@@ -45,6 +47,7 @@ import { RoyalTopbar } from "@/chrome/royal-topbar";
 import { SideRail } from "@/chrome/siderail";
 import { StudioRail } from "@/chrome/studio/studio-rail";
 import { AssistantHost } from "@/components/assistant/assistant-host";
+import { CardsRailAction } from "@/components/first-run/cards-rail-action";
 import { StremioRail } from "@/chrome/stremio-rail";
 import { TopDock } from "@/chrome/topdock";
 import { CinematicOverlay } from "@/chrome/cinematic-overlay";
@@ -106,6 +109,7 @@ import { TogetherHostLeavingPrompt } from "@/components/together-host-leaving-pr
 import { TogetherInviteToast } from "@/components/together-invite-toast";
 import { TogetherHostMoveGuard } from "@/components/together-host-move-guard";
 import { TogetherRejoinToast } from "@/components/together-rejoin-toast";
+import { SeasonAskToast } from "@/components/season-ask-toast";
 import { TogetherSummonToast } from "@/components/together-summon-toast";
 import { TogetherParticipantLeftToast } from "@/components/together-participant-left-toast";
 import { AnilistSyncToast } from "@/components/anilist/anilist-sync-toast";
@@ -135,7 +139,7 @@ import { RemindersRunner } from "@/lib/reminders-runner";
 import { GameDownloadNotificationsRunner } from "@/lib/games/download-notifications-runner";
 import { GameSourceAlertsRunner } from "@/lib/games/source-alerts-runner";
 import { MangaTrackingRunner } from "@/lib/manga-tracking";
-import { OPEN_SUBLING_EVENT } from "@/lib/subling/pages";
+import { OPEN_SUBLING_EVENT, OPEN_SUBLING_SETTINGS_EVENT } from "@/lib/subling/pages";
 import { SublingEngine } from "@/components/subling/subling-engine";
 import { linkOnDesktop, linkOnServer } from "@/lib/tv-link/port";
 import { ClickToStart } from "@/components/click-to-start";
@@ -153,6 +157,7 @@ import { SettingsProfileBridge } from "@/lib/settings-profile-bridge";
 import { TrackerProfileBridge } from "@/lib/tracker-profile-bridge";
 import { ProfilePickerModal } from "@/components/profile-picker/picker-modal";
 import { ConfirmActionModal } from "@/components/confirm-action-modal";
+import { DebridStopModal } from "@/components/debrid-stop-modal";
 import { WatchlistSync } from "@/lib/watchlist-sync";
 import { ContextMenuProvider } from "@/lib/context-menu";
 import { PageContextNavigationDialogs } from "@/chrome/context-page-navigation";
@@ -163,6 +168,8 @@ import { SettingsProvider } from "@/lib/settings";
 import { SearchProvider, useSearchActions, useSearchOpen } from "@/lib/search-context";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { SearchHotkey } from "@/components/search/search-hotkey";
+import { JumpHost } from "@/components/jump/jump-host";
+import { SwipeHost } from "@/components/swipe/swipe-host";
 import { LinkOutInterstitial } from "@/components/link-out-interstitial";
 import { TogetherProvider, useTogether } from "@/lib/together/provider";
 import { ListenTogetherProvider } from "@/lib/listen-together/provider";
@@ -631,6 +638,7 @@ export function App({ onReady }: { onReady?: () => void }) {
                                                       <TogetherInviteToast />
                                                       <TogetherHostMoveGuard />
                                                       <TogetherRejoinToast />
+                                                      {!isRemoteRoute() && <SeasonAskToast />}
                                                       <TogetherFloater />
                                                       <TogetherHostLeavingPrompt />
                                                       <TogetherSummonToast />
@@ -693,11 +701,14 @@ export function App({ onReady }: { onReady?: () => void }) {
                                                       <TopRankModal />
                                                       <ProfilePickerModal />
                                                       <ConfirmActionModal />
+                                                      <DebridStopModal />
                                                       <CurfewGuard />
                                                       <Profiled id="search.overlay">
                                                         <SearchOverlay />
                                                       </Profiled>
                                                       <SearchHotkey />
+                                                      <JumpHost />
+                                                      <SwipeHost />
                                                       <LinkOutInterstitial />
                                                       <EmbedViewportRoot />
                                                       <InstallerViewportRoot />
@@ -1085,6 +1096,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
     openPlayer,
     openGames,
     openSportsEvent,
+    openMatchDetail,
     stackKinds,
     chromeHidden,
   } = useView();
@@ -1564,6 +1576,12 @@ function Shell({ onReady }: { onReady?: () => void }) {
               if (getInstallFeatures().ebook) openEBook(id);
               return;
             }
+            if (type === "sports") {
+              const told = readCloseGames()[id];
+              if (told) openMatchDetail(told.game);
+              else setView("sports");
+              return;
+            }
             const hint = parseDeepLinkEpisode(videoId);
             openMeta(
               { id, type: type as MetaType, name: "" },
@@ -1614,7 +1632,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
     return () => {
       dispose?.();
     };
-  }, [setView, openMeta, openPlayer, openList, openPerson, openManga, openEBook]);
+  }, [setView, openMeta, openPlayer, openList, openPerson, openManga, openEBook, openMatchDetail]);
 
   useEffect(() => {
     if (topKind === "anime" && settings.hideContent.anime) setView("home");
@@ -1709,9 +1727,17 @@ function Shell({ onReady }: { onReady?: () => void }) {
   // Subling's own code asks for one of its pages: from the player's card, its palette, a reminder.
   useEffect(() => {
     const open = () => setView("subling");
+    const settingsPage = () => {
+      setView("settings");
+      openSettings("subtitles", "subling");
+    };
     window.addEventListener(OPEN_SUBLING_EVENT, open);
-    return () => window.removeEventListener(OPEN_SUBLING_EVENT, open);
-  }, [setView]);
+    window.addEventListener(OPEN_SUBLING_SETTINGS_EVENT, settingsPage);
+    return () => {
+      window.removeEventListener(OPEN_SUBLING_EVENT, open);
+      window.removeEventListener(OPEN_SUBLING_SETTINGS_EVENT, settingsPage);
+    };
+  }, [openSettings, setView]);
   const pluginCatalogues = usePluginCataloguesAvailable();
   const pluginsTop = topKind === "plugins" && pluginCatalogues && installFeatures.plugins;
   useEffect(() => {
@@ -1934,6 +1960,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
           {layout === "studio" && (
             <AssistantHost hidden={settingsTop || playerActive || standaloneLive || pickerTop} />
           )}
+          {layout === "studio" && <CardsRailAction />}
           {!settingsTop &&
             !playerActive &&
             !standaloneLive &&
@@ -2028,6 +2055,14 @@ function Shell({ onReady }: { onReady?: () => void }) {
           <div
             className={`relative flex min-h-0 min-w-0 flex-1 flex-col ${playerActive ? "invisible" : ""}`}
           >
+            {settings.sportsScoreStrip &&
+              !kid &&
+              !kidsTop &&
+              !playerActive &&
+              !pickerTop &&
+              !bigPicture &&
+              !immersive &&
+              !chromeHidden && <ScoreStrip />}
             {homeAlive && (
               <div {...parkLayerProps(homeTop && !offline)}>
                 <Profiled id="view.home">
@@ -2574,7 +2609,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
         <CustomCodeMount />
         <ThemeChromeBridge />
         <WebhookLoopMount />
-        <SportsReminderLoop />
+        <SportsReminderLoop scores />
         <MemoryHud />
         <TabHotkeys />
         {!player && !bigPicture && !chromeHidden && !liveTop && <FestiveOverlay />}

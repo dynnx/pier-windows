@@ -4,6 +4,8 @@ import type { HomeRowCustomization } from "./home-customization";
 // The rows Studio's Home opens with, for anyone who has not put them in an order of their own.
 
 export const BECAUSE_ROW = "because-you-watched";
+export const LOVED_ROW = "because-you-loved";
+export const LEARN_ROW = "watch-and-learn";
 export const SEASON_ANIME_ROW = "anime-season";
 export const HIDDEN_GEMS_ROW = "tmdb-hidden-gems";
 
@@ -15,6 +17,8 @@ const CATALOG = [
   "tmdb-top10-mix",
   "cm-top-movies",
   BECAUSE_ROW,
+  LOVED_ROW,
+  LEARN_ROW,
   SEASON_ANIME_ROW,
   "tmdb-popular-movies",
   "cm-popular",

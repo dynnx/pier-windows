@@ -149,6 +149,7 @@ export function TorboxTab() {
         </button>
       </div>
       <input
+        data-search-box=""
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}

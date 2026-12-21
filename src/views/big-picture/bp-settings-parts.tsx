@@ -30,7 +30,7 @@ const TITLE = "truncate text-[clamp(15px,2.4vh,30px)] font-medium leading-tight"
 const SOFT =
   "text-ink-muted group-data-[bp-focus=true]:text-canvas group-data-[bp-focus=true]:opacity-70";
 
-const DETAIL = `truncate text-[clamp(13px,1.8vh,21px)] leading-tight ${SOFT}`;
+const DETAIL = `truncate text-[clamp(12px,1.8vh,21px)] leading-tight ${SOFT}`;
 
 const VALUE = `max-w-[45%] shrink-0 truncate text-[clamp(14px,2.3vh,28px)] leading-tight ${SOFT}`;
 
@@ -146,7 +146,7 @@ export function BpSettingsRow({
 /** Small caps label over a group of rows. */
 export function BpSettingsHeading({ children }: { children: ReactNode }) {
   return (
-    <h3 className="ps-[clamp(4px,0.6vw,8px)] text-[clamp(13px,1.7vh,19px)] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+    <h3 className="ps-[clamp(4px,0.6vw,8px)] text-[clamp(11px,1.7vh,19px)] font-semibold uppercase tracking-[0.14em] text-ink-subtle">
       {children}
     </h3>
   );

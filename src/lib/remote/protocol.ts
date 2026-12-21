@@ -1,3 +1,4 @@
+import type { SwipeShared } from "@/lib/swipe/swipe-store";
 import { withRemoteKey } from "./remote-auth";
 
 export const REMOTE_PROTO = 1;
@@ -245,6 +246,8 @@ export type RemoteSnapshot = {
   trackers?: RemoteTrackers;
   manga?: RemoteMangaState | null;
   music?: RemoteMusicState | null;
+  /** Swipe to choose, while the second person plays on a phone. Absent otherwise. */
+  swipe?: SwipeShared;
   updatedAt: number;
 };
 
@@ -342,6 +345,11 @@ export type RemoteCommand =
   | { action: "musicSeek"; positionSec: number }
   | { action: "musicVolume"; volume: number }
   | { action: "musicQueuePlay"; index: number; id: string }
+  /** Swipe to choose: this phone shows the titles of game `game`. */
+  | { action: "swipeJoin"; game: string }
+  | { action: "swipeVote"; game: string; id: string; like: boolean }
+  /** Play the title both liked, on the host. */
+  | { action: "swipePlay"; game: string }
   | { action: "ping" };
 
 export type RemoteServerMessage =

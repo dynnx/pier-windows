@@ -92,7 +92,7 @@ export function AccountProviderPanel() {
         "Choose which streaming service powers your active identity, profiles, watch progress, and addons.",
       )}
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
         {/* Stremio Card */}
         <div
           onClick={() => selectProvider("stremio")}
@@ -175,7 +175,7 @@ export function AccountProviderPanel() {
             </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-edge-soft pt-4">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-edge-soft pt-4">
             {!stremioUser ? (
               <div onClick={(e) => e.stopPropagation()}>
                 <SButton
@@ -200,7 +200,7 @@ export function AccountProviderPanel() {
                 e.stopPropagation();
                 selectProvider("stremio");
               }}
-              className={`rounded-xl px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-xl px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
                 activeProvider === "stremio"
                   ? "bg-accent text-canvas font-semibold shadow-md shadow-accent/20"
                   : "bg-raised text-ink hover:bg-elevated"
@@ -309,7 +309,7 @@ export function AccountProviderPanel() {
             </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-edge-soft pt-4">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-edge-soft pt-4">
             {!nuvioConnected ? (
               <div onClick={(e) => e.stopPropagation()}>
                 <SButton
@@ -334,7 +334,7 @@ export function AccountProviderPanel() {
                 e.stopPropagation();
                 selectProvider("nuvio");
               }}
-              className={`rounded-xl px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+              className={`whitespace-nowrap rounded-xl px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
                 activeProvider === "nuvio"
                   ? "bg-accent text-canvas font-semibold shadow-md shadow-accent/20"
                   : "bg-raised text-ink hover:bg-elevated"

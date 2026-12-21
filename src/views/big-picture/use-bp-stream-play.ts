@@ -15,6 +15,7 @@ import {
 } from "@/lib/playback-history";
 import { useAutoCandidates } from "@/views/play-picker/use-auto-candidates";
 import { useAutoFire } from "@/views/play-picker/use-auto-fire";
+import { mayGoDirect } from "@/lib/torrent/stremio-stream";
 import { usePickHandler } from "@/views/play-picker/use-pick-handler";
 import { useRoomInvite } from "@/views/play-picker/use-room-invite";
 import type { BpStreams } from "./use-bp-streams";
@@ -33,8 +34,6 @@ export type BpStreamPlay = {
   p2pConfirm: ScoredStream | null;
   confirmP2p: (remember: boolean) => void;
   cancelP2p: () => void;
-  debridDown: boolean;
-  dismissDebridDown: () => void;
   preselect: PlayerSrc | null;
   startPreselect: (src: PlayerSrc) => void;
   cancelPreselect: () => void;
@@ -96,7 +95,7 @@ export function useBpStreamPlay(params: {
   const autoFiredRef = useRef(false);
   const isAnimeMetaId = ANIME_ID_RE.test(meta.id);
   const seasonLock = settings.seasonSourceLock && (meta.type === "series" || isAnimeMetaId);
-  const p2pAutoConsent = settings.p2pAutoConsent || !!kid;
+  const p2pAutoConsent = mayGoDirect(s.debrids) && (settings.p2pAutoConsent || !!kid);
   const season = isAnimeMetaId ? null : (episode?.season ?? null);
   const episodeNo = isAnimeMetaId ? null : (episode?.episode ?? null);
 
@@ -169,7 +168,19 @@ export function useBpStreamPlay(params: {
     [settings.subtitlePreselect, inSession, openPlayer],
   );
 
-  const { onPlay, abortResolve, debridDown, resetDebridDown, p2pConfirm, confirmP2p, cancelP2p } =
+  const browse = useCallback(() => {
+    setAutoCancelled(true);
+    setAutoExhausted(false);
+  }, []);
+  const { refresh } = s;
+  const tryAutoAgain = useCallback(() => {
+    autoFiredRef.current = false;
+    setAutoAttemptIdx(0);
+    setAutoCancelled(false);
+    refresh();
+  }, [refresh]);
+
+  const { onPlay, nothingAutomatic, abortResolve, p2pConfirm, confirmP2p, cancelP2p } =
     usePickHandler({
       meta,
       imdbId: s.imdbId,
@@ -191,10 +202,12 @@ export function useBpStreamPlay(params: {
       autoActive,
       attempt,
       autoAttemptIdx,
-      autoCandidatesLength: autoCandidates.length,
+      autoCandidates,
       autoFiredRef,
       setAutoAttemptIdx,
       setAutoExhausted,
+      browse,
+      tryAutoAgain,
       setFailedStreams,
       setResolveError: setError,
       setResolving,
@@ -271,7 +284,7 @@ export function useBpStreamPlay(params: {
   useEffect(() => {
     if (!autoPlay || !s.done) return;
     if (autoCancelled) return;
-    if (autoCandidates.length === 0) setAutoExhausted(true);
+    if (autoCandidates.length === 0) void nothingAutomatic(s.streams);
     // Sources can still turn up after the search looked empty.
     else if (!autoFiredRef.current) setAutoExhausted(false);
   }, [autoPlay, s.done, autoCandidates.length, autoExhausted, autoCancelled]);
@@ -303,8 +316,6 @@ export function useBpStreamPlay(params: {
       confirmP2p();
     },
     cancelP2p,
-    debridDown,
-    dismissDebridDown: resetDebridDown,
     preselect,
     startPreselect: (src) => {
       setPreselect(null);
@@ -322,9 +333,6 @@ export function useBpStreamPlay(params: {
       setResolving(null);
       setAutoCancelled(true);
     },
-    browseManually: () => {
-      setAutoCancelled(true);
-      setAutoExhausted(false);
-    },
+    browseManually: browse,
   };
 }

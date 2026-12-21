@@ -154,6 +154,16 @@ export function useBpExtraRows(): BpExtraRows {
     return out;
   }, [customLists, settings.homeRows]);
 
+  // They hold no titles here: BpSourceRow asks for them once the row comes near.
+  const sourceRows = useMemo<HomeRow[]>(
+    () =>
+      safeHomeRows(settings.homeRows).customSources.map((source) => ({
+        ...listRow(`source-${source.id}`, source.title, []),
+        sourceRow: source,
+      })),
+    [settings.homeRows],
+  );
+
   const homeCollections = useCollectionRowsForPage("home");
   const collectionHomeRows = useMemo<HomeRow[]>(
     () =>
@@ -175,6 +185,7 @@ export function useBpExtraRows(): BpExtraRows {
     () => ({
       before: [
         ...listHomeRows,
+        ...sourceRows,
         ...collectionHomeRows,
         ...pinnedRows,
         ...arabicRows,
@@ -184,6 +195,7 @@ export function useBpExtraRows(): BpExtraRows {
     }),
     [
       listHomeRows,
+      sourceRows,
       collectionHomeRows,
       pinnedRows,
       arabicRows,

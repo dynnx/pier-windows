@@ -1051,8 +1051,9 @@ test("Settings offers the Christmas banner only in December", async (t) => {
   const Section = seasonalSettings(state);
   const page = await mount(t, React.createElement(Section));
   const rows = () => [...page.host.querySelectorAll("[data-row]")].map((row) => row.dataset.row);
-  assert.deepEqual(rows(), ["christmas.settings.banner"]);
-  assert.equal(page.host.querySelector("[data-value]").dataset.value, "small");
+  // "Seasonal look" is there all year; only the banners come and go.
+  assert.deepEqual(rows(), ["Seasonal look", "christmas.settings.banner"]);
+  assert.equal(page.host.querySelector('[data-row="christmas.settings.banner"] [data-value]').dataset.value, "small");
   await page.click(
     [...page.host.querySelectorAll("button")].find((b) => b.textContent === "below-hero"),
   );
@@ -1060,18 +1061,18 @@ test("Settings offers the Christmas banner only in December", async (t) => {
   for (const day of [new Date(2026, 11, 1), new Date(2026, 11, 31, 23, 59)]) {
     state.now = day;
     await page.render(React.createElement(Section));
-    assert.deepEqual(rows(), ["christmas.settings.banner"], day.toDateString());
+    assert.deepEqual(rows(), ["Seasonal look", "christmas.settings.banner"], day.toDateString());
   }
   state.settings = settings({ christmasBanner: "disabled" });
   await page.render(React.createElement(Section));
-  assert.equal(page.host.querySelector("[data-value]").dataset.value, "disabled");
+  assert.equal(page.host.querySelector('[data-row="christmas.settings.banner"] [data-value]').dataset.value, "disabled");
   // Out of December the group has no Christmas row; in October it holds Spooktober's alone.
   state.now = new Date(2026, 9, 15, 12);
   await page.render(React.createElement(Section));
-  assert.deepEqual(rows(), ["Spooktober banner"]);
+  assert.deepEqual(rows(), ["Seasonal look", "Spooktober banner"]);
   for (const day of [NOVEMBER, new Date(2027, 0, 7), new Date(2027, 5, 1)]) {
     state.now = day;
     await page.render(React.createElement(Section));
-    assert.ok(!page.host.querySelector("section"), day.toDateString());
+    assert.deepEqual(rows(), ["Seasonal look"], day.toDateString());
   }
 });

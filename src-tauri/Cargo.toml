@@ -104,6 +104,9 @@ tokio-tungstenite = { version = "0.28", default-features = false, features = [
 ] }
 gilrs = { version = "0.11", default-features = false, features = ["xinput"] }
 libc = "0.2"
+# Locked HLS pieces (tape/record.rs). The versions the tree already has.
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc", "block-padding"] }
 # Same version and features as the vendored librespot-core, so the tree keeps one sysinfo.
 sysinfo = { version = "0.36", default-features = false, features = ["system"] }
 socket2 = "0.5"

@@ -1,8 +1,8 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGamepads } from "@/lib/gamepad/store";
 import { detectLayout } from "@/lib/gamepad/layout";
 import { ButtonGlyph, type GlyphKind } from "@/components/gamepad-button-glyph";
-import { isAndroid } from "@/lib/platform";
+import { isAndroid, isAndroidTv } from "@/lib/platform";
 import { BP_NAV_JUMP } from "./bp-logic";
 import { useBpT } from "./bp-i18n";
 import { useBpStudio, useBpStudioStamp } from "./studio/use-bp-studio";
@@ -95,10 +95,24 @@ function useActionLabels(): Record<BpAction, string> {
     quick: t("Quick panel"),
     clear: t("Clear"),
     tabs: t("Switch tab"),
-    nav: studio ? t("Menu") : t("Nav"),
-    actions: t("Hold to skip or continue"),
-    advance: t("Hold to continue"),
+    // PARITY-DRIFT: Mac Big Picture calls the menu key "Menu" in Studio, the TV says "Nav".
+    nav: studio && !isAndroidTv() ? t("Menu") : t("Nav"),
+    actions: t("Hold to reach the buttons"),
+    advance: t("Hold to reach Continue"),
   };
+}
+
+/** OK types only on a field. On anything else of the same page it opens what is selected. */
+function useOnTextField(watch: boolean): boolean {
+  const [on, setOn] = useState(true);
+  useEffect(() => {
+    if (!watch) return;
+    const read = () => setOn(document.activeElement?.matches("input, textarea") ?? false);
+    read();
+    document.addEventListener("focusin", read);
+    return () => document.removeEventListener("focusin", read);
+  }, [watch]);
+  return on;
 }
 
 export function BpHintBar({
@@ -121,6 +135,8 @@ export function BpHintBar({
   // Both surfaces with a hint bar get data-bp-studio from here.
   useBpStudioStamp(barRef);
   const label = useActionLabels();
+  const studio = useBpStudio();
+  const t = useBpT();
   const pads = useGamepads();
   const usingPad = pads.length > 0;
   const layout = detectLayout(pads.map((pad) => pad.name));
@@ -128,9 +144,11 @@ export function BpHintBar({
 
   // First because the bar is right aligned: a narrow window sheds the leftmost
   // hint, and this is the one that can afford to go.
-  const shown: BpAction[] = jump
-    ? ["nav", ...actions.filter((a) => a !== "nav")]
-    : actions.filter((a) => a !== "nav");
+  const onField = useOnTextField(actions.includes("type"));
+  const named = actions
+    .filter((a) => a !== "nav")
+    .map((a): BpAction => (a === "type" && !onField ? "select" : a));
+  const shown: BpAction[] = jump ? ["nav", ...named] : named;
 
   // A connected pad does not mean an absent keyboard, so an action the pad has
   // no button for still shows the key that does work rather than vanishing.
@@ -143,6 +161,8 @@ export function BpHintBar({
       action: a,
       glyph,
       wide: glyph.length > 1,
+      // The remote's key already says Menu, so beside it stands what it does.
+      label: a !== "nav" || !studio ? label[a] : t(glyph === REMOTE_GLYPH.nav ? "Pages" : "Menu"),
       art: layout === "ps" ? PS_GLYPH[a] : undefined,
     };
   });
@@ -176,7 +196,7 @@ export function BpHintBar({
                 data-bp-hint-chip
                 className={`bp-hint-key flex h-[clamp(22px,2.5vh,28px)] items-center justify-center bg-[var(--bp-edge-2)] font-semibold text-ink ${
                   h.wide
-                    ? "rounded-[var(--bp-r-xs)] px-2.5 text-[clamp(13px,1.3vh,16px)]"
+                    ? "rounded-[var(--bp-r-xs)] px-2.5 text-[clamp(12.5px,1.3vh,16px)]"
                     : "w-[clamp(22px,2.5vh,28px)] rounded-full text-[clamp(13.4px,1.5vh,18px)]"
                 }`}
               >
@@ -187,7 +207,7 @@ export function BpHintBar({
               data-bp-hint-label
               className="text-[clamp(13.4px,1.5vh,18px)] font-medium text-ink-muted"
             >
-              {label[h.action]}
+              {h.label}
             </span>
           </span>
         ))}

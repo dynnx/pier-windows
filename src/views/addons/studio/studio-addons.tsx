@@ -9,11 +9,12 @@ import {
   PageHeader,
   Popover,
   SearchField,
+  Select,
   UnderlineTabs,
 } from "@/components/studio";
 import type { AddonCover } from "@/lib/addons-store/link-kind";
 import type { ResolvedAddon } from "@/lib/addons-store/store";
-import { useT } from "@/lib/i18n";
+import { useT, useUiLanguage } from "@/lib/i18n";
 import { loadPluginKinds, pluginKinds } from "@/lib/plugins";
 import { schedulePluginAutoCheck } from "@/lib/plugins/auto-check";
 import { useSessionState } from "@/lib/session-state";
@@ -36,14 +37,36 @@ import { installErrorText } from "@/views/video-sites/copy";
 import { OfferModal, SiteSettingsModal } from "@/views/video-sites/settings-tab";
 import type { Tab } from "../addons-types";
 import { AddLinkDialog } from "./add-link";
-import { BROWSABLE, FindMore } from "./find-more";
-import { InstalledList, useInstalledRows } from "./installed";
+import { BROWSABLE, FindMore, type BrowseSource } from "./find-more";
+import {
+  InstalledList,
+  installedLanguages,
+  useInstalledRows,
+  type InstalledStatus,
+} from "./installed";
+import { ReposSection } from "./repos-section";
+import { StremioSection } from "./stremio-section";
 import { COVERS, coverLabel } from "./words";
 
 /** Always offered, installed or not: the four things Harbor is for. */
 const MAIN: AddonCover[] = ["video", "anime", "manga", "books"];
 
 const keyOf = (item: PluginItem) => `${item.adapter.kind}|${item.plugin.id}`;
+
+/** The tabs along the top. The page's own tab says which a request from elsewhere meant. */
+type Section = "installed" | "stremio" | "find" | "repos";
+const sectionOf = (tab: Tab): Section =>
+  tab === "installed" ? "installed" : tab === "discover" ? "stremio" : "find";
+const tabOf = (section: Section): Tab =>
+  section === "installed" ? "installed" : section === "find" ? "browse" : "discover";
+
+function languageName(code: string, ui: string): string {
+  try {
+    return new Intl.DisplayNames([ui], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
 
 /** Every add-on Harbor can use, whatever app it was first made for, on one page. */
 export function StudioAddons({
@@ -92,9 +115,14 @@ export function StudioAddons({
   const runtime = canRunPlugins();
   const { plugins, repos } = usePluginData();
   const [filter, setFilter] = useSessionState<AddonCover | null>("addons.studio.filter", null);
+  const [source, setSource] = useSessionState<BrowseSource>("addons.studio.source", "all");
   const [detailKey, setDetailKey] = useSessionState<string | null>("addons.studio.detail", null);
   const [onlyRepo, setOnlyRepo] = useState<string | null>(null);
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState<{ link?: string } | null>(null);
+  const [section, setSection] = useState<Section>(() => sectionOf(tab));
+  const [language, setLanguage] = useSessionState("addons.studio.language", "");
+  const [status, setStatus] = useSessionState<InstalledStatus>("addons.studio.status", "all");
+  const ui = useUiLanguage();
   const [pluginSettings, setPluginSettings] = useState<string | null>(null);
   const [siteSettings, setSiteSettings] = useState<string | null>(null);
   const [siteOffer, setSiteOffer] = useState<SiteOffer | null>(null);
@@ -103,7 +131,11 @@ export function StudioAddons({
   const menuRef = useRef<HTMLDivElement>(null);
   // The app's own key handling takes Escape before the shared menu hears it.
   useEscape(() => setMenuOpen(false), menuOpen);
-  const mineTab = tab === "installed";
+  // Settings opens this page on Installed, whichever tab was last open.
+  useEffect(() => {
+    if (tab === "installed") setSection("installed");
+  }, [tab]);
+  const mineTab = section === "installed";
 
   useEffect(() => {
     if (!runtime) return;
@@ -145,6 +177,12 @@ export function StudioAddons({
   const itemWithSettings = plugins.find((item) => keyOf(item) === pluginSettings);
   const siteWithSettings = sitesSync().find((site) => site.id === siteSettings);
 
+  const languages = installedLanguages(rows)
+    .map((value) => ({ value, label: languageName(value, ui) }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+  // A language nobody installed any more falls back to any.
+  const shownLanguage = languages.some((l) => l.value === language) ? language : "";
+
   const chips = COVERS.filter(
     (cover) =>
       MAIN.includes(cover) ||
@@ -154,8 +192,9 @@ export function StudioAddons({
   const shownFilter = filter && chips.includes(filter) ? filter : null;
 
   const toTop = () => scrollRef.current?.scrollTo({ top: 0 });
-  const goTo = (next: Tab) => {
-    onTab(next);
+  const goTo = (next: Section) => {
+    setSection(next);
+    onTab(tabOf(next));
     setDetailKey(null);
     setOnlyRepo(null);
     toTop();
@@ -195,22 +234,29 @@ export function StudioAddons({
     <div ref={scrollRef} className="flex-1 overflow-y-auto pb-24">
       <div {...contentDrag} className="mx-auto w-full max-w-[var(--studio-page-max)]">
         <PageHeader
-          title={t("Add-ons")}
+          title={
+            <>
+              {t("Add-ons")}
+              <span className="ms-3 text-[15px] font-normal tracking-normal text-ink-subtle">
+                {t("{count} installed", { count: rows.length })}
+              </span>
+            </>
+          }
           actions={
             <>
-              <SearchField
-                value={query}
-                onChange={(next) => {
-                  onQuery(next);
-                  setDetailKey(null);
-                }}
-                placeholder={t("Search add-ons")}
-                className="w-[190px] min-[1100px]:w-[260px]"
-              />
+              {runtime && (
+                <Button
+                  icon={checking ? <Spinner size={15} /> : <RefreshCw size={15} />}
+                  disabled={checking}
+                  onClick={() => void checkForUpdates()}
+                >
+                  {t("Check for updates")}
+                </Button>
+              )}
               <div ref={menuRef}>
                 <IconButton
                   label={t("More")}
-                  icon={checking ? <Spinner size={16} /> : <MoreHorizontal size={17} />}
+                  icon={<MoreHorizontal size={17} />}
                   onClick={() => setMenuOpen((open) => !open)}
                 />
               </div>
@@ -220,14 +266,6 @@ export function StudioAddons({
                 onClose={() => setMenuOpen(false)}
                 width={330}
               >
-                {runtime && (
-                  <MenuItem
-                    icon={<RefreshCw size={15} />}
-                    label={t("Check for updates")}
-                    disabled={checking}
-                    onSelect={pick(() => void checkForUpdates())}
-                  />
-                )}
                 {installed.length > 1 && (
                   <MenuItem
                     icon={<ArrowUpDown size={15} />}
@@ -249,25 +287,55 @@ export function StudioAddons({
                   onSelect={pick(() => openSettings("plugins"))}
                 />
               </Popover>
-              <Button variant="primary" icon={<Plus size={15} />} onClick={() => setAdding(true)}>
+              <Button variant="primary" icon={<Plus size={15} />} onClick={() => setAdding({})}>
                 {t("Add")}
               </Button>
             </>
           }
         >
-          <UnderlineTabs<"installed" | "find">
+          <UnderlineTabs<Section>
             label={t("Add-ons")}
             tabs={[
               { id: "installed", label: t("Installed"), count: rows.length },
-              { id: "find", label: t("Find more") },
+              { id: "stremio", label: t("Community add-ons"), count: installed.length },
+              { id: "find", label: t("Browse") },
+              ...(runtime
+                ? [{ id: "repos" as const, label: t("Repositories"), count: repos.length }]
+                : []),
             ]}
-            value={mineTab ? "installed" : "find"}
-            onChange={(next) => goTo(next === "installed" ? "installed" : "browse")}
+            value={section}
+            onChange={goTo}
           />
         </PageHeader>
 
         <div className="px-[var(--studio-page-x)] pt-5">
-          {detail && mineTab ? (
+          {section === "stremio" ? (
+            <StremioSection
+              query={query}
+              onQuery={onQuery}
+              installed={installed}
+              installedIds={installedIds}
+              allowAdult={!!settings.showAdultAddons}
+              authKey={authKey}
+              onOpen={onOpen}
+              onUninstall={onUninstall}
+              onManage={onManage}
+              onReorder={onReorder}
+              onRefetch={onRefetch}
+            />
+          ) : section === "repos" ? (
+            <ReposSection
+              repos={repos}
+              query={query}
+              onQuery={onQuery}
+              stremioCount={installed.length}
+              onAdd={(link) => setAdding({ link })}
+              onStremio={() => goTo("stremio")}
+              onSiteSettings={(site) => setSiteSettings(site.id)}
+              onUpdateSite={updateSite}
+              showToast={(kind, text) => showToast(kind, text)}
+            />
+          ) : detail && mineTab ? (
             <PluginDetail
               key={detailKey}
               item={detail}
@@ -276,35 +344,91 @@ export function StudioAddons({
             />
           ) : (
             <>
-              {!onlyRepo && (
-                <div
-                  role="group"
-                  aria-label={t("Filters")}
-                  data-tv-nav-zone=""
-                  className="mb-4 flex flex-wrap gap-2"
-                >
-                  {[null, ...chips].map((cover) => (
-                    <Chip
-                      key={cover ?? "all"}
-                      label={cover ? coverLabel(t, cover) : t("All")}
-                      selected={shownFilter === cover}
-                      onClick={() => setFilter(cover)}
-                      className="text-[14px]!"
+              <div className="mb-6 flex flex-wrap items-center gap-2">
+                <SearchField
+                  value={query}
+                  onChange={(next) => {
+                    onQuery(next);
+                    setDetailKey(null);
+                  }}
+                  placeholder={t("Search add-ons")}
+                  className="w-[220px] min-[1100px]:w-[260px]"
+                />
+                {!onlyRepo && (
+                  <div
+                    role="group"
+                    aria-label={t("Filters")}
+                    data-tv-nav-zone=""
+                    // Browse has more to filter by, so its chips get a row of their own.
+                    className={mineTab ? "contents" : "order-last flex basis-full flex-wrap gap-2"}
+                  >
+                    {[null, ...chips].map((cover) => (
+                      <Chip
+                        key={cover ?? "all"}
+                        label={cover ? coverLabel(t, cover) : t("All")}
+                        selected={shownFilter === cover}
+                        onClick={() => setFilter(cover)}
+                        className="text-[14px]!"
+                      />
+                    ))}
+                  </div>
+                )}
+                {mineTab && (
+                  <span className="ms-auto flex items-center gap-2">
+                    {languages.length > 0 && (
+                      <Select
+                        label={t("Language")}
+                        width={190}
+                        value={shownLanguage}
+                        options={[{ value: "", label: t("Any language") }, ...languages]}
+                        onChange={setLanguage}
+                      />
+                    )}
+                    <Select
+                      label={t("Show")}
+                      width={150}
+                      value={status}
+                      options={[
+                        { value: "all", label: t("All") },
+                        { value: "on", label: t("Turned on") },
+                        { value: "off", label: t("Turned off") },
+                        { value: "updates", label: t("Updates") },
+                      ]}
+                      onChange={(next) => setStatus(next as InstalledStatus)}
                     />
-                  ))}
-                </div>
-              )}
+                  </span>
+                )}
+                {!mineTab && !onlyRepo && (
+                  <span className="ms-auto flex items-center gap-2">
+                    <Select
+                      label={t("From")}
+                      width={190}
+                      value={source}
+                      options={[
+                        { value: "all", label: t("Everywhere") },
+                        { value: "lists", label: t("Lists you added") },
+                        ...(runtime ? [{ value: "community", label: t("Community lists") }] : []),
+                        { value: "stremio", label: t("Stremio directory") },
+                      ]}
+                      onChange={(next) => setSource(next as BrowseSource)}
+                    />
+                  </span>
+                )}
+              </div>
               {mineTab ? (
                 <InstalledList
                   rows={rows}
                   filter={shownFilter}
                   search={query}
+                  language={shownLanguage}
+                  status={status}
                   onFindMore={
                     <Button
+                      variant="primary"
                       onClick={() =>
                         shownFilter === null || BROWSABLE.includes(shownFilter)
-                          ? goTo("browse")
-                          : setAdding(true)
+                          ? goTo("find")
+                          : setAdding({})
                       }
                     >
                       {t("Find more")}
@@ -318,7 +442,8 @@ export function StudioAddons({
                   repos={repos}
                   onlyRepo={onlyRepo}
                   onLeaveRepo={() => setOnlyRepo(null)}
-                  onAdd={() => setAdding(true)}
+                  onAdd={() => setAdding({})}
+                  source={source === "community" && !runtime ? "all" : source}
                   community={{
                     installedIds,
                     allowAdult: !!settings.showAdultAddons,
@@ -335,22 +460,25 @@ export function StudioAddons({
 
       {adding && (
         <AddLinkDialog
-          onClose={() => setAdding(false)}
+          initialLink={adding.link}
+          onClose={() => setAdding(null)}
           onStremio={(url) => {
-            setAdding(false);
+            setAdding(null);
             onAddStremio(url);
           }}
           onAdded={(text, name) => {
-            setAdding(false);
+            setAdding(null);
             setFilter(null);
             onQuery("");
-            goTo("installed");
+            // Adding from the lists tab stays there, where the new list shows up.
+            if (section !== "repos") goTo("installed");
             showToast("ok", text, { id: name, name });
           }}
           onList={(url) => {
-            setAdding(false);
+            setAdding(null);
             onQuery("");
-            goTo("browse");
+            if (section === "repos") return;
+            goTo("find");
             setOnlyRepo(url);
           }}
         />
